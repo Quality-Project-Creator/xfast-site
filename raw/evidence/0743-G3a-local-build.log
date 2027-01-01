@@ -1,0 +1,10 @@
+### T-19 彩排 | G3 前置：单平台本地占位构建（CI 矩阵不可用，§5 降级）
+### start: 2026-12-30T07:33:47+08:00  (GMT+8: 2026-12-30 07:33:47)
+### cmd  : bash tools/release/build_drill.sh linux /tmp/t19/out
+### ---- output ----
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 0.55s
+built: /tmp/t19/out/xfast (410712 bytes)
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:48+08:00  (GMT+8: 2026-12-30 07:33:48)
+### VERDICT-HINT: PASS

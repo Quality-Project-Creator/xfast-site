@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CR-007 / QG5 体积读数口径 — 测试联署与复核记录 · Xfast</title>
+<meta name="description" content="1. 同意 ADR-013 D-2 的裁定：门禁 1 MB ≡ 1 MiB = 1,048,576 B，slim 上限 8,388,608 B，此数值不再变。 2. 同意&quot;这不是放宽&quot;的定性：设计 §7.4 只写&quot;≤ 8 MB&quot;，从未定义 10⁶ 还是 2²⁰，因此不存在被放宽的既有判据；且裁…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#tests/reviews">评审 / Reviews</a><span>/</span>
+    <span class="mono">T-17-qg5-size-unit-cosign.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">reviews</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>CR-007 / QG5 体积读数口径 — 测试联署与复核记录</h1>
+    <p class="doc-desc">1. 同意 ADR-013 D-2 的裁定：门禁 1 MB ≡ 1 MiB = 1,048,576 B，slim 上限 8,388,608 B，此数值不再变。 2. 同意&quot;这不是放宽&quot;的定性：设计 §7.4 只写&quot;≤ 8 MB&quot;，从未定义 10⁶ 还是 2²⁰，因此不存在被放宽的既有判据；且裁…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/tests/reviews/T-17-qg5-size-unit-cosign.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/tests/reviews/T-17-qg5-size-unit-cosign.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="tests/reviews/T-17-qg5-size-unit-cosign.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">tests/reviews/T-17-qg5-size-unit-cosign.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">8.4 KB <span class="muted">(8584 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">c96a7e525f6d3377dd653a13763b332929d50a500fd304dcc5bb9c450569550e</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>对象</td>
+<td><code>CR-007</code>（QG5 体积单位）、<code>design/adr-013-toolchain-pin-and-size-unit.md</code> D-2、<code>spec/quality-gates.md</code> §5</td>
+</tr>
+<tr class="even">
+<td>联署角色</td>
+<td>测试（QA，QG5 判据与读数 owner）</td>
+</tr>
+<tr class="odd">
+<td>时点</td>
+<td>2026-12-27（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>复核入口</td>
+<td><code>python3 tools/release/size_assert.py --file &lt;bin&gt; --limit-mib 8</code>（T-19 v1.0 R-37 同一条命令）</td>
+</tr>
+<tr class="odd">
+<td>结论</td>
+<td><strong>同意联署</strong>：8 MiB = <strong>8,388,608 B</strong>；擦线区间 (8,000,000, 8,388,608] 标 <code>size_band: decafail_margin</code>、G6 单列、W6 表态。判据数值本身未变，属口径澄清</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-联署声明">1. 联署声明</h2>
+<ol type="1">
+<li><strong>同意</strong> ADR-013 D-2 的裁定：门禁 <code>1 MB ≡ 1 MiB = 1,048,576 B</code>，slim 上限 <strong>8,388,608 B</strong>，此数值不再变。</li>
+<li><strong>同意</strong>"这不是放宽"的定性：设计 §7.4 只写"≤ 8 MB"，从未定义 10⁶ 还是 2²⁰，因此不存在被放宽的既有判据；且裁定方向与已落地的 T-14 §3.6、T-15 §8、T-17 §5、<code>size_assert.py</code> 一致。</li>
+<li><strong>附加约束（QA 要求，已写入 QG5-A7）</strong>：擦线产物<strong>仍判通过</strong>，但必须同时满足三件事——<code>size.log</code> 标注 <code>size_band: decafail_margin</code>、G6 go/no-go 材料单列一行、<strong>W6 表态留痕</strong>（发 / 砍子集 / alpha）。三件缺一即视为门禁未完成，20:30 不得进 go/no-go。理由：这不是技术门禁问题，而是"没人知道我们差点超限"的交付风险。</li>
+<li><strong>同意</strong> UPX pin = 5.0.2（D-1，构建侧决策）；该 pin 影响压缩比进而影响 QG5 读数，故体积数据只可与 5.0.2 读数比较，彩排与正式发布之间禁止换 pin。</li>
+</ol>
+<h2 id="2-读数口径qg5-执行口径表">2. 读数口径（QG5 执行口径表）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>门禁阈值</td>
+<td><strong>8,388,608 B</strong></td>
+<td>8 × 1,048,576；<code>size_assert.py --limit-mib 8</code> 的唯一判定值</td>
+</tr>
+<tr class="even">
+<td>十进制对照</td>
+<td>8.39 MB</td>
+<td>仅用于人工阅读，<strong>不参与判定</strong></td>
+</tr>
+<tr class="odd">
+<td>通过</td>
+<td><code>size ≤ 8,388,608</code></td>
+<td><code>size_assert.py</code> 返回 0，<code>status: pass</code></td>
+</tr>
+<tr class="even">
+<td>擦线</td>
+<td><code>8,000,000 &lt; size ≤ 8,388,608</code></td>
+<td><strong>通过</strong>，但标 <code>decafail_margin</code> + G6 单列 + W6 表态（QG5-A7）</td>
+</tr>
+<tr class="odd">
+<td>超限</td>
+<td><code>size &gt; 8,388,608</code></td>
+<td>返回 1，按 §5.3 砍模型/规则子集，不砍契约</td>
+</tr>
+<tr class="even">
+<td>日志格式</td>
+<td><code>QG5 size gate: &lt;label&gt; &lt;mib&gt; MiB (&lt;mb&gt; MB)</code></td>
+<td>MiB 与 MB 同时打印，避免读者把 8.38 MiB 误读为超限</td>
+</tr>
+<tr class="odd">
+<td>判定 owner</td>
+<td>测试执行、W6 放行</td>
+<td>擦线项的表态权在 W6，不在 QA</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-复核执行可复制">3. 复核执行（可复制）</h2>
+<h3 id="31-边界四例size_assertpy---limit-mib-8">3.1 边界四例（<code>size_assert.py --limit-mib 8</code>）</h3>
+<pre class="bash"><code>cd /tmp &amp;&amp; mkdir -p qg5check &amp;&amp; cd qg5check
+python3 - &lt;&lt;&#39;PY&#39;
+for name, size in [(&quot;exact8388608&quot;, 8388608), (&quot;over8388609&quot;, 8388609),
+                   (&quot;band8100000&quot;, 8100000), (&quot;under7999999&quot;, 7999999)]:
+    open(name, &quot;wb&quot;).truncate(size)
+PY
+for f in exact8388608 over8388609 band8100000 under7999999; do
+  python3 /home/user/xfast/tools/release/size_assert.py --file &quot;$f&quot; --limit-mib 8 --label &quot;$f&quot;; echo &quot;rc=$?&quot;
+done</code></pre>
+<p>实测结果：</p>
+<table>
+<thead>
+<tr class="header">
+<th>样例</th>
+<th>字节</th>
+<th>判定</th>
+<th>输出要点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>exact8388608</code></td>
+<td>8,388,608</td>
+<td><strong>PASS</strong>（rc=0）</td>
+<td><code>limit : 8 MiB (8388608 bytes)</code>，<code>QG5 size gate: PASS</code></td>
+</tr>
+<tr class="even">
+<td><code>over8388609</code></td>
+<td>8,388,609</td>
+<td><strong>FAIL</strong>（rc=1）</td>
+<td><code>QG5 size gate: over8388609 8.00 MiB (8.39 MB) &gt; 8 MiB limit</code></td>
+</tr>
+<tr class="odd">
+<td><code>band8100000</code></td>
+<td>8,100,000</td>
+<td>PASS（rc=0）</td>
+<td><code>7.72 MiB (8.10 MB)</code> —— 落在擦线区间，需 QG5-A7 标注</td>
+</tr>
+<tr class="even">
+<td><code>under7999999</code></td>
+<td>7,999,999</td>
+<td>PASS（rc=0）</td>
+<td><code>7.63 MiB (8.00 MB)</code>，不属擦线</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>关键点：<code>8,388,609</code> 精确失败、<code>8,388,608</code> 精确通过，说明判定值是 2²⁰ 而非 10⁶；同时可见十进制对照列会把 8.39 MiB 显示成 8.39 MB——这正是 ADR 要求双单位打印的原因。</p>
+</blockquote>
+<h3 id="32-qg5-全流程51-命令块含-band-标注与-action">3.2 QG5 全流程（§5.1 命令块，含 band 标注与 ACTION）</h3>
+<p>用一个临时 <code>$ART/qg5</code> 目录模拟三平台产物（linux 8,100,000 / mac 5,000,000 / win 8,388,608），执行 §5.1 中"体积 + band"段：</p>
+<pre class="bash"><code># 略去文件构造；执行的是 quality-gates.md §5.1 的原样代码（ART 指向临时目录）
+bash /tmp/qg5_sim.sh</code></pre>
+<p>实测输出（<code>size.log</code> 摘要）：</p>
+<pre><code>{&quot;artifact&quot;:&quot;xfast-slim-...-linux-x86_64&quot;,&quot;bytes&quot;:8100000,&quot;mib&quot;:7.72,&quot;mb&quot;:8.10,&quot;limit_mib&quot;:8.0,&quot;status&quot;:&quot;pass&quot;}
+QG5 size gate: PASS
+size_band: decafail_margin xfast-slim-...-linux-x86_64 8100000B ∈ (8000000, 8388608]
+{&quot;artifact&quot;:&quot;xfast-slim-...-macos-arm64&quot;,&quot;bytes&quot;:5000000,...,&quot;status&quot;:&quot;pass&quot;}
+size_band: ok xfast-slim-...-macos-arm64 5000000B
+{&quot;artifact&quot;:&quot;xfast-slim-...-windows-x86_64.exe&quot;,&quot;bytes&quot;:8388608,&quot;mib&quot;:8.00,&quot;mb&quot;:8.39,&quot;limit_mib&quot;:8.0,&quot;status&quot;:&quot;pass&quot;}
+size_band: decafail_margin xfast-slim-...-windows-x86_64.exe 8388608B ∈ (8000000, 8388608]
+ACTION: 存在擦线产物 → 写入 G6 go/no-go 材料单列行，W6 必须表态（发 / 砍子集 / alpha）</code></pre>
+<p>结论：边界值恰好落在 8,388,608 时<strong>通过但被标为擦线</strong>（符合 ADR"仍算通过、必须显式标注"的要求）；ACTION 行会自动出现在日志里，构成 W6 表态的触发凭据。</p>
+<h2 id="4-本次改动清单">4. 本次改动清单</h2>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>改动</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>spec/quality-gates.md</code> §5</td>
+<td>新增"读数口径（ADR-013 D-2 / CR-007）"段：8,388,608 B、双单位打印、擦线区间三件义务；§5.1 改为 <code>size_assert.py --limit-mib 8</code> 权威入口 + <code>stat</code> 独立复核 + band 判定 + ACTION 提示；UPX 压缩比断言改为同时接受 <code>*.raw</code> / <code>*.unstripped</code></td>
+</tr>
+<tr class="even">
+<td><code>spec/quality-gates.md</code> §5.2</td>
+<td>QG5-A1 明确"<code>size_assert.py --limit-mib 8</code> 逐平台 <code>status: pass</code>"；新增 <strong>QG5-A7</strong>（擦线标注 + G6 单列 + W6 表态）</td>
+</tr>
+<tr class="odd">
+<td><code>spec/quality-gates.md</code> §5.3</td>
+<td>新增擦线处理条；"禁止"清单由"读成 8,000,000"改为"读成 &gt; 8,388,608 B"与"擦线不标注"</td>
+</tr>
+<tr class="even">
+<td><code>spec/quality-gates.md</code> §10 / §11</td>
+<td>禁止放宽表同步两行；S2（8 MB 字节解释）标记<strong>已关闭</strong></td>
+</tr>
+<tr class="odd">
+<td><code>spec/quality-gates.md</code> 头部</td>
+<td>依据补 ADR-013 / CR-006/007；状态改为"CR-007 已联署"</td>
+</tr>
+<tr class="even">
+<td><code>design/cr-log.md</code> CR-007</td>
+<td>审批/联署列：<strong>测试已联署（12-27）</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-adr-013-3-一致性检查qa-复核">5. ADR-013 §3 一致性检查（QA 复核）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>检查</th>
+<th>期望</th>
+<th>实测</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>grep -rn '4\.2\.4' spec/ docs/</code></td>
+<td>仅修订史/被取代记录</td>
+<td><code>ci-stages.md:188</code>（记录"runbook v0.2 曾写 4.2.4"）、<code>dress-rehearsal.md:17</code>（修订史）、<code>dress-rehearsal-findings.md:31</code>（F-02 历史）、<code>preflight-checklist.md:26</code>（备注）、<code>docs/D0-status-summary.md:45</code>（风险条目）</td>
+<td>✅ 实现与 runbook 中为 0 处</td>
+</tr>
+<tr class="even">
+<td><code>grep -rn '8,000,000|8000000' spec/</code></td>
+<td>仅出现在 ADR 方案 B 与擦线定义</td>
+<td><code>budget-assertions.md:22/24</code>（历史口径与歧义登记）、<code>dress-rehearsal.md:137/187</code>（擦线定义）、<code>quality-gates.md</code> §5（擦线定义与 <code>BAND_LO</code>）</td>
+<td>✅ 无"十进制当门禁"的残留</td>
+</tr>
+<tr class="odd">
+<td><code>size_assert.py --limit-mib 8</code> 判定值</td>
+<td>8,388,608 B</td>
+<td><code>limit : 8 MiB (8388608 bytes)</code>；8,388,608 通过 / 8,388,609 失败</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>preflight.sh</code> UPX pin</td>
+<td>5.0.2 + 双平台 sha256</td>
+<td><code>tools/preflight/preflight.sh:7-8</code>：<code>UPX_PIN="5.0.2"</code> + linux sha256；<code>.github/workflows/ci.yml:21</code> <code>UPX_VERSION: "5.0.2"</code></td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>QG5 判据本身</td>
+<td>未改动（≤ 8 MiB / 250 ms / 150 ms）</td>
+<td>§5.2 判据条数 6 → 7（新增 A7 为<strong>记录义务</strong>，不改变通过与否）；A1 阈值未变</td>
+<td>✅（A7 不是新增失败判据，见 §1 第 3 条）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-遗留与移交不阻断联署">6. 遗留与移交（不阻断联署）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>现象</th>
+<th>影响</th>
+<th>owner</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1</td>
+<td><code>spec/budget-assertions.md:24</code> 仍写着"若架构师认为应取更严的 8,000,000 需走 CR"的歧义登记</td>
+<td>读者可能误以为口径未定</td>
+<td>构建发布（T-18 owner）</td>
+<td>改为"已由 CR-007 关闭：取 2²⁰ = 8,388,608 B，擦线区间见 T-17 QG5-A7"</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td><code>spec/dress-rehearsal-findings.md:31</code> 的 F-02 仍标"pin upx 4.2.4…未关闭（阻塞 QG5 测法）"</td>
+<td>与 ADR-013 D-1（5.0.2）与 T-18 已交付事实不符，复盘时会误判遗留项</td>
+<td>构建发布 + 架构师</td>
+<td>更新为"已关闭（ADR-013 D-1）；T-18 已交付 <code>size_assert.py</code>/<code>coldstart.py</code>"</td>
+</tr>
+<tr class="odd">
+<td>L3</td>
+<td><code>tools/release/size_assert.py</code> 未直接输出 <code>size_band</code> 字段</td>
+<td>擦线标注目前由 QG5 §5.1 的 shell 分支完成</td>
+<td>构建发布</td>
+<td>若希望 CI 侧也自动带 band，可在 <code>--json</code> 里加 <code>size_band</code> 字段（<strong>只增字段</strong>，不改判定）；非必要</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-签字">7. 签字</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>结论</th>
+<th>签名 / 时间（GMT+8）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>测试（QA）</td>
+<td>联署 CR-007 与 QG5 读数口径；QG5-A7 擦线义务已落纸；边界四例与全流程实测通过</td>
+<td>已签 · 2026-12-27</td>
+</tr>
+<tr class="even">
+<td>构建发布</td>
+<td>待追签（L1/L2 文字修订）</td>
+<td>待签</td>
+</tr>
+<tr class="odd">
+<td>架构师</td>
+<td>ADR-013 已签（18:30）</td>
+<td>已签</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-14-ci-negative-review.html"><span class="pn-label">← 上一篇</span><span class="pn-title">评审记录：T-14 CI 阶段与负例规格（spec/ci-stages.md）</span></a><a class="pn-item pn-right" href="T-22-release-rehearsal-qa.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-22 发布/撤稿演练 — QA 复验清单</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

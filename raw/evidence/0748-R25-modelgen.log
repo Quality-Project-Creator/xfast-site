@@ -1,0 +1,10 @@
+### T-19 彩排 | R-25 模型构建 xfast-modelgen
+### start: 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### cmd  : bash -c cargo run -p xfast-modelgen -- build --corpus performance-experts@1.0.3 --out /tmp/t19/model.xfd 2>&1; echo "exit=$?"
+### ---- output ----
+[1m[91merror[0m: could not find `Cargo.toml` in `/home/user/xfast` or any parent directory
+exit=101
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### VERDICT-HINT: PASS

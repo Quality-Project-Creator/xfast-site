@@ -1,0 +1,56 @@
+schema_version: 1
+tool:
+  name: xfast
+  version: 0.8.0-beta.0
+  corpus: performance-experts@1.0.3
+run:
+  id: sha256:2a9c7e5f30182b4c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f708192
+  mode: analyze
+  target: .
+  stacks: [react, next]
+  offline: true
+  model:
+    id: xfd-core-0.8.0
+    nodes: 1842
+    checksum: sha256:f645e82b8bf73853a4db855c001f4e7a489a205a73f4fa87674d0a07f964cbcc
+environment:
+  os: linux
+  arch: x86_64
+  ci: true
+  cores: 2
+  mem_mb: 4096
+capabilities:
+  analysis: full
+  measurement: degraded
+  degraded_reason: no_runtime_metrics_imported
+findings:
+  - id: F-001
+    rule: react.rerender.simple_expression_in_memo
+    severity: low
+    impact_source: vercel-react-best-practices#rerender-simple-expression-in-memo#LOW-MEDIUM
+    confidence: 0.95
+    location: { file: src/components/Header.tsx, line: 8, column: 20 }
+    evidence:
+      fact: react.hook.body_operator_count
+      detail: "useMemo wraps one boolean OR expression over primitive deps"
+    decision_path: [0, 5, 51, 512]
+    recommendation: "Drop useMemo; compute the boolean directly during render."
+    patch: { id: P-001, kind: rewrite, template: ts.usememo.unwrap_primitive, safe: true }
+    advisory: false
+budgets:
+  - metric: js.initial_gzip_kb
+    limit: 200
+    declared_by: [performance-optimization, performance]
+    observed: 180
+    status: within
+metrics:
+  js.initial_gzip_kb: 180
+verdict:
+  keep: []
+  revert: []
+  ledger: .xfast/ledger.yaml
+summary:
+  findings: 1
+  by_severity: { low: 1 }
+  estimated_total_gain: low
+suppressed: []

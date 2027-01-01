@@ -1,0 +1,29 @@
+### T-19 彩排 | R-56/R-57 下载复验（release 不可用→用 dist/ 模拟干净目录；docker 缺失→unshare -rn）
+### start: 2026-12-30T07:35:06+08:00  (GMT+8: 2026-12-30 07:35:06)
+### cmd  : bash -c 
+set -x
+rm -rf /tmp/t19/dl && mkdir -p /tmp/t19/dl && cp dist/* /tmp/t19/dl/ 2>/dev/null
+cd /tmp/t19/dl && sha256sum -c SHA256SUMS; echo "sha256 exit=$?"
+cd /home/user/xfast
+unshare -rn bash -c "cd /tmp/t19/dl && ./xfast-slim-v0.8.0-beta.0-linux-x86_64 analyze /home/user/xfast/tests/fixtures/react-mini >/dev/null && echo R57-degraded: 下载件离线可运行 PASS"; echo "exit=$?"
+
+### ---- output ----
++ rm -rf /tmp/t19/dl
++ mkdir -p /tmp/t19/dl
++ cp dist/licenses dist/SHA256SUMS dist/THIRD-PARTY-NOTICES.md dist/xfast-slim-v0.8.0-beta.0-linux-x86_64 dist/xfast-slim-v0.8.0-beta.0-sbom.cdx.json /tmp/t19/dl/
++ cd /tmp/t19/dl
++ sha256sum -c SHA256SUMS
+THIRD-PARTY-NOTICES.md: OK
+xfast-slim-v0.8.0-beta.0-linux-x86_64: OK
+xfast-slim-v0.8.0-beta.0-sbom.cdx.json: OK
++ echo 'sha256 exit=0'
+sha256 exit=0
++ cd /home/user/xfast
++ unshare -rn bash -c 'cd /tmp/t19/dl && ./xfast-slim-v0.8.0-beta.0-linux-x86_64 analyze /home/user/xfast/tests/fixtures/react-mini >/dev/null && echo R57-degraded: 下载件离线可运行 PASS'
+R57-degraded: 下载件离线可运行 PASS
++ echo exit=0
+exit=0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:06+08:00  (GMT+8: 2026-12-30 07:35:06)
+### VERDICT-HINT: PASS

@@ -1,0 +1,35 @@
+### QG6 许可清点门验证 2026-12-27T15:29:50+08:00
+
+$ check_licenses.sh（正例）
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）
+exit=0
+
+$ assemble（带 licenses） + check_assets（G5 全链）
+skip (not provided): xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+skip (not provided): xfast-slim-v0.8.0-beta.0-macos-arm64
+asset: xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+asset: THIRD-PARTY-NOTICES.md
+asset: licenses/ (6 files)
+asset: SHA256SUMS (3 entries)
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 175036
+size     : 0.17 MiB (0.18 MB)
+limit    : 8 MiB (8388608 bytes)
+QG5 size gate: PASS
+SBOM ok: CycloneDX 1.5 components: 1
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）
+G5 asset gate: PASS
+exit=0
+
+$ 负例：删掉 PSF 占位（声明数 5）
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 175036
+size     : 0.17 MiB (0.18 MB)
+limit    : 8 MiB (8388608 bytes)
+QG5 size gate: PASS
+SBOM ok: CycloneDX 1.5 components: 1
+QG6 license gate: missing PSF-2.0.txt（slim 为占位声明，QG6-A3 要求存在并注明 standard 起生效）
+QG6 license gate: 声明数 5 ≠ 6（5 MIT + PSF）
+QG6 license gate: FAIL
+G5 asset gate: FAIL
+exit=1

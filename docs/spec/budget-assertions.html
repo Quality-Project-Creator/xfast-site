@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>体积与启动断言规格（T-18） · Xfast</title>
+<meta name="description" content="单位口径（跨角色已对齐）：门禁中的 1 MB 一律按 1 MiB = 1,048,576 字节 解释，8 MB = 8,388,608 B。依据：T-17（门禁判据 owner）spec/quality-gates.md §5.1 明确 LIMIT=8388608。本文早期草案曾按十进制（8,…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">budget-assertions.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>体积与启动断言规格（T-18）</h1>
+    <p class="doc-desc">单位口径（跨角色已对齐）：门禁中的 1 MB 一律按 1 MiB = 1,048,576 字节 解释，8 MB = 8,388,608 B。依据：T-17（门禁判据 owner）spec/quality-gates.md §5.1 明确 LIMIT=8388608。本文早期草案曾按十进制（8,…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/budget-assertions.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/budget-assertions.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/budget-assertions.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/budget-assertions.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">7.8 KB <span class="muted">(8029 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">5eaf4fcb573e1b941e189437ca032ad40eceee70afceb69bd7e1cc0c741cd3f4</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-18 体积与启动断言规格（构建发布）</td>
+</tr>
+<tr class="even">
+<td>截止</td>
+<td>2026-12-29 20:00（GMT+8）</td>
+</tr>
+<tr class="odd">
+<td>上游依据</td>
+<td>设计 §2.3（体积/启动验收）、§4.1（UPX 与模型冲突）、§6.2（体积预算）、§7.4 QG5、§7.3 G4</td>
+</tr>
+<tr class="even">
+<td>落地物</td>
+<td>本文 + <code>tools/release/size_assert.py</code> + <code>tools/release/coldstart.py</code> + <code>tools/release/measure_all.sh</code></td>
+</tr>
+<tr class="odd">
+<td>被谁引用</td>
+<td>T-14 的 P5、T-17 的 QG5、T-19 的 18:00/21:30 两步、T-21 的读数、T-24 的预检</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-阈值唯一定义">1. 阈值（唯一定义）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>断言</th>
+<th>阈值</th>
+<th>适用版本</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>slim 单产物体积</td>
+<td><strong>≤ 8 MiB（8,388,608 B）</strong></td>
+<td>beta.0 起</td>
+<td>§7.4 QG5；字节口径与 T-17 <code>spec/quality-gates.md</code> §5 一致</td>
+</tr>
+<tr class="even">
+<td>standard 单产物体积</td>
+<td>≤ 28 MiB（29,360,128 B）</td>
+<td>beta.2 起</td>
+<td>§2.3 / §6.2</td>
+</tr>
+<tr class="odd">
+<td>冷启动中位数（Win / Linux）</td>
+<td><strong>≤ 250 ms</strong></td>
+<td>beta.0 起</td>
+<td>§2.3</td>
+</tr>
+<tr class="even">
+<td>冷启动中位数（macOS）</td>
+<td>≤ 150 ms</td>
+<td>beta.0 起</td>
+<td>§2.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>单位口径（跨角色已对齐）</strong>：门禁中的 1 MB 一律按 <strong>1 MiB = 1,048,576 字节</strong> 解释，8 MB = 8,388,608 B。依据：T-17（门禁判据 owner）<code>spec/quality-gates.md</code> §5.1 明确 <code>LIMIT=8388608</code>。本文早期草案曾按十进制（8,000,000）实现，<strong>已废止</strong>；断言输出同时给出十进制 MB 仅用于人工对照。</p>
+<blockquote>
+<p><strong>歧义已由 CR-007 关闭</strong>（2026-12-27，测试联署）：设计 §2.3/§7.4 的“≤ 8 MB”按 <strong>1 MiB = 1,048,576 B</strong> 解释， 即 slim 门禁 = <strong>8,388,608 B</strong>，T-17 §5.1 与本文件两侧已同步，不再保留“是否取 8,000,000”的待决项。 该口径为最终口径：任何再改（含改回 10⁶）都必须新开 CR 并同时改两处，否则 CI 与 G4 报告会互相打架。 <code>size_assert.py --json</code> 输出的 <code>size_band</code> 仅为<strong>观测带</strong>（不参与判定），用于 18:00 G4 记录趋势，判据仍只看 <code>status</code>。</p>
+</blockquote>
+<p><strong>判定对象</strong>：<code>dist/</code> 里<strong>将要上传的那个文件</strong>（已 strip、已 UPX、已签名），不测 debug 构建、不测中间产物。<code>.zip</code> 备用包单独记录、不入门禁（它是 compress 后的容器，语义不同）。</p>
+<h2 id="2-体积测量法">2. 体积测量法</h2>
+<pre class="bash"><code># 单产物（跨平台等价写法）
+stat -c %s &lt;bin&gt;            # Linux
+stat -f %z &lt;bin&gt;            # macOS
+(Get-Item &lt;bin&gt;).Length     # Windows PowerShell
+
+# 统一入口（CI 与本地同一份实现）
+python3 tools/release/size_assert.py --file &lt;bin&gt; --limit-mib 8 --label xfast-slim-v0.8.0-beta.0-linux-x86_64
+# 有未压缩产物时加 --raw &lt;file&gt;：同时断言 UPX 后 ≤ 原始 80%（T-17 QG5-A3）</code></pre>
+<p>要求：</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>要求</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1</td>
+<td>必须记录 <strong>UPX 前 / UPX 后</strong>两个数以及压缩比，并用 <code>--raw</code> 断言 ≤ 0.80</td>
+<td>判断“UPX 是否真作用于该产物”（T-17 QG5-A3）；mac 无 UPX 时注明 <code>n/a</code></td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td>UPX 版本与参数固定（<code>5.0.2</code>，<code>--best --lzma</code>），版本进断言日志</td>
+<td>压缩比随版本变化，换版本必须走 CR 并重刷基线</td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td>断言输出必须含 <code>artifact / bytes / size(MB) / limit</code> 四行，失败另附一行 <code>QG5 size gate: ...</code></td>
+<td>值班可直接贴进 18:00 的 G4 记录</td>
+</tr>
+<tr class="even">
+<td>M4</td>
+<td>同一产物连续断言两次结果必须相同（文件大小是确定量）</td>
+<td>排除“脚本读错文件”这类假绿</td>
+</tr>
+<tr class="odd">
+<td>M5</td>
+<td>体积读数写进发布记录（<code>spec/drills/T-21-*.md</code> 的读数表），随 Release 留存</td>
+<td>21:30 复验要与 18:00 对得上</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-冷启动测法">3. 冷启动测法</h2>
+<p><strong>定义</strong>：进程 spawn 到 <strong>stdout 首行</strong>出现的墙钟时间。含 UPX 自解压、模型加载、YAML 首行渲染；不含 shell 启动与磁盘下载。</p>
+<pre class="bash"><code>python3 tools/release/coldstart.py \
+  --bin &lt;bin&gt; \
+  --args &quot;analyze tests/fixtures/react-mini&quot; \
+  --runs 7 --limit-ms 250 [--drop-caches]</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>要求</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td><strong>≥ 5 次</strong>，默认 7 次，取<strong>中位数</strong>；同时打印 min/max/p90</td>
+<td>设计 §2.3 明写“≥5 次取中位”；中位数抗单次抖动</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>每次运行前 <code>sync</code>+<code>drop_caches</code>（Linux 需 sudo；Win/mac 退化为 <code>sync</code>/无），无权限时在日志里写明 <code>drop_caches: n/N</code></td>
+<td>不伪装“冷”</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>被测对象是<strong>发布态产物</strong>（UPX 后），不是 <code>cargo run</code></td>
+<td>UPX 解压开销必须计入（§4.1 明写 ~100 ms）</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>主指标用 <code>analyze tests/fixtures/react-mini</code>；<code>--version</code> 只作辅助读数</td>
+<td><code>--version</code> 可能不加载模型，会低估</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>平台阈值分开（250 / 150 ms），不允许拿一个数跨平台比</td>
+<td>§2.3</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>失败判定只看中位数；p90 超 1.25× 阈值时报警但不判红，记入 T-23 复盘</td>
+<td>避免 CI 抖动误杀</td>
+</tr>
+</tbody>
+</table>
+<p><strong>测量噪声声明</strong>：CI runner 与开发机、云沙箱的 CPU/IO 差异可达 2–3 倍。本文的断言用于<strong>同机回归</strong>，不用于跨机比较；对外宣称的性能数字必须来自 §2.3 规定的 2C4G SATA SSD 真机（beta.1 交付，beta.0 不做真机认证，见 §7.2“当天砍掉”）。</p>
+<h2 id="4-断言挂载点">4. 断言挂载点</h2>
+<table>
+<thead>
+<tr class="header">
+<th>位置</th>
+<th>时机</th>
+<th>命令</th>
+<th>失败动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CI <code>P5 package</code></td>
+<td>每 PR</td>
+<td>size_assert + coldstart（见 <code>spec/ci-stages.md</code> §3.6）</td>
+<td>该 PR 红，不合入</td>
+</tr>
+<tr class="even">
+<td>G4 打包冻结</td>
+<td>01-01 18:00</td>
+<td><code>tools/release/measure_all.sh --dist dist</code></td>
+<td>走 §5 降级，不砍契约</td>
+</tr>
+<tr class="odd">
+<td>G5 资产门</td>
+<td>19:30</td>
+<td><code>check_assets.sh</code>（内含体积门）</td>
+<td>缺项即不发</td>
+</tr>
+<tr class="even">
+<td>21:30 复验</td>
+<td>发布后</td>
+<td>从 Release 下载三产物，重跑 <code>measure_all.sh</code></td>
+<td>与 18:00 读数不一致 ⇒ 5 分钟内撤 Release（§7.3）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-超限降级路径与-74-g4-唯一路径一致不得自创">5. 超限降级路径（与 §7.4 G4 唯一路径一致，不得自创）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>顺序</th>
+<th>触发</th>
+<th>动作</th>
+<th>审批</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>slim &gt; 8 MiB <strong>但</strong> 契约与 golden 全绿</td>
+<td>先砍<strong>模型/规则子集</strong>（如 12 条 → 8 条，节点数下调），<strong>不砍契约</strong></td>
+<td>架构师当场</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>D1 后仍超限</td>
+<td><strong>关 UPX，改 strip</strong>，并按 Q11 出未压缩 <code>.zip</code> 为主下载；Release 显式标注“未 UPX，体积较大”</td>
+<td>须 <strong>W6 批准</strong></td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>冷启动中位数 &gt; 阈值</td>
+<td>先确认是否为 UPX 解压开销（对比未 UPX 产物）；必要时 D2；分块惰性解压属 beta.1 优化项，<strong>当日不实现</strong>（§4.1）</td>
+<td>架构师</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>仍不可达标</td>
+<td>转 <code>v0.8.0-alpha.0</code>（同日同仓库），标题写 contract + skeleton preview</td>
+<td>架构师（唯一签发人，Q12）</td>
+</tr>
+</tbody>
+</table>
+<p>红线上限：<strong>不允许</strong>放宽 8 MiB / 250 ms 阈值来换发布（§7.0.5：门禁判据放宽不允许）。</p>
+<h2 id="6-记录格式随-release-留档">6. 记录格式（随 Release 留档）</h2>
+<pre class="yaml"><code># evidence/budget-&lt;version&gt;-&lt;platform&gt;.yaml
+artifact: xfast-slim-v0.8.0-beta.0-linux-x86_64
+size:
+  bytes_pre_upx: 0
+  bytes_post_upx: 0
+  mb: 0.00
+  limit_mib: 8
+  status: pass
+  upx: { version: &quot;5.0.2&quot;, flags: &quot;--best --lzma&quot; }
+coldstart:
+  argv: [analyze, tests/fixtures/react-mini]
+  runs: 7
+  drop_caches: 0/7
+  samples_ms: []
+  median_ms: 0.0
+  p90_ms: 0.0
+  limit_ms: 250
+  status: pass
+measured_at: 2027-01-01T18:00:00+08:00
+measured_by: build</code></pre>
+<h2 id="7-本地演练读数方法验证不可外推">7. 本地演练读数（方法验证，<strong>不可外推</strong>）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>产物</th>
+<th>UPX 前</th>
+<th>UPX 后</th>
+<th>压缩比</th>
+<th>冷启动中位</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>xfast-slim-v0.8.0-beta.0-linux-x86_64</code>（演练占位）</td>
+<td>416,824 B</td>
+<td>175,036 B</td>
+<td>41.99%</td>
+<td>11.5 ms（7 次，无 drop_caches 权限）</td>
+<td>断言链路通；<strong>数值不代表真实产物</strong>（占位程序不加载 2 MB 模型）</td>
+</tr>
+</tbody>
+</table>
+<p>证据：<code>evidence/T21-upx-and-size.log</code>、<code>evidence/T21-coldstart.log</code>。</p>
+<p><strong>已知偏差</strong>：① 占位程序体积仅 ~0.4 MB，真实 slim 产物 4–7 MB，UPX 后解压耗时随体积上升；② 沙箱无 <code>drop_caches</code> 权限且与 CI runner 机型不同；③ 真实读数须在 18:00 G4 用三平台正式产物重取。</p>
+<h2 id="8-待办与依赖">8. 待办与依赖</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>owner</th>
+<th>截止</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>measure_all.sh</code> 在三平台落同一份读数表（<code>--dist</code> 批量）</td>
+<td>构建发布</td>
+<td>12-30 彩排</td>
+</tr>
+<tr class="even">
+<td><code>tests/model-baseline.json</code> 与节点数记录（体积构成对账）</td>
+<td>模型</td>
+<td>12-29 20:00</td>
+</tr>
+<tr class="odd">
+<td>真机 2C4G 基线（仅 beta.1）</td>
+<td>构建发布</td>
+<td>beta.1</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="beta0-rules.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-06 beta.0 React 12 条规则选定（含 AST 判定结论）</span></a><a class="pn-item pn-right" href="ci-stages.html"><span class="pn-label">下一篇 →</span><span class="pn-title">CI 阶段与负例规格（T-14）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

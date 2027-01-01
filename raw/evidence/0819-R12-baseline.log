@@ -1,0 +1,15 @@
+### T-19 彩排 | R-12 彩排开始：基线 commit 记录（W6 缺席，由执行人代记）
+### start: 2026-12-30T07:36:09+08:00  (GMT+8: 2026-12-30 07:36:09)
+### cmd  : bash -c 
+echo "基线 commit（本地彩排仓库）: $(git -C /home/user/xfast-rehearsal log --oneline -1)"
+echo "宣布人: W6（架构师）—— 本彩排 W6 未在岗，此行为执行人代理记录，需 W6 追认（见问题单 I-01）"
+echo "彩排对象: 本地一次性仓库 /home/user/xfast-rehearsal（§5 降级；GitHub xfast-rehearsal 建仓 BLOCKED）"
+
+### ---- output ----
+基线 commit（本地彩排仓库）: 7aa33d3 chore(T-19): rehearsal baseline snapshot (local-only, §5 degraded)
+宣布人: W6（架构师）—— 本彩排 W6 未在岗，此行为执行人代理记录，需 W6 追认（见问题单 I-01）
+彩排对象: 本地一次性仓库 /home/user/xfast-rehearsal（§5 降级；GitHub xfast-rehearsal 建仓 BLOCKED）
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:36:09+08:00  (GMT+8: 2026-12-30 07:36:09)
+### VERDICT-HINT: PASS

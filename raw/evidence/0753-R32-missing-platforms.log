@@ -1,0 +1,18 @@
+### T-19 彩排 | R-32/R-33/R-34/R-35 Windows+macOS 产物缺失（无 runner / 无交叉链接器 / 无 mac 主机）
+### start: 2026-12-30T07:34:25+08:00  (GMT+8: 2026-12-30 07:34:25)
+### cmd  : bash -c 
+echo "Windows: tools/release/build_drill.sh windows → linker x86_64-w64-mingw32-gcc not found（见 evidence/0752-R32b）"
+echo "macOS  : 本机为 Linux，无 macOS 主机/runner；无 codesign、xattr"
+ls -l out/
+command -v codesign xattr file upx 2>&1
+
+### ---- output ----
+Windows: tools/release/build_drill.sh windows → linker x86_64-w64-mingw32-gcc not found（见 evidence/0752-R32b）
+macOS  : 本机为 Linux，无 macOS 主机/runner；无 codesign、xattr
+total 576
+-rwxr-xr-x 1 user user 172876 12月 30 07:34 xfast-slim-v0.8.0-beta.0-linux-x86_64
+-rwxr-xr-x 1 user user 410712 12月 30 07:34 xfast-slim-v0.8.0-beta.0-linux-x86_64.raw
+### ---- end ----
+### exit: 1
+### end  : 2026-12-30T07:34:26+08:00  (GMT+8: 2026-12-30 07:34:26)
+### VERDICT-HINT: non-zero

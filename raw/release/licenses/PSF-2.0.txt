@@ -1,0 +1,17 @@
+PSF-2.0.txt — PLACEHOLDER (not the license text)
+
+Scope
+  v0.8.0-beta.0 ships the slim variant only. The slim build does NOT bundle CPython/libpython,
+  therefore the PSF-2.0 redistribution obligation is NOT triggered by this artifact.
+
+What must replace this file (beta.2, standard variant; ADR-010 / Q3)
+  1) the full PSF LICENSE (Python Software Foundation License Version 2), and
+  2) the CPython LICENSE summary,
+  both distributed alongside the binary and embedded in `notices`.
+
+Why the placeholder exists in slim
+  `xfast licenses --format text` always prints exactly 6 declarations (5 MIT + PSF) so that
+  QG6-A1/A3 can assert "6 declarations present, PSF section states it applies from the standard
+  variant". Only the PSF body differs between slim and standard; the count does not.
+
+Owner: BUILD (T-15). Do not delete this file from the slim bundle.

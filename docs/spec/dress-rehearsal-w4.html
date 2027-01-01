@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>彩排 runbook —— 构建发布（W4）分册（支持 T-19） · Xfast</title>
+<meta name="description" content="读法：每步四要素——执行人 / 命令 / 期望输出 / 失败分支（去哪、谁决定）。失败分支只允许指向设计里存在的路径，不自创。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">dress-rehearsal-w4.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>彩排 runbook —— 构建发布（W4）分册（支持 T-19）</h1>
+    <p class="doc-desc">读法：每步四要素——执行人 / 命令 / 期望输出 / 失败分支（去哪、谁决定）。失败分支只允许指向设计里存在的路径，不自创。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/dress-rehearsal-w4.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/dress-rehearsal-w4.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/dress-rehearsal-w4.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/dress-rehearsal-w4.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">9.0 KB <span class="muted">(9232 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">c180a0e9f4f2a0e46bb2c3504b06259427541612f80ac6df9fa3ea7e92ea5a11</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>归属</td>
+<td>T-19 彩排 runbook 由<strong>架构师 + 构建发布</strong>联合负责；<strong>本文是构建发布提交的分册草案 v0.1</strong>，覆盖 07:30→21:30 中 W4 负责的每一步，待架构师合并进主 runbook（<code>spec/dress-rehearsal.md</code> 正式版，12-30 08:00）</td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>设计 §7.3（逐时门禁）、§7.4（QG1–QG7）、§6.1（P0–P6）、§7.2（必交付）</td>
+</tr>
+<tr class="odd">
+<td>与主 runbook 的关系</td>
+<td>架构师的 <code>spec/dress-rehearsal.md</code> v0.2 已含 R-01…R-58 全步骤（含 W4 的 gh/UPX/体积命令）。本分册只补它尚未覆盖的<strong>可执行断言脚本</strong>（<code>preflight.sh</code>/<code>measure_all.sh</code>/<code>check_assets.sh</code>/<code>publish_drill.sh</code>）与失败分支去向，合并时以主 runbook 编号为准，不另立编号</td>
+</tr>
+<tr class="even">
+<td>不覆盖</td>
+<td>W1 契约/输出、W2 语料/模型、W3 适配/CLI、W5 测试/门禁内部步骤、W6 决策/文档 —— 由各流提交，架构师合并</td>
+</tr>
+<tr class="odd">
+<td>前置</td>
+<td>T-14/T-15/T-18 已交付（本文所引脚本均已实测可跑）；T-20/T-22 的凭据阻塞见各自记录</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：每步四要素——执行人 / 命令 / 期望输出 / 失败分支（去哪、谁决定）。失败分支只允许指向设计里存在的路径，不自创。</p>
+<hr />
+<h2 id="1-步骤总览w4-视角">1. 步骤总览（W4 视角）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>时刻</th>
+<th>门</th>
+<th>W4 动作</th>
+<th>期望</th>
+<th>失败分支</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>07:30</td>
+<td>预检</td>
+<td><code>tools/preflight/preflight.sh</code></td>
+<td><code>PREFLIGHT: PASS</code></td>
+<td>缺项→立即上报 W6（§7.3 表首行）</td>
+</tr>
+<tr class="even">
+<td>08:00</td>
+<td>M0 开工</td>
+<td>仓库/分支保护已就绪（T-20 结论）</td>
+<td>保护校验 PASS</td>
+<td>无仓库→改个人仓库（PM 同意）或降 alpha</td>
+</tr>
+<tr class="odd">
+<td>10:00</td>
+<td>G0 契约冻结</td>
+<td>把 4 份 schema 的 hash 记进构建锁文件</td>
+<td>4 个 hash 落盘</td>
+<td>契约未冻→P2 不接主线（W1 负责）</td>
+</tr>
+<tr class="even">
+<td>12:00</td>
+<td>G1 冒烟</td>
+<td>平台冒烟脚本跑通 <code>analyze</code></td>
+<td>合法 YAML（可 0 findings）</td>
+<td>起不来→砍规则条数（W6 裁决）</td>
+</tr>
+<tr class="odd">
+<td>14:00</td>
+<td>G2 规则/模型冻结</td>
+<td><code>P3</code> 跑通 + <code>.xfd</code> 可加载</td>
+<td>12 条命中 6 fixture</td>
+<td>降到 8 条；仍不达标→alpha</td>
+</tr>
+<tr class="even">
+<td>16:30</td>
+<td>G3 三平台出包</td>
+<td><code>ci.yml</code> p5 矩阵出三产物</td>
+<td>三平台各有文件</td>
+<td>单平台失败→该平台不上架（QG3 矩阵发布，W6 批准）</td>
+</tr>
+<tr class="odd">
+<td>18:00</td>
+<td>G4 打包冻结</td>
+<td><code>measure_all.sh</code> + <code>upx --test</code> + 离线门 + golden 6</td>
+<td>体积/启动/UPX 全 PASS</td>
+<td>见 <code>spec/budget-assertions.md</code> §5 D1/D2</td>
+</tr>
+<tr class="even">
+<td>19:30</td>
+<td>G5 合规物资</td>
+<td><code>check_assets.sh</code></td>
+<td><code>G5 asset gate: PASS</code></td>
+<td>缺一项即不发（§7.3）</td>
+</tr>
+<tr class="odd">
+<td>20:30</td>
+<td>G6 go/no-go</td>
+<td>汇总七门证据交给 W6</td>
+<td>七门全绿</td>
+<td>任一硬门红→<code>v0.8.0-alpha.0</code></td>
+</tr>
+<tr class="even">
+<td>21:00</td>
+<td>发布</td>
+<td><code>publish_drill.sh</code> 的正向流程</td>
+<td>Release 公开、7 资产可下载</td>
+<td>失败→5 分钟内撤回（T-22）</td>
+</tr>
+<tr class="odd">
+<td>21:30</td>
+<td>复验</td>
+<td>干净机下载三产物 + <code>measure_all.sh</code> 复测</td>
+<td>与 18:00 读数一致</td>
+<td>不一致或坏包→撤 Release（T-22 §5 E3）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-逐步细则">2. 逐步细则</h2>
+<h3 id="21-0730-预检">2.1 07:30 预检</h3>
+<pre class="bash"><code>bash tools/preflight/preflight.sh | tee evidence/preflight-0730.log
+echo &quot;exit=$?&quot;</code></pre>
+<ul>
+<li>期望：末行 <code>PREFLIGHT: PASS</code>，退出码 0；日志含 <code>upx-pin-download PASS</code>、<code>org-access PASS</code>、<code>runner-quota PASS</code>。</li>
+<li>失败分支：
+<ul>
+<li>退出码 3（UNVERIFIED，如无凭据/无 runner）→ <strong>立刻</strong>上报 W6，按 <code>spec/preflight-checklist.md</code> §2 的降级表决策；<strong>不许</strong>“先开工后补”。</li>
+<li>退出码 1（FAIL，如 UPX 校验和不匹配）→ 停止，安全事件（供应链），上报 W6 并冻结发布。</li>
+</ul></li>
+</ul>
+<h3 id="22-0800-开工门w4-侧">2.2 08:00 开工门（W4 侧）</h3>
+<pre class="bash"><code>GH_TOKEN=… bash tools/release/verify_branch_protection.sh xfast-tools/xfast main</code></pre>
+<ul>
+<li>期望：7 项全 PASS，末行 <code>T-20: 分支保护 PASS</code>。</li>
+<li>失败分支：保护未生效 ⇒ 当日 PR 无法受控 ⇒ 上报 W6；按 §7.4 只能发 <code>alpha.0</code>（§7.2 必交付第 1 项不可缺）。</li>
+</ul>
+<h3 id="23-1000-g0-契约冻结w4-配合">2.3 10:00 G0 契约冻结（W4 配合）</h3>
+<pre class="bash"><code>sha256sum spec/yaml-v1.schema.json spec/rule-ir.schema.json spec/xfd-header.md spec/agent-protocol.md \
+  | tee spec/contracts.lock</code></pre>
+<ul>
+<li>期望：4 行 hash，提交到仓库；此后 P2 的比较对象固定。</li>
+<li>失败分支：某份契约 10:00 未冻 ⇒ P2 只能跑“自比”，golden 意义打折 ⇒ 由架构师当场裁决（§7.3 G0 行）。</li>
+</ul>
+<h3 id="24-1200-g1-冒烟">2.4 12:00 G1 冒烟</h3>
+<pre class="bash"><code>./target/release/xfast analyze tests/fixtures/react-mini &gt; /tmp/g1.yaml; echo &quot;exit=$?&quot;
+python3 tools/ci/stdout_purity.py /tmp/g1.yaml</code></pre>
+<ul>
+<li>期望：退出码 0 或 1（有 findings 时 1 合法），YAML 合法、stdout 纯净。</li>
+<li>失败分支：起不来 ⇒ 砍规则条数（不改契约），W6 决策。</li>
+</ul>
+<h3 id="25-1400-g2-规则与模型冻结">2.5 14:00 G2 规则与模型冻结</h3>
+<pre class="bash"><code>gh workflow run CI --ref main            # 触发 p3-model
+gh run watch</code></pre>
+<ul>
+<li>期望：<code>P3 model regression</code> 绿；<code>.xfd</code> 能被 <code>analyze</code> 加载（日志中 <code>model: {id: …}</code>）。</li>
+<li>失败分支：12 条未全命中 ⇒ 降到 8 条（架构师+模型，写 <code>beta0-rules.md</code> 版本号）；仍不达标 ⇒ alpha（§7.3 G2）。</li>
+</ul>
+<h3 id="26-1630-g3-三平台出包">2.6 16:30 G3 三平台出包</h3>
+<pre class="bash"><code>gh workflow run CI --ref main
+gh run download -n xfast-slim-linux-x86_64 -n xfast-slim-windows-x86_64.exe -n xfast-slim-macos-arm64 -D out/
+ls -l out/</code></pre>
+<ul>
+<li>期望：三个目录各有 1 个可执行文件，非空。</li>
+<li>失败分支：单平台失败 ⇒ 该平台不上架，其余照发（QG3 矩阵发布），<strong>须 W6 批准</strong>，RELEASE 显式标注缺哪个平台。</li>
+</ul>
+<h3 id="27-1800-g4-打包冻结本分册最重的一步">2.7 18:00 G4 打包冻结（本分册最重的一步）</h3>
+<pre class="bash"><code># 1) 体积/启动读数（三平台产物都在本地时）
+bash tools/release/measure_all.sh --dist out --runs 7 | tee evidence/g4-budget.log
+
+# 2) UPX 完整性（Win/Linux）
+upx --test out/xfast-slim-*-windows*.exe out/xfast-slim-*-linux*
+# 期望: Tested 1 file. / 0 ok, 0 error
+
+# 3) 离线门（QG4）
+sudo unshare -n -- ./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 analyze tests/fixtures/react-mini &gt;/dev/null
+# 期望: 退出 0；无网络也能跑
+
+# 4) golden 6 例（QG1）
+XFAST_BIN=./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 bash tools/ci/golden_all.sh</code></pre>
+<ul>
+<li>期望：<code>QG5 size gate: PASS</code>、<code>QG5 coldstart gate: PASS</code>、<code>upx --test</code> 退出 0、<code>QG4</code> 全通、<code>P2 contract gate: PASS (6 cases)</code>。</li>
+<li>失败分支（唯一路径，见 <code>spec/budget-assertions.md</code> §5）：
+<ul>
+<li>体积超限 → D1 砍模型/规则子集 → 仍超限 → D2 关 UPX 换 strip + 出未压缩 zip（<strong>W6 批准</strong>）；</li>
+<li>冷启动超限 → 先比对未 UPX 产物判断是否解压开销 → D2；</li>
+<li>离线门失败 → <strong>不发</strong>（离线是核心承诺）；</li>
+<li>都不行 → 20:30 前改发 alpha.0。</li>
+</ul></li>
+</ul>
+<h3 id="28-1930-g5-合规物资">2.8 19:30 G5 合规物资</h3>
+<pre class="bash"><code>cp RELEASE.md out/            # 由 RELEASE.template.md 填空生成
+bash tools/release/check_assets.sh --dist out --version 0.8.0-beta.0</code></pre>
+<ul>
+<li>期望：<code>G5 asset gate: PASS</code>（含 SHA256SUMS 覆盖、SBOM 合法、NOTICE 5 个 commit、RELEASE 三个关键词）。</li>
+<li>失败分支：缺一项即不发（§7.3）；NOTICE 缺 MIT 全文属合规硬门（QG6），不可用“README 里写了”替代。</li>
+</ul>
+<h3 id="29-2030-g6-gono-gow4-交证据">2.9 20:30 G6 go/no-go（W4 交证据）</h3>
+<p>交给 W6 的证据清单（缺一不可）：</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code>evidence/preflight-0730.log</code>（PASS）</label></li>
+<li><label><input type="checkbox" /><code>verify_branch_protection.sh</code> 输出（PASS）</label></li>
+<li><label><input type="checkbox" /><code>evidence/ci-negatives.log</code>（6/6 OK，P4 必须非 ENV-BLOCKED）</label></li>
+<li><label><input type="checkbox" /><code>evidence/g4-budget.log</code>（体积 + 启动 + UPX）</label></li>
+<li><label><input type="checkbox" /><code>check_assets.sh</code> 输出（G5 PASS）</label></li>
+<li><label><input type="checkbox" /><code>P2 contract gate: PASS (6 cases)</code> 与确定性门输出</label></li>
+<li><label><input type="checkbox" />QG6 <code>xfast licenses</code> 输出截图（5 份 MIT + commit）</label></li>
+</ul>
+<h3 id="210-2100-发布--2130-复验">2.10 21:00 发布 / 21:30 复验</h3>
+<pre class="bash"><code>GH_TOKEN=… bash tools/release/publish_drill.sh v0.8.0-beta.0 out
+# 期望：A1 ≤ 600 s；随后 30 分钟内下载复验</code></pre>
+<ul>
+<li>复验（干净机）：
+<pre class="bash"><code>curl -LO https://github.com/xfast-tools/xfast/releases/download/v0.8.0-beta.0/SHA256SUMS
+sha256sum -c SHA256SUMS
+./xfast-slim-v0.8.0-beta.0-linux-x86_64 analyze ../fixtures/react-mini | head -3</code></pre></li>
+<li>期望：校验和全 OK，首行 <code>schema_version: 1</code>。</li>
+<li>失败分支：坏包/校验和不符 ⇒ 立即撤 Release（≤5 分钟），走 T-22 §5 E3；公告用 T-27 撤稿模板。</li>
+</ul>
+<h2 id="3-与其它流的接口w4-需要的输入">3. 与其它流的接口（W4 需要的输入）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>需要什么</th>
+<th>来自</th>
+<th>时点</th>
+<th>缺了会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4 份 schema 冻结</td>
+<td>W1</td>
+<td>10:00</td>
+<td>P2 无法判定“契约没被改”</td>
+</tr>
+<tr class="even">
+<td><code>rule-src</code> 12 条 + <code>.xfd</code></td>
+<td>W2</td>
+<td>14:00</td>
+<td>P3 无对象，G2 无法判</td>
+</tr>
+<tr class="odd">
+<td><code>tests/fixtures/*/expected.yaml</code>（6 例）</td>
+<td>W5</td>
+<td>18:00 前</td>
+<td><code>golden_all.sh</code> 只能自比，QG1 证据不成立</td>
+</tr>
+<tr class="even">
+<td><code>xfast licenses</code> 输出</td>
+<td>W1/W2</td>
+<td>19:30</td>
+<td>QG6 红</td>
+</tr>
+<tr class="odd">
+<td><code>RELEASE.md</code> 填好</td>
+<td>W6</td>
+<td>19:30</td>
+<td>G5 红</td>
+</tr>
+<tr class="even">
+<td>go/no-go 签发</td>
+<td>W6</td>
+<td>20:30</td>
+<td>不得发布（Q12）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-本分册的已知缺口交给架构师合并时注意">4. 本分册的已知缺口（交给架构师合并时注意）</h2>
+<ol type="1">
+<li><code>unshare -n</code> 与三平台 runner 在本地无法验证（见 T-24），彩排日必须在真实 runner 上跑一次 §2.7 第 3 步；</li>
+<li>T-20/T-22 的凭据阻塞会让 08:00 与 21:00 两步无法彩排，需在 12-30 前解决，否则 D5 的“全链路”只剩“出包 + 资产门”；</li>
+<li><code>measure_all.sh</code> 对跨平台产物只测体积、不测冷启动（本机不能执行），彩排时要分别在三平台 runner 上取冷启动读数，否则 18:00 只有 1/3 的启动证据。</li>
+</ol>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="dress-rehearsal-findings.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-23 彩排复盘（12-30 19:00）</span></a><a class="pn-item pn-right" href="dress-rehearsal.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-19 彩排 runbook —— 12-30 全链路（v1.0 定稿）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

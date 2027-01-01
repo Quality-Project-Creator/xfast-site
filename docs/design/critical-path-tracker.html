@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关键路径跟踪表（D0–D6 架构师盯防线） · Xfast</title>
+<meta name="description" content="语料链：T-03 ─► T-04 ─► T-05 ─┐ 规则链：T-06 ─► T-06b ────────┼─► T-08 ─► T-11 ─► T-16 ─► T-17 ─► T-19 ─► T-22 ─► T-26 契约链：T-07 ─────────────────┼─► T-11">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#design">设计 / Design</a><span>/</span>
+    <span class="mono">critical-path-tracker.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">design</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>关键路径跟踪表（D0–D6 架构师盯防线）</h1>
+    <p class="doc-desc">语料链：T-03 ─► T-04 ─► T-05 ─┐ 规则链：T-06 ─► T-06b ────────┼─► T-08 ─► T-11 ─► T-16 ─► T-17 ─► T-19 ─► T-22 ─► T-26 契约链：T-07 ─────────────────┼─► T-11</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/design/critical-path-tracker.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/design/critical-path-tracker.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="design/critical-path-tracker.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">design/critical-path-tracker.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">15.0 KB <span class="muted">(15346 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">e1d47c8a7b24b8d493da75921ab8ad69cdc900f67c883a1b492a8cdf8710dab8</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>用途</td>
+<td>盯住 <code>T-03→T-04→T-05</code>、<code>T-06→T-06b→T-08→T-11</code>、<code>T-07/T-09/T-10→T-11</code>、<code>T-11→T-16→T-17→T-19→T-22→T-26</code> 与 12-30 彩排</td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>设计文档 §7.0.4（依赖与协调项）、§7.3（时刻表）、任务板"关键路径"节</td>
+</tr>
+<tr class="odd">
+<td>判据来源</td>
+<td>一律引用任务板验收标准与设计文档章节；<strong>本表不新增、不放宽任何判据</strong></td>
+</tr>
+<tr class="even">
+<td>更新节奏</td>
+<td>每日 09:00 / 15:00 / 21:00 三次；任一节点转红即刻更新</td>
+</tr>
+<tr class="odd">
+<td>快照时刻</td>
+<td>2026-12-27 17:30（GMT+8）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-路径全景">1. 路径全景</h2>
+<pre><code>语料链：T-03 ─► T-04 ─► T-05 ─┐
+规则链：T-06 ─► T-06b ────────┼─► T-08 ─► T-11 ─► T-16 ─► T-17 ─► T-19 ─► T-22 ─► T-26
+契约链：T-07 ─────────────────┼─► T-11
+协议链：T-09 / T-10 ──────────┘
+彩排：  T-19 ─► T-20/T-21 ─► T-22 ─► T-23 ─► T-26</code></pre>
+<p><strong>两个硬节点</strong>：T-11（12-29 10:00 契约冻结）与 T-19（12-30 08:00 runbook 定稿）。它们一旦滑动，01-01 的 13 小时窗口立刻被压缩——因为 D4/D5 的规格工作只能在它们之后完成。</p>
+<hr />
+<h2 id="2-节点盯防表">2. 节点盯防表</h2>
+<blockquote>
+<p>"证据"列只认文件与命令输出；"未开始"= 无任何产物，不区分"在做"与"没做"（避免乐观估计）。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>节点</th>
+<th>负责人</th>
+<th>截止</th>
+<th>判据（引用）</th>
+<th>上游前置</th>
+<th>当前证据</th>
+<th>延迟传导</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-03 语料 manifest</td>
+<td>模型</td>
+<td>12-27 23:00</td>
+<td>计数 70/36/110/22/59/20；第二台机器复算一致</td>
+<td>无</td>
+<td>❌ 无产物</td>
+<td>直接卡 T-04（12-28 12:00）→ T-05 → T-08 → T-11 全线</td>
+</tr>
+<tr class="even">
+<td>T-04 四通道样例</td>
+<td>模型</td>
+<td>12-28 12:00</td>
+<td>9 条含 <code>id/source/impact/predicates</code>，过 Rule IR schema；c 通道有"人工确认"痕迹</td>
+<td>T-03</td>
+<td>❌ 无产物</td>
+<td>T-05 与 T-08 同时被卡；T-08 是 T-11 的必要条件</td>
+</tr>
+<tr class="odd">
+<td>T-05 覆盖登记表</td>
+<td>模型 + 测试</td>
+<td>12-28 18:00</td>
+<td>计数闭合、rejected 必有原因、与 T-03 对得上</td>
+<td>T-03、T-04</td>
+<td>❌ 无产物</td>
+<td>覆盖率门禁（§5.8）无依据 → T-17 的 QG2 无法写成可执行命令</td>
+</tr>
+<tr class="even">
+<td>T-06 React 12 条</td>
+<td>模型 + 核心</td>
+<td>12-28 18:00</td>
+<td>async 6 / bundle 4 / rerender 2；可自动判定 ≥ 10；标注事实键</td>
+<td>T-04</td>
+<td>❌ 无产物</td>
+<td>T-06b → T-08；<strong>条数冻结后不得再改</strong>，否则 T-16 fixture 重做</td>
+</tr>
+<tr class="odd">
+<td>T-06b 事实键</td>
+<td>核心</td>
+<td>12-28 20:00</td>
+<td>与 T-06 一一对应；无重名、无 <code>TODO</code> 类型</td>
+<td>T-06</td>
+<td>❌ 无产物</td>
+<td>T-16 判据无法落地；当日"事实名改名"= 返工</td>
+</tr>
+<tr class="even">
+<td>T-07 YAML v1</td>
+<td>核心</td>
+<td>12-28 20:00</td>
+<td>正例全过、反例全拒、键序一致、文案英文</td>
+<td>无（并行）</td>
+<td>❌ 无产物</td>
+<td>T-11 缺一份即顺延；G0（01-01 10:00）没有契约可冻</td>
+</tr>
+<tr class="odd">
+<td>T-08 Rule IR</td>
+<td>模型</td>
+<td>12-28 20:00</td>
+<td>9 条全过；<code>conflicts</code> 可表达 §1.3 五组</td>
+<td>T-04</td>
+<td>❌ 无产物</td>
+<td>同上；且 T-16 的 fixture 判据依赖它</td>
+</tr>
+<tr class="even">
+<td>T-09 <code>.xfd</code> 头</td>
+<td>模型 + 架构师</td>
+<td>12-28 20:00</td>
+<td>可表达 corpus/nodes/checksum/min_tool_version；含拒载判据</td>
+<td>T-03</td>
+<td>⚠️ 冻结口径已在 <code>spec/contract-freeze-record.md</code> §3 C-3 定稿，<strong>文件未落</strong></td>
+<td>同上</td>
+</tr>
+<tr class="odd">
+<td>T-10 NDJSON</td>
+<td>架构师 + 核心</td>
+<td>12-28 20:00</td>
+<td>覆盖 budget/timeout/error/degraded；字段与 §4.2 一致</td>
+<td>无（并行）</td>
+<td>⚠️ 冻结口径已在同文件 §3 C-4 定稿，<strong>文件未落</strong></td>
+<td>同上；beta.0 不实现 pyagent 时影响面小，但仍属必冻项</td>
+</tr>
+<tr class="even">
+<td><strong>T-11 契约冻结</strong></td>
+<td>架构师</td>
+<td><strong>12-29 10:00</strong></td>
+<td>四份均标 frozen 版本号；CR 可查</td>
+<td>T-07…T-10</td>
+<td>⚠️ <code>spec/contract-freeze-record.md</code> 已交付（预置，生效挂起于文件核对）</td>
+<td>顺延即占 D3 → T-16/T-17 顺延 → T-19 顺延</td>
+</tr>
+<tr class="odd">
+<td>T-16 6 个 fixture</td>
+<td>测试</td>
+<td>12-29 18:00</td>
+<td>12 条全覆盖；含 1 个零 findings 反例；每例 ≤ 10 文件</td>
+<td>T-06、T-06b</td>
+<td>❌ 无产物</td>
+<td>QG2 无靶子 → T-17 → T-19 的 G2 段空白</td>
+</tr>
+<tr class="even">
+<td>T-17 QG1–QG7</td>
+<td>测试 + 架构师</td>
+<td>12-29 20:00</td>
+<td>7 门可直接复制命令；失败动作与 §7.4 一致</td>
+<td>T-14、T-16</td>
+<td>❌ 无产物</td>
+<td>T-19 只能演"建仓+出包"，覆盖不到门禁（§7.0.4 明确列为风险）</td>
+</tr>
+<tr class="odd">
+<td><strong>T-19 runbook</strong></td>
+<td>架构师 + 构建</td>
+<td><strong>12-30 08:00</strong></td>
+<td>覆盖 07:30→21:30；每步有失败分支</td>
+<td>T-14…T-18</td>
+<td>✅ v0.1 已交付（<code>spec/dress-rehearsal.md</code>，58 步）；<strong>v1.0 定稿待 T-14/T-15/T-17/T-18 对齐</strong></td>
+<td>滑 → 彩排变"随意演练"，问题挤到 01-01 当天</td>
+</tr>
+<tr class="even">
+<td>T-22 发布与撤稿</td>
+<td>构建 + PM</td>
+<td>12-30 17:00</td>
+<td>草稿→公开→撤回 ≤ 10 min；撤回后仓库干净</td>
+<td>T-15、T-20、T-21</td>
+<td>❌ 无产物</td>
+<td>撤稿能力是最后一道保险（R12），不演练等于没有</td>
+</tr>
+<tr class="odd">
+<td>T-23 复盘</td>
+<td>架构师</td>
+<td>12-30 19:00</td>
+<td>每个问题有 owner/截止；逐条列时刻表建议</td>
+<td>T-19…T-22</td>
+<td>⚠️ 走查版 v0.1 已交付（13 项 finding + 6 条时刻建议）</td>
+<td>现场数据未回填 → 时刻表建议只能是"待证"</td>
+</tr>
+<tr class="even">
+<td>T-26 开工确认</td>
+<td>架构师 + PM</td>
+<td>12-31 18:00</td>
+<td>C1–C4 全绿；§7.2 锁定；无 Q13+</td>
+<td>T-24、T-25</td>
+<td>⚠️ v0.1 预置已交付（C1/C4 绿，C2/C3 待证据）</td>
+<td>未签发 → M0 顺延，同日改发 alpha.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>图例</strong>：✅ 已验证交付｜⚠️ 已交付但有待验条件｜❌ 无证据（按"未开始"处理）</p>
+<h3 id="21-状态复核2026-12-27-1815覆盖上表当前证据列">2.1 状态复核（2026-12-27 18:15，覆盖上表"当前证据"列）</h3>
+<blockquote>
+<p>并行交付已发生，上表的定性判断已过期；<strong>判据列不变</strong>，仅更新证据。复核依据：文件存在 + 抽样实跑（契约校验、样例校验）。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>节点</th>
+<th>证据</th>
+<th>复核状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-03</td>
+<td><code>spec/corpus-manifest.yaml</code> + <code>.sha256</code>（计数 317 = 289 + 28，SwiftUI 122−12=110）</td>
+<td>✅ 已交付（第二台机器复算待补）</td>
+</tr>
+<tr class="even">
+<td>T-04</td>
+<td><code>rule-src/samples/</code> 9 条 + <code>advisory/samples/</code> 3 条；<strong>12/12 过 Rule IR schema（架构师独立复跑）</strong></td>
+<td>✅ 已交付</td>
+</tr>
+<tr class="odd">
+<td>T-05</td>
+<td><code>spec/coverage.csv</code>（332 行）+ <code>coverage-summary.md</code>（317 闭合）</td>
+<td>✅ 已交付</td>
+</tr>
+<tr class="even">
+<td>T-06</td>
+<td><code>spec/beta0-rules.md</code>（async 6 / bundle 4 / rerender 2；auto 10）</td>
+<td>✅ 已交付（核心联署待签）</td>
+</tr>
+<tr class="odd">
+<td>T-06b</td>
+<td><code>spec/facts-v0.md</code>（FROZEN；<code>kind</code> 仅 bool/int/ratio/enum）</td>
+<td>✅ 已交付</td>
+</tr>
+<tr class="even">
+<td>T-07</td>
+<td><code>spec/yaml-v1.schema.json</code> + 3 valid + 12 invalid + 参考校验器；<strong><code>15/15</code> 行为符合声明</strong></td>
+<td>✅ 已交付（1 项示例命名待修 X-1）</td>
+</tr>
+<tr class="odd">
+<td>T-08</td>
+<td><code>spec/rule-ir.schema.json</code> + <code>rule-ir-validation.md</code>（12/12）</td>
+<td>✅ 已交付（元数据块待补 X-3）</td>
+</tr>
+<tr class="even">
+<td>T-09</td>
+<td><code>spec/xfd-header.md</code>：<strong>frozen 1.1.0</strong>（512 B 头 / R01–R18 / 8 个错误标识，CR-005）；模型在 <code>docs/T-02-six-party-signoff.md</code> §3.1.1 已确认同一版本</td>
+<td>✅ 已闭环（仅段表偏移 <code>[512,640)</code> 的更正待模型 12-28 20:00 确认）</td>
+</tr>
+<tr class="odd">
+<td>T-10</td>
+<td><code>spec/agent-protocol.md</code> + 4 组 ndjson 样例（解析通过）</td>
+<td>✅ 已交付（核心联署待签）</td>
+</tr>
+<tr class="even">
+<td><strong>T-11</strong></td>
+<td><code>spec/contract-freeze-record.md</code>：四份 <strong>frozen 1.0.0</strong> 已生效（V1–V6 核对通过）</td>
+<td>✅ <strong>硬节点已关闭（提前）</strong></td>
+</tr>
+<tr class="odd">
+<td>T-16</td>
+<td><code>tests/fixtures/spec/*.md</code> 7 份（规格；实际 fixture 目录待建）</td>
+<td>⚠️ 规格已交付，产物未建</td>
+</tr>
+<tr class="even">
+<td>T-17</td>
+<td><code>spec/quality-gates.md</code>（QG1–QG7 命令 + 判定表 + 失败动作）</td>
+<td>✅ 已交付</td>
+</tr>
+<tr class="odd">
+<td>T-14</td>
+<td><code>spec/ci-stages.md</code>（6 阶段 + 12 条负例 + P4 <code>ENV-BLOCKED</code>）</td>
+<td>✅ <strong>已交付 12-27</strong>（8/8 负例 OK，P4 需真实 runner 复跑）</td>
+</tr>
+<tr class="even">
+<td>T-15</td>
+<td><code>spec/release-assets.md</code>（7 类资产/命名唯一定义/去隔离段/撤稿 5 min）</td>
+<td>✅ <strong>已交付 12-27</strong></td>
+</tr>
+<tr class="odd">
+<td>T-18</td>
+<td><code>spec/budget-assertions.md</code>（阈值唯一表/测量法/证据模板/D1–D3）</td>
+<td>✅ <strong>已交付 12-27</strong>；口径经 ADR-013 裁定（5.0.2 / 8,388,608 B）</td>
+</tr>
+<tr class="even">
+<td>T-19</td>
+<td><code>spec/dress-rehearsal.md</code> <strong>v1.0 定稿</strong>（58 步 + 凭据阻塞处置 + 判定汇总）</td>
+<td>✅ <strong>已定稿 12-27 18:35</strong>；待构建发布联署</td>
+</tr>
+<tr class="odd">
+<td>T-22</td>
+<td><code>docs/T-22-release-retraction-drill.md</code>（PM 演练脚本）</td>
+<td>⚠️ 脚本已交付，未演练</td>
+</tr>
+<tr class="even">
+<td>T-23</td>
+<td>本 findings v0.2（13 项 + 6 条时刻建议）</td>
+<td>⚠️ 走查版，现场待录</td>
+</tr>
+<tr class="odd">
+<td>T-26</td>
+<td><code>design/T-26-M0-start-confirmation.md</code> + <code>docs/T-26-m0-gate-readiness.md</code>（两件式）</td>
+<td>⚠️ C1/C4 绿，C2/C3 待证据；K-1…K-6 待关闭</td>
+</tr>
+</tbody>
+</table>
+<p><strong>复核后的缓冲判断</strong>：语料链（T-03→T-04→T-05）与契约链（T-06→T-06b→T-07…T-10→T-11）已<strong>提前闭合</strong>，原"零缓冲"结论对这两段失效。<strong>新的唯一硬链</strong>是 <code>T-14/T-15/T-18 → T-19 v1.0 → 12-30 彩排 → T-23 → T-26</code>，其中 T-14/T-15/T-18 三份规格同时缺失，是当前最脆的一段。</p>
+<hr />
+<h2 id="3-缓冲分析为什么这些节点不能滑">3. 缓冲分析（为什么这些节点不能滑）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>区段</th>
+<th>名义余量</th>
+<th>实际余量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-03 → T-04</td>
+<td>13 h</td>
+<td>~0</td>
+<td>T-04 截止 12-28 12:00，且 9 条样例要过 schema（T-08 才能验证），返工一轮就是 4 h</td>
+</tr>
+<tr class="even">
+<td>T-04 → T-08</td>
+<td>8 h</td>
+<td>~2 h</td>
+<td>T-08 截止同日晚 20:00；9 条样例若返工，schema 与样例会互相打补丁</td>
+</tr>
+<tr class="odd">
+<td>T-06 → T-06b</td>
+<td>2 h</td>
+<td>0</td>
+<td>事实键必须与 12 条规则一一对应，改名即全链返工</td>
+</tr>
+<tr class="even">
+<td>T-07…T-10 → T-11</td>
+<td>14 h</td>
+<td>0</td>
+<td>四份并行，任一份晚 = T-11 顺延（§7.0.4 已写明）</td>
+</tr>
+<tr class="odd">
+<td>T-11 → T-16</td>
+<td>8 h</td>
+<td>~2 h</td>
+<td>fixture 必须引用 frozen 版本号，契约一动 fixture 全废</td>
+</tr>
+<tr class="even">
+<td>T-16 → T-17</td>
+<td>2 h</td>
+<td>0</td>
+<td>门禁命令直接引用 fixture 路径与期望值</td>
+</tr>
+<tr class="odd">
+<td>T-17 → T-19</td>
+<td>12 h</td>
+<td>~4 h</td>
+<td><strong>已消除</strong>：T-19 于 18:35 定稿</td>
+</tr>
+<tr class="even">
+<td>T-19 → 彩排</td>
+<td>0</td>
+<td>0</td>
+<td>12-30 08:00 定稿、当天 07:30 就要用（同一天）</td>
+</tr>
+<tr class="odd">
+<td>T-22 → T-26</td>
+<td>25 h</td>
+<td>~19 h</td>
+<td>唯一有真实余量的一段，但被 T-24 的外部环境证据占用</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：整条链<strong>没有可吸收 4 小时以上延误的缓冲</strong>。因此对 T-03/T-07 的处置必须是"当天 23:00 未交付即升级"，而不是"等一等"。</p>
+<hr />
+<h2 id="4-12-30-彩排专项盯防">4. 12-30 彩排专项盯防</h2>
+<table>
+<thead>
+<tr class="header">
+<th>盯防项</th>
+<th>红线判据</th>
+<th>为什么是红线</th>
+<th>谁盯</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>建仓与保护</td>
+<td>直推 <code>main</code> 必须被拒（R-16 负例）</td>
+<td>保护不生效 = 必交付项 1 直接失败，且当天 5 人同仓必出事故</td>
+<td>架构师</td>
+</tr>
+<tr class="even">
+<td>三平台产物</td>
+<td>三平台都能 <code>analyze</code> 退出 0；mac <code>codesign --verify</code> 通过</td>
+<td>mac 签名缺失是"跑不起来"，不是"被拦一下"</td>
+<td>构建发布</td>
+</tr>
+<tr class="odd">
+<td>UPX 与体积</td>
+<td><code>upx --test</code> 通过 + slim ≤ 8 MB</td>
+<td>体积是 QG5 的硬判据，占位产物在彩排中天然绿 → 必须显式标注"未真验"</td>
+<td>构建发布 + 测试</td>
+</tr>
+<tr class="even">
+<td>离线门</td>
+<td>断网容器内跑通全流程</td>
+<td>离线是核心承诺（QG4），载体不可用最容易被"跳过"</td>
+<td>测试</td>
+</tr>
+<tr class="odd">
+<td>发布与撤稿</td>
+<td>草稿→公开→撤回 ≤ 10 min；撤稿 ≤ 5 min（R-58）</td>
+<td>撤稿是 R12 的最后保险，权限缺失会让保险失效</td>
+<td>架构师 + PM</td>
+</tr>
+<tr class="even">
+<td>复盘产出</td>
+<td>每问题有 owner/截止；时刻建议逐条</td>
+<td>没有 owner 的问题 = 不会修</td>
+<td>架构师</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-每日核对节奏与汇报模板">5. 每日核对节奏与汇报模板</h2>
+<table>
+<thead>
+<tr class="header">
+<th>时刻</th>
+<th>动作</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>09:00</td>
+<td>扫一遍本表 §2，标出"今天到期"与"昨天到期未交"</td>
+<td>3 行状态：绿/黄/红</td>
+</tr>
+<tr class="even">
+<td>15:00</td>
+<td>只查红线：硬节点（T-11、T-19）与当日截止项</td>
+<td>是否需要升级</td>
+</tr>
+<tr class="odd">
+<td>21:00</td>
+<td>汇总当日交付证据（文件路径 + 命令输出）</td>
+<td>当日 CR 与顺延记录</td>
+</tr>
+</tbody>
+</table>
+<p><strong>汇报模板（6 行，不得写"基本完成"）</strong></p>
+<pre><code>[日期] 关键路径状态
+1. 今日到期：&lt;节点&gt; —— &lt;已交/未交&gt;（证据：&lt;路径或命令&gt;）
+2. 硬节点距离：T-11 还剩 &lt;h&gt; h；T-19 还剩 &lt;h&gt; h
+3. 已红节点：&lt;节点&gt; —— 传导影响 &lt;下游节点&gt;，建议 &lt;动作&gt;
+4. 需架构师裁决：&lt;问题&gt;（选项 A/B + 各自对门禁的影响）
+5. 今日 CR：&lt;编号/无&gt;
+6. 明日风险：&lt;一句话&gt;</code></pre>
+<hr />
+<h2 id="6-升级矩阵">6. 升级矩阵</h2>
+<table>
+<thead>
+<tr class="header">
+<th>触发</th>
+<th>谁 → 谁</th>
+<th>时限</th>
+<th>处置选项（按优先级）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-03 延误 &gt; 2 h</td>
+<td>模型 → 架构师</td>
+<td>立即</td>
+<td>①补人复算；②先出"计数 + 路径"最小版（sha256 可后补），<strong>不得</strong>跳过第二台机器复算</td>
+</tr>
+<tr class="even">
+<td>T-04 样例不达 9 条</td>
+<td>模型 → 架构师</td>
+<td>12-28 12:00</td>
+<td>①减到"每通道 1 条 + 说明"并明确记为缺口；②<strong>不得</strong>用虚构样例凑数（会污染 T-08 验证）</td>
+</tr>
+<tr class="odd">
+<td>T-06 条数不足 12</td>
+<td>模型 + 核心 → 架构师</td>
+<td>12-28 18:00</td>
+<td>走 CR（架构师 + 模型），改 12→8；<strong>必须同步改 T-16 与 QG2 的样本口径，不是放宽判据而是缩小样本</strong></td>
+</tr>
+<tr class="even">
+<td>T-07…T-10 任一份晚于 12-28 20:00</td>
+<td>owner → 架构师</td>
+<td>立即</td>
+<td>T-11 顺延并占用 D3（§7.0.4）；<strong>G0 判据不变</strong></td>
+</tr>
+<tr class="odd">
+<td>T-17 晚于 12-29 20:00</td>
+<td>测试 → 架构师</td>
+<td>立即</td>
+<td>T-19 v1.0 只能覆盖"建仓+出包"，须在 T-23 里记为"门禁未演"</td>
+</tr>
+<tr class="even">
+<td>彩排任一门红且 30 min 不可修</td>
+<td>W4/W5 → W6</td>
+<td>彩排当场</td>
+<td>按 <code>dress-rehearsal.md</code> §5 走：砍模型/规则 → 矩阵发布 → alpha.0（唯一路径）</td>
+</tr>
+<tr class="odd">
+<td>12-31 12:00 C2 证据不全</td>
+<td>构建发布 → 架构师</td>
+<td>12-31 12:00</td>
+<td>T-26 不签发 → M0 顺延（不允许"先开工后补证据"）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-不可放宽清单有人提出即引用本节拒绝">7. 不可放宽清单（有人提出即引用本节拒绝）</h2>
+<ol type="1">
+<li>QG1–QG7 判据（§7.4）：包括 recall ≥ 0.90 / precision ≥ 0.95、逐字节确定、slim ≤ 8 MB、离线跑通、5 MIT + NOTICE。</li>
+<li>§7.2 八项必交付的"缺一即不发"。</li>
+<li>§7.3 逐时门的<strong>判定时刻</strong>（允许把工作前移，不允许把门后移）。</li>
+<li>T-11 的"四份齐了才冻"（§7.0.4）。</li>
+<li>彩排的"占位产物"边界：不得在 12-31 前写 <code>src/</code> 业务代码（§7.0.5 尾注）。</li>
+<li>撤稿 ≤ 5 分钟（R12）与"复验未过即撤"。</li>
+</ol>
+<hr />
+<h2 id="8-状态快照2026-12-27-1815">8. 状态快照（2026-12-27 18:15）</h2>
+<p><strong>架构师交付的产物</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>产物</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-01</td>
+<td><code>design/T-01-freeze-declaration.md</code></td>
+<td>✅ 生效（三项验收 + 指纹复算）</td>
+</tr>
+<tr class="even">
+<td>T-09</td>
+<td><code>spec/xfd-header.md</code></td>
+<td>✅ <strong>frozen 1.1.0</strong>（CR-005：512 B / R01–R18）；模型联署见 <code>docs/T-02-six-party-signoff.md</code> §3.1.1（段表偏移待更正）</td>
+</tr>
+<tr class="odd">
+<td>T-11</td>
+<td><code>spec/contract-freeze-record.md</code></td>
+<td>✅ <strong>已生效</strong>：C-1/C-2/C-4 <code>frozen 1.0.0</code>、C-3 <code>frozen 1.1.0</code>（V1–V6 实测通过；CR-002 核心已联署）</td>
+</tr>
+<tr class="even">
+<td>T-12</td>
+<td><code>design/T-12-adr-review.md</code></td>
+<td>✅ 完成（12/12；CR-001）</td>
+</tr>
+<tr class="odd">
+<td>T-13</td>
+<td><code>spec/dep-rules.md</code></td>
+<td>⚠️ 规格完成（含 5 条变异自检设计）；Rust 核心联署待签</td>
+</tr>
+<tr class="even">
+<td>T-19</td>
+<td><code>spec/dress-rehearsal.md</code></td>
+<td>✅ <strong>v1.0 定稿</strong>（已合并 T-14/T-15/T-18 与 W4 分册；ADR-013 口径）</td>
+</tr>
+<tr class="odd">
+<td>T-23</td>
+<td><code>spec/dress-rehearsal-findings.md</code></td>
+<td>⚠️ v0.2 走查（13 项 + 6 条时刻建议，3 项已缓解）</td>
+</tr>
+<tr class="even">
+<td>T-26</td>
+<td><code>design/T-26-M0-start-confirmation.md</code></td>
+<td>⚠️ 预签；C2/C3 待证据、K-1…K-6 待关</td>
+</tr>
+<tr class="odd">
+<td>支撑</td>
+<td><code>design/cr-log.md</code>（CR-000…004）、本文件</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>当前最大的三个不确定性（按影响排序）</strong></p>
+<ol type="1">
+<li><strong>T-14 / T-15 / T-18 三份规格同时缺失</strong> → T-19 无法定稿为 v1.0，彩排的 G4/G5 段（体积、离线、合规、SHA256）没有权威命令；这三份是全链唯一没有缓冲的一段。</li>
+<li><strong>联署只剩 C-3（T-09）的模型侧</strong>（18:50 复核）：Rust 核心已联署 CR-002、C-1/C-2/C-4、T-13（<code>spec/handoff-1228.md</code> §6、<code>spec/dep-rules.md</code> §9）；模型已在 T-02 §3.1.1 确认 R01–R18 与 <code>leaf_payload</code> 编码，尚需把段表偏移从 <code>[256,384)</code> 更正为 1.1.0 的 <code>[512,640)</code>（T-26 K-2b）。</li>
+<li><strong>X-1（示例 <code>run.model.id</code> 命名）未修</strong> → 示例与 <code>xfd-header.md</code> §3 冲突，QG3 的 <code>expected.yaml</code> 可能据此写错。</li>
+</ol>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="cr-log.html"><span class="pn-label">← 上一篇</span><span class="pn-title">设计基线变更登记（CR Log）</span></a><a class="pn-item pn-right" href="day1-task-board.html"><span class="pn-label">下一篇 →</span><span class="pn-title">Xfast Day-1 任务看板（开工前 D0–D6）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

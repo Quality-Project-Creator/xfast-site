@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-08 Rule IR 契约 — 样例校验记录 · Xfast</title>
+<meta name="description" content="必需字段：id / version / kind / channel / source / appliesto / impact / impactweight / automation / predicates / payload / provenance。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">rule-ir-validation.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-08 Rule IR 契约 — 样例校验记录</h1>
+    <p class="doc-desc">必需字段：id / version / kind / channel / source / appliesto / impact / impactweight / automation / predicates / payload / provenance。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/rule-ir-validation.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/rule-ir-validation.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/rule-ir-validation.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/rule-ir-validation.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">9.8 KB <span class="muted">(10043 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">8bc9456cdd67e6f000b20c9d7e9d1019d159cef9fe2273cc97ed89c1c312caed</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-08（Rule IR 契约）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>模型（决策树模型工程师）</td>
+</tr>
+<tr class="odd">
+<td>截止</td>
+<td>2026-12-28 20:00 GMT+8</td>
+</tr>
+<tr class="even">
+<td>契约</td>
+<td><code>spec/rule-ir.schema.json</code>（<code>$id: https://xfast.tools/schemas/rule-ir/1.0.1</code>，JSON Schema 2020-12；<code>x-xfast-contract</code>: <code>rule-ir 1.0.1 / frozen / 2026-12-27</code>）</td>
+</tr>
+<tr class="odd">
+<td>校验对象</td>
+<td>T-04 的 9 条 Rule IR 样例 + 3 条 advisory 样例</td>
+</tr>
+<tr class="even">
+<td>校验器</td>
+<td>Python 3.13.5 + jsonschema 4.26.0（<code>Draft202012Validator</code>）</td>
+</tr>
+<tr class="odd">
+<td>结果</td>
+<td><strong>12/12 PASS</strong>；schema 元校验 PASS；4 个负例全部被拒；A5 正例（<code>prefer_removal_over_extraction</code>）PASS、旧标签 <code>prefer_higher_impact</code> 负例 REJECTED</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-契约要点与设计对齐">1. 契约要点（与设计对齐）</h2>
+<ul>
+<li>必需字段：<code>id / version / kind / channel / source / applies_to / impact / impact_weight / automation / predicates / payload / provenance</code>。</li>
+<li><code>kind</code> 三值：<code>rule</code>（可判定违规）、<code>advisory</code>（仅建议）、<code>route</code>（通道 d 路由节点）；<code>kind=rule</code> 强制 <code>verify</code> 与 <code>payload.patch_template/patch_safe</code>。</li>
+<li><code>predicates</code> 为 AND（全部为真触发），<code>guards</code> 为 NOT-OR（任一为真抑制）；谓词统一为 <code>{fact, op, value}</code>，<code>fact</code> 受命名空间正则约束。</li>
+<li>文案：<code>payload.message</code> ≤ 200 字符，<code>message_key</code> 点分小写；与 YAML v1 的英文文案约束一致（§4.5）。</li>
+<li><code>conflicts[]</code>：<code>group ∈ {js_budget, memoization, lcp_loading, list_virtualization, measurement_priority}</code>，并通过 <code>allOf</code> <strong>强制组—策略对应</strong>（见 §4），不可写错。</li>
+<li><code>provenance.manual_confirmed=true</code> 时强制 <code>confirmed_by</code>，用于 c 通道"人工确认"留痕。</li>
+<li><code>additionalProperties: false</code>：未知键直接拒绝，防止契约漂移。</li>
+</ul>
+<h2 id="2-校验结果逐文件">2. 校验结果（逐文件）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>文件</th>
+<th>id</th>
+<th>通道</th>
+<th>kind</th>
+<th style="text-align: right;">impact</th>
+<th>predicates</th>
+<th>sha256（前 16）</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>rule-src/samples/a-react-async-parallel.rule.yaml</code></td>
+<td><code>react.async.parallel</code></td>
+<td>a</td>
+<td>rule</td>
+<td style="text-align: right;">CRITICAL</td>
+<td>2</td>
+<td><code>1f4be27e1e5fe534</code></td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>rule-src/samples/a-react-barrel-imports.rule.yaml</code></td>
+<td><code>react.bundle.barrel_imports</code></td>
+<td>a</td>
+<td>rule</td>
+<td style="text-align: right;">CRITICAL</td>
+<td>2</td>
+<td><code>75a7ece0e69411b7</code></td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>rule-src/samples/a-rn-list-virtualize.rule.yaml</code></td>
+<td><code>rn.list.performance_virtualize</code></td>
+<td>a</td>
+<td>rule</td>
+<td style="text-align: right;">HIGH</td>
+<td>1</td>
+<td><code>651517f3977203e0</code></td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>rule-src/samples/b-cwv-lcp-image-preload.rule.yaml</code></td>
+<td><code>web.lcp.image_not_prioritized</code></td>
+<td>b</td>
+<td>rule</td>
+<td style="text-align: right;">HIGH</td>
+<td>2</td>
+<td><code>1d235bb66e7fdaf4</code></td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>rule-src/samples/b-perfopt-n-plus-one.rule.yaml</code></td>
+<td><code>perf.backend.n_plus_one</code></td>
+<td>b</td>
+<td>rule</td>
+<td style="text-align: right;">HIGH</td>
+<td>2</td>
+<td><code>d7de762515389167</code></td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>rule-src/samples/c-swiftui-foreground-style.rule.yaml</code></td>
+<td><code>swift.api.foreground_style</code></td>
+<td>c</td>
+<td>rule</td>
+<td style="text-align: right;">MEDIUM</td>
+<td>1</td>
+<td><code>2c3502cbeee9bf9d</code></td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>rule-src/samples/c-python-string-concat.rule.yaml</code></td>
+<td><code>py.loop.str_concat</code></td>
+<td>c</td>
+<td>rule</td>
+<td style="text-align: right;">MEDIUM</td>
+<td>2</td>
+<td><code>fb3b2679937bcf8b</code></td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>rule-src/samples/d-router-first-load.rule.yaml</code></td>
+<td><code>router.first_load</code></td>
+<td>d</td>
+<td>route</td>
+<td style="text-align: right;">HIGH</td>
+<td>1</td>
+<td><code>4728d43a02e19f28</code></td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>rule-src/samples/d-router-backend-api.rule.yaml</code></td>
+<td><code>router.backend_api</code></td>
+<td>d</td>
+<td>route</td>
+<td style="text-align: right;">HIGH</td>
+<td>1</td>
+<td><code>a788932317c2f6d6</code></td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>advisory/samples/web-ttfb-budget.advisory.yaml</code></td>
+<td><code>web.ttfb.budget</code></td>
+<td>b</td>
+<td>advisory</td>
+<td style="text-align: right;">HIGH</td>
+<td>1</td>
+<td><code>d6039f3383aad77b</code></td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>advisory/samples/web-inp-long-tasks.advisory.yaml</code></td>
+<td><code>web.inp.long_tasks</code></td>
+<td>b</td>
+<td>advisory</td>
+<td style="text-align: right;">HIGH</td>
+<td>1</td>
+<td><code>79123ba3931ad303</code></td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>advisory/samples/perf-db-connection-pool.advisory.yaml</code></td>
+<td><code>perf.db.connection_pool_missing</code></td>
+<td>b</td>
+<td>advisory</td>
+<td style="text-align: right;">MEDIUM-HIGH</td>
+<td>1</td>
+<td><code>9fcb421bef68dbe9</code></td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>事实键边界：beta.0 的 React 样例（#1–#2）已对齐 <code>spec/facts-v0.md</code>（F07–F11 / F31–F33）；<code>facts-v0</code> 明确其范围为 beta.0 React/Next，故 RN/Web/SwiftUI/Python 样例（#3–#7）的事实键属对应栈的 beta.1 冻结范围，当前仅用于证明四通道可编译，不作为 beta.0 事实契约。T-11 冻结记录的 C-2 已登记 <code>frozen 1.0.1</code>（schema sha256 <code>47d8c1d8…5a245</code>，含 X-3 元数据与 CR-008 枚举增量）。</p>
+</blockquote>
+<h2 id="3-t-04-验收项逐条核对">3. T-04 验收项逐条核对</h2>
+<table>
+<thead>
+<tr class="header">
+<th>验收项</th>
+<th>证据</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>9 条均含 <code>id/source/impact/predicates</code></td>
+<td>上表 1–9；schema <code>required</code> 强制</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>a/b/c/d 各 2–3 条</td>
+<td>a=3（1–3）、b=2（4–5）、c=2（6–7）、d=2（8–9）</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td>c 通道标注人工确认痕迹</td>
+<td>第 6、7 条 <code>provenance.manual_confirmed=true</code> 且 <code>confirmed_by</code> 非空（schema 条件强制）</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>通过 Rule IR schema</td>
+<td>12/12 PASS（含 3 条 advisory 附加校验）</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-conflicts-对-13-五组冲突的表达验收项">4. <code>conflicts</code> 对 §1.3 五组冲突的表达（验收项）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>冲突组</th>
+<th>策略（schema 强制）</th>
+<th>承载样例 / 夹具</th>
+<th>对端规则</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>js_budget</code> 初始 JS 预算 300KB vs 200KB</td>
+<td><code>prefer_stricter</code></td>
+<td><code>a-react-barrel-imports</code></td>
+<td><code>web.budget.initial_js</code></td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>memoization</code> memo 倾向 vs 过度 memo</td>
+<td><code>prefer_removal_over_extraction</code>（A5/CR-008）</td>
+<td><code>conflict-memoization</code> 夹具（事实键 F04/F27–F30，形状同 T-06 R11）</td>
+<td><code>react.rerender.simple_expression_in_memo</code></td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>lcp_loading</code> lazy vs eager+high</td>
+<td><code>prefer_fact_branch</code></td>
+<td><code>b-cwv-lcp-image-preload</code></td>
+<td><code>web.img.below_fold_lazy</code></td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>list_virtualization</code> Web &gt;100 vs RN 任意列表</td>
+<td><code>platform_isolation</code></td>
+<td><code>a-rn-list-virtualize</code></td>
+<td><code>web.list.virtualize_threshold</code></td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>measurement_priority</code> 先测量 vs 离线无 RUM</td>
+<td><code>degrade_measurement</code></td>
+<td><code>b-perfopt-n-plus-one</code>、<code>web-ttfb-budget</code></td>
+<td><code>web.measure.runtime_first</code></td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>第 2 行的夹具只用于证明 schema 能力，不属于 T-04 的 9 条样例；T-06 的第 12 条 <code>react.rerender.memo</code> 将按同一形状落 <code>rule-src/react/</code>。</p>
+<p><strong>A5/CR-008 说明</strong>：<code>memoization</code> 组策略已由 <code>prefer_higher_impact</code> 改为 <code>prefer_removal_over_extraction</code>（只增枚举值，既有值语义不动）。裁决键与输出排序键分离：排序仍按 <code>(file, line, rule_id)</code>；冲突胜负按 <code>特定 policy &gt; auto 胜 advisory &gt; impact &gt; rule_id</code> 全序，该全序由运行时实现，schema 不表达。F4 golden 期望不变（R12 胜、R11 suppressed）。</p>
+</blockquote>
+<h2 id="5-负例证明契约会拒绝而不是全绿">5. 负例（证明契约会拒绝，而不是"全绿"）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>负例</th>
+<th>期望失败信息</th>
+<th>实际</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1</td>
+<td>删除 <code>impact</code></td>
+<td><code>'impact' is a required property</code></td>
+<td>REJECTED</td>
+</tr>
+<tr class="even">
+<td>N2</td>
+<td><code>memoization</code> 组配旧标签 <code>prefer_higher_impact</code></td>
+<td><code>'prefer_removal_over_extraction' was expected</code></td>
+<td>REJECTED</td>
+</tr>
+<tr class="odd">
+<td>N3</td>
+<td><code>payload.message</code> 201 字符</td>
+<td><code>... is too long</code>（maxLength 200）</td>
+<td>REJECTED</td>
+</tr>
+<tr class="even">
+<td>N4</td>
+<td><code>channel=c</code>、<code>manual_confirmed=true</code> 但无 <code>confirmed_by</code></td>
+<td><code>'confirmed_by' is a required property</code></td>
+<td>REJECTED</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-复现命令">6. 复现命令</h2>
+<pre class="bash"><code>python3 - &lt;&lt;&#39;PY&#39;
+import json, yaml
+from pathlib import Path
+from jsonschema import Draft202012Validator
+S = json.loads(Path(&#39;spec/rule-ir.schema.json&#39;).read_text())
+Draft202012Validator.check_schema(S)
+v = Draft202012Validator(S)
+files = sorted(Path(&#39;rule-src/samples&#39;).glob(&#39;*.yaml&#39;)) + sorted(Path(&#39;advisory/samples&#39;).glob(&#39;*.yaml&#39;))
+for p in files:
+    errs = list(v.iter_errors(yaml.safe_load(p.read_text())))
+    print((&#39;PASS&#39; if not errs else &#39;FAIL&#39;), p.name, &#39;&#39; if not errs else errs[0].message)
+PY
+# 期望：12 行 PASS</code></pre>
+<h2 id="7-冻结与变更">7. 冻结与变更</h2>
+<ul>
+<li>本文记录的是 <strong>1.0.1（CR-008）</strong> 校验结果；T-11 冻结后按设计 §7.0.5 走 CR（字段增删需架构师 + Rust 核心联署，写契约文件头 <code>changelog</code>）。</li>
+<li>已知留给 T-06b 的接口：beta.0 React 样例中的 <code>fact</code> 名已与 <code>spec/facts-v0.md</code>（FROZEN）逐一对应；RN/Web/SwiftUI/Python 样例的 <code>fact</code> 属 beta.1 事实冻结范围，T-08 不将其视为 beta.0 契约。若 T-06b 对 beta.0 事实改名，按 CR 同步本文样例并重跑 §6。</li>
+<li>与 T-11 的关系：C-2 已登记 <code>frozen 1.0.1</code>（CR-008），schema 文件 sha256 为 <code>b0b5b90c2b723e7720afa202ccab8fe2892fe8c1b18c232f38499ca36cc79d0b</code>；本文变更仅为校验记录，不触发契约 MAJOR/MINOR。</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>结论</th>
+<th>签名 / 日期</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>模型（决策树模型工程师）</td>
+<td>schema 与 9 条样例校验通过，提交冻结评审</td>
+<td>已签 · 2026-12-27</td>
+</tr>
+<tr class="even">
+<td>Rust 核心（契约联署）</td>
+<td>枚举新增 1 值、既有 5 值未删；<code>memoization</code> 组 const 更换按 CR-008 语义修正记录，非纯增量；12/12 样例与 5 组探针 PASS</td>
+<td>已签 · 2026-12-27</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-cr-008-枚举联署rust-核心">8. CR-008 枚举联署（Rust 核心）</h2>
+<ul>
+<li><strong>枚举层面"只增不改"成立</strong>：<code>policy</code> 由 5 值扩为 6 值，新增 <code>prefer_removal_over_extraction</code>；<code>prefer_stricter</code>、<code>prefer_higher_impact</code>、<code>prefer_fact_branch</code>、<code>platform_isolation</code>、<code>degrade_measurement</code> 全部保留且语义未改。</li>
+<li><strong>组级值域发生变化（必须如实记录）</strong>：<code>memoization</code> 组 <code>const</code> 由 <code>prefer_higher_impact</code> 换为 <code>prefer_removal_over_extraction</code>，旧标签在该组被拒绝（负例 N2）。这不属于"只增不改"，而是 CR-008 的 <strong>S 级语义修正</strong>；因当前无已生成 IR/样例使用旧组合，判定可接受。</li>
+<li><strong>联署结论：同意</strong>（CR-008 已完全生效）。附 2 项 PATCH 级收尾（不阻塞实现），以及 3 项持续约束：
+<ol type="1">
+<li>【PATCH 收尾】schema <code>changelog</code> 补两条：新增枚举值 + <code>memoization</code> const 更换，标注 <code>CR-008 / 1.0.1</code>；</li>
+<li>【PATCH 收尾】schema <code>$id</code> 与 T-11 冻结版本对齐（当前仍为 <code>.../1.0.0</code>，冻结卡为 <code>frozen 1.0.1</code>）；</li>
+<li>【持续】T-16 的 <code>conflict-memoization</code> 夹具使用新标签，并保留"旧标签被拒"负例；</li>
+<li>【持续】F4 golden 期望不变（R12 胜、R11 suppressed）；</li>
+<li>【持续】不得删除既有枚举值；删值 = MAJOR，需重新联署。</li>
+</ol></li>
+<li><strong>本次实跑证据</strong>：<code>Draft202012Validator.check_schema</code> 通过；12 条样例 <code>12/12 PASS</code>；5 个 <code>group → policy</code> 探针全部 PASS；<code>{group: memoization, policy: prefer_higher_impact}</code> 被 schema 拒绝。</li>
+<li>校验快照：<code>spec/rule-ir.schema.json</code> sha256 <code>b0b5b90c2b723e7720afa202ccab8fe2892fe8c1b18c232f38499ca36cc79d0b</code>（与 T-11 记录的 <code>b0b5b90c…36cc79d0b</code> 一致）。</li>
+</ul>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="release-assets.html"><span class="pn-label">← 上一篇</span><span class="pn-title">发布物资与模板（T-15）</span></a><a class="pn-item pn-right" href="rule-ir.schema.html"><span class="pn-label">下一篇 →</span><span class="pn-title">rule-ir.schema.json</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

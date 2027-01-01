@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0736-R07-repo.log · Xfast</title>
+<meta name="description" content="### T-19 彩排 | R-07 仓库可见性/默认分支（§5 降级：gh 只读 + 本地 git init）">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">0736-R07-repo.log</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">日志</span><span class="meta-pill warn">已脱敏 6 处</span></div>
+    <h1>0736-R07-repo.log</h1>
+    <p class="doc-desc">### T-19 彩排 | R-07 仓库可见性/默认分支（§5 降级：gh 只读 + 本地 git init）</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/0736-R07-repo.log">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/0736-R07-repo.log" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/0736-R07-repo.log">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/0736-R07-repo.log</dd></div>
+      <div><dt>大小</dt><dd class="mono">1.6 KB <span class="muted">(1678 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-30</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">eef6109b48d916990d0fed9b95e40c6f4ce6293b87ba740e2b9c7feb9d650da9</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code>### T-19 彩排 | R-07 仓库可见性/默认分支（§5 降级：gh 只读 + 本地 git init）
+### start: 2026-12-30T07:33:06+08:00  (GMT+8: 2026-12-30 07:33:06)
+### cmd  : bash -c 
+set -x
+gh repo view xfast-rehearsal --json visibility,defaultBranchRef 2&gt;&amp;1; echo &quot;gh exit=$?&quot;
+echo &quot;--- §5 降级：本地一次性仓库（不触碰真实账号） ---&quot;
+cd /home/user/xfast-rehearsal
+git init -q -b main . &amp;&amp; echo &quot;git init: ok&quot;
+git config user.name  &quot;xfast-build-rehearsal&quot;
+git config user.email &quot;build-rehearsal [at] redacted&quot;
+git add -A &amp;&amp; git -c commit.gpgsign=false commit -q -m &quot;chore(T-19): rehearsal baseline snapshot (local-only, §5 degraded)&quot; &amp;&amp; echo &quot;commit ok&quot;
+git log --oneline -1
+git remote -v || echo &quot;(no remote: 无凭据，未 push)&quot;
+
+### ---- output ----
++ gh repo view xfast-rehearsal --json visibility,defaultBranchRef
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
++ echo &#x27;gh exit=4&#x27;
+gh exit=4
++ echo &#x27;--- §5 降级：本地一次性仓库（不触碰真实账号） ---&#x27;
+--- §5 降级：本地一次性仓库（不触碰真实账号） ---
++ cd /home/user/xfast-rehearsal
++ git init -q -b main .
++ echo &#x27;git init: ok&#x27;
+git init: ok
++ git config user.name xfast-build-rehearsal
++ git config user.email build-rehearsal [at] redacted
++ git add -A
++ git -c commit.gpgsign=false commit -q -m &#x27;chore(T-19): rehearsal baseline snapshot (local-only, §5 degraded)&#x27;
++ echo &#x27;commit ok&#x27;
+commit ok
++ git log --oneline -1
+7aa33d3 chore(T-19): rehearsal baseline snapshot (local-only, §5 degraded)
++ git remote -v
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:23+08:00  (GMT+8: 2026-12-30 07:33:23)
+### VERDICT-HINT: PASS
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="0734-R05b-unshare-rn.html"><span class="pn-label">← 上一篇</span><span class="pn-title">0734-R05b-unshare-rn.log</span></a><a class="pn-item pn-right" href="0737-R08-branch-protection.html"><span class="pn-label">下一篇 →</span><span class="pn-title">0737-R08-branch-protection.log</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

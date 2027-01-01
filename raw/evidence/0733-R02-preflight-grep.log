@@ -1,0 +1,11 @@
+### T-19 彩排 | R-02 grep 预检关键行
+### start: 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### cmd  : bash -c grep -E 'upx-pin|org-access|runner-quota' evidence/0741-R01-preflight.log; echo '--- expect: 4 lines PASS incl upx 5.0.2 ---'
+### ---- output ----
+runner-quota               UNVERIFIED  无凭据，无法读取 Linux/Windows/macOS runner 配额（降级预案：双平台 + mac 本地构建）
+upx-pin-download           PASS        v5.0.2 linux amd64 下载 + sha256 匹配
+--- expect: 4 lines PASS incl upx 5.0.2 ---
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### VERDICT-HINT: PASS

@@ -1,0 +1,38 @@
+### T-19 彩排 | R-14 键序检查（cargo xtask 缺失 → 降级用参考校验器 ORDER 断言）
+### start: 2026-12-30T07:33:38+08:00  (GMT+8: 2026-12-30 07:33:38)
+### cmd  : bash -c 
+set -x
+ls spec/examples/valid/ | head
+echo "--- 期望入口 cargo xtask yaml-keyorder（不存在） ---"
+cargo xtask yaml-keyorder --dir spec/examples/valid 2>&1 | tail -3; echo "exit=$?"
+echo "--- 降级：validate_yaml_contract 对 valid 目录逐文件（含键序断言） ---"
+for f in spec/examples/valid/*.yaml; do python3 spec/tools/validate_yaml_contract.py "$f" || echo "FAILED: $f"; done
+
+### ---- output ----
++ head
++ ls spec/examples/valid/
+analyze-empty.yaml
+analyze-env.yaml
+analyze-full.yaml
++ echo '--- 期望入口 cargo xtask yaml-keyorder（不存在） ---'
+--- 期望入口 cargo xtask yaml-keyorder（不存在） ---
++ tail -3
++ cargo xtask yaml-keyorder --dir spec/examples/valid
+bash: line 5: cargo: command not found
++ echo exit=0
+exit=0
++ echo '--- 降级：validate_yaml_contract 对 valid 目录逐文件（含键序断言） ---'
+--- 降级：validate_yaml_contract 对 valid 目录逐文件（含键序断言） ---
++ for f in spec/examples/valid/*.yaml
++ python3 spec/tools/validate_yaml_contract.py spec/examples/valid/analyze-empty.yaml
+PASS  spec/examples/valid/analyze-empty.yaml
++ for f in spec/examples/valid/*.yaml
++ python3 spec/tools/validate_yaml_contract.py spec/examples/valid/analyze-env.yaml
+PASS  spec/examples/valid/analyze-env.yaml
++ for f in spec/examples/valid/*.yaml
++ python3 spec/tools/validate_yaml_contract.py spec/examples/valid/analyze-full.yaml
+PASS  spec/examples/valid/analyze-full.yaml
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:40+08:00  (GMT+8: 2026-12-30 07:33:40)
+### VERDICT-HINT: PASS

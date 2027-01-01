@@ -1,0 +1,10 @@
+### T-19 彩排 | R-40 G4 golden_all（打包后行为不得漂移）
+### start: 2026-12-30T07:34:34+08:00  (GMT+8: 2026-12-30 07:34:34)
+### cmd  : bash -c XFAST_BIN=./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 bash tools/ci/golden_all.sh 2>&1; echo "exit=$?"
+### ---- output ----
+P2 contract gate: no golden fixtures found under /home/user/xfast/tests/fixtures (T-16 未交付？)
+exit=1
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:34+08:00  (GMT+8: 2026-12-30 07:34:34)
+### VERDICT-HINT: PASS

@@ -1,0 +1,18 @@
+### T-19 彩排 | R-56/R-57 下载复验（release 不可用→dist/ 模拟；docker 缺失→unshare -rn）
+### start: 2026-12-30T07:35:50+08:00  (GMT+8: 2026-12-30 07:35:50)
+### cmd  : bash -c 
+rm -rf /tmp/t19/dl && mkdir -p /tmp/t19/dl && cp -a dist/. /tmp/t19/dl/
+cd /tmp/t19/dl && sha256sum -c SHA256SUMS; echo "sha256 exit=$?"
+cd /home/user/xfast && unshare -rn bash -c "cd /tmp/t19/dl && ./xfast-slim-v0.8.0-beta.0-linux-x86_64 analyze /home/user/xfast/tests/fixtures/react-mini >/dev/null && echo R57-degraded: 离线可运行 PASS"; echo "exit=$?"
+
+### ---- output ----
+THIRD-PARTY-NOTICES.md: OK
+xfast-slim-v0.8.0-beta.0-linux-x86_64: OK
+xfast-slim-v0.8.0-beta.0-sbom.cdx.json: OK
+sha256 exit=0
+R57-degraded: 离线可运行 PASS
+exit=0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:50+08:00  (GMT+8: 2026-12-30 07:35:50)
+### VERDICT-HINT: PASS

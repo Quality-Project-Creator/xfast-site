@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-22 发布与撤稿演练 · PM 侧脚本与记录表 · Xfast</title>
+<meta name="description" content="未通过任一项 → 演练降级为「只演撤回」（用已有 draft），并在记录表「偏差」写明原因与 owner。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#docs">项目文档 / Docs</a><span>/</span>
+    <span class="mono">T-22-release-retraction-drill.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">docs</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-22 发布与撤稿演练 · PM 侧脚本与记录表</h1>
+    <p class="doc-desc">未通过任一项 → 演练降级为「只演撤回」（用已有 draft），并在记录表「偏差」写明原因与 owner。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/docs/T-22-release-retraction-drill.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/docs/T-22-release-retraction-drill.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="docs/T-22-release-retraction-drill.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">docs/T-22-release-retraction-drill.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.9 KB <span class="muted">(7097 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">5e33e32c2e7ee162ba39aead3632b228c6f29ac45c403e457c683d31f23de6a9</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务 ID</td>
+<td>T-22（D5 彩排，12-30 17:00）</td>
+</tr>
+<tr class="even">
+<td>角色分工</td>
+<td>构建发布（执行发布/撤回命令、仓库操作）；<strong>产品经理（公告稿、资产清单核对、撤回触发判定、用时与干净度记录）</strong></td>
+</tr>
+<tr class="odd">
+<td>判据</td>
+<td>草稿 → 公开 → 撤回全流程 <strong>≤ 10 分钟</strong>；撤回后<strong>仓库状态干净</strong></td>
+</tr>
+<tr class="even">
+<td>依赖</td>
+<td>T-15（<code>spec/release-assets.md</code> + <code>RELEASE.template.md</code>）、T-20（分支保护）、T-21（三平台占位产物）</td>
+</tr>
+<tr class="odd">
+<td>演练产物</td>
+<td>占位版本 <code>v0.0.0-drill</code>（私有仓库，不外发任何公告）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>纪律：演练只验证「流程与时钟」，不验证产品能力；<strong>占位产物不得对外可见</strong>，演练公告文案只在内部交接单留档。</p>
+</blockquote>
+<hr />
+<h2 id="1-演练前置1655-前pm-逐项打勾">1. 演练前置（16:55 前，PM 逐项打勾）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>检查</th>
+<th>通过判据</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>T-15 模板就绪</td>
+<td><code>spec/release-assets.md</code> 有 7 类资产清单 + slim 命名；<code>RELEASE.template.md</code> 含 macOS 去隔离段与 SHA256 说明</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>T-21 占位产物就绪</td>
+<td>三平台各 1 个文件 + <code>upx --test</code> 输出 + 体积读数</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>T-20 仓库就绪</td>
+<td>主分支受保护；PR 必须过 P0–P2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>PM 公告稿预填</td>
+<td><code>docs/announcements/release-normal.md</code> 与 <code>release-retraction.md</code> 已填占位值（版本 <code>v0.0.0-drill</code>）</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>计时工具</td>
+<td>秒表/终端 <code>date +%T</code> 三个时间戳记录位就绪（见 §3）</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>未通过任一项 → 演练降级为「只演撤回」（用已有 draft），并在记录表「偏差」写明原因与 owner。</p>
+<hr />
+<h2 id="2-演练步骤1700-起目标-20-分钟内走完两轮">2. 演练步骤（17:00 起，目标 20 分钟内走完两轮）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>步</th>
+<th>时刻</th>
+<th>动作</th>
+<th>执行人</th>
+<th>命令 / 操作</th>
+<th>期望输出</th>
+<th>失败分支</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>17:00</td>
+<td>计时起点 T0</td>
+<td>PM</td>
+<td>记录 <code>T0</code></td>
+<td>T0 已记录</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>17:02</td>
+<td>建 Release 草稿（挂占位资产）</td>
+<td>BUILD</td>
+<td><code>gh release create v0.0.0-drill --draft --title "drill" --notes-file &lt;PM 预填稿&gt;</code> + <code>gh release upload v0.0.0-drill &lt;files&gt;</code></td>
+<td>草稿存在，资产 N 个</td>
+<td>权限不足 → 升级 ARCH（W6）；改个人仓库须 PM 同意</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>17:06</td>
+<td><strong>PM 核对资产清单</strong>：与 T-15 的 7 类逐项对表</td>
+<td>PM</td>
+<td>对照 <code>spec/release-assets.md</code></td>
+<td>7 类齐；slim 命名正确；SHA256SUMS 覆盖全部附件；mac 去隔离段存在</td>
+<td>缺项 → 记 finding，回 G5 逻辑；缺 SHA256 直接判演练失败</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>17:10</td>
+<td>草稿 → 公开</td>
+<td>BUILD</td>
+<td><code>gh release edit v0.0.0-drill --draft=false</code></td>
+<td>公开页可访问，下载可用</td>
+<td>分支保护/权限报错 → 升级 ARCH</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>17:12</td>
+<td>记录 T1（公开时刻）</td>
+<td>PM</td>
+<td>记录 <code>T1</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>17:14</td>
+<td>下载复验（演练压缩到 3 分钟）</td>
+<td>BUILD + PM</td>
+<td><code>curl -L -O &lt;3 个资产&gt;</code>；<code>sha256sum -c SHA256SUMS</code></td>
+<td>全部 OK</td>
+<td>校验和不符 → 直接进撤回轮（S8），并记 R-A</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>17:17</td>
+<td><strong>PM 触发撤回判定</strong>（模拟 21:30 复验失败）</td>
+<td>PM</td>
+<td>口述触发理由：<code>&lt;R-A/R-B/R-C/R-D&gt;</code></td>
+<td>触发理由与级别已记录</td>
+<td>无触发理由 → 视为演练未覆盖最坏路径，重演 S7</td>
+</tr>
+<tr class="even">
+<td>S8</td>
+<td>17:18</td>
+<td>撤回：Release 转 draft</td>
+<td>BUILD</td>
+<td><code>gh release edit v0.0.0-drill --draft</code></td>
+<td>公开链接 404 / draft</td>
+<td>&gt; 5 分钟未完成 → 记 finding（撤稿能力不达标）</td>
+</tr>
+<tr class="odd">
+<td>S9</td>
+<td>17:22</td>
+<td>记录 T2（撤回完成）</td>
+<td>PM</td>
+<td>记录 <code>T2</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>S10</td>
+<td>17:23</td>
+<td><strong>仓库干净核验</strong></td>
+<td>PM + BUILD</td>
+<td>见 §4 checklist</td>
+<td>全部 ✅</td>
+<td>任一项不干净 → 演练判失败</td>
+</tr>
+<tr class="odd">
+<td>S11</td>
+<td>17:26</td>
+<td>公告稿可用性验证：从模板到可发稿</td>
+<td>PM</td>
+<td>用 <code>release-retraction.md</code> 填 §3 事实四项</td>
+<td>5 分钟内成稿</td>
+<td>超 5 分钟 → 记 finding（模板不够填）</td>
+</tr>
+<tr class="even">
+<td>S12</td>
+<td>17:30</td>
+<td>清理演练痕迹</td>
+<td>BUILD</td>
+<td>删除 drill release 与资产（保留记录表）</td>
+<td><code>gh release list</code> 无 drill</td>
+<td>未清理 → 记 finding</td>
+</tr>
+</tbody>
+</table>
+<p><strong>用时口径</strong>：<code>T0→T1</code> = 建稿到公开；<code>T1→T2</code> = 公开到撤回完成；<strong>判据取 <code>T0→T2</code> ≤ 10 分钟</strong>（对应「草稿 → 公开 → 撤回」全流程）。同时单列 <code>T1→T2 ≤ 5 分钟</code>（对应应急撤回能力）。</p>
+<hr />
+<h2 id="3-记录表演练当场填不得事后补">3. 记录表（演练当场填，不得事后补）</h2>
+<h3 id="31-时钟">3.1 时钟</h3>
+<table>
+<thead>
+<tr class="header">
+<th>标记</th>
+<th>时刻（HH:MM:SS）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T0</td>
+<td></td>
+<td>计时起点（开始建草稿）</td>
+</tr>
+<tr class="even">
+<td>T1</td>
+<td></td>
+<td>草稿转公开完成</td>
+</tr>
+<tr class="odd">
+<td>T2</td>
+<td></td>
+<td>撤回完成（公开下载失效）</td>
+</tr>
+<tr class="even">
+<td>T3</td>
+<td></td>
+<td>仓库干净核验通过</td>
+</tr>
+<tr class="odd">
+<td>T4</td>
+<td></td>
+<td>撤稿公告成稿（模板→可发）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-用时与判定">3.2 用时与判定</h3>
+<table>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>目标</th>
+<th>实测</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T0→T1 建稿到公开</td>
+<td>≤ 4 分钟（参考）</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>T1→T2 公开到撤回</td>
+<td>≤ 5 分钟</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>T0→T2 全流程</strong></td>
+<td><strong>≤ 10 分钟</strong></td>
+<td></td>
+<td>☐ 通过 ☐ 不通过</td>
+</tr>
+<tr class="even">
+<td>T0→T3 含仓库干净核验</td>
+<td>≤ 12 分钟（参考）</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>T4 公告成稿</td>
+<td>≤ 5 分钟</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-偏差与问题交-t-23-复盘">3.3 偏差与问题（交 T-23 复盘）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>现象</th>
+<th>影响（是否影响门禁）</th>
+<th>owner</th>
+<th>截止</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-撤回后仓库状态干净核验清单t-22-判据">4. 撤回后「仓库状态干净」核验清单（T-22 判据）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>检查项</th>
+<th>期望</th>
+<th>实际</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Release 是否仍公开</td>
+<td>否（draft 或已删除）</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>公开下载链接</td>
+<td>404 或需登录</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>附件是否仍可从公开页获取</td>
+<td>否</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>tag 处理已决定并记录</td>
+<td>是（保留/删除 + 依据）</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>README 是否有撤回横幅（真实演练时为必做；drill 可跳过并注明）</td>
+<td>是 / 已注明跳过</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>置顶 issue 是否建立（drill 可跳过并注明）</td>
+<td>是 / 已注明跳过</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>gh release list</code> 无演练残留</td>
+<td>是</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>分支保护与 CI 状态未被演练破坏</td>
+<td>是（P0–P2 仍绿）</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>交接单 5.4 已登记 Release 状态与撤回用时</td>
+<td>是</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-pm-侧职责边界避免与-build-抢操作">5. PM 侧职责边界（避免与 BUILD 抢操作）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>PM 做</th>
+<th>PM 不做</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>公告稿（三套模板）出稿与成稿计时</td>
+<td>不执行 <code>gh</code> 发布/撤回命令（BUILD 执行，PM 只触发与计时）</td>
+</tr>
+<tr class="even">
+<td>资产清单逐项对表（7 类 + slim 命名 + SHA256 + mac 说明）</td>
+<td>不判断技术根因，不替 ARCH 做 go/no-go</td>
+</tr>
+<tr class="odd">
+<td>触发撤回判定并记录级别与理由</td>
+<td>不单方面决定「重发」</td>
+</tr>
+<tr class="even">
+<td>记录 T0–T4、填偏差表、交 T-23</td>
+<td>不改 <code>spec/release-assets.md</code>（T-15 owner 是 BUILD）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-验收自检对照任务板-t-22">6. 验收自检（对照任务板 T-22）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>任务板验收标准</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>产出物：Release 草稿 + 撤回记录 + 用时记录</td>
+<td><strong>PM 侧已就绪</strong>：本文件 §2 脚本、§3 记录表、§4 干净核验清单；草稿与执行由 BUILD 在 12-30 17:00 产出</td>
+</tr>
+<tr class="even">
+<td>草稿 → 公开 → 撤回 ≤ 10 分钟</td>
+<td>待演练实测（本文件提供计时口径与判据）</td>
+</tr>
+<tr class="odd">
+<td>撤回后仓库状态干净</td>
+<td>待演练实测（§4 九项 checklist）</td>
+</tr>
+<tr class="even">
+<td>依赖 T-15 / T-20 / T-21</td>
+<td>待 12-30 前确认（§1 前置）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>上报</strong>：本任务 PM 部分为「脚本 + 记录 + 判据」；实际执行与用时数据需 BUILD 在 12-30 17:00 完成。若 §1 前置任一未就绪，PM 在 17:00 前上报架构师，演练降级为「只演撤回」并记入 T-23。</p>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-02-six-party-signoff.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-02 六方回执（范围表 SCOPE-beta.0-v1）</span></a><a class="pn-item pn-right" href="T-25-roster-and-handover.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-25 两班值班表 + 交接单</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

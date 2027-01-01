@@ -1,0 +1,13 @@
+### T-19 彩排 | R-39 离线门（unshare -rn：A0 自检 + 无网络运行，runbook 的 sudo unshare -n 在本沙箱被 seccomp 禁止）
+### start: 2026-12-30T07:34:39+08:00  (GMT+8: 2026-12-30 07:34:39)
+### cmd  : unshare -rn bash /tmp/t19/offline.sh
+### ---- output ----
+QG4-A0: PASS netns 内网络不可达
+QG4-A1: PASS analyze react-mini
+QG4-A2: PASS licenses
+QG4-A2b: PASS --version
+QG4 覆盖 fixture 数: 1（判据要求 6）
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:39+08:00  (GMT+8: 2026-12-30 07:34:40)
+### VERDICT-HINT: PASS

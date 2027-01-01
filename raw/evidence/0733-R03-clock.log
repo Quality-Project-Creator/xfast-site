@@ -1,0 +1,11 @@
+### T-19 彩排 | R-03 时钟同步
+### start: 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### cmd  : bash -c date -u '+%F %T UTC'; TZ=Asia/Shanghai date '+%F %T GMT+8'; command -v timedatectl || echo 'timedatectl: NOT FOUND (镜像无 systemd)'; timedatectl 2>&1 | grep -i synchronized || true
+### ---- output ----
+2026-12-29 23:32:44 UTC
+2026-12-30 07:32:44 GMT+8
+/usr/bin/timedatectl
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### VERDICT-HINT: PASS

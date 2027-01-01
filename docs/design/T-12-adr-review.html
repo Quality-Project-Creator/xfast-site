@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-12 ADR 校对（ADR-001…012）与附录 A 修订稿 · Xfast</title>
+<meta name="description" content="J4/J6 实测结果：全文 grep -nE &#x27;TBD|TODO|待定&#x27; 命中 2 处，均不是待定内容，而是任务验收标准里对&quot;无 TBD / 无 TODO 类型&quot;的要求本身：">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#design">设计 / Design</a><span>/</span>
+    <span class="mono">T-12-adr-review.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">design</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-12 ADR 校对（ADR-001…012）与附录 A 修订稿</h1>
+    <p class="doc-desc">J4/J6 实测结果：全文 grep -nE &#x27;TBD|TODO|待定&#x27; 命中 2 处，均不是待定内容，而是任务验收标准里对&quot;无 TBD / 无 TODO 类型&quot;的要求本身：</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/design/T-12-adr-review.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/design/T-12-adr-review.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="design/T-12-adr-review.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">design/T-12-adr-review.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">16.2 KB <span class="muted">(16615 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">4b99432fb8d3171bb0820f236978bc51dc9177054ef976cef5cfe7c2a3b0d195</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-12 ADR 校对（任务板 D3）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>架构师</td>
+</tr>
+<tr class="odd">
+<td>截止</td>
+<td>2026-12-28 22:00（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>交付时刻</td>
+<td>2026-12-27 15:25（预制，早于截止）</td>
+</tr>
+<tr class="odd">
+<td>状态</td>
+<td><strong>完成（12/12 通过；修订以 CR-001 编辑级生效）</strong></td>
+</tr>
+<tr class="even">
+<td>验收对照</td>
+<td>每条含"决策 / 被否方案 / 否因"；无 TBD；被否方案 ≥ 1 —— 见 §2 台账与 §3 修订稿</td>
+</tr>
+<tr class="odd">
+<td>基线</td>
+<td>设计文档 v1.0（sha256 <code>329b9247…2cf1da</code>），附录 A 第 1145–1156 行</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-校对判据可复核不依赖主观">1. 校对判据（可复核，不依赖主观）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>判据</th>
+<th>机器可查方法</th>
+<th>通过阈值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J1</td>
+<td>每条 ADR 有一个明确"决策"，且为陈述句（不是选项罗列）</td>
+<td>人工逐条读；决策列不得含"或/待定/建议"</td>
+<td>12/12</td>
+</tr>
+<tr class="even">
+<td>J2</td>
+<td>每条 ADR 被否方案 ≥ 1 个</td>
+<td>数被否列条目数</td>
+<td>每条 ≥ 1</td>
+</tr>
+<tr class="odd">
+<td>J3</td>
+<td>每个被否方案都有"否因"，且否因指向<strong>约束</strong>（体积/时间/确定性/可审计/人力），不是"我们不喜欢"</td>
+<td>否因须能对回 §2.3 指标、§7 窗口或 §5.1 约束表</td>
+<td>12/12</td>
+</tr>
+<tr class="even">
+<td>J4</td>
+<td>无 <code>TBD</code> / <code>待定</code> / <code>TODO</code> 字样</td>
+<td>`grep -nE 'TBD</td>
+<td>TODO</td>
+</tr>
+<tr class="odd">
+<td>J5</td>
+<td>每条 ADR 可独立决策：只读该条即可知道"选了什么、为什么不选别的、代价是什么"</td>
+<td>遮挡正文后复述测试</td>
+<td>12/12</td>
+</tr>
+<tr class="even">
+<td>J6</td>
+<td>与正文一致：ADR 结论 = §3/§4/§5/§6/§7 的实现口径</td>
+<td>逐条交叉引用章节</td>
+<td>12/12 无冲突</td>
+</tr>
+</tbody>
+</table>
+<p><strong>J4/J6 实测结果</strong>：全文 <code>grep -nE 'TBD|TODO|待定'</code> 命中 2 处，均<strong>不是待定内容</strong>，而是任务验收标准里对"无 TBD / 无 <code>TODO</code> 类型"的要求本身：</p>
+<table>
+<thead>
+<tr class="header">
+<th>命中行</th>
+<th>上下文</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>823</td>
+<td>T-06b 验收"…无重名、无 <code>TODO</code> 类型"</td>
+<td>验收文字，非待定</td>
+</tr>
+<tr class="even">
+<td>839</td>
+<td>T-12 验收"…无 TBD；被否方案不少于 1 个"</td>
+<td>验收文字，非待定</td>
+</tr>
+</tbody>
+</table>
+<p>附录 A 区段（第 1141–1156 行）内 0 命中。附录 B 的 <code>min_version: null</code> 是 schema 取值，不属待定。<strong>结论：基线内无实质性 TBD。</strong></p>
+<hr />
+<h2 id="2-校对台账">2. 校对台账</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ADR</th>
+<th>标题</th>
+<th>决策是否单一</th>
+<th>被否方案数</th>
+<th>否因充分（J3）</th>
+<th>TBD</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ADR-001</td>
+<td>运行时语言边界</td>
+<td>是</td>
+<td>2</td>
+<td>是（GIL/崩溃连带、8–15 s 启动违反 §2.3 冷启动）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="even">
+<td>ADR-002</td>
+<td>决策树分层</td>
+<td>是</td>
+<td>2</td>
+<td>是（可维护性、无优先级学习）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="odd">
+<td>ADR-003</td>
+<td>模型交付形式</td>
+<td>是</td>
+<td>1</td>
+<td>是（解析成本破坏 &lt;1 µs 与 180 MB RSS）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="even">
+<td>ADR-004</td>
+<td>插件机制</td>
+<td>是</td>
+<td>2</td>
+<td>是（ABI/崩溃连带、wasm 占 slim 预算）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="odd">
+<td>ADR-005</td>
+<td>UPX 范围</td>
+<td>是</td>
+<td>1</td>
+<td>是（破坏 Mach-O 签名 → arm64 <code>killed: 9</code>）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="even">
+<td>ADR-006</td>
+<td>输出协议</td>
+<td>是</td>
+<td>2</td>
+<td>是（可读性、逐字节确定性与 golden 成本）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="odd">
+<td>ADR-007</td>
+<td>自动改写边界</td>
+<td>是</td>
+<td>1</td>
+<td>是（不可验证、无 AST 白名单）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="even">
+<td>ADR-008</td>
+<td>训练策略</td>
+<td>是</td>
+<td>1</td>
+<td>是（样本量数百–2k，必然过拟合且不可复现）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="odd">
+<td>ADR-009</td>
+<td>语料边界</td>
+<td>是</td>
+<td>2</td>
+<td>是（无版本锁定、语料封闭前提下通用理解 ROI 为负）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="even">
+<td>ADR-010</td>
+<td>Python 运行时形态</td>
+<td>是</td>
+<td>3</td>
+<td>是（无运行时=无真实测量；onefile=启动过慢；cdylib=ABI/GIL）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="odd">
+<td>ADR-011</td>
+<td>macOS 分发策略</td>
+<td>是</td>
+<td>2</td>
+<td>是（$99/年 + 公证排期与 0 天窗口冲突；全平台 UPX 摧毁签名）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr class="even">
+<td>ADR-012</td>
+<td>写入策略</td>
+<td>是</td>
+<td>2</td>
+<td>是（默认落盘不可逆；只出 patch 失去复测闭环）</td>
+<td>无</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table>
+<p><strong>汇总</strong>：12/12 通过；被否方案合计 21 个（1–3 个/条）；TBD 0 个；未发现与正文冲突项。</p>
+<hr />
+<h2 id="3-附录-a-修订稿v10x-编辑级cr-001">3. 附录 A 修订稿（v1.0.x 编辑级，CR-001）</h2>
+<blockquote>
+<p>修订动作只有一项：<strong>把原先散落在正文的"否因"收敛进附录 A 表</strong>（原文只有"决策 / 被否方案"两列）。决策文字与编号一字未改；不改任何判据、范围、时刻。生效方式见 <code>design/cr-log.md</code> CR-001。</p>
+</blockquote>
+<h3 id="adr-001-运行时语言边界">ADR-001 运行时语言边界</h3>
+<ul>
+<li><strong>决策</strong>：主进程 100% Rust；Python 仅以独立子进程（Nuitka <code>--standalone</code>，自带 libpython + stdlib）形式存在，可整体降级为静态分析。</li>
+<li><strong>被否方案</strong>：(1) 进程内嵌解释器（PyO3/FFI）；(2) <code>nuitka --onefile</code> 外层第二进程。</li>
+<li><strong>否因</strong>：(1) GIL 与"抽取决并行、合并严格排序"的调度模型冲突；Python 侧崩溃/内存泄漏会带崩主进程，违背"失败即降级，不崩溃"；且把 CPython ABI 绑进主二进制，破坏"用户零依赖"。(2) 每次调用 8–15 s 自解包，直接违反 §2.3 冷启动 ≤ 250 ms；双层临时解包把 AV 误报风险推到最高。</li>
+<li><strong>代价/约束</strong>：必须定义 NDJSON 协议与 <code>capabilities.measurement=degraded</code> 语义；standard 变体体积 +12–18 MB。</li>
+<li><strong>复核触发</strong>：beta.2 实测首次解包 &gt; 1.5 s，或 AV 多引擎误报率超阈值 → 重估 B4（纯静态）为默认。</li>
+</ul>
+<h3 id="adr-002-决策树分层">ADR-002 决策树分层</h3>
+<ul>
+<li><strong>决策</strong>：Router（栈归属）/ Discriminator（逐栈违规判定）/ Policy（优先级与可改性）三层，各层独立训练、独立版本。</li>
+<li><strong>被否方案</strong>：(1) 单棵巨树；(2) 纯规则引擎（无学习层）。</li>
+<li><strong>否因</strong>：(1) 5 栈 × 每栈事实空间直接展开会使深度与分支爆炸，无法维护，也无法独立版本化（改 React 影响 python）。(2) 无法表达 <code>impact × 修复成本 × 风险</code> 的排序学习，"先修哪个"这一核心价值缺失；且 §5.1 的可审计性要求决策路径可回溯到分层语义。</li>
+<li><strong>代价/约束</strong>：节点总数 18k（beta.0 约 2k）；单次推理 &lt; 1 µs；深度 ≤ 12 且不递归。</li>
+<li><strong>复核触发</strong>：真实仓库 dogfooding 中 Router 误分栈比例 &gt; 5% → 引入栈判定的人工覆盖开关（beta.1 议题）。</li>
+</ul>
+<h3 id="adr-003-模型交付形式">ADR-003 模型交付形式</h3>
+<ul>
+<li><strong>决策</strong>：预编译 <code>.xfd</code> 二进制内嵌随包分发，CI 校验"源码规则 → 重编译 → 与提交产物一致"。</li>
+<li><strong>被否方案</strong>：运行时解析 YAML 规则再构建判定结构。</li>
+<li><strong>否因</strong>：解析 + 堆分配会把单次推理从"一次位测试"抬到毫秒级，破坏 &lt;1 µs 与峰值 RSS ≤ 180 MB；体积也更差（文本规则无结构数组局部性）；且缺少编译期冲突图求解，§1.3 五组冲突只能运行期临时裁决，输出不确定。</li>
+<li><strong>代价/约束</strong>：模型成为受版本控制 artifact（LFS/release asset），必须防"绕过 review 直接换二进制"。</li>
+<li><strong>复核触发</strong>：语料季度合并（Q8）后 <code>xfast model verify</code> 与规则源不一致 → 阻断发布。</li>
+</ul>
+<h3 id="adr-004-插件机制">ADR-004 插件机制</h3>
+<ul>
+<li><strong>决策</strong>：外部进程 + stdio NDJSON，与 pyagent 同构；进程内官方适配器静态注册。</li>
+<li><strong>被否方案</strong>：(1) <code>cdylib</code> + <code>libloading</code>；(2) WASM 组件（wasmtime）。</li>
+<li><strong>否因</strong>：(1) ABI 与 Rust 版本/编译器绑定，跨语言不可行；动态库崩溃带崩主程序；三平台加载与签名策略各异，macOS 上还与 ad-hoc 签名冲突。(2) 运行时约 8 MB，等于吃掉 slim 的 100% 体积预算（≤ 8 MB），编译期工具链也过重。</li>
+<li><strong>代价/约束</strong>：每次外部适配器调用 10–30 ms 启动开销；协议必须承载 <code>budget/timeout/error/degraded</code> 四类消息（T-10）。</li>
+<li><strong>复核触发</strong>：v0.9 若新增语言 ≥ 3 个且调用频次高，重估常驻进程模式（不做动态库）。</li>
+</ul>
+<h3 id="adr-005-upx-范围">ADR-005 UPX 范围</h3>
+<ul>
+<li><strong>决策</strong>：仅 Windows PE 与 Linux ELF 施加 UPX（<code>--best --lzma</code> + <code>upx --test</code>）；macOS 不 UPX。</li>
+<li><strong>被否方案</strong>：全平台统一 UPX。</li>
+<li><strong>否因</strong>：UPX 重写 Mach-O 会摧毁链接器附加的 ad-hoc 签名，Apple Silicon 上未签名二进制直接 <code>killed: 9</code>——这不是"被 Gatekeeper 拦"的可控风险，而是"跑不起来"的必然失败（Q4 已确认不做 Developer ID）。</li>
+<li><strong>代价/约束</strong>：macOS 体积比 UPX 方案大 30–40%，记录为已知差异；mac 改用 <code>strip</code> + LTO + <code>opt-level="z"</code>。</li>
+<li><strong>复核触发</strong>：若将来采购 Developer ID 并改为签名后 UPX，须重做 QG3 与 QG5 判据（走 CR，不得就地改）。</li>
+</ul>
+<h3 id="adr-006-输出协议">ADR-006 输出协议</h3>
+<ul>
+<li><strong>决策</strong>：YAML v1，单语言英文，键序固定，逐字节确定；<code>--format json</code> 仅作同 schema 逃生口。</li>
+<li><strong>被否方案</strong>：(1) 默认 JSON；(2) 多语言（i18n）输出。</li>
+<li><strong>否因</strong>：(1) 人读与评审效率差，且 YAML 的键序可固定，天然适合 golden 逐字节比对；JSON 需额外约定序列化顺序。(2) 多语言会让同一 finding 产出不同字节，破坏 §2.3"同输入两次运行逐字节相同"与 golden 基线；文案 review 成本翻倍，且与"单语言英文"的对外承诺矛盾（中文只允许出现在路径等用户数据）。</li>
+<li><strong>代价/约束</strong>：所有文案字段必须英文且 ≤ 200 字符；未识别键必须忽略（向前兼容）。</li>
+<li><strong>复核触发</strong>：若企业用户要求本地化，只能以"渲染层后处理"实现（不改契约字节）。</li>
+</ul>
+<h3 id="adr-007-自动改写边界">ADR-007 自动改写边界</h3>
+<ul>
+<li><strong>决策</strong>：仅 A 级规则中约 40 条确定性模板可改写；四道闸门 G1–G4 缺一不可；默认 dry-run，<code>--write</code> 必须配 <code>--revert-on-fail</code>。</li>
+<li><strong>被否方案</strong>：自由生成式改写（模型/LLM 直接产出补丁文本）。</li>
+<li><strong>否因</strong>：不可验证——无 AST 白名单可判等价、无模板边界可判可逆，误改率无法压到 §2.3 的 ≤ 2%；且与"不调用 LLM"的离线约束直接冲突。</li>
+<li><strong>代价/约束</strong>：覆盖率受限（40/106 条 A 级）；<code>patch.safe:false</code> 的规则只能出建议；beta.0 不实现 apply，只输出 <code>patch.safe</code> 建议（与 Q7 一致）。</li>
+<li><strong>复核触发</strong>：beta.2 若 G1 AST 等价判定出现漏判（误改率 &gt; 2%）→ 收紧模板白名单，不得放宽闸门。</li>
+</ul>
+<h3 id="adr-008-训练策略">ADR-008 训练策略</h3>
+<ul>
+<li><strong>决策</strong>：专家先验骨架 + CART 校准（只允许在骨架叶附近分裂/剪枝/调阈值，加单调约束），固定种子与特征顺序，数据集哈希写入模型头。</li>
+<li><strong>被否方案</strong>：端到端从标注集学习整棵树（含 Router）。</li>
+<li><strong>否因</strong>：单栈标注量仅数百至两千级（§5.6），端到端必然过拟合到 fixture，真实仓库 precision 崩（R4）；且随机性使"同输入同输出"不可复现，破坏 §2.3 确定性与 <code>xfast model verify</code> 的可核对性。</li>
+<li><strong>代价/约束</strong>：对外表述必须为"专家规则编译 + 统计校准"，不得称"训练出的大模型"；叶节点用 Wilson 下界剪枝。</li>
+<li><strong>复核触发</strong>：某栈标注量 &gt; 5k 且 fixture 与真实仓库分布一致时，可重估端到端（beta.2 之后）。</li>
+</ul>
+<h3 id="adr-009-语料边界">ADR-009 语料边界</h3>
+<ul>
+<li><strong>决策</strong>：唯一语料源 = ZIP 内 7 份 <code>SKILL.md</code> + <code>references/*.md</code>（137 文件、commit 锁定），仅构建期抽取；运行期不摄取任何外部文档。</li>
+<li><strong>被否方案</strong>：(1) 运行期摄取外部文章/博客作为规则源；(2) 写通用 markdown 理解器（不按文档定制）。</li>
+<li><strong>否因</strong>：(1) 无版本锁定、无法回归验证、无法回答"模型为什么这么判断"，且破坏离线承诺（要联网取文）；用户侧还会误以为"丢博客进来就能生成规则"，形成不可交付的预期。(2) 语料是<strong>封闭集合</strong>（137 文件、7 个作者、4 类稳定结构），通用理解器的边际收益近乎为零，却引入 NLP 依赖与不可解释的抽取结果。</li>
+<li><strong>代价/约束</strong>：抽取必须按文件白名单 + 四通道分级（a/b/c/d）；覆盖率纳入门禁，计数核对 70/36/110/22/59/20；<code>model.xfd</code> header 绑定 <code>corpus@1.0.3#&lt;commit&gt;</code>。</li>
+<li><strong>复核触发</strong>：语料升级（季度，Q8）时必须重跑覆盖率核对；出现白名单外文件 → 抽取器必须报错而非静默跳过。</li>
+</ul>
+<h3 id="adr-010-python-运行时形态">ADR-010 Python 运行时形态</h3>
+<ul>
+<li><strong>决策</strong>：Nuitka <code>--standalone</code>（内置 libpython + stdlib）→ 单 blob 内嵌 → 按内容哈希解包缓存 → 子进程 NDJSON；失败即降级。</li>
+<li><strong>被否方案</strong>：(1) 不带运行时（纯 <code>tree-sitter-python</code> 静态）；(2) <code>--onefile</code> 外壳；(3) <code>nuitka --module</code> 编 <code>cdylib</code> 经 FFI 同进程。</li>
+<li><strong>否因</strong>：(1) 无法真实测量（cProfile/tracemalloc 不可用），C 级能力（导入式测量）整体消失，产品承诺只剩静态建议。(2) 每次 8–15 s 自解包，违反冷启动指标；AV 误报最高。(3) GIL 与线程模型冲突、崩溃带崩主进程、ABI 绑定。</li>
+<li><strong>代价/约束</strong>：每平台 blob 12–18 MB；首次解包 0.8–1.5 s；再分发 CPython 触发 PSF 义务（notices + QG6）；AV 风险集中于 standard 变体 → beta.0/beta.1 只发 slim。</li>
+<li><strong>复核触发</strong>：beta.2 前实测三平台 blob 体积；若 standard 逼近或超 28 MB，先降依赖而非改判据。</li>
+</ul>
+<h3 id="adr-011-macos-分发策略">ADR-011 macOS 分发策略</h3>
+<ul>
+<li><strong>决策</strong>：只保留链接器自动的 ad-hoc 签名；不做 Developer ID、不公证；UPX 禁用；文档固化去隔离步骤（<code>xattr -d</code> / 右键 Open / <code>codesign --verify</code>）。</li>
+<li><strong>被否方案</strong>：(1) Developer ID 签名 + 公证；(2) 全平台 UPX。</li>
+<li><strong>否因</strong>：(1) 需 $99/年账号与证书保管，公证是异步流程（分钟到小时级），与"当天 21:00 发布、5 分钟内可撤"的节奏冲突；且无前置采购流程。(2) 见 ADR-005，摧毁签名导致 arm64 无法执行。</li>
+<li><strong>代价/约束</strong>：首次运行必然被 Gatekeeper 拦截（R2 概率=必然），属<strong>预期行为</strong>；QG3 增加 <code>codesign --verify</code> 校验；README/RELEASE 必须含三条命令与"请自行核对 SHA256SUMS"声明。</li>
+<li><strong>复核触发</strong>：若后续采购证书，须同步改 QG3 判据与发布物资（CR，需用户批准）。</li>
+</ul>
+<h3 id="adr-012-写入策略">ADR-012 写入策略</h3>
+<ul>
+<li><strong>决策</strong>：<code>apply</code> 默认 dry-run 只输出 patch 与 <code>patch.safe</code>；落盘必须 <code>--write</code>，且必须同时给 <code>--revert-on-fail</code>，否则退出码 2。</li>
+<li><strong>被否方案</strong>：(1) 默认落盘（<code>apply</code> 即写）；(2) 完全不支持写入，只出 patch。</li>
+<li><strong>否因</strong>：(1) 不可逆风险：无 ledger 记录就无法审计与回滚，一次误改即可毁掉用户工作区，与 G4"无论 keep/revert 都写台账"矛盾。(2) 失去"改完复测 → keep/revert"的闭环价值，产品退化为建议器（§1.4 明确该纪律是一等公民）。</li>
+<li><strong>代价/约束</strong>：beta.0 实际不实现 apply（范围表第 4 项只到 <code>patch.safe</code> 建议），该决策在 beta.2 生效；契约层必须预留 <code>patch.id/kind/template/safe</code>。</li>
+<li><strong>复核触发</strong>：beta.2 若 <code>--revert-on-fail</code> 无法保证幂等回滚 → 关闭写入，仅保留建议（不得降级为"默认落盘"）。</li>
+</ul>
+<hr />
+<h2 id="4-一致性核对j6">4. 一致性核对（J6）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ADR</th>
+<th>对照章节</th>
+<th>一致性</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>001</td>
+<td>§3.1、§4.2、D1</td>
+<td>一致</td>
+<td>§4.2 B3 与 ADR-001 同为 standalone 子进程</td>
+</tr>
+<tr class="even">
+<td>002</td>
+<td>§5.2、D3</td>
+<td>一致</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>003</td>
+<td>§5.9、§4.1</td>
+<td>一致</td>
+<td>均要求 header 校验与可复现编译</td>
+</tr>
+<tr class="even">
+<td>004</td>
+<td>§3.4、D2</td>
+<td>一致</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>005</td>
+<td>§4.3、D6</td>
+<td>一致</td>
+<td>mac 体积差异 30–40% 已记录</td>
+</tr>
+<tr class="even">
+<td>006</td>
+<td>§4.5、§4.4、D7</td>
+<td>一致</td>
+<td>键序与 stdout 纯净性互不冲突</td>
+</tr>
+<tr class="odd">
+<td>007</td>
+<td>§5.8、§2.2、Q7</td>
+<td>一致</td>
+<td>beta.0 无 apply 与 ADR-012 不冲突（后者是 beta.2 生效条款）</td>
+</tr>
+<tr class="even">
+<td>008</td>
+<td>§5.6、D4</td>
+<td>一致</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>009</td>
+<td>§5.5、§5.8、Q1</td>
+<td>一致</td>
+<td>白名单与覆盖率门禁一一对应</td>
+</tr>
+<tr class="even">
+<td>010</td>
+<td>§4.2、Q3、D9</td>
+<td>一致</td>
+<td>双变体与 PSF 义务一致</td>
+</tr>
+<tr class="odd">
+<td>011</td>
+<td>§4.3、§6.4、Q4</td>
+<td>一致</td>
+<td>QG3 含 <code>codesign --verify</code></td>
+</tr>
+<tr class="even">
+<td>012</td>
+<td>§5.8、Q7</td>
+<td>一致</td>
+<td>退出码 2 与 §4.6 一致</td>
+</tr>
+</tbody>
+</table>
+<p><strong>发现的不一致</strong>：0 项。原文唯一缺陷是附录 A 表结构缺"否因"列（表述层面），已由 CR-001 补齐。</p>
+<hr />
+<h2 id="5-校对结论">5. 校对结论</h2>
+<ol type="1">
+<li>12 条 ADR 全部满足"可独立决策"：遮挡正文后仍可回答"选了什么 / 否了什么 / 为什么否 / 代价是什么"。</li>
+<li>被否方案共 21 个，否因全部指向可量化约束（体积、启动、确定性、可审计、人力、窗口），无"偏好式否决"。</li>
+<li>无 TBD；无与正文冲突；无需要重新拍板的决策。</li>
+<li>唯一修订是表结构补列（CR-001，编辑级），<strong>未放宽任何门禁、未改 §7.2 范围</strong>。</li>
+<li>遗留观察（不构成 TBD，进 beta.1 议题、不影响 beta.0）：ADR-002 的 Router 误分栈无量化红线；ADR-008 的"标注量 &gt; 5k 可重估端到端"缺具体判定实验设计。</li>
+</ol>
+<hr />
+<h2 id="6-签发">6. 签发</h2>
+<table>
+<thead>
+<tr class="header">
+<th>栏位</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>校对执行</td>
+<td>架构师（逐条 J1–J6）</td>
+</tr>
+<tr class="even">
+<td>结论</td>
+<td>通过（12/12）；CR-001 已登记</td>
+</tr>
+<tr class="odd">
+<td>基线影响</td>
+<td>无（v1.0 决策文字零改动）</td>
+</tr>
+<tr class="even">
+<td>下游引用</td>
+<td>T-13（ADR-004/005 影响依赖与打包检查）、T-19（ADR-005/011 决定 UPX 与签名步骤）</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-01-freeze-declaration.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-01 设计基线冻结声明</span></a><a class="pn-item pn-right" href="T-26-M0-start-confirmation.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-26 M0 开工门确认（ARCH 签发件）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

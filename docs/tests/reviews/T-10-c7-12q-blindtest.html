@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-7 生成记录 · 12 问盲测报告（v4.0 最终复跑） · Xfast</title>
+<meta name="description" content="3 / 11，与 §12 期望一字不差。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#tests/reviews">评审 / Reviews</a><span>/</span>
+    <span class="mono">T-10-c7-12q-blindtest.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">reviews</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>C-7 生成记录 · 12 问盲测报告（v4.0 最终复跑）</h1>
+    <p class="doc-desc">3 / 11，与 §12 期望一字不差。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/tests/reviews/T-10-c7-12q-blindtest.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/tests/reviews/T-10-c7-12q-blindtest.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="tests/reviews/T-10-c7-12q-blindtest.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">tests/reviews/T-10-c7-12q-blindtest.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">9.5 KB <span class="muted">(9714 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-29</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">29a49bcf1bda61d7777a77d10d33abefe10bdadf93e295570a81707ac2b92142</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>契约</td>
+<td><code>spec/generation-record.md</code> <strong>draft.4</strong>（A5+B8+C15；V10/V11；placeholder；prereqs）</td>
+</tr>
+<tr class="even">
+<td>被测物</td>
+<td><code>valid/e3-frozen.json</code>（frozen 正例）+ 回归 <code>e1-min</code> / <code>e2-candidate</code></td>
+</tr>
+<tr class="odd">
+<td>受测者</td>
+<td>测试（QA Agent；非生成者，§10.3）</td>
+</tr>
+<tr class="even">
+<td>时点</td>
+<td>2026-12-29</td>
+</tr>
+<tr class="odd">
+<td>方法</td>
+<td>按 §12 逐字复跑；再按 §5.4 独立验 V10/V11；最后对 e3 抽 12 问。只读，未开发、未改工程</td>
+</tr>
+<tr class="even">
+<td>结论</td>
+<td><strong>3 正例 PASS / 11 反例 FAIL</strong>（与 §12 期望一致）；<strong>V1–V11 全通</strong>；<strong>12/12 可答</strong>；3 条观察项（均不阻断）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-12-复跑">1. §12 复跑</h2>
+<h3 id="11-schema-正反例逐字执行-12-第-1-段">1.1 schema 正反例（逐字执行 §12 第 1 段）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>类</th>
+<th>文件</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>valid</td>
+<td><code>e1-min.json</code> / <code>e2-candidate.json</code> / <code>e3-frozen.json</code></td>
+<td><strong>PASS ×3</strong></td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td><code>frozen-with-unrun-prereq.json</code>（draft.4 新增）</td>
+<td>FAIL：<code>'pass' was expected</code></td>
+</tr>
+<tr class="odd">
+<td>invalid</td>
+<td><code>frozen-with-fail-verdict.json</code></td>
+<td>FAIL：<code>'pass' was expected</code></td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td><code>candidate-without-h2-verdict.json</code></td>
+<td>FAIL：<code>'not_evaluated' is not one of ['pass','fail']</code></td>
+</tr>
+<tr class="odd">
+<td>invalid</td>
+<td><code>e2-without-reproduction.json</code></td>
+<td>FAIL：<code>None is not of type 'boolean'</code></td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td><code>e3-not-container.json</code></td>
+<td>FAIL：<code>'container' was expected</code></td>
+</tr>
+<tr class="odd">
+<td>invalid</td>
+<td><code>e3-without-bundle.json</code></td>
+<td>FAIL：<code>None is not of type 'object'</code></td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td><code>e3-without-distdir.json</code></td>
+<td>FAIL：<code>distdir: None</code> 组合不满足</td>
+</tr>
+<tr class="odd">
+<td>invalid</td>
+<td><code>e3-without-fetch-window.json</code></td>
+<td>FAIL：<code>None is not of type 'object'</code></td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td><code>missing-archive-uri.json</code></td>
+<td>FAIL：<code>'archive_uri' is a required property</code></td>
+</tr>
+<tr class="odd">
+<td>invalid</td>
+<td><code>no-bindings.json</code></td>
+<td>FAIL：<code>'bindings' is a required property</code></td>
+</tr>
+<tr class="even">
+<td>invalid</td>
+<td><code>repo-origin-without-path.json</code></td>
+<td>FAIL：<code>None is not of type 'string'</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3 / 11</strong>，与 §12 期望一字不差。</p>
+<h3 id="12-绑定与链12-第-2-段含-e3-与-prev">1.2 绑定与链（§12 第 2 段，含 e3 与 prev）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>记录</th>
+<th>seq</th>
+<th>manifest</th>
+<th>self</th>
+<th>prev</th>
+<th>V1</th>
+<th>V2</th>
+<th>V3</th>
+<th>V4</th>
+<th>V5</th>
+<th>V6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>e1-min</code></td>
+<td>1</td>
+<td><code>e43a741f…</code></td>
+<td><code>ed280b9c…</code></td>
+<td><code>null</code></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅（6）</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>e2-candidate</code></td>
+<td>2</td>
+<td><code>6a060288…</code></td>
+<td><code>79ed5db1…</code></td>
+<td><code>ed280b9c…</code></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅（200）</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td><code>e3-frozen</code></td>
+<td>3</td>
+<td><code>61952bad…</code></td>
+<td><code>12c0a4ae…</code></td>
+<td><code>79ed5db1…</code></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅（200）</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>draft.4 新增 <code>prereqs</code> 后三枚记录的 self/manifest 全部重算、链路仍闭合（与 §11 的说明一致，非"值对不上"）。</p>
+<h3 id="13-draft4-四项整改的实证">1.3 draft.4 四项整改的实证</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>要求</th>
+<th>实测</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>G3</strong> 真实 tar + 下限</td>
+<td><code>bytes ≥ 1024</code>、文件可读、<code>placeholder</code> 必填</td>
+<td><code>source.tar</code> <strong>10,240 B</strong>，<code>../artifacts/source.tar</code> 存在，sha256 <code>f5c40a8e…</code> 与文件一致，<code>placeholder=false</code></td>
+<td>✅ 关闭</td>
+</tr>
+<tr class="even">
+<td><strong>G3+</strong> 交叉一致性（我额外查的）</td>
+<td>归档件内的生成程序应与 <code>artifacts.generator_program</code> 同源</td>
+<td><code>tar xf</code> 后 <code>treegen.rt</code> sha256 <code>359d73a0…</code> <strong>= 记录的 program sha</strong>；<code>COMMIT.txt</code> 内 commit <code>3237c149…</code> = <code>source.commit</code></td>
+<td>✅ 加分：bundle↔︎program↔︎commit 三方自洽</td>
+</tr>
+<tr class="odd">
+<td><strong>G4</strong> frozen 前置</td>
+<td><code>prereqs</code> 三项 frozen 全 <code>pass</code>；schema 强制</td>
+<td>e3：<code>answerability_12q/qg10_parity/v9b_recompute</code> = <strong>pass/pass/pass</strong>；<code>allOf[4]</code> 强制；反例被拒</td>
+<td>✅ 关闭</td>
+</tr>
+<tr class="even">
+<td><strong>N3</strong> 时序</td>
+<td><code>reviewed_at ≥ generated_at</code>（V11）</td>
+<td>e1 draft <code>reviewed=null</code>（n/a）；e2 22:10→22:30 ✅；e3 <strong>23:40→23:55</strong> ✅</td>
+<td>✅ 关闭</td>
+</tr>
+<tr class="odd">
+<td><strong>N2</strong> 脚本漏 e3</td>
+<td>§12 须覆盖三条 + prev</td>
+<td>§12 已改为三记录循环并比对 <code>prev</code></td>
+<td>✅ 关闭</td>
+</tr>
+<tr class="even">
+<td><strong>V10</strong></td>
+<td>bundle 存在/sha/bytes/placeholder</td>
+<td>e3 ✅；e1/e2 bundle=null（合规，声明不可重建）</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td><strong>V11</strong></td>
+<td>时序自洽</td>
+<td>见 N3 行</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>计数口径</td>
+<td>A5+B8+<strong>C15</strong></td>
+<td>schema <code>quality.prereqs</code> 已入 C 组（15 条），文档计数同步</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-12-问盲测被测物e3-frozenjson">2. 12 问盲测（被测物：<code>e3-frozen.json</code>）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>问题</th>
+<th>记录给出的答案</th>
+<th>依据（字段 = 值）</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>源码版本</td>
+<td><code>anthropics/rattle</code> @ <code>3237c149…4e56</code>，worktree clean，59,151 文件</td>
+<td><code>source.{repo,commit,worktree_clean,tracked_files}</code></td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>生成程序/是否被改</td>
+<td><code>treegen.rt</code> <code>359d73a0…</code>，<code>origin=repo</code>，<code>repo_path=examples/xfast/treegen.rt</code>，<code>from_commit=3237c149…</code>；<strong>归档 tar 内同名文件 sha 与之一致</strong></td>
+<td><code>artifacts.generator_program.*</code> + bundle 交叉校验</td>
+<td>✅ <strong>强</strong></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>二进制/是否同批</td>
+<td>rattle <code>9c1f4e7a…</code>(41.2 MB)、antt <code>4d2b8f1e…</code>(23.5 MB)；manifest <code>61952bad…</code> 复算一致</td>
+<td><code>artifacts.binaries.*</code> + <code>bindings.manifest_sha256</code></td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>平台</td>
+<td>linux/x86_64/AVX2/musl-static；12 核 32 GiB</td>
+<td><code>environment.platform.*</code> + <code>host.*</code></td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>联网与耗时</td>
+<td>联网窗口 09:00–15:20；build 17,950 s（含 fetch 905 s）+ gen 232 s ≈ 5 h 03 m；峰值 3,120 MiB</td>
+<td><code>bazel.fetch.*</code> + <code>durations.*</code></td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>缓存影响</td>
+<td><code>isolated-empty</code> + <code>mktemp -d</code> + <code>generate_cmd</code> 显式缓存目录</td>
+<td><code>execution.cache.*</code></td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>证明跑过没</td>
+<td><code>proofs="skipped"</code>（用 <code>--unproved</code>，不得称"已验证"）</td>
+<td><code>execution.proofs</code></td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>向量/覆盖够不够</td>
+<td>200 条；H-2 判定 <code>pass</code>（ref 可解析）；3 叶×≥66、2 op×≥100、edge 24 / missing 12 / nan 8 / type 7</td>
+<td><code>vectors.count</code> + <code>coverage.{…,basis}</code></td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>谁做/谁复核</td>
+<td><code>model-eng</code> / <code>architect</code>，23:40 生成 → <strong>23:55 复核</strong>（时序自洽）</td>
+<td><code>execution.{operator,reviewer,reviewed_at}</code> + <code>generated_at</code></td>
+<td>✅ <strong>已修正</strong></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>记录与产物同批</td>
+<td>三锚一致 + 链锚 <code>self=12c0a4ae…</code>、<code>prev=79ed5db1…</code>(=e2.self)；tree <code>tree-e3.json</code> 哈希与内嵌 <code>record_id</code> 一致</td>
+<td><code>bindings.*</code> + <code>chain.*</code></td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>能否从零重建</td>
+<td><strong>能</strong>（e3）：<code>source_bundle</code> 10,240 B 真实 tar（sha 可验）、<code>system_tools</code> 齐、<code>module_lock_sha256</code> 齐、<code>deps</code> 5 项、<code>isolation=container+digest</code>、<code>fetch.window</code> 起止</td>
+<td><code>env_tier=e3</code> + <code>source.source_bundle{uri,sha256,bytes,placeholder}</code> + <code>environment.*</code></td>
+<td>✅ <strong>可核验</strong></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>树对不对</td>
+<td><strong>不主张</strong>：<code>claimed=false</code>；<code>parity.expected=pass</code> / <code>observed=not_run</code>；语料 <code>beta0-fixtures-v1</code>（22 cases）；<code>prereqs.qg10_parity=pass</code> 明确"由门外判过"</td>
+<td><code>correctness_claim.*</code> + <code>parity.*</code> + <code>eval_corpus.*</code> + <code>prereqs.*</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>12/12 全部为强证据</strong>（v3.0 的 Q9/Q11 两处弱证据均已升级）。</p>
+<h2 id="3-观察项不阻断收口">3. 观察项（不阻断收口）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>观察</th>
+<th>说明 / 建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O1</td>
+<td><code>source.tar</code> 为 <strong>10,240 B、2 个成员</strong>（<code>treegen.rt</code>、<code>COMMIT.txt</code>），归档内自述 "rattle source bundle <strong>fixture</strong>"；与 <code>tracked_files=59151</code> 不成比例</td>
+<td>作为"凭据可核验"的最小样例是合格的（字节、哈希、程序、commit 四方自洽）；若要让 Q11 演示"真从零重建"，需真快照。建议 §11 加一句"demo-scale bundle，非全仓快照"，避免读者把 10 KB 当全仓</td>
+</tr>
+<tr class="even">
+<td>O2</td>
+<td>§12 代码块实际只跑 V1–V6（+ schema 部分覆盖 V8/V9a），<strong>V10/V11 仅在 §11.4 的一次性脚本里</strong></td>
+<td>建议 §12 补 6 行或注明"V10/V11 见 §11.4"。我已按 §5.4 定义独立验过，两项全过，不影响本轮结论</td>
+</tr>
+<tr class="odd">
+<td>O3</td>
+<td>e2（candidate）的 <code>prereqs</code> 为 <code>pass/not_run/not_run</code>，e1（draft）全 <code>not_run</code></td>
+<td>均合规（只有 frozen 要求三项全 pass），但容易被误读为"未完成"。建议 §2/C15 补一句"candidate 允许 not_run"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-结论">4. 结论</h2>
+<ul>
+<li><strong>C-7 可收口</strong>：3/11 正反例符合预期，V1–V11 全通（含链与两条新检查），12 问 <strong>12/12 强可答</strong>。</li>
+<li>三轮识别的问题全部关闭：G1（Q8 无阈值，v2.0）→ G3（bundle 占位，v4.0 换真实 tar + 下限 + placeholder）；G2（Q2 无法对 commit 校验，v2.0）→ G4（frozen 前置留痕，v4.0 prereqs）；N1（canonical 口径）、N2（§12 漏 e3）、N3（时序倒挂）逐一实证关闭。</li>
+<li>唯一未变的是 <strong>V9b 的归属</strong>：真实向量重算不在 C-7，归 QG10/QG11——这是正确的边界划分，本报告不对此背书"树是对的"，只背书"记录自洽且可核验"。</li>
+</ul>
+<h2 id="5-复跑只读">5. 复跑（只读）</h2>
+<pre class="bash"><code>cd /home/user/xfast
+# 1) §12 原文：schema 正反例 + 绑定/链
+python3 - &lt;&lt;&#39;PY&#39;
+import json,glob
+from jsonschema import Draft202012Validator as V
+s=json.load(open(&#39;spec/generation-record.schema.json&#39;)); V.check_schema(s); v=V(s)
+for f in sorted(glob.glob(&#39;spec/examples/generation-record/valid/*.json&#39;)+glob.glob(&#39;spec/examples/generation-record/invalid/*.json&#39;)):
+    e=list(v.iter_errors(json.load(open(f))))
+    print(f.split(&#39;/&#39;)[-2], f.split(&#39;/&#39;)[-1], &#39;PASS&#39; if not e else &#39;FAIL: &#39;+e[0].message[:60])
+PY
+# 2) V10 / V11（§5.4 定义，§12 未含）
+python3 - &lt;&lt;&#39;PY&#39;
+import json,hashlib,os
+R=&#39;spec/examples/generation-record/valid&#39;
+for n in (&#39;e1-min.json&#39;,&#39;e2-candidate.json&#39;,&#39;e3-frozen.json&#39;):
+    r=json.load(open(f&#39;{R}/{n}&#39;)); sb=r[&#39;provenance&#39;][&#39;source&#39;].get(&#39;source_bundle&#39;); x=r[&#39;provenance&#39;][&#39;execution&#39;]
+    line=f&quot;{n:18s}&quot;
+    if sb:
+        p=os.path.join(R,sb[&#39;uri&#39;]); ok=os.path.exists(p) and hashlib.sha256(open(p,&#39;rb&#39;).read()).hexdigest()==sb[&#39;sha256&#39;]
+        line+=f&quot; V10: exists+sha={ok} bytes={sb[&#39;bytes&#39;]}&gt;=1024={sb[&#39;bytes&#39;]&gt;=1024} placeholder={sb[&#39;placeholder&#39;]}&quot;
+    else:
+        line+=&quot; V10: bundle=null(n/a)&quot;
+    ra=x.get(&#39;reviewed_at&#39;); ga=r[&#39;record&#39;][&#39;generated_at&#39;]
+    line+=&quot; | V11: &quot;+(&quot;n/a(draft)&quot; if ra is None else str(ra&gt;=ga))
+    print(line)
+PY</code></pre>
+<h2 id="6-签字">6. 签字</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>结论</th>
+<th>签名 / 时间</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>测试（QA，非生成者）</td>
+<td>3 PASS / 11 FAIL；V1–V11 全通；12/12 强可答；O1–O3 观察项</td>
+<td>已签 · 2026-12-29</td>
+</tr>
+<tr class="even">
+<td>模型（契约 owner）</td>
+<td>建议采纳 O1 的一句注释后随 beta.1 正式化</td>
+<td>待签</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-05-coverage-review.html"><span class="pn-label">← 上一篇</span><span class="pn-title">评审记录：T-05 覆盖登记表（spec/coverage.csv）— 复评通过</span></a><a class="pn-item pn-right" href="T-14-ci-negative-review.html"><span class="pn-label">下一篇 →</span><span class="pn-title">评审记录：T-14 CI 阶段与负例规格（spec/ci-stages.md）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-06 beta.0 React 12 条规则选定（含 AST 判定结论） · Xfast</title>
+<meta name="description" content="分布：async 6 / bundle 4 / rerender 2 = 12。 可自动判定（automation=auto）：10 条（R1–R7、R9、R10、R12）；仅建议（advisory）：2 条（R8 动态导入、R11 memo 提取）。满足&quot;可自动判定 ≥ 10&quot;。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">beta0-rules.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-06 beta.0 React 12 条规则选定（含 AST 判定结论）</h1>
+    <p class="doc-desc">分布：async 6 / bundle 4 / rerender 2 = 12。 可自动判定（automation=auto）：10 条（R1–R7、R9、R10、R12）；仅建议（advisory）：2 条（R8 动态导入、R11 memo 提取）。满足&quot;可自动判定 ≥ 10&quot;。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/beta0-rules.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/beta0-rules.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/beta0-rules.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/beta0-rules.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">11.9 KB <span class="muted">(12226 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">ac8ada5c25d1f85ae57da518fb8a560e142c6e74e3d174b9438d25afcaf03297</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-06（React 12 条规则选定）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>模型（决策树模型工程师）+ Rust 核心（联署）</td>
+</tr>
+<tr class="odd">
+<td>截止</td>
+<td>2026-12-28 18:00 GMT+8</td>
+</tr>
+<tr class="even">
+<td>版本</td>
+<td><code>beta0-rules/1.0.0</code>（条数冻结；12→8 需架构师 + 模型 CR）</td>
+</tr>
+<tr class="odd">
+<td>语料</td>
+<td><code>performance-experts@1.0.3</code> / <code>vercel-react-best-practices</code>（commit <code>7c180d9044c9ae2b442b567aad4e42a28dd5ed62</code>）</td>
+</tr>
+<tr class="even">
+<td>事实键</td>
+<td><strong>已对齐 <code>spec/facts-v0.md</code>（T-06b，FROZEN，45 事实 / R1–R12）</strong></td>
+</tr>
+<tr class="odd">
+<td>上游</td>
+<td>T-04 的 9 条 Rule IR 样例（<code>spec/rule-ir.schema.json</code> 已校验）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-选定结果">1. 选定结果</h2>
+<ul>
+<li>分布：<strong>async 6 / bundle 4 / rerender 2 = 12</strong>。</li>
+<li>可自动判定（<code>automation=auto</code>）：<strong>10 条</strong>（R1–R7、R9、R10、R12）；仅建议（<code>advisory</code>）：2 条（R8 动态导入、R11 memo 提取）。满足"可自动判定 ≥ 10"。</li>
+<li>编号 R1–R12 与 <code>spec/facts-v0.md</code> §2/§5 的"消费者"列<strong>逐条一致</strong>，不再另设编号，避免 T-06b/T-16 引用歧义。</li>
+<li>bundle 第 4 条选 <code>bundle-analyzable-paths</code>（而非 <code>bundle-conditional</code>）：它同时约束 <code>import()</code> 与 <code>fs/path</code> 的静态可分析性，覆盖 Next.js output tracing；<code>facts-v0</code> §5/§6 已按 R10=analyzable 冻结，<code>bundle-conditional</code> 顺延 beta.1。</li>
+<li>事实键：12 条规则（含 guard）全部映射到 <code>spec/facts-v0.md</code> §2 的 F01–F45；41 个规则事实 + 4 个 Router 事实 = 45，逐格见 facts-v0 §5。</li>
+<li>所有 patch 仍受 G1–G4 四道闸门约束（§5.8）；<code>patch_safe=false</code> 不等于禁用，而是必须 dry-run 并逐例复核。</li>
+</ul>
+<h2 id="2-12-条规则与-ast-判定结论">2. 12 条规则与 AST 判定结论</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>规则 ID</th>
+<th>类别</th>
+<th>语料文件</th>
+<th>impact</th>
+<th>自动判定</th>
+<th>AST 判定结论</th>
+<th>事实键（facts-v0）</th>
+<th>patch（safe）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td><code>react.async.parallel</code></td>
+<td>async</td>
+<td><code>async-parallel.md</code></td>
+<td>CRITICAL</td>
+<td>✅</td>
+<td>同一 Block 内 ≥2 个 await 两两数据独立；<code>in_loop</code>/<code>same_try_block</code> 时抑制</td>
+<td>F07 <code>js.async.await_count</code>、F08 <code>js.await.sequence_independent</code>；guard F09 <code>js.await.has_dependency</code>、F10 <code>js.await.in_loop</code>、F11 <code>js.await.same_try_block</code></td>
+<td><code>ts.await.join_to_promise_all</code>（safe）</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><code>react.async.cheap_condition_before_await</code></td>
+<td>async</td>
+<td><code>async-cheap-condition-before-await.md</code></td>
+<td>HIGH</td>
+<td>✅</td>
+<td><code>await</code> 先于 <code>flag &amp;&amp; cheap</code> 求值；另一操作数为廉价同步条件且不依赖 await 结果/前序副作用</td>
+<td>F12 <code>js.await.flag_guard_order</code>（<code>await_first</code> 触发）、F13 <code>js.await.flag_guard_cheap_operand</code>；guard F14 <code>js.await.flag_guard_operand_independent</code></td>
+<td><code>ts.condition.reorder_before_await</code>（safe）</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><code>react.async.defer_await</code></td>
+<td>async</td>
+<td><code>async-defer-await.md</code></td>
+<td>HIGH</td>
+<td>✅</td>
+<td>await 绑定只在某一分支使用，但 await 位于分支前公共路径；存在不使用该绑定的提前 return/throw</td>
+<td>F07 <code>js.async.await_count</code>、F15 <code>js.await.binding_branch_use_count</code>、F16 <code>js.await.guard_before_use</code>；guard F10 <code>js.await.in_loop</code></td>
+<td><code>ts.await.defer_into_branch</code>（unsafe）</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td><code>react.async.dependencies</code></td>
+<td>async</td>
+<td><code>async-dependencies.md</code></td>
+<td>CRITICAL</td>
+<td>✅（保守）</td>
+<td>部分依赖：Promise.all 解构后仍有独立尾部 await，或存在可提前启动的并行前缀</td>
+<td>F17 <code>js.await.promise_all_arg_count</code>、F18 <code>js.await.promise_all_then_independent</code>、F19 <code>js.await.independent_tail_count</code>；guard F20 <code>js.await.uses_better_all</code></td>
+<td>无（引入 <code>better-all</code> 属依赖变更，只建议）</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td><code>react.async.api_routes</code></td>
+<td>async</td>
+<td><code>async-api-routes.md</code></td>
+<td>CRITICAL</td>
+<td>✅</td>
+<td>Route Handler / Server Action 内 await 依赖链过长且存在可提前启动的调用</td>
+<td>F01 <code>repo.build.framework</code>、F07 <code>js.async.await_count</code>、F21 <code>js.await.waterfall_chain_length</code>、F22 <code>js.await.parallelizable_prefix</code>、F23 <code>react.route.handler</code>；guard F10 <code>js.await.in_loop</code></td>
+<td><code>ts.route.start_promises_early</code>（safe）</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td><code>react.async.suspense_boundaries</code></td>
+<td>async</td>
+<td><code>async-suspense-boundaries.md</code></td>
+<td>HIGH</td>
+<td>✅</td>
+<td>async server component 在 return JSX 前 await；同文件无 Suspense 边界</td>
+<td>F24 <code>react.component.async_server</code>、F25 <code>react.component.awaits_before_jsx</code>；guard F26 <code>react.jsx.suspense_boundary_in_file</code></td>
+<td><code>tsx.async_component.wrap_suspense</code>（unsafe，可能引入 CLS）</td>
+</tr>
+<tr class="odd">
+<td>R7</td>
+<td><code>react.bundle.barrel_imports</code></td>
+<td>bundle</td>
+<td><code>bundle-barrel-imports.md</code></td>
+<td>CRITICAL</td>
+<td>✅</td>
+<td>具名导入来自冻结 barrel 包清单/本地 index 再导出；项目未用 <code>optimizePackageImports</code> 覆盖该包</td>
+<td>F31 <code>js.import.barrel_package</code>、F32 <code>react.import.named_from_barrel_count</code>；guard F33 <code>repo.build.optimize_package_imports</code>；F01 <code>repo.build.framework</code></td>
+<td><code>ts.import.direct_path</code>（unsafe：TS 深路径可能丢类型）</td>
+</tr>
+<tr class="even">
+<td>R8</td>
+<td><code>react.bundle.dynamic_imports</code></td>
+<td>bundle</td>
+<td><code>bundle-dynamic-imports.md</code></td>
+<td>CRITICAL</td>
+<td>⚠️ advisory</td>
+<td>静态导入冻结重型模块清单中的包，且该文件为客户端可达；是否"首屏不需要"需渲染上下文</td>
+<td>F34 <code>react.import.heavy_static</code>；guard F35 <code>react.import.dynamic_wrapped</code></td>
+<td>无（建议 <code>next/dynamic</code>，需包体积证据）</td>
+</tr>
+<tr class="odd">
+<td>R9</td>
+<td><code>react.bundle.defer_third_party</code></td>
+<td>bundle</td>
+<td><code>bundle-defer-third-party.md</code></td>
+<td>MEDIUM</td>
+<td>✅</td>
+<td>根布局静态导入冻结非关键三方清单中的包，未动态包裹</td>
+<td>F01 <code>repo.build.framework</code>、F36 <code>react.import.third_party_noncritical</code>、F37 <code>react.file.is_root_layout</code>；guard F35 <code>react.import.dynamic_wrapped</code></td>
+<td><code>tsx.import.to_dynamic_ssr_false</code>（safe）</td>
+</tr>
+<tr class="even">
+<td>R10</td>
+<td><code>react.bundle.analyzable_paths</code></td>
+<td>bundle</td>
+<td><code>bundle-analyzable-paths.md</code></td>
+<td>HIGH</td>
+<td>✅</td>
+<td><code>import(expr)</code> 实参非字面量；或 <code>path.join/resolve</code>、<code>fs.*</code> 实参含变量拼接段</td>
+<td>F38 <code>react.import.dynamic_nonliteral</code>、F40 <code>react.fs.path_variable_segment</code>；guard F39 <code>react.import.dynamic_literal_map</code></td>
+<td><code>ts.import.dynamic_literal_map</code>（unsafe，需生成映射表）</td>
+</tr>
+<tr class="odd">
+<td>R11</td>
+<td><code>react.rerender.memo</code></td>
+<td>rerender</td>
+<td><code>rerender-memo.md</code></td>
+<td>MEDIUM</td>
+<td>⚠️ advisory</td>
+<td>早退 guard 前存在昂贵计算/JSX 构造，且该工作未包在 <code>useMemo</code>；render_cost 由 fixture 校准，非纯 AST</td>
+<td>F27 <code>react.component.expensive_before_early_return</code>、F28 <code>react.component.work_in_usememo</code>、F29 <code>react.component.render_cost</code>；guard F30 <code>react.component.memoized</code>、F04 <code>repo.react.compiler_enabled</code></td>
+<td>无（建议提取 memo 子组件）</td>
+</tr>
+<tr class="even">
+<td>R12</td>
+<td><code>react.rerender.simple_expression_in_memo</code></td>
+<td>rerender</td>
+<td><code>rerender-simple-expression-in-memo.md</code></td>
+<td>LOW-MEDIUM</td>
+<td>✅</td>
+<td><code>useMemo</code> 回调只返回原始值（bool/number/string）的简单表达式（≤3 运算符），依赖全为原始值，回调不含调用</td>
+<td>F41 <code>react.hook.usememo</code>、F42 <code>react.hook.body_operator_count</code>、F43 <code>react.hook.body_primitive_result</code>、F44 <code>react.hook.deps_primitive</code>；guard F45 <code>react.hook.body_calls_function</code>、F04 <code>repo.react.compiler_enabled</code></td>
+<td><code>tsx.usememo.remove_for_primitive</code>（safe）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>自动判定 10 条 = R1–R7、R9、R10、R12；R8/R11 的 advisory 不是"判不了"，而是判定依赖包体积/渲染成本等 B 级输入（§1.2）。R4 为保守 auto：<code>uses_better_all</code> 或依赖边不确定时抑制。</p>
+</blockquote>
+<h2 id="3-事实键交接以-facts-v0-为准">3. 事实键交接（以 facts-v0 为准）</h2>
+<ul>
+<li>全部事实键、类型、语义、抽取来源、缺省值见 <code>spec/facts-v0.md</code> §2（F01–F45，FROZEN）；本节只保留规则 → 事实的映射，避免两处维护。</li>
+<li>类型约束：<code>bool</code> / <code>int</code> / <code>ratio</code> / <code>enum</code> 四种；无 <code>string</code>；枚举值闭合；事实缺失按 facts-v0 §2 "缺省"列落值，不默认 false。</li>
+<li>置信度：AST 确定 = 1.0；规则置信度 = <code>min(所用事实 confidence)</code> × 规则估算因子。</li>
+<li>本文 12 条规则共消费 <strong>41 个事实</strong>（含 guard）；其余 4 个（F02/F03/F05/F06）仅 Router（L1）使用；45 个事实总数闭合（facts-v0 §5 矩阵逐格核对）。</li>
+<li>与 T-08 样例共享的 5 个键保留样例拼写：<code>js.await.sequence_independent</code>、<code>js.async.await_count</code>、<code>js.await.has_dependency</code>、<code>js.import.barrel_package</code>、<code>repo.build.optimize_package_imports</code>；样例无需改名。</li>
+<li>T-04 样例中非 React 栈（RN/Web/SwiftUI/Python）的事实键不在 facts-v0 范围（facts-v0 明确 beta.0 仅 React/Next）。这些样例是"通道可行性证明"，其事实键随对应栈在 beta.1 冻结；T-08 记录已标注该边界。</li>
+</ul>
+<h2 id="4-冲突与抑制policy-层输入">4. 冲突与抑制（Policy 层输入）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>规则</th>
+<th>冲突组</th>
+<th>对端</th>
+<th>策略</th>
+<th>输出要求</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R11 <code>react.rerender.memo</code></td>
+<td><code>memoization</code></td>
+<td>R12 <code>react.rerender.simple_expression_in_memo</code></td>
+<td><code>prefer_removal_over_extraction</code>（A5/CR-008 修订，原 <code>prefer_higher_impact</code>）</td>
+<td>仅当 <code>render_cost=high</code> 且早退前确有昂贵工作才建议 memo；原始值 memo 由 R12 反向抑制；双方写入 YAML <code>suppressed[]</code> 并带 <code>reason</code>。裁决键只用 A 级事实（R11 的 B 级 <code>render_cost</code> 不得参与裁决，否则降级运行翻转 golden）</td>
+</tr>
+<tr class="even">
+<td>R7 <code>react.bundle.barrel_imports</code></td>
+<td><code>js_budget</code></td>
+<td>合成预算规则 <code>web.budget.initial_js</code></td>
+<td><code>prefer_stricter</code></td>
+<td>200 KB gate；<code>budget.declared_by</code> 同时列 <code>performance</code> 与 <code>performance-optimization</code></td>
+</tr>
+<tr class="odd">
+<td>R6 <code>react.async.suspense_boundaries</code></td>
+<td><code>lcp_loading</code></td>
+<td>LCP 优先级规则</td>
+<td><code>prefer_fact_branch</code></td>
+<td>Suspense 包裹可能引入 CLS；LCP 候选场景只 advisory，不自动改写</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-a5-memoization-裁决cr-008已裁决">4.1 A5 <code>memoization</code> 裁决（CR-008，已裁决）</h3>
+<ul>
+<li><strong>结论</strong>：R12 胜出、R11 在同组件进入 <code>suppressed[]</code>；F4 期望不变（3 findings + 1 suppressed）。裁决全文见 <code>spec/a5-memoization-conflict-ruling.md</code>（架构师 2026-12-27 19:05 签发，模型 §4 已确认）。</li>
+<li><strong>policy</strong>：R11 行改为 <code>prefer_removal_over_extraction</code>（CR-008 S 级）。语义为"同一抽象单元上，删除无效抽象优先于新增提取/memo 化"；不按 impact 排序裁决。</li>
+<li><strong>裁决键与输出排序键分离</strong>：<code>findings[]</code>/<code>suppressed[]</code> 排列仍按 <code>(file, line, rule_id)</code> 升序；冲突胜负按全序 <code>特定 policy &gt; auto 胜 advisory &gt; impact &gt; rule_id</code>。<code>prefer_higher_impact</code> 今后仅限同一自动化级别的两条规则。</li>
+<li><strong>契约</strong>：<code>rule-ir</code> 的 policy 枚举新增 <code>prefer_removal_over_extraction</code>，<code>memoization</code> 组 <code>const</code> 同步；只增不改，既有枚举语义不动。schema 与 T-08 校验已同步（见 <code>spec/rule-ir-validation.md</code> §4）。</li>
+</ul>
+<h2 id="5-对下游的门禁含义">5. 对下游的门禁含义</h2>
+<ul>
+<li><strong>T-06b</strong>：<code>spec/facts-v0.md</code> 已按本表冻结（45 事实、R1–R12 覆盖矩阵）。若需改名，按 CR 同步本文与 T-16 fixture。</li>
+<li><strong>T-08</strong>：<code>conflicts</code> 必须能表达 <code>memoization</code> 与 <code>js_budget</code>；已在 <code>spec/rule-ir-validation.md</code> §4 用同形状夹具验证。</li>
+<li><strong>T-16</strong>：6 个 fixture 覆盖 12 条规则；每个 fixture ≤ 10 文件；必须含 1 个"零 findings"反例（干净 React 项目，验证不会把正常 <code>useMemo</code>/<code>memo</code> 报成违规）。</li>
+<li><strong>实现期红线</strong>：12 条条数冻结；任何增删走 <code>spec/beta0-rules.md</code> 版本号 + 架构师/模型联署（设计 §7.0.5）。</li>
+</ul>
+<h2 id="6-风险与已知取舍">6. 风险与已知取舍</h2>
+<table>
+<thead>
+<tr class="header">
+<th>风险</th>
+<th>影响</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1/R4 依赖分析误报</td>
+<td>高（CRITICAL）</td>
+<td>保守缺省（F08/F09 缺省即不报）；<code>in_loop</code>/<code>same_try_block</code> 守卫；只在高置信 fixture 开启自动 patch</td>
+</tr>
+<tr class="even">
+<td>R6 Suspense 改写引入 CLS</td>
+<td>中</td>
+<td><code>patch_safe=false</code>，默认 dry-run；LCP 候选仅 advisory</td>
+</tr>
+<tr class="odd">
+<td>R7 深路径丢 TS 类型</td>
+<td>中</td>
+<td><code>patch_safe=false</code>；优先建议 <code>optimizePackageImports</code></td>
+</tr>
+<tr class="even">
+<td>R10 动态映射表改写需生成代码</td>
+<td>中</td>
+<td><code>patch_safe=false</code>；只对字面量分支可枚举的场景给模板，否则纯 advisory</td>
+</tr>
+<tr class="odd">
+<td>T-11 上游指纹滞后</td>
+<td>中（跨契约）</td>
+<td>T-11 记录中 beta0-rules/coverage 的冻结指纹早于本版；由架构师在 T-11 刷新指纹（C-2/C-3 的契约哈希未变）</td>
+</tr>
+<tr class="even">
+<td>R11 "昂贵"依赖 fixture 校准</td>
+<td>中</td>
+<td>只做 advisory；<code>render_cost</code> 由 T-16 标注，不进 AST 硬编码</td>
+</tr>
+<tr class="odd">
+<td>事实键命名再次变动</td>
+<td>低</td>
+<td>CR（架构师 + Rust 核心）同步本文、T-08 样例与 T-16 fixture</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-联署">7. 联署</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>结论</th>
+<th>签名 / 日期</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>模型（决策树模型工程师）</td>
+<td>12 条选定、分布 6/4/2、自动判定 10 条；事实键已对齐 facts-v0</td>
+<td>已签 · 2026-12-27</td>
+</tr>
+<tr class="even">
+<td>Rust 核心</td>
+<td>facts-v0 §5/§6 已按此 12 条（含 R10 analyzable）冻结；正式签字待回执</td>
+<td>待签（事实层已对齐）</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="agent-protocol.html"><span class="pn-label">← 上一篇</span><span class="pn-title">Xfast Agent 协议 v1（NDJSON over stdio）</span></a><a class="pn-item pn-right" href="budget-assertions.html"><span class="pn-label">下一篇 →</span><span class="pn-title">体积与启动断言规格（T-18）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

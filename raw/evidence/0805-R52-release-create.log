@@ -1,0 +1,43 @@
+### T-19 彩排 | R-52 建草稿 Release（§5：凭据缺失 → dry-run + payload 预演）
+### start: 2026-12-30T07:35:04+08:00  (GMT+8: 2026-12-30 07:35:04)
+### cmd  : bash -c 
+echo "--- 直接执行（期望被凭据阻塞；不得改用个人账号） ---"
+gh release create v0.8.0-beta.0 --draft --title "Xfast v0.8.0-beta.0 — contract + skeleton preview" --notes-file RELEASE.md dist/* 2>&1; echo "gh exit=$?"
+echo "--- §5 降级：publish_drill.sh --dry-run ---"
+bash tools/release/publish_drill.sh v0.8.0-beta.0 dist --dry-run 2>&1; echo "dry-run exit=$?"
+
+### ---- output ----
+--- 直接执行（期望被凭据阻塞；不得改用个人账号） ---
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+gh exit=4
+--- §5 降级：publish_drill.sh --dry-run ---
+== T-22 发布演练: v0.8.0-beta.0 @ xfast-tools/xfast（dry-run=1）==
+-- 0) 资产门（G5）先跑，缺项不建草稿
++ check_assets
+    bash /home/user/xfast/tools/release/check_assets.sh --dist dist --version 0.8.0-beta.0 
+-- 1) 建草稿并上传 7 个资产
++ gh release create --draft
+    gh release create v0.8.0-beta.0 --repo xfast-tools/xfast --draft --title Xfast\ v0.8.0-beta.0\ —\ contract\ +\ skeleton\ preview --notes-file dist/RELEASE.md dist/xfast-slim-v0.8.0-beta.0-windows-x86_64.exe dist/xfast-slim-v0.8.0-beta.0-windows-x86_64.zip dist/xfast-slim-v0.8.0-beta.0-linux-x86_64 dist/xfast-slim-v0.8.0-beta.0-macos-arm64 dist/xfast-slim-v0.8.0-beta.0-sbom.cdx.json dist/SHA256SUMS dist/THIRD-PARTY-NOTICES.md 
++ 确认草稿 7 资产
+    gh release view v0.8.0-beta.0 --repo xfast-tools/xfast --json isDraft\,assets --jq \{draft:.isDraft\,n:\(.assets\|length\)\} 
+-- 2) 转公开（计时 A1）
++ gh release edit --draft=false
+    gh release edit v0.8.0-beta.0 --repo xfast-tools/xfast --draft=false 
+-- 3) 撤回（计时 A2）
++ gh release delete --yes（默认保留 tag）
+    gh release delete v0.8.0-beta.0 --repo xfast-tools/xfast --yes 
+-- 4) 干净性校验
++ release list 无残留
+    bash -c gh\ release\ list\ --repo\ \'xfast-tools/xfast\'\ --limit\ 50\ \|\ grep\ -c\ \'v0.8.0-beta.0\'\ \|\|\ true 
++ API 404
+    bash -c gh\ api\ \'repos/xfast-tools/xfast/releases/tags/v0.8.0-beta.0\'\ \>/dev/null\ 2\>\&1\ \&\&\ echo\ \'still\ there\'\ \|\|\ echo\ \'404\ ok\' 
+
+== 用时 ==
+A1 公开(建草稿后) : 0 s（判据 ≤ 600 s）
+A2 撤回           : 0 s（判据 ≤ 300 s）
+（dry-run：未执行，未计时）
+dry-run exit=0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:05+08:00  (GMT+8: 2026-12-30 07:35:05)
+### VERDICT-HINT: PASS

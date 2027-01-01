@@ -1,0 +1,2 @@
+{"v":1,"id":"p2","cmd":"profile","target":"worker.py","budget_ms":2000,"collect":["cProfile"]}
+{"v":1,"id":"p2","ok":false,"synthetic":true,"err":{"code":"timeout","message":"agent killed at budget 2000 ms after 2003 ms"}}

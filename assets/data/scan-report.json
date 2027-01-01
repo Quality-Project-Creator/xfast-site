@@ -1,0 +1,137 @@
+{
+  "generated_at": "2027-01-01 15:41 +0800",
+  "scope": {
+    "documents": 222,
+    "r4_download_assets": 5,
+    "r4_archive_members_scanned": 32,
+    "document_categories": [
+      "design",
+      "spec",
+      "docs",
+      "tests/reviews",
+      "evidence",
+      "release"
+    ]
+  },
+  "files_scanned": 227,
+  "files_published": 227,
+  "excluded_files": [],
+  "secret_patterns": [
+    "github_pat",
+    "github_token",
+    "openai_like_key",
+    "aws_access_key",
+    "slack_token",
+    "private_key_block",
+    "bearer_token",
+    "credential_assignment"
+  ],
+  "secret_findings": [],
+  "residual_hits": {
+    "home_trae": 0,
+    "workspace_path": 0,
+    "username": 0,
+    "email": 0
+  },
+  "redaction_rules": [
+    {
+      "id": "local_home_path",
+      "label": "本机用户主目录路径",
+      "replacement": "/home/user",
+      "occurrences": 92,
+      "files_affected": 35
+    },
+    {
+      "id": "workspace_path",
+      "label": "工作区绝对路径",
+      "replacement": "[workspace]",
+      "occurrences": 5,
+      "files_affected": 3
+    },
+    {
+      "id": "local_email_domain",
+      "label": "本地演练邮箱地址",
+      "replacement": "build-rehearsal [at] redacted",
+      "occurrences": 2,
+      "files_affected": 1
+    },
+    {
+      "id": "local_username",
+      "label": "本机用户名 / 组名（文本列表与归档头）",
+      "replacement": "user user",
+      "occurrences": 21,
+      "files_affected": 9
+    }
+  ],
+  "downloads_scan": [
+    {
+      "path": "downloads/archives/xfast-0.8.0-alpha.0-candidate-r4.tar.gz",
+      "kind": "archive",
+      "size": 686346,
+      "sha256": "f3587d3143ea28a7d69369b534dc59f1b22bc837ae9420d7315b2e9f2a7c7649",
+      "members_scanned": 16,
+      "package_sha256sums_entries": 15,
+      "findings": []
+    },
+    {
+      "path": "downloads/archives/xfast-0.8.0-alpha.0-candidate-r4.zip",
+      "kind": "archive",
+      "size": 693255,
+      "sha256": "cd0dfaa1129188a8628b4976a199b970da8f35bcda6e2c2c665bf1113e61c810",
+      "members_scanned": 16,
+      "package_sha256sums_entries": 15,
+      "findings": []
+    },
+    {
+      "path": "downloads/ERRATA-C1-1.0.1.md",
+      "kind": "text",
+      "size": 2336,
+      "sha256": "137ee303381e7622b3f4aea69602826df5f70290684720bc95e1193a4dd46964",
+      "findings": []
+    },
+    {
+      "path": "downloads/VERIFY-MATRIX.md",
+      "kind": "text",
+      "size": 12867,
+      "sha256": "a72c9819f78ad05fb17a4bc84247f239cbb0ae31ad7e84c5455aeff10090a1e2",
+      "findings": []
+    },
+    {
+      "path": "downloads/archives/SHA256SUMS",
+      "kind": "text",
+      "size": 209,
+      "sha256": "9e84803c6068aa1830b4e28b111b6cfa83e69b893316074388d6d09ece91d135",
+      "findings": []
+    }
+  ],
+  "binary_files_scanned": [
+    {
+      "scope": "docs",
+      "path": "raw/spec/examples/generation-record/artifacts/source.tar",
+      "size": 10240,
+      "sha256": "bcbb86f50eff605e3a738830ef28f0c0c2484d8b0299c64ce64833cc64f06a22"
+    },
+    {
+      "scope": "docs",
+      "path": "raw/evidence/artifacts/xfast",
+      "size": 175036,
+      "sha256": "c2841c29a279230178e8ace8a165ab873e7a8376df6c7b0764b20b5c8441e9ab"
+    },
+    {
+      "scope": "docs",
+      "path": "raw/release/xfast-slim-v0.8.0-alpha.0-linux-x86_64",
+      "size": 161220,
+      "sha256": "ecb355175f9b64c8fbca0a3ce07b19af111047d50feb18b4aacf1727e888205e"
+    }
+  ],
+  "package_sha256sums": {
+    "verified": 15,
+    "total": 15
+  },
+  "docs_bundle": {
+    "path": "downloads/xfast-public-docs.tar.gz",
+    "size": 919793,
+    "sha256": "0a9560112e813f7e92975738b2b2d2c3db6cc6d84026b9d3858f2c6c2f7cd123"
+  },
+  "post_build_verification": "PASS: 222 docs + r4 downloads scanned; 0 secret findings; 0 personal home path, workspace path, username, email residue; r4 package SHA256SUMS 15/15; archive SHA256SUMS 2/2"
+}

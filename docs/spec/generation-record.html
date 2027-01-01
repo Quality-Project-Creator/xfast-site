@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H-9 生成记录规范（C-7 generation-record）v1.0.0-draft · Xfast</title>
+<meta name="description" content="null 在本契约里是有意义的取值，不是「忘了填」。允许为 null 的只有下表字段，且必须满足其成立条件：">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">generation-record.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>H-9 生成记录规范（C-7 generation-record）v1.0.0-draft</h1>
+    <p class="doc-desc">null 在本契约里是有意义的取值，不是「忘了填」。允许为 null 的只有下表字段，且必须满足其成立条件：</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/generation-record.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/generation-record.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/generation-record.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/generation-record.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">30.0 KB <span class="muted">(30767 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-29</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">4377379e35b3db52022075b1032c5713057517d2ce37411041eb7a94120d1e25</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><blockquote>
+<p><strong>机读定义</strong>：<code>spec/generation-record.schema.json</code>（唯一权威）。本文件解释语义、绑定算法、null 语义与验收方法。 <strong>状态</strong>：draft（CR-010）。<strong>draft.1</strong> 针对 P0 五项整改（schema / 绑定 / 日志指纹 / provenance-quality 拆分 / 环境三档）； <strong>draft.2</strong> 针对模型工程师二次评审：E3⊃E2 未强制、E3 三项漏强制、无校验器、C 组计数错误、gcc/tree.record_id/archive.uri/eval_corpus 缺项、夹具占位哈希。 <strong>起因</strong>：原 H-9 判据在 12 问盲测中只答出 1 项、部分 2 项、答不了 9 项 —— 判据本身有效，是记录不合格。本版按 12/12 可答设计；夹具改为<strong>真实可复算</strong>（哈希非占位）。 <strong>计数口径</strong>：<strong>A5 + B8 + C15</strong>（C 组 15 条目；<code>bindings</code> 与 <code>chain</code> 为横切机制，不占配额）。draft.4 新增 <code>quality.prereqs</code> 使 C 组由 14 → 15，计数随字段变，不隐去。</p>
+</blockquote>
+<hr />
+<h2 id="1-不变量">1. 不变量</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>不变量</th>
+<th>违反后果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I1</td>
+<td>schema 是唯一权威，文档不得另立字段</td>
+<td>文档与 schema 冲突以 schema 为准</td>
+</tr>
+<tr class="even">
+<td>I2</td>
+<td><code>bindings.manifest_sha256</code> 必须能由三件套 + 二进制复算</td>
+<td>不一致 → 产物不可用（fail-closed）</td>
+</tr>
+<tr class="odd">
+<td>I3</td>
+<td><code>chain</code> 只增不改；<code>prev_sha256</code> 指向上一条记录</td>
+<td>断链 → 整链作废</td>
+</tr>
+<tr class="even">
+<td>I4</td>
+<td><code>null</code> 只表示「本档不要求/确实不适用」，<strong>不表示未知</strong></td>
+<td>未知必须填值或降档</td>
+</tr>
+<tr class="odd">
+<td>I5</td>
+<td>CI 只消费 <code>status=frozen</code> 的产物</td>
+<td>其它状态视为不存在</td>
+</tr>
+<tr class="even">
+<td>I6</td>
+<td>记录不主张树正确（<code>quality.correctness_claim.claimed=false</code> 是常量）</td>
+<td>任何「已验证正确」表述无效</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-最小集-a5--b8--c15required--conditional--optional">2. 最小集 A5 + B8 + C15（required / conditional / optional）</h2>
+<h3 id="a-组源码标识5-项全部-required">A 组：源码标识（5 项，全部 required）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>分类</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>provenance.source.repo</code></td>
+<td>required</td>
+<td>仓库 URI</td>
+</tr>
+<tr class="even">
+<td><code>provenance.source.commit</code></td>
+<td>required</td>
+<td>40 位 commit（无 release、无 tag，commit 是唯一锚）</td>
+</tr>
+<tr class="odd">
+<td><code>provenance.source.worktree_clean</code></td>
+<td>required（常量 <code>true</code>）</td>
+<td>有本地改动即拒收</td>
+</tr>
+<tr class="even">
+<td><code>provenance.source.tracked_files</code></td>
+<td>required</td>
+<td>佐证克隆完整（报告记录 59,151）</td>
+</tr>
+<tr class="odd">
+<td><code>provenance.source.source_bundle</code></td>
+<td><strong>conditional</strong>：e3 required，e1/e2 可 null</td>
+<td>源码归档件：<code>uri</code>/<code>sha256</code>/<strong><code>bytes</code>（下限 1024）</strong>/<strong><code>placeholder</code>（frozen 必须 false）</strong>；null 即明确「不可从零重建」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b-组构建环境8-项">B 组：构建环境（8 项）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>分类</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>environment.platform</code></td>
+<td>required</td>
+<td>linux / x86_64 / AVX2 / musl-static（常量）</td>
+</tr>
+<tr class="even">
+<td><code>environment.rust</code></td>
+<td>required</td>
+<td><code>nightly-YYYY-MM-DD</code> + <code>x86_64-unknown-linux-musl</code> + edition 2024 + <code>overflow_checks=true</code></td>
+</tr>
+<tr class="odd">
+<td><code>environment.bazel</code></td>
+<td>required（子项分级）</td>
+<td><code>binary=as-bazel</code>、<code>version</code>、<code>fetch.network</code> 必填；<code>module_lock_sha256</code>/<code>deps</code> 仅 e3 必填</td>
+</tr>
+<tr class="even">
+<td><code>environment.lean</code></td>
+<td>required</td>
+<td><code>lean4:vX.Y.Z</code> + elan 版本</td>
+</tr>
+<tr class="odd">
+<td><code>environment.paths</code></td>
+<td>required</td>
+<td><code>../x86-model</code> 相对路径 + <code>layout_ok</code></td>
+</tr>
+<tr class="even">
+<td><code>environment.isolation</code></td>
+<td>required（子项分级）</td>
+<td><code>kind</code> 必填；<code>ref</code>（镜像 digest）e3 必填，<code>bare_metal</code> 时 null</td>
+</tr>
+<tr class="odd">
+<td><code>environment.host</code></td>
+<td><strong>conditional</strong>：e2/e3 required，e1 可 null</td>
+<td>cpu/ram/disk/disk_free</td>
+</tr>
+<tr class="even">
+<td><code>environment.system_tools</code></td>
+<td><strong>conditional</strong>：<strong>e2/e3 required</strong>，e1 可 null</td>
+<td>gcc / bash(≥4.4) / coreutils(≥8.31)（gcc 是构建必需，故 e2 起强制）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c-组生成与校验15-条目">C 组：生成与校验（15 条目）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>条目</th>
+<th>分类</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td><code>execution.build_cmd</code></td>
+<td>required</td>
+<td>精确命令（<code>./bootstrap.sh</code> 等）</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td><code>execution.generate_cmd</code></td>
+<td>required</td>
+<td>精确命令；必须体现缓存参数</td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td><code>execution.proofs</code></td>
+<td>required</td>
+<td><code>proved</code> / <code>skipped</code>（<code>--unproved</code> 必须写 skipped）</td>
+</tr>
+<tr class="even">
+<td>C4</td>
+<td><code>execution.cache</code></td>
+<td>required</td>
+<td><code>mode ∈ {isolated-empty, disabled}</code></td>
+</tr>
+<tr class="odd">
+<td>C5</td>
+<td><code>execution.durations</code></td>
+<td>required</td>
+<td><code>build_s</code> / <code>generate_s</code> / <code>fetch_s</code> / <code>build_s_includes_fetch</code> / <code>peak_rss_mib</code></td>
+</tr>
+<tr class="even">
+<td>C6</td>
+<td><code>execution.operator</code></td>
+<td>required</td>
+<td>生成人</td>
+</tr>
+<tr class="odd">
+<td>C7</td>
+<td><code>execution.reviewer</code> + <code>reviewed_at</code></td>
+<td><strong>conditional</strong>：candidate/frozen 必填</td>
+<td>复核人与时刻</td>
+</tr>
+<tr class="even">
+<td>C8</td>
+<td><code>artifacts.generator_program</code></td>
+<td>required</td>
+<td><code>path</code> / <code>sha256</code> / <strong><code>archive_uri</code></strong>（制品库坐标）/ <strong><code>origin ∈ {repo, authored}</code></strong> / <strong><code>repo_path</code></strong> / <strong><code>from_commit</code></strong>（后两者依 origin 条件强制）</td>
+</tr>
+<tr class="odd">
+<td>C9</td>
+<td><code>artifacts.binaries</code></td>
+<td>required</td>
+<td><code>rattle</code> / <code>antt</code> 的 sha256 + bytes</td>
+</tr>
+<tr class="even">
+<td>C10</td>
+<td><code>artifacts.vectors.count</code></td>
+<td>required（分级下限）</td>
+<td>draft ≥1；<strong>candidate/frozen ≥200</strong>（allOf 强制）</td>
+</tr>
+<tr class="odd">
+<td>C11</td>
+<td><code>quality.coverage</code> + <code>basis</code></td>
+<td>required</td>
+<td>计数 + <strong><code>basis{spec_id,ref,verdict}</code></strong>（H-2 依据与结论；candidate/frozen 禁 <code>not_evaluated</code>）</td>
+</tr>
+<tr class="even">
+<td>C12</td>
+<td><code>quality.reproduction</code></td>
+<td>required</td>
+<td><code>attempts</code> / <code>identical</code>（<strong>e2/e3 必须非 null</strong>）/ <code>verify_cmd</code></td>
+</tr>
+<tr class="odd">
+<td>C13</td>
+<td><code>quality.parity</code> + <code>correctness_claim</code></td>
+<td>required</td>
+<td><code>expected=pass</code> 常量；<code>observed</code> 由 QG10 填；<code>claimed=false</code> 常量</td>
+</tr>
+<tr class="even">
+<td>C14</td>
+<td><code>quality.eval_corpus</code></td>
+<td>required</td>
+<td>质量评估语料 <code>corpus_id</code> / <code>sha256</code> / <code>cases</code>（recall/precision 的算法依据）</td>
+</tr>
+<tr class="odd">
+<td>C15</td>
+<td><code>quality.prereqs</code></td>
+<td>required（frozen 全 pass）</td>
+<td><code>answerability_12q</code> / <code>qg10_parity</code> / <code>v9b_recompute</code>，取值 `pass</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：C 组 14 条目（执行 7 + 产物 3 + 质量 4）；<code>bindings</code> 与 <code>chain</code> 为横切机制，不占配额。</p>
+</blockquote>
+<hr />
+<h2 id="3-null-语义本规范的核心争议点">3. null 语义（本规范的核心争议点）</h2>
+<p><code>null</code> 在本契约里是<strong>有意义的取值</strong>，不是「忘了填」。允许为 null 的只有下表字段，且必须满足其成立条件：</p>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>null 的含义</th>
+<th>成立条件</th>
+<th>不允许 null 时怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>source.source_bundle</code></td>
+<td>未归档源码，<strong>声明不可从零重建</strong></td>
+<td>仅 e1/e2</td>
+<td>e3 必填 → 否则校验失败</td>
+</tr>
+<tr class="even">
+<td><code>environment.host</code></td>
+<td>未记录宿主机规格</td>
+<td>仅 e1</td>
+<td>e2/e3 必填</td>
+</tr>
+<tr class="odd">
+<td><code>environment.system_tools</code></td>
+<td>未记录系统工具版本（含 gcc）</td>
+<td>仅 e1</td>
+<td>e2/e3 必填</td>
+</tr>
+<tr class="even">
+<td><code>bazel.module_lock_sha256</code> / <code>bazel.deps</code></td>
+<td>未记录模块锁与依赖版本</td>
+<td>仅 e1/e2</td>
+<td>e3 必填</td>
+</tr>
+<tr class="odd">
+<td><code>bazel.fetch.distdir</code> / <code>repository_cache</code></td>
+<td>未使用该机制</td>
+<td>与 <code>fetch.network</code> 一致即可</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>bazel.fetch.window</code></td>
+<td>未记录联网窗口</td>
+<td>仅 e1（e2/e3 在 <code>network=true</code> 时必须给起止时间）</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>isolation.ref</code></td>
+<td>裸机或 VM 无镜像摘要</td>
+<td><code>kind ∈ {bare_metal}</code> 或 vm 用 ID 时</td>
+<td>e3 要求 <code>kind=container</code> 且 <code>ref</code> 非 null</td>
+</tr>
+<tr class="even">
+<td><code>generator_program.repo_path</code> / <code>from_commit</code></td>
+<td>生成程序不在上游仓库内</td>
+<td>仅当 <code>origin=authored</code></td>
+<td><code>origin=repo</code> 时两者必填</td>
+</tr>
+<tr class="odd">
+<td><code>execution.durations.peak_rss_mib</code></td>
+<td>未采样</td>
+<td>任何档</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>execution.reviewer</code> / <code>reviewed_at</code></td>
+<td>未复核</td>
+<td>仅 <code>status=draft</code></td>
+<td>candidate/frozen 必填</td>
+</tr>
+<tr class="odd">
+<td><code>quality.reproduction.identical</code></td>
+<td>未做二次重跑</td>
+<td>仅 e1（draft）</td>
+<td>e2/e3 必须布尔</td>
+</tr>
+<tr class="even">
+<td><code>record.supersedes</code></td>
+<td>链首</td>
+<td><code>seq=1</code></td>
+<td>其余必须是上一条 record_id</td>
+</tr>
+<tr class="odd">
+<td><code>source_bundle.placeholder</code></td>
+<td>不适用——必填布尔</td>
+<td>任何含 source_bundle 的记录</td>
+<td><code>true</code> 仅允许非 frozen；frozen 必须 <code>false</code>（G3）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>时间口径（N3）</strong>：<code>reviewed_at</code> 必须 <strong>≥</strong> <code>generated_at</code>（同一记录内自洽）。schema 无法跨字段比时间，故由校验器 <strong>V11</strong> 检查；违反即为格式错误，不因"复核人早到"而放行。</p>
+<p><strong>判据</strong>：任何「我们不知道」都必须表现为<strong>降档</strong>（env_tier 或 status），而不是 null。null 与缺失的区别是：缺失=校验失败，null=已声明的不适用。</p>
+<hr />
+<h2 id="4-绑定机制p0-2">4. 绑定机制（P0-2）</h2>
+<p>三件套与记录必须<strong>互相锁死</strong>，不能各说各话。</p>
+<h3 id="41-三道锚">4.1 三道锚</h3>
+<table>
+<thead>
+<tr class="header">
+<th>锚</th>
+<th>内容</th>
+<th>校验方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① 内嵌 ID</td>
+<td><code>tree.json</code> 顶层含 <code>tree_id</code> 与 <code>record_id</code>，二者必须与记录一致</td>
+<td>读取 tree 后比对；不一致 → 拒收</td>
+</tr>
+<tr class="even">
+<td>② 指纹</td>
+<td><code>bindings.tree_sha256</code> / <code>vectors_sha256</code> 与文件实际 sha256 相等</td>
+<td><code>sha256sum</code> 复算</td>
+</tr>
+<tr class="odd">
+<td>③ manifest</td>
+<td>见 §4.2</td>
+<td>复算比对</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-manifest-算法canonical-json-v1">4.2 manifest 算法（<code>canonical-json-v1</code>）</h3>
+<pre><code>manifest_input = &quot;v1\n&quot; + record_id + &quot;\n&quot; + tree_sha256 + &quot;\n&quot; + vectors_sha256
+                     + &quot;\n&quot; + rattle_bin_sha256 + &quot;\n&quot; + antt_bin_sha256 + &quot;\n&quot; + generator_program_sha256
+manifest_sha256 = sha256_hex(manifest_input)      # UTF-8, 无 BOM, \n 分隔</code></pre>
+<ul>
+<li>分隔符固定 <code>\n</code>（不用空格/逗号），避免歧义；</li>
+<li>任一 sha256 变化都会改变 manifest → 强制三件套同步更新；</li>
+<li><strong>fail-closed</strong>：manifest 不符、tree 内嵌 record_id 不符、或 <code>bindings.record_id != record.record_id</code>，命令以退出码 1 结束，产物不得进入 QG10。</li>
+</ul>
+<h3 id="43-为什么不用目录哈希或签名">4.3 为什么不用「目录哈希」或「签名」</h3>
+<p>目录哈希对文件顺序敏感、易误报；签名引入密钥管理，在 beta.1 阶段成本大于收益。当前三道锚已能保证「记录 ↔︎ 产物」一对一，且全部可离线复算。签名留作 Q-11（见 §9）。</p>
+<hr />
+<h2 id="5-日志指纹p0-3">5. 日志指纹（P0-3）</h2>
+<h3 id="51-规范化-jsoncanonical-json">5.1 规范化 JSON（canonical JSON）</h3>
+<p><code>self_sha256</code> 的计算前提是<strong>同一份逻辑内容只有一种字节表示</strong>：</p>
+<ol type="1">
+<li>UTF-8、无 BOM、无尾随空格；</li>
+<li>对象键按 Unicode 码点升序；</li>
+<li>数组保持原序（顺序有语义）；</li>
+<li>不写 <code>\uXXXX</code> 转义（除控制字符）；</li>
+<li>数字：整数不带小数点；浮点仅在确有需要时出现，且用最短往返表示；</li>
+<li>末尾单个 <code>\n</code>；</li>
+<li><strong>计算 <code>self_sha256</code> 时，<code>chain.self_sha256</code> 置为空字符串 <code>""</code>（保留键名），不是删除该键。</strong> 两种做法哈希不同（删键变体得 <code>765dacf0…</code>，置空得 <code>aa367af7…</code>），因此只认「置空」这一种；删键变体一律判为格式错误。</li>
+</ol>
+<h3 id="52-哈希链">5.2 哈希链</h3>
+<pre><code>chain.self_sha256  = sha256( canonical_json(record, chain.self_sha256 := &quot;&quot; ) )   # 置空，非删键（见 §5.1 第 7 条）
+chain.prev_sha256  = 上一条记录的 chain.self_sha256；首条为 null</code></pre>
+<p>追加式日志 <code>generation-log.jsonl</code>：一行一条记录，按 <code>seq</code> 递增。校验：</p>
+<ul>
+<li>逐行复算 <code>self_sha256</code>；</li>
+<li><code>prev_sha256</code> 必须等于上一行复算值；</li>
+<li>断链即为篡改或误写，<strong>整链作废</strong>，不得挑用其中某条。</li>
+</ul>
+<h3 id="53-发布侧记录指纹">5.3 发布侧记录指纹</h3>
+<p>beta.1/beta.2 的冻结记录须写入<strong>链头</strong>（最后一条 <code>self_sha256</code>）与 <code>generation-log.jsonl</code> 的 sha256。这样「发布时用的是哪棵树」在发布文档里也有独立锚点。</p>
+<h3 id="54-校验器-verify-generationv1v9">5.4 校验器 <code>verify-generation</code>（V1–V9）</h3>
+<p>三道锚与哈希链不能只写在纸上。契约定死校验项与退出码；<strong>实现排 T-36</strong>（本轮按「不要开发」未落代码，夹具用一次性脚本验证，结果见 §11）。</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>检查</th>
+<th>失败码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td><code>manifest_sha256</code> 复算一致（算法见 §4.2）</td>
+<td>E-G-01</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td><code>tree.json</code> sha256 一致；<strong>其内嵌 <code>record_id</code> / <code>tree_id</code> 与记录一致</strong>（tree.record_id 缺项即此条拦截）</td>
+<td>E-G-02</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td><code>vectors.jsonl</code> sha256 一致；行数 = <code>artifacts.vectors.count</code></td>
+<td>E-G-03</td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td><code>generator_program</code> 文件 sha256 一致（文件须可读）</td>
+<td>E-G-04</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td><code>chain.self_sha256</code> 复算一致（canonical JSON）</td>
+<td>E-G-05</td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td><code>chain.prev_sha256</code> 等于上一条 <code>self_sha256</code>（链首为 null）</td>
+<td>E-G-06</td>
+</tr>
+<tr class="odd">
+<td>V7</td>
+<td><code>bindings.record_id</code> = <code>record.record_id</code> = <code>artifacts.tree.record_id</code></td>
+<td>E-G-07</td>
+</tr>
+<tr class="even">
+<td>V8</td>
+<td>candidate/frozen：<code>count ≥ 200</code> 且 <code>basis.verdict ≠ not_evaluated</code></td>
+<td>E-G-08</td>
+</tr>
+<tr class="odd">
+<td>V9a</td>
+<td><strong>自洽性</strong>：<code>basis.verdict</code> 与计数算术一致（<code>verdict=pass</code> ⇒ per_op ≥5、edge/missing/nan/type_mismatch ≥5、每叶 ≥1）——<strong>留在 C-7</strong>；schema 已固化取值域（candidate/frozen ∈ {pass,fail}、frozen=pass），算术自洽由本检查实现</td>
+<td>E-G-09a</td>
+</tr>
+<tr class="even">
+<td>V9b</td>
+<td><strong>真实向量重算</strong>：用向量集重新跑树并比对期望（不只看计数）——<strong>移出 C-7</strong>，归 <strong>QG10/QG11</strong>；不通过不得进 frozen</td>
+<td>E-G-09b</td>
+</tr>
+<tr class="odd">
+<td>V10</td>
+<td><code>source_bundle</code> 存在且 sha256/bytes 一致；<strong>frozen ⇒ <code>placeholder=false</code></strong>（G3）</td>
+<td>E-G-10</td>
+</tr>
+<tr class="even">
+<td>V11</td>
+<td><code>reviewed_at ≥ generated_at</code>（N3 时序自洽）</td>
+<td>E-G-11</td>
+</tr>
+</tbody>
+</table>
+<p>退出码：<code>0</code> 全过；<code>1</code> 任一检查失败（<strong>fail-closed</strong>）；<code>2</code> 工具自身异常（不得当作通过）。<code>--json</code> 输出逐项结果，<code>--max-report N</code> 限制首个分歧的上下文行数。</p>
+<blockquote>
+<p><strong>V9a / V9b 的分界</strong>：C-7 只能证明「记录说的和记录里写的一致」（自洽），不能证明「向量在真机上真的重算得出来」（真实）。后者需要执行推理器，属质量门。因此 <code>verify-generation</code> 只实现 V1–V8 + V9a；V9b 由 QG10（一致性）与 QG11（真实重算）承担。</p>
+</blockquote>
+<hr />
+<h2 id="6-provenance--quality-拆分p0-4">6. provenance / quality 拆分（P0-4）</h2>
+<p>评审指出 12 问答不出的根因之一是<strong>把「过程事实」与「质量主张」混在一起</strong>。本版强制分层：</p>
+<table>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>回答什么</th>
+<th>谁来断言</th>
+<th>可否自证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>provenance</code></td>
+<td>谁、何时、在什么环境、用什么命令、从哪个 commit 产出</td>
+<td>生成者</td>
+<td>可（有指纹）</td>
+</tr>
+<tr class="even">
+<td><code>artifacts</code></td>
+<td>产物是什么、指纹多少</td>
+<td>生成者</td>
+<td>可（可复算）</td>
+</tr>
+<tr class="odd">
+<td><code>quality</code></td>
+<td>覆盖够不够、能否重跑、parity 期望值</td>
+<td>生成者填事实，<strong>判据在门外</strong></td>
+<td>部分（parity 由 QG10 判）</td>
+</tr>
+<tr class="even">
+<td><code>correctness_claim</code></td>
+<td>是否主张树正确</td>
+<td>—</td>
+<td><strong>恒为 false</strong></td>
+</tr>
+</tbody>
+</table>
+<p>关键：<code>quality.parity.expected=pass</code> 是常量，<code>observed</code> 由 QG10 填。记录<strong>不自我认证</strong>通过，只声明「应当通过」。这样避免「自己盖章」的老问题。</p>
+<hr />
+<h2 id="7-环境三档p0-5">7. 环境三档（P0-5）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>档</th>
+<th>名称</th>
+<th>字段要求</th>
+<th>能回答的问题</th>
+<th>不能满足时的表述</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>E1</strong></td>
+<td>最小可判定</td>
+<td>A 全 5 + B 的 platform/rust/bazel(基础)/lean/paths/isolation(kind) + C 全 10（<code>identical</code> 与 <code>host</code> 可 null）</td>
+<td>这树来自哪个版本、用什么编译器、指纹是否一致、覆盖多少</td>
+<td>「可信度可判，但不可重跑」</td>
+</tr>
+<tr class="even">
+<td><strong>E2</strong></td>
+<td>可重跑</td>
+<td>E1 + <code>host</code> + <code>cache</code> + <code>generate_cmd</code>（含缓存参数）+ <code>binaries</code> + <code>reproduction.identical</code> 非 null + candidate/frozen 时 <code>reviewer</code></td>
+<td>换一台机器、拿归档二进制能否复现同一份输出</td>
+<td>「可重跑，但不可从零重建」</td>
+</tr>
+<tr class="odd">
+<td><strong>E3</strong></td>
+<td>可重建</td>
+<td>E2 + <code>source_bundle</code> + <code>system_tools</code> + <code>module_lock_sha256</code> + <code>deps</code> + <code>fetch.window</code>/`distdir</td>
+<td>repository_cache<code>+</code>isolation=container+digest`</td>
+<td>能否完全从源码与锁文件重新自举</td>
+</tr>
+</tbody>
+</table>
+<p><strong>递增关系</strong>：E3 ⊃ E2 ⊃ E1，不可跳档声明。<code>record.env_tier</code> 是唯一档位声明，schema 用三个 <code>if/then</code> 强制：</p>
+<table>
+<thead>
+<tr class="header">
+<th>强制块</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>env_tier=e2</code></td>
+<td><code>host</code> 非 null、<strong><code>system_tools</code> 非 null</strong>、<code>reproduction.identical</code> 为布尔</td>
+</tr>
+<tr class="even">
+<td><code>env_tier=e3</code></td>
+<td><strong>继承 E2 全部要求</strong>（host / system_tools / identical）+ <code>source_bundle</code> 非 null + <code>module_lock_sha256</code> + <code>deps</code> + <strong><code>fetch.window</code> 非 null</strong> + <strong><code>distdir</code> 或 <code>repository_cache</code> 至少一个非 null</strong> + <strong><code>isolation.kind=container</code> 且 <code>ref</code> 非 null</strong></td>
+</tr>
+<tr class="odd">
+<td><code>status ∈ {candidate,frozen}</code></td>
+<td><code>vectors.count ≥ 200</code>、<code>basis.verdict ≠ not_evaluated</code></td>
+</tr>
+<tr class="even">
+<td><code>status=frozen</code></td>
+<td><strong><code>basis.verdict=pass</code></strong> + <strong><code>prereqs</code> 三项全 <code>pass</code></strong> + <strong><code>source_bundle.placeholder=false</code></strong>（draft.3 收紧 verdict；draft.4 补前置与占位，G3/G4）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>O3 口径</strong>：candidate 允许 <code>prereqs.* = not_run</code> 是<strong>有意的</strong>——候选阶段本就允许"质量门还没跑完"，若强制 pass，记录就只能靠改字段说谎。区分点在于：candidate 的 <code>not_run</code> 表示"未执行"，frozen 的 <code>pass</code> 表示"已执行且通过"；两者不可互换，由 schema 的 frozen 条件块强制。</p>
+</blockquote>
+<blockquote>
+<p>draft.1 的缺陷（模型评审发现）：E3 只强制了 5/7 项，且<strong>不继承 E2</strong>（可声明 e3 却缺 host/identical）。draft.2 已按上表修正，并用 4 个反例逐一钉住（§11）。</p>
+</blockquote>
+<p><strong>推荐档位</strong>：探索期 E1，candidate 起 E2，frozen 建议 E3（若达不到 E3，必须在冻结记录里写明「不可从零重建」）。</p>
+<hr />
+<h2 id="8-q-09-三段式取代一次生成即冻结">8. Q-09 三段式（取代「一次生成即冻结」）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>status</th>
+<th>允许的生成次数</th>
+<th>产物可用性</th>
+<th>进入条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>探索期</td>
+<td><code>draft</code></td>
+<td>多次，每条记录进链</td>
+<td>Rust 侧<strong>不得</strong>引用；CI 忽略</td>
+<td>环境就绪（E1）</td>
+</tr>
+<tr class="even">
+<td>候选冻结</td>
+<td><code>candidate</code></td>
+<td>1 次（新一轮探索须新开 seq）</td>
+<td>Rust 侧可只读试用；CI 仍忽略</td>
+<td>E2 + 向量 ≥200 + <code>identical=true</code> + 复核人</td>
+</tr>
+<tr class="odd">
+<td>冻结</td>
+<td><code>frozen</code></td>
+<td>变更须 CR</td>
+<td><strong>CI 与 QG10 唯一认可的输入</strong></td>
+<td>E3（或书面声明不可重建）+ 12 问盲测 12/12 + QG10 通过</td>
+</tr>
+</tbody>
+</table>
+<p>状态迁移只允许 <code>draft → candidate → frozen</code>，<strong>不允许回退</strong>；发现缺陷须新开 <code>draft</code> 记录并在 <code>supersedes</code> 指向旧条，旧条保留。这样「历史可追」与「当前有效」分开。</p>
+<hr />
+<h2 id="9-q-10-四项保留期--坐标--语料归档--再分发">9. Q-10 四项（保留期 / 坐标 / 语料归档 / 再分发）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>决定</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>保留期</strong></td>
+<td>归档二进制 + 生成程序 + <code>generation-log.jsonl</code> 保留至 <code>v0.8.0</code> 正式版发布后再 12 个月；冻结记录永久保留</td>
+<td>覆盖两个 beta 周期 + 一年追溯</td>
+</tr>
+<tr class="even">
+<td><strong>坐标</strong></td>
+<td>制品库路径固定 <code>xfast/artifacts/rattle/&lt;commit&gt;/&lt;record_id&gt;/</code>；每目录含 <code>rattle</code>、<code>antt</code>、<code>treegen.rt</code>、<code>generation.json</code>、<code>SHA256SUMS</code></td>
+<td>以 <code>record_id</code> 而非日期命名，避免重名</td>
+</tr>
+<tr class="odd">
+<td><strong>语料归档</strong></td>
+<td><code>source_bundle</code>（commit 快照 tar，sha256 固定）+ 树 + 向量 + 生成程序四件一起归档；<strong>不含</strong> Bazel/Lean 缓存</td>
+<td>含缓存会膨胀且无必要（缓存可由锁文件重建）</td>
+</tr>
+<tr class="even">
+<td><strong>再分发</strong></td>
+<td>仅内部使用；<strong>不得对外分发</strong> rattle/antt 二进制。若未来必须分发：随附 <code>LICENSE</code>/<code>NOTICE</code>/<code>third_party</code> 各许可，并声明「已修改」；<code>x86-model</code> 依赖 Intel XED、Lean 4 等独立许可</td>
+<td>Apache-2.0 的再分发义务与 third_party 例外（MIT/Unlicense/0BSD/Unicode v3 等）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Q-11（新）</strong>：是否对 <code>generation.json</code> 做签名（cosign/GPG）——默认「否，beta.1 不做」；触发条件：制品库跨团队共享或出现外部审计要求。</p>
+<hr />
+<h2 id="10-12-问盲测验收方法">10. 12 问盲测（验收方法）</h2>
+<p><strong>方法</strong>：只给受测者 <code>generation.json</code> + 三件套（<code>tree.json</code>、<code>vectors.jsonl</code>、<code>generator_program</code> 的 sha256），<strong>不给本文件、不给上下文</strong>。逐题作答，答不出的题即为字段缺口。</p>
+<h3 id="101-评审基线-vs-目标">10.1 评审基线 vs 目标</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>评审实测（旧字段集）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>能答</td>
+<td>1 题</td>
+</tr>
+<tr class="even">
+<td>部分能答</td>
+<td>2 题</td>
+</tr>
+<tr class="odd">
+<td>答不了</td>
+<td>9 题</td>
+</tr>
+</tbody>
+</table>
+<p>目标：<strong>12/12 可答</strong>，且每题答案可指到具体字段路径（「不能」也算可答——只要记录明确声明了不能）。</p>
+<h3 id="102-十二问与对应字段">10.2 十二问与对应字段</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>问题</th>
+<th>字段</th>
+<th>可接受的否定回答</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>这棵树来自哪个源码版本？</td>
+<td><code>provenance.source.commit</code>（+<code>repo</code>/<code>tracked_files</code>）</td>
+<td>不可——commit 必填</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>生成程序是什么、有没有被改过？</td>
+<td><code>generator_program.{path,sha256,archive_uri,origin,repo_path,from_commit}</code> + <code>source.worktree_clean</code></td>
+<td>不可（<code>origin=repo</code> 时可对 commit 校验；<code>authored</code> 须显式声明）</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>用的哪个编译器二进制、与记录是否同批？</td>
+<td><code>artifacts.binaries.*.sha256</code> + <code>bindings.manifest_sha256</code></td>
+<td>不可</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>在什么平台上能跑？</td>
+<td><code>environment.platform</code>（linux/x86_64/AVX2/musl）</td>
+<td>不可</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>重跑要联网吗、要多久？</td>
+<td><code>bazel.fetch.network</code> + <code>fetch.window</code> + <code>durations.{build_s,fetch_s,build_s_includes_fetch,generate_s}</code></td>
+<td>e1 的 window 可为 null；<code>build_s_includes_fetch</code> 必答（口径问题）</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>结果会不会受缓存影响？</td>
+<td><code>execution.cache.mode</code> + <code>dir</code></td>
+<td>不可（只能是 isolated-empty/disabled）</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>证明跑过没有？</td>
+<td><code>execution.proofs</code></td>
+<td>「跳过」是合法答案，但必须写明</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>向量多少条、覆盖够不够？</td>
+<td><code>artifacts.vectors.count</code> + <code>coverage.*</code> + <strong><code>coverage.basis{spec_id,ref,verdict}</code></strong></td>
+<td>「不满足 H-2」是合法答案，但必须由 <code>verdict=fail</code> + <code>basis.ref</code> 明确给出</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>谁负责、谁复核过？</td>
+<td><code>execution.operator</code> / <code>reviewer</code> / <code>reviewed_at</code></td>
+<td>draft 可为空，但候选/冻结必填</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>这份记录与产物是不是同一批？</td>
+<td><code>bindings.*</code> + <code>chain.self_sha256</code></td>
+<td>不可（三道锚强制）</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>能不能从零重建工具链？</td>
+<td><code>record.env_tier</code> + <code>source_bundle</code> + <code>system_tools</code> + <code>module_lock_sha256</code></td>
+<td><strong>「不能，仅可重跑」是合法且必须出现的答案</strong>（e1/e2）</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>这棵树对不对（决策质量）？</td>
+<td><code>quality.correctness_claim</code> + <code>quality.parity</code></td>
+<td><strong>记录明确回答「不主张」</strong>，指向 QG9/§2.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103-判据">10.3 判据</h3>
+<ul>
+<li>12 题中任一题答案为「记录里找不到依据」→ <strong>记录不合格</strong>；</li>
+<li>第 11、12 题的「不能/不主张」不算失败，反而是<strong>要求的诚实性</strong>：记录必须能说出自己的边界；</li>
+<li>盲测由非生成者执行（测试或 Rust 核心），结果记入冻结记录。</li>
+</ul>
+<hr />
+<h2 id="11-本机验证2026-12-29draft2">11. 本机验证（2026-12-29，draft.2）</h2>
+<h3 id="111-schema">11.1 schema</h3>
+<pre><code>check_schema                      : PASS
+valid/e1-min.json                 : PASS（e1；host/system_tools/source_bundle/identical 为 null，basis.verdict=fail）
+valid/e2-candidate.json           : PASS（e2；200 向量、identical=true、basis.verdict=pass）
+valid/e3-frozen.json              : PASS（e3；source_bundle + module lock + deps + window + distdir + container digest；verdict=pass）
+正例 3/3</code></pre>
+<h3 id="112-反例-1111-全部被拒">11.2 反例 11/11 全部被拒</h3>
+<table>
+<thead>
+<tr class="header">
+<th>反例</th>
+<th>触发规则</th>
+<th>实际报错（截取）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>e3-without-bundle.json</code></td>
+<td>E3 需 source_bundle</td>
+<td><code>None is not of type 'object'</code></td>
+</tr>
+<tr class="even">
+<td><code>e3-without-fetch-window.json</code></td>
+<td><strong>E3 需 fetch.window</strong></td>
+<td><code>None is not of type 'object'</code></td>
+</tr>
+<tr class="odd">
+<td><code>e3-without-distdir.json</code></td>
+<td><strong>E3 需 distdir 或 repository_cache</strong></td>
+<td><code>{'network': True, 'distdir': None, ...} is not valid under any of the given schemas</code></td>
+</tr>
+<tr class="even">
+<td><code>e3-not-container.json</code></td>
+<td><strong>E3 需 isolation.kind=container</strong></td>
+<td><code>'container' was expected</code></td>
+</tr>
+<tr class="odd">
+<td><code>e2-without-reproduction.json</code></td>
+<td>E2 需 identical 布尔</td>
+<td><code>None is not of type 'boolean'</code></td>
+</tr>
+<tr class="even">
+<td><code>candidate-without-h2-verdict.json</code></td>
+<td>candidate 禁 <code>not_evaluated</code></td>
+<td><code>'not_evaluated' is not one of ['pass', 'fail']</code></td>
+</tr>
+<tr class="odd">
+<td><code>repo-origin-without-path.json</code></td>
+<td>origin=repo 需 repo_path/from_commit</td>
+<td><code>None is not of type 'string'</code></td>
+</tr>
+<tr class="even">
+<td><code>missing-archive-uri.json</code></td>
+<td><strong>C8 需 archive_uri</strong></td>
+<td><code>'archive_uri' is a required property</code></td>
+</tr>
+<tr class="odd">
+<td><code>frozen-with-fail-verdict.json</code></td>
+<td>frozen 必须 verdict=pass</td>
+<td><code>'pass' was expected</code></td>
+</tr>
+<tr class="even">
+<td><code>frozen-with-unrun-prereq.json</code></td>
+<td><strong>frozen 前置须全 pass（G4）</strong></td>
+<td><code>'pass' was expected</code></td>
+</tr>
+<tr class="odd">
+<td><code>no-bindings.json</code></td>
+<td>需 bindings</td>
+<td><code>'bindings' is a required property</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：E2 缺 <code>system_tools</code> 亦会被拒（同 <code>None is not of type 'object'</code>），未单列夹具，由 <code>e3-*</code> 与 <code>e2-without-reproduction</code> 覆盖同一机制。</p>
+</blockquote>
+<h3 id="113-夹具改为真实可复算原-e1-缺陷已修">11.3 夹具改为真实可复算（原 E1 缺陷已修）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>sha256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>artifacts/tree-e1.json</code></td>
+<td><code>5f3ed0e36e747941ad7e684e86fe32bf39215fab753ea2ea45a50e309ba02613</code></td>
+</tr>
+<tr class="even">
+<td><code>artifacts/tree.json</code></td>
+<td><code>d57bbb8eaf6f73921a806756618aa5e8593b19c85ed76ed04ad428b96bc35762</code></td>
+</tr>
+<tr class="odd">
+<td><code>artifacts/vectors-e1.jsonl</code>（6 行）</td>
+<td><code>2b22caf39cca9bf22f41b6d02cbacb72f71ccf181083c922f008893d0e7523e5</code></td>
+</tr>
+<tr class="even">
+<td><code>artifacts/vectors.jsonl</code>（200 行）</td>
+<td><code>417009da84effce28eae48a41771ff29c7cd3ca7f951ff696869442e75dd7ec7</code></td>
+</tr>
+<tr class="odd">
+<td><code>artifacts/tree-e3.json</code></td>
+<td><code>a8accf2dd10c4cc9b7e3f49aeddeb2067e669777acaffe9fdcf0774e438c5155</code></td>
+</tr>
+<tr class="even">
+<td><code>artifacts/source.tar</code>（真实 tar，10,240 B，<strong>demo-scale：仅 2 个成员</strong>）</td>
+<td><code>5a31138ad4b0a892145a3f1d056bfea41a86ae56b8c8bea1113404428717b89e</code></td>
+</tr>
+<tr class="odd">
+<td><code>artifacts/treegen.rt</code></td>
+<td><code>359d73a0578dc5faff864f54f81e96a97fc8de7dbe3c293ebc68cecec2e7367d</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>记录</th>
+<th>manifest_sha256</th>
+<th>chain.self_sha256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>e1-min.json</code>（seq=1）</td>
+<td><code>e43a741f0e76f6e7e85dd76447cf41c39a1ac07246da66b2dce3ccdc635eacab</code></td>
+<td><code>3248932c1ada2758b0e3284a99e5c8ddf5828a459c5e9f5c2768d60a60107367</code></td>
+</tr>
+<tr class="even">
+<td><code>e2-candidate.json</code>（seq=2）</td>
+<td><code>6a060288481f7ac7d8ccd72a2db42ec719a83916bf954722e4cd4d7b7a64a7e9</code></td>
+<td><code>aa367af798c9ab47b42ee82213b22838419b8110c4f8bf4983af29580617d558</code></td>
+</tr>
+<tr class="odd">
+<td><code>e3-frozen.json</code>（seq=3）</td>
+<td><code>61952bad062801d7ce88d13f766b6e4b06861f75f50ca596e097ffea0c69414a</code></td>
+<td><code>12c0a4ae7c95e221d8c72af5ed66db8864c8bcbce7edab8034bbdb258393f811</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>O1 说明（demo-scale bundle）</strong>：<code>source.tar</code> 只有 2 个成员（<code>treegen.rt</code>、<code>COMMIT.txt</code>），是<strong>演示用最小归档</strong>，唯一目的是让 V10 的「存在 + sha256 + bytes + placeholder」四处有真实对象可验；它<strong>不代表</strong> rattle 的源码快照（真实快照应为该 commit 的完整工作树，规模与成员数远超此）。因此 <code>e3-frozen.json</code> 是<strong>夹具</strong>，其 frozen 结论不得被引用为「本项目已完成一次真实可重建生成」。真实生成时 <code>source_bundle</code> 必须指向 commit 快照，并在 <code>generation.json</code> 的 <code>record.notes</code> 记成员数/清单来源（Q-12 拟把它升级为字段）。</p>
+</blockquote>
+<p>链校验：<code>e2.prev = e1.self</code>；<code>e3.prev = e2.self</code>（draft.4 因新增 <code>prereqs</code> 重算，值随之上移，脚本按链动态比对）。e3 的 <code>source_bundle</code> 指向 <strong>真实 tar</strong>（10,240 B），非占位。</p>
+<blockquote>
+<p><code>self_sha256</code> 的算法在本版被钉死为「置空字符串」。若按删键计算会得到 <code>765dacf0…</code>（测试实测），<strong>判为格式错误</strong>——这也解释了 §5.1 第 7 条为何必须写明。</p>
+</blockquote>
+<h3 id="114-校验器-v1v9一次性脚本复算实现排-t-36">11.4 校验器 V1–V9（一次性脚本复算，实现排 T-36）</h3>
+<pre><code>e1-min        : PASS
+e2-candidate  : PASS
+e3-frozen     : PASS</code></pre>
+<p>覆盖：V1 manifest、V2 tree sha+内嵌 record_id/tree_id、V3 vectors sha+行数、V4 program sha、V5 self、V6 prev 链、V7 三处 record_id、V8 状态×结论、<strong>V9a</strong> 自洽、<strong>V10</strong> source_bundle（存在/sha/bytes/placeholder）、<strong>V11</strong> 时序。<strong>V9b（真实向量重算）不在本脚本内</strong>，归 QG10/QG11。</p>
+<blockquote>
+<p>模型评审的「三道锚/哈希链零覆盖」已由 V1–V9 定义 + 上述实测关闭；<strong>产品化实现</strong>（<code>verify-generation</code> 子命令、<code>--json</code>、退出码 2 的区分）列为 <strong>T-36</strong>，按「不要开发」本轮不落代码。</p>
+</blockquote>
+<hr />
+<h2 id="12-复跑">12. 复跑</h2>
+<pre class="bash"><code>cd /home/user/xfast
+# 1) schema + 正反例
+python3 - &lt;&lt;&#39;PY&#39;
+import json,glob
+from jsonschema import Draft202012Validator as V
+s=json.load(open(&#39;spec/generation-record.schema.json&#39;)); V.check_schema(s); v=V(s)
+for f in sorted(glob.glob(&#39;spec/examples/generation-record/valid/*.json&#39;)+glob.glob(&#39;spec/examples/generation-record/invalid/*.json&#39;)):
+    e=list(v.iter_errors(json.load(open(f))))
+    print(f.split(&#39;/&#39;)[-2], f.split(&#39;/&#39;)[-1], &#39;PASS&#39; if not e else &#39;FAIL: &#39;+e[0].message[:60])
+PY
+# 2) 绑定 + 链 + bundle + 时序（V1–V6 + V10 + V11 的等价复算）
+python3 - &lt;&lt;&#39;PY&#39;
+import json,hashlib,os
+R=&#39;spec/examples/generation-record&#39;
+def sha(b): return hashlib.sha256(b).hexdigest()
+def sf(p): return sha(open(p,&#39;rb&#39;).read())
+prev=None
+for name in [&#39;valid/e1-min.json&#39;,&#39;valid/e2-candidate.json&#39;,&#39;valid/e3-frozen.json&#39;]:
+    r=json.load(open(f&#39;{R}/{name}&#39;)); b=r[&#39;bindings&#39;]; d=os.path.dirname(f&#39;{R}/{name}&#39;)
+    mi=&quot;\n&quot;.join([&quot;v1&quot;,r[&#39;record&#39;][&#39;record_id&#39;],b[&#39;tree_sha256&#39;],b[&#39;vectors_sha256&#39;],
+        r[&#39;artifacts&#39;][&#39;binaries&#39;][&#39;rattle&#39;][&#39;sha256&#39;],r[&#39;artifacts&#39;][&#39;binaries&#39;][&#39;antt&#39;][&#39;sha256&#39;],
+        r[&#39;artifacts&#39;][&#39;generator_program&#39;][&#39;sha256&#39;]])+&quot;\n&quot;
+    print(name)
+    print(&quot;  manifest ok:&quot;, sha(mi.encode())==b[&#39;manifest_sha256&#39;])
+    print(&quot;  tree   ok:&quot;, sf(os.path.join(d,r[&#39;artifacts&#39;][&#39;tree&#39;][&#39;path&#39;]))==r[&#39;artifacts&#39;][&#39;tree&#39;][&#39;sha256&#39;])
+    print(&quot;  tree.record_id ok:&quot;, json.load(open(os.path.join(d,r[&#39;artifacts&#39;][&#39;tree&#39;][&#39;path&#39;])))[&#39;record_id&#39;]==r[&#39;record&#39;][&#39;record_id&#39;])
+    print(&quot;  vectors ok:&quot;, sf(os.path.join(d,r[&#39;artifacts&#39;][&#39;vectors&#39;][&#39;path&#39;]))==r[&#39;artifacts&#39;][&#39;vectors&#39;][&#39;sha256&#39;])
+    canon=(json.dumps({**r,&#39;chain&#39;:{**r[&#39;chain&#39;],&#39;self_sha256&#39;:&#39;&#39;}},sort_keys=True,ensure_ascii=False,separators=(&#39;,&#39;,&#39;:&#39;))+&quot;\n&quot;)
+    print(&quot;  self ok:&quot;, sha(canon.encode())==r[&#39;chain&#39;][&#39;self_sha256&#39;])
+    print(&quot;  prev ok:&quot;, r[&#39;chain&#39;][&#39;prev_sha256&#39;]==prev)
+    sb=r[&#39;provenance&#39;][&#39;source&#39;][&#39;source_bundle&#39;]
+    if sb:
+        data=open(os.path.join(d,sb[&#39;uri&#39;]),&#39;rb&#39;).read()
+        print(&quot;  bundle ok:&quot;, sha(data)==sb[&#39;sha256&#39;] and len(data)==sb[&#39;bytes&#39;], &quot;| placeholder&quot;, sb[&#39;placeholder&#39;])
+    ex=r[&#39;provenance&#39;][&#39;execution&#39;]
+    print(&quot;  timing ok:&quot;, (ex[&#39;reviewed_at&#39;] or r[&#39;record&#39;][&#39;generated_at&#39;])&gt;=r[&#39;record&#39;][&#39;generated_at&#39;])
+    prev = r[&#39;chain&#39;][&#39;self_sha256&#39;]
+PY</code></pre>
+<blockquote>
+<p><strong>覆盖范围（O2）</strong>：本脚本复算 <strong>V1–V6 + V10 + V11</strong>；<strong>V7–V9a 不在此重复实现</strong>——V7（record_id 三处一致）、V8（状态×结论）、V9a（verdict↔︎计数自洽）由 schema <code>if/then</code> 与 T-36 的 <code>verify-generation</code> 覆盖，schema 已能拦住的值不再手写一遍。</p>
+</blockquote>
+<p>期望：正例 3 条 PASS、反例 11 条 FAIL（各带上述报错）；三条记录的 manifest/tree/vectors/self/prev/bundle/timing 全部 <code>ok: True</code>（N2 已纳入 e3，O2 已补 V10/V11）。</p>
+<h2 id="13-待签字">13. 待签字</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>决策人</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C-7 schema 升为正式契约（随 beta.1）</td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>A5+B8+C14 最小集与 null 语义表</td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>绑定三道锚 + manifest 算法</td>
+<td>架构师 + Rust 核心</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>canonical JSON + 哈希链</td>
+<td>架构师 + Rust 核心</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>环境三档与推荐档位</td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>Q-09 三段式</td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>Q-10 四项（保留 12 个月 / 坐标 / 四件套归档 / 不分发）</td>
+<td>架构师 + 构建发布</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>12 问盲测作为冻结前置</td>
+<td>架构师 + 测试</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>Q-11 签名：beta.1 不做</td>
+<td>架构师</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>校验器 V1–V8 + V9a 与退出码（实现 = T-36）</td>
+<td>架构师 + Rust 核心</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>V9b（真实向量重算）归 QG10/QG11</td>
+<td>架构师 + 测试</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td><code>self_sha256</code> 一律「置空字符串」算法</td>
+<td>架构师 + Rust 核心</td>
+<td>采纳（删键变体判错）</td>
+</tr>
+<tr class="odd">
+<td><code>frozen ⇒ verdict=pass</code></td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>e3 正例（frozen/可重建，真实 tar）</td>
+<td>模型</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td><code>source_bundle.bytes ≥ 1024</code> 且 <code>placeholder</code> 必填（frozen=false）</td>
+<td>架构师 + 模型</td>
+<td>采纳（G3）</td>
+</tr>
+<tr class="even">
+<td><code>quality.prereqs</code> 三项，frozen 全 pass</td>
+<td>架构师 + 测试</td>
+<td>采纳（G4）</td>
+</tr>
+<tr class="odd">
+<td><code>reviewed_at ≥ generated_at</code>（V11）</td>
+<td>架构师 + Rust 核心</td>
+<td>采纳（N3）</td>
+</tr>
+<tr class="even">
+<td>计数口径 A5+B8+C15</td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>计数口径改为 A5 + B8 + C14</td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>9 条反例作为 C-7 的负例基线</td>
+<td>测试</td>
+<td>采纳</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="facts-v0.html"><span class="pn-label">← 上一篇</span><span class="pn-title">Xfast 事实键冻结表 v0（facts-v0）</span></a><a class="pn-item pn-right" href="generation-record.schema.html"><span class="pn-label">下一篇 →</span><span class="pn-title">generation-record.schema.json</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

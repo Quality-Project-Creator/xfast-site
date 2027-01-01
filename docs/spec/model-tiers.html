@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>档位与规模分档（T0–T3 / S–XL） v1.0.0-draft · Xfast</title>
+<meta name="description" content="1. 可执行：unified diff，git apply --check 通过； 2. 可复测：附 verifycmd（取自 C-5 commands.test / commands.bench），且命令在契约 timeouts 内可完成；">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">model-tiers.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>档位与规模分档（T0–T3 / S–XL） v1.0.0-draft</h1>
+    <p class="doc-desc">1. 可执行：unified diff，git apply --check 通过； 2. 可复测：附 verifycmd（取自 C-5 commands.test / commands.bench），且命令在契约 timeouts 内可完成；</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/model-tiers.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/model-tiers.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/model-tiers.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/model-tiers.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">4.5 KB <span class="muted">(4631 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-29</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">e610afe360e762cb7e90dd431dde104bd6d32ca6dae6cd218b12615b7b723faf</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><blockquote>
+<p>依据：<code>design/Xfast-v0.8.0-beta-design-v1.1-CHANGE-PROPOSAL.md</code> §5。状态 draft（CR-010）。 <strong>不改 §2.3 既有行</strong>：T1 = v1.0 的现值，其余档为新增。</p>
+</blockquote>
+<hr />
+<h2 id="1-档位定义">1. 档位定义</h2>
+<table>
+<thead>
+<tr class="header">
+<th>档</th>
+<th>名称</th>
+<th>目的</th>
+<th>决策树节点上限</th>
+<th>10k 文件耗时上限</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T0</td>
+<td>快扫 Scan</td>
+<td>巨型仓库首轮摸底、CI 预检</td>
+<td>25 k</td>
+<td>15 s</td>
+<td>否</td>
+</tr>
+<tr class="even">
+<td>T1</td>
+<td>标准 Standard</td>
+<td>日常优化（= v1.0 能力）</td>
+<td>200 k</td>
+<td><strong>60 s</strong></td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>T2</td>
+<td>深调 Deep</td>
+<td>有 bench 的性能优化</td>
+<td>2 M</td>
+<td>180 s</td>
+<td>否</td>
+</tr>
+<tr class="even">
+<td>T3</td>
+<td>重写提案 Rewrite-Proposal</td>
+<td>模块级重构建议</td>
+<td>10 M</td>
+<td>600 s</td>
+<td>否，需显式授权</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-每档产出义务这是档位的核心不是速度">1.1 每档产出义务（这是「档位」的核心，不是速度）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>档</th>
+<th>允许的产出</th>
+<th>禁止的产出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T0</td>
+<td>结构性发现、热点排序、<code>coverage</code></td>
+<td><strong>任何 patch</strong>；任何「已优化」表述</td>
+</tr>
+<tr class="even">
+<td>T1</td>
+<td><code>safe=true</code> 的可应用 patch；<code>unsafe</code> 仅供阅读</td>
+<td>无 bench 却声称性能收益</td>
+</tr>
+<tr class="odd">
+<td>T2</td>
+<td>patch + bench 前后对比 + <code>verify_cmd</code></td>
+<td>越 <code>scope</code> 的 patch；改测试</td>
+</tr>
+<tr class="even">
+<td>T3</td>
+<td>重写提案（模块边界/替换方案/迁移步骤/风险）</td>
+<td><strong>自动应用</strong>；直接改文件即违规</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-判定生产可用的三条写入-23-追加行">1.2 判定「生产可用」的三条（写入 §2.3 追加行）</h3>
+<ol type="1">
+<li><strong>可执行</strong>：unified diff，<code>git apply --check</code> 通过；</li>
+<li><strong>可复测</strong>：附 <code>verify_cmd</code>（取自 C-5 <code>commands.test</code> / <code>commands.bench</code>），且命令在契约 <code>timeout_s</code> 内可完成；</li>
+<li><strong>可回滚</strong>：不满足 <code>scope</code> 的 patch 不进可应用集；<code>apply</code> 后 <code>git diff</code> 可反向应用。</li>
+</ol>
+<p><code>apply</code> 既有判据（通过 gate ≥60%、误改率 ≤2%）<strong>不放宽</strong>。T2/T3 不提高这两个数，只增加「证据」要求。</p>
+<hr />
+<h2 id="2-规模分档">2. 规模分档</h2>
+<table>
+<thead>
+<tr class="header">
+<th>规模</th>
+<th>文件数</th>
+<th>策略</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S</td>
+<td>&lt; 1 k</td>
+<td>单分片，T1 全量</td>
+<td>归并不启用（开销大于收益）</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>1 k–20 k</td>
+<td>分片并行，T1 全量</td>
+<td>默认场景</td>
+</tr>
+<tr class="odd">
+<td>L</td>
+<td>20 k–200 k</td>
+<td>分片 + 流式归并，T1 全量、T2 仅 hot 子集</td>
+<td>hot = entrypoints 可达 + 改动热点</td>
+</tr>
+<tr class="even">
+<td>XL</td>
+<td>&gt; 200 k</td>
+<td><strong>两段式</strong>：T0 全量 → hot 子集 T1/T2</td>
+<td>禁止 XL 直接跑 T2 全量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-xl-的两段式强制">2.1 XL 的两段式（强制）</h3>
+<pre><code>段 1：T0 全量  ≤ 300 s（200k 文件按 15s/10k 线性外推 + 30% 余量）
+段 2：T1/T2 仅 hot 子集（≤ 5% 文件），受 budget_wall_s 约束</code></pre>
+<p>输出必须带 <code>scale=xl</code>、<code>phases[2]</code>、<code>coverage{pct, skipped[]}</code>。<strong>不得</strong>把段 1 的结果描述为「分析完成」。</p>
+<hr />
+<h2 id="3-定档算法确定性">3. 定档算法（确定性）</h2>
+<pre><code>tier = T1
+if constraints.max_tier &lt; tier: tier = constraints.max_tier
+if scale == xl and tier &gt; T0 and not user_explicit_tier: tier = T0   # 两段式第一段
+if tier &gt;= T2 and not contract.bench: tier = T1                       # 无 bench 不可验证
+if tier == T2 and bench.metric missing: tier = T1
+if rss_projected &gt; 170MB: tier = min(tier, T1)</code></pre>
+<p>所有降档必须写入输出 <code>tier_reasons[]</code>（例：<code>"no_bench→T1"</code>），不允许静默降档。</p>
+<hr />
+<h2 id="4-预算守卫">4. 预算守卫</h2>
+<table>
+<thead>
+<tr class="header">
+<th>守卫</th>
+<th>阈值</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>墙钟</td>
+<td>80% <code>budget_wall_s</code></td>
+<td>停止发起新分片，只完成在飞分片</td>
+</tr>
+<tr class="even">
+<td>墙钟</td>
+<td>100%</td>
+<td>立即收敛，<code>partial=true</code></td>
+</tr>
+<tr class="odd">
+<td>节点数</td>
+<td>档位上限</td>
+<td>停止展开，未展开子树记 <code>pruned[]</code></td>
+</tr>
+<tr class="even">
+<td>RSS</td>
+<td>150 MB</td>
+<td>worker 4→2</td>
+</tr>
+<tr class="odd">
+<td>RSS</td>
+<td>170 MB</td>
+<td>worker 2→1，档位降 T1</td>
+</tr>
+<tr class="even">
+<td>RSS</td>
+<td>180 MB</td>
+<td>强制流式，禁用缓存</td>
+</tr>
+</tbody>
+</table>
+<p><code>partial=true</code> 时摘要首行必须是：<code>PARTIAL result (coverage 62%, budget wall 600s)</code>，不允许埋在末尾。</p>
+<hr />
+<h2 id="5-验收qg9仅-beta1-起">5. 验收（QG9，仅 beta.1 起）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>检查</th>
+<th>方法</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>各档耗时</td>
+<td>10k 合成语料 × 3 次取中位数</td>
+<td>T0 ≤15 s / T1 ≤60 s / T2 ≤180 s / T3 ≤600 s</td>
+</tr>
+<tr class="even">
+<td>节点上限</td>
+<td>输出 <code>stats.nodes</code></td>
+<td>不超档位上限</td>
+</tr>
+<tr class="odd">
+<td>T0 无 patch</td>
+<td>检查输出</td>
+<td><code>patches=[]</code></td>
+</tr>
+<tr class="even">
+<td>T3 无自动应用</td>
+<td><code>git status --porcelain</code> 前后一致</td>
+<td>无改动</td>
+</tr>
+<tr class="odd">
+<td>降档可解释</td>
+<td><code>tier_reasons[]</code> 非空（发生降档时）</td>
+<td>每条降档都有原因码</td>
+</tr>
+<tr class="even">
+<td>partial 标注</td>
+<td>构造超预算用例</td>
+<td>首行含 <code>PARTIAL</code> + 覆盖率</td>
+</tr>
+<tr class="odd">
+<td>2C4G 可用</td>
+<td>限核限内存跑 T1</td>
+<td>60 s 内完成且 RSS ≤180 MB</td>
+</tr>
+</tbody>
+</table>
+<p>反例（必须失败）：无 bench 却输出性能改进声明；T0 输出 patch；XL 声称「分析完成」；降档无原因码。</p>
+<hr />
+<h2 id="6-与既有门禁的关系">6. 与既有门禁的关系</h2>
+<ul>
+<li>本文件<strong>不新增</strong>对 beta.0 的要求；beta.0 仍只跑 QG1–QG7。</li>
+<li>QG9 与 QG1–QG7 独立；冲突时旧门优先，新门记 <code>BLOCKED</code>。</li>
+<li>T1 的数字就是 §2.3 的数字，因此<strong>没有任何既有判据被放宽</strong>。</li>
+</ul>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="handoff-1228.html"><span class="pn-label">← 上一篇</span><span class="pn-title">Xfast D1 契约交接单（T-06 / T-06b / T-07 / T-10 / T-13）</span></a><a class="pn-item pn-right" href="parallel-inference.html"><span class="pn-label">下一篇 →</span><span class="pn-title">设备侧并行推理架构与预算 v1.0.0-draft</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

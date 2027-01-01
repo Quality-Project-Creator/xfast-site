@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地优先的前端性能诊断器 · Xfast</title>
+<meta name="description" content="Xfast 是一个本地优先的前端性能诊断器（React/Next.js 优先）。当前为 v0.8.0-alpha.0 候选包，已在 GitHub Releases 以预发布（pre-release）公开；beta.0 未发布。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link active" href="index.html">首页</a>
+<a class="nav-link" href="docs/index.html">文档索引</a>
+<a class="nav-link" href="downloads/index.html">下载</a>
+<a class="nav-link" href="releases/index.html">状态 / Release</a>
+<a class="nav-link" href="transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="dot"></span> LOCAL-FIRST · REACT / NEXT.JS · STATIC ANALYSIS</div>
+    <h1>把前端性能诊断，<br><span class="accent">变成可核对的证据。</span></h1>
+    <p class="lead">Xfast 读取你的仓库，给出可验证的性能建议，<strong>不改你的代码</strong>。当前为 <code>v0.8.0-alpha.0</code> 多平台候选包 r4（安全修复 + 规则引擎 + C-1 1.0.1），已在 GitHub Releases 以<strong>预发布（pre-release）</strong>公开；<strong>beta.0 未发布</strong>。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="docs/index.html">浏览公开文档</a>
+      <a class="btn" href="releases/index.html">查看 r4 状态</a>
+      <a class="btn btn-ghost" href="downloads/index.html">下载 r4 候选包</a>
+      <a class="btn btn-ghost" data-xf-link="repo:main">源码仓库</a>
+    </div>
+    <div class="hero-tags">
+      <span>离线 · 无遥测 · 无联网</span>
+      <span>Linux PASS · Windows 仅 Wine 代理</span>
+      <span>Apache-2.0</span>
+    </div>
+  </div>
+  <div class="terminal" aria-label="终端示例">
+    <div class="terminal-bar">
+      <span class="term-dots"><i></i><i></i><i></i></span>
+      <span class="term-title">xfast — local shell</span>
+      <span class="term-badge">alpha.0 · r4</span>
+    </div>
+    <div class="terminal-body">
+<pre><span class="t-prompt">$</span> ./xfast-slim-v0.8.0-alpha.0-linux-x86_64 --version
+xfast 0.8.0-alpha.0 (capacity: contract-preview)
+
+<span class="t-prompt">$</span> ./xfast-slim-v0.8.0-alpha.0-linux-x86_64 analyze ./app-with-facts --format json
+<span class="t-ok"># exit 0 · 12 条规则可达 · 输出符合 C-1 1.0.1</span>
+
+<span class="t-prompt">$</span> ./xfast-slim-v0.8.0-alpha.0-linux-x86_64 analyze ./app-without-facts; echo $?
+<span class="t-err">E-CLI-UNAVAILABLE ... (use --facts or --extract)</span>
+5
+
+<span class="t-prompt">$</span> sha256sum -c archives/SHA256SUMS
+<span class="t-ok">2/2 OK</span>  <span class="t-muted"># r4 候选归档 · GitHub Releases 预发布</span></pre>
+    </div>
+    <div class="terminal-foot">
+      无事实输入时退出码 5 是刻意设计：不产出会被误读为「没有问题」的空报告。
+    </div>
+  </div>
+</section>
+
+<section class="wrap stat-strip" aria-label="关键事实">
+  <div class="stat-cell"><span class="stat-num">1.0.1</span><span class="stat-label">C-1 契约（34ffc747…）</span></div>
+  <div class="stat-cell"><span class="stat-num">12</span><span class="stat-label">规则可达（需事实输入）</span></div>
+  <div class="stat-cell"><span class="stat-num">95 / 113</span><span class="stat-label">cargo 测试 / 断言通过</span></div>
+  <div class="stat-cell"><span class="stat-num">244,128 B</span><span class="stat-label">Linux r4 候选包体积</span></div>
+  <div class="stat-cell"><span class="stat-num">1</span><span class="stat-label">预发布（pre-release）</span></div>
+</section>
+
+<section class="wrap section">
+  <div class="status-callout">
+    <div class="callout-main">
+      <div class="eyebrow"><span class="dot warn-dot"></span> STATUS · r4 CANDIDATE · PRE-RELEASE</div>
+      <h2>仍是 alpha.0 候选包，不是 beta.0。</h2>
+      <p>当前候选包 <code>v0.8.0-alpha.0 · r4</code> 包含安全审计 P1/P2 修复、可运行的规则引擎与 C-1 1.0.1 对齐，已在 GitHub Releases 以<strong>预发布（pre-release）</strong>公开（tag <code>v0.8.0-alpha.0</code>）；<strong>无签名、无公证</strong>。Linux 通过；Windows <strong>只标 Wine 代理</strong>（--version 冷启动 PASS / analyze FAIL，原生 Windows 未测）；macOS BLOCKED；Linux aarch64 未覆盖。<strong>不声称三平台通过。</strong></p>
+    </div>
+    <div class="callout-side">
+      <div class="kv"><span>发布状态</span><strong class="warn-text">PRE-RELEASE（alpha.0）</strong></div>
+      <div class="kv"><span>目标 beta.0</span><strong>未发布</strong></div>
+      <div class="kv"><span>平台结论</span><strong>Linux PASS；Windows Wine 代理；macOS BLOCKED</strong></div>
+      <div class="kv"><span>契约 C-1</span><strong class="mono">1.0.1 · 34ffc747…</strong></div>
+      <a class="text-link" href="releases/index.html">完整状态、门禁与 13 条缺口 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">WHAT IT IS / IS NOT</div>
+      <h2>先划清边界，再谈能力。</h2>
+    </div>
+    <p class="section-note">不把未实现的功能写成已完成；空 findings 不代表代码没问题。</p>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-head"><span class="panel-mark ok">是</span><h3>r4 实际交付</h3></div>
+      <ul class="tick-list">
+        <li>安全审计 P1/P2 修复：facts 路径逃逸拒绝、契约 JSON 限制、YAML 控制字符、契约优先级</li>
+        <li>规则引擎候选：12 条规则可达；F1–F6 夹具与黄金逐字节一致（需事实输入）</li>
+        <li>无事实输入 → 退出码 5 + <code>E-CLI-UNAVAILABLE</code>，仍输出合法 C-1 报告</li>
+        <li>C-1 YAML v1 1.0.1（CR-012，<code>34ffc747…</code>）；<code>validate_c1.py</code> 17/17 PASS；ERRATA 随包</li>
+        <li>Linux x86_64 PASS；Windows 交叉构建 + Wine 代理运行 PASS（非原生）；cargo test 95</li>
+        <li>r4 候选归档 tar.gz / zip、包内 <code>SHA256SUMS</code> 15/15、MIT-VERCEL Provenance；已上传 GitHub Releases 预发布</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-mark no">不是</span><h3>尚未实现 / 不提供</h3></div>
+      <ul class="cross-list">
+        <li>不是 beta，不是生产可用；beta.0 未发布</li>
+        <li>不是三平台通过：macOS BLOCKED、原生 Windows 未测、aarch64 未覆盖</li>
+        <li>不是模型：无 <code>.xfd</code> 模型载荷、无 Router、无决策树推理</li>
+        <li>无运行时度量：<code>budgets: []</code>、<code>metrics: {}</code></li>
+        <li>无 <code>apply</code> / <code>verify</code> / ledger；<code>--extract</code> 仅启发式 26/45</li>
+        <li>无签名与公证：Release 资产只附 <code>SHA256SUMS</code>，无 GPG / Authenticode / notarization</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">CAPABILITY MATRIX</div>
+      <h2>现在能做什么，不能做什么。</h2>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>入口</th><th>r4 行为</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td><code>--version</code></td><td>输出 <code>xfast 0.8.0-alpha.0 (capacity: contract-preview)</code></td><td><span class="state ok">可用</span></td></tr>
+        <tr><td><code>licenses</code></td><td>离线打印 6 份声明（5 份 MIT 全文 + PSF 占位 + Provenance）</td><td><span class="state ok">可用</span></td></tr>
+        <tr><td><code>analyze &lt;dir&gt;</code>（有 facts）</td><td>12 条规则可达；F1–F6 与黄金逐字节一致；exit 0</td><td><span class="state ok">可用</span></td></tr>
+        <tr><td><code>analyze &lt;dir&gt;</code>（无 facts）</td><td>stderr <code>E-CLI-UNAVAILABLE</code>，stdout 合法 C-1 报告，exit 5</td><td><span class="state warn">exit 5</span></td></tr>
+        <tr><td><code>--format yaml|json</code> / <code>--fail-on</code></td><td>确定性输出；<code>--fail-on high</code> exit 1 / clean exit 0</td><td><span class="state ok">可用</span></td></tr>
+        <tr><td><code>--extract</code></td><td>启发式覆盖 26/45 事实，stderr 自报 <code>heuristic/partial</code></td><td><span class="state warn">局部</span></td></tr>
+        <tr><td><code>.xfd</code> 模型 / 运行时度量 / 写操作</td><td>无模型载荷；无 budgets/metrics；无 apply/verify/ledger</td><td><span class="state no">未实现</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">OPEN FILES · 内部文件全公开</div>
+      <h2>设计、规格、评审与证据，逐份可查。</h2>
+    </div>
+    <p class="section-note">222 份公开文档快照未增删；r4 差异以状态页与 ERRATA 为准。</p>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-card" href="docs/index.html#design"><div class="cat-top"><span class="cat-badge">design</span><span class="cat-count">15 份</span></div><h3>设计 / Design</h3><p>ADR、设计基线、任务看板与变更提案</p><span class="cat-arrow">浏览索引 →</span></a>
+    <a class="cat-card" href="docs/index.html#spec"><div class="cat-top"><span class="cat-badge">spec</span><span class="cat-count">85 份</span></div><h3>规格 / Spec</h3><p>冻结契约、规则清单、质量门与校验示例</p><span class="cat-arrow">浏览索引 →</span></a>
+    <a class="cat-card" href="docs/index.html#docs"><div class="cat-top"><span class="cat-badge">docs</span><span class="cat-count">13 份</span></div><h3>项目文档 / Docs</h3><p>状态摘要、评审纪要与公告模板</p><span class="cat-arrow">浏览索引 →</span></a>
+    <a class="cat-card" href="docs/index.html#tests/reviews"><div class="cat-top"><span class="cat-badge">reviews</span><span class="cat-count">6 份</span></div><h3>评审 / Reviews</h3><p>独立复核、复算与盲测记录</p><span class="cat-arrow">浏览索引 →</span></a>
+    <a class="cat-card" href="docs/index.html#evidence"><div class="cat-top"><span class="cat-badge">evidence</span><span class="cat-count">90 份</span></div><h3>证据 / Evidence</h3><p>预检日志、门禁报告、发布演练与终局报告</p><span class="cat-arrow">浏览索引 →</span></a>
+    <a class="cat-card" href="docs/index.html#release"><div class="cat-top"><span class="cat-badge">release</span><span class="cat-count">13 份</span></div><h3>发布物资 / Release</h3><p>早期 HOLD 本地包：RELEASE、SBOM、许可与校验和</p><span class="cat-arrow">浏览索引 →</span></a>
+  </div>
+  <div class="transparency-strip">
+    <div>
+      <strong>公开之前先扫描。</strong>
+      <span>检查 GitHub token、私钥、云密钥、Bearer token、凭据赋值与凭据类文件名；清理个人主目录路径、工作区绝对路径、用户名与邮箱残留；r4 归档成员也逐文件扫描。</span>
+    </div>
+    <a class="btn" href="transparency/index.html">查看脱敏报告</a>
+  </div>
+</section>
+
+<section class="wrap section" id="source">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">OPEN SOURCE · 源码已公开</div>
+      <h2>源码、站点与发布通道都在 GitHub 上。</h2>
+    </div>
+    <p class="section-note">仓库地址集中在 <code>assets/site.config.js</code>，页面不写死 URL。</p>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-card" data-xf-link="repo:main"><div class="cat-top"><span class="cat-badge">main</span><span class="cat-count">Apache-2.0</span></div><h3>主项目仓库 · xfast</h3><p>Rust 源码、冻结契约、夹具与公开设计文档；公开范围以该仓库 README 为准。</p><span class="cat-arrow">打开仓库 →</span></a>
+    <a class="cat-card" data-xf-link="repo:site"><div class="cat-top"><span class="cat-badge">site</span><span class="cat-count">Apache-2.0</span></div><h3>站点仓库 · xfast-site</h3><p>本站全部源码：页面、样式与脚本、222 份公开文档快照与脱敏报告。</p><span class="cat-arrow">打开仓库 →</span></a>
+    <a class="cat-card" data-xf-link="release:page"><div class="cat-top"><span class="cat-badge">release</span><span class="cat-count">pre-release</span></div><h3>下载 · v0.8.0-alpha.0</h3><p>GitHub Releases 预发布：可执行文件、SBOM、许可声明与 SHA256SUMS；资产清单以 Release 页为准。</p><span class="cat-arrow">打开 Release →</span></a>
+  </div>
+  <p class="small muted" style="margin-top:14px">地址：<a class="text-link mono" data-xf-link="repo:main" data-xf-text="url">主项目仓库</a> · <a class="text-link mono" data-xf-link="repo:site" data-xf-text="url">站点仓库</a> · <a class="text-link mono" data-xf-link="release:page" data-xf-text="url">Release 页</a></p>
+  <p class="small muted">如实说明：源码与站点已公开，但<strong>不代表</strong>三平台通过或生产可用；Release 资产<strong>无签名、无公证</strong>；主仓库 main 分支未启用分支保护，CI 结论以主仓库 Actions 页面为准。</p>
+  <noscript><p class="small muted">未启用 JavaScript 时链接不会解析：仓库地址见 <code>assets/site.config.js</code>。</p></noscript>
+</section>
+
+<section class="wrap section">
+  <div class="verify-grid">
+    <div>
+      <div class="eyebrow">VERIFY IT YOURSELF</div>
+      <h2>不信文案，信命令输出。</h2>
+      <p class="lead">下载 r4 候选归档后，可离线复核归档校验和、包内校验和、版本、契约校验与运行行为。</p>
+      <div class="verify-links">
+        <a class="text-link" href="downloads/ERRATA-C1-1.0.1.md">ERRATA-C1-1.0.1.md →</a>
+        <a class="text-link" href="downloads/VERIFY-MATRIX.md">r4 验证矩阵 →</a>
+        <a class="text-link" href="releases/index.html">Release 与状态 →</a>
+      </div>
+    </div>
+    <div class="terminal terminal-small">
+      <div class="terminal-bar">
+        <span class="term-dots"><i></i><i></i><i></i></span>
+        <span class="term-title">verify — offline</span>
+      </div>
+      <div class="terminal-body">
+<pre><span class="t-prompt">$</span> cd downloads &amp;&amp; sha256sum -c archives/SHA256SUMS
+<span class="t-ok">xfast-0.8.0-alpha.0-candidate-r4.tar.gz: OK</span>
+<span class="t-ok">xfast-0.8.0-alpha.0-candidate-r4.zip: OK</span>
+
+<span class="t-prompt">$</span> tar -xzf archives/xfast-0.8.0-alpha.0-candidate-r4.tar.gz
+<span class="t-prompt">$</span> cd xfast-0.8.0-alpha.0-candidate-r4 &amp;&amp; sha256sum -c SHA256SUMS
+<span class="t-ok"># 15/15 OK</span>
+
+<span class="t-prompt">$</span> ./xfast-slim-v0.8.0-alpha.0-linux-x86_64 --version
+xfast 0.8.0-alpha.0 (capacity: contract-preview)</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section cta-band">
+  <div>
+    <div class="eyebrow">READ THE SOURCE OF TRUTH</div>
+    <h2>状态与缺口，只认可核对的记录。</h2>
+    <p>r4 仍为 <code>v0.8.0-alpha.0</code> 候选包（GitHub Releases <strong>预发布</strong>）；<code>beta.0</code> 未发布。C-1 1.0.1 与旧 HOLD 勘误见包内 <code>ERRATA-C1-1.0.1.md</code>；不声称三平台通过。</p>
+  </div>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="downloads/index.html">下载 r4 候选包</a>
+    <a class="btn" href="releases/index.html">查看 Release / 状态</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：v0.8.0-alpha.0 候选包 r4，已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="docs/index.html">文档索引</a>
+      <a href="downloads/index.html">下载与校验</a>
+      <a href="releases/index.html">状态 / Release</a>
+      <a href="transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="docs/index.html#design">design / 设计</a>
+      <a href="docs/index.html#spec">spec / 规格</a>
+      <a href="docs/index.html#docs">docs / 文档</a>
+      <a href="docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="assets/site.config.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

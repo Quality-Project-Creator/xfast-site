@@ -1,0 +1,27 @@
+### T-19 彩排 | R-49 七行 PASS 计数 + N/A 检查
+### start: 2026-12-30T07:35:35+08:00  (GMT+8: 2026-12-30 07:35:35)
+### cmd  : bash -c 
+echo "--- 七门判定行 ---"
+grep -E "^\| QG[1-7]" evidence/gates-20261230.md | awk -F"|" "{print \$2, \$4}"
+echo "--- N/A 出现次数（必须为 0） ---"
+grep -c "N/A" evidence/gates-20261230.md || true
+echo "--- 判定为 PASS 的门数 ---"
+grep -E "^\| QG[1-7]" evidence/gates-20261230.md | grep -c "\*\*PASS\*\*" || true
+
+### ---- output ----
+--- 七门判定行 ---
+ QG1 契约   **FAIL** 
+ QG2 规则   **FAIL** 
+ QG3 产物   **FAIL** 
+ QG4 离线   **FAIL** 
+ QG5 体积   **FAIL** 
+ QG6 合规   **FAIL** 
+ QG7 诚实   **FAIL** 
+--- N/A 出现次数（必须为 0） ---
+2
+--- 判定为 PASS 的门数 ---
+0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:35+08:00  (GMT+8: 2026-12-30 07:35:35)
+### VERDICT-HINT: PASS

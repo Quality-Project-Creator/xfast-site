@@ -1,0 +1,39 @@
+### T-19 彩排 | R-13 validate_yaml_contract --self-check
+### start: 2026-12-30T07:33:37+08:00  (GMT+8: 2026-12-30 07:33:37)
+### cmd  : python3 spec/tools/validate_yaml_contract.py --self-check
+### ---- output ----
+== valid: must pass ==
+PASS  analyze-empty.yaml
+PASS  analyze-env.yaml
+PASS  analyze-full.yaml
+== invalid: must be rejected for the declared reason ==
+PASS  bad-budget-status.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA budgets/0/status: 'exceeded' is not one of ['within', 'exceed', 'unknown']
+PASS  bad-schema-version.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA schema_version: 1 was expected
+PASS  bad-severity.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA findings/0/severity: 'blocker' is not one of ['critical', 'high', 'medium', 'low']
+PASS  message-too-long.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA findings/0/recommendation: 'Replace the three sequential awaits with a single Promise.all call so all requests start in the same tick and the round trip count drops from three to one for this handler path. This change keeps the same failure semantics because none of the calls share state or depend on an earlier result.' is too long
+PASS  missing-location.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA findings/0: 'location' is a required property
+PASS  missing-schema-version.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA <root>: 'schema_version' is a required property
+PASS  non-ascii-message.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA findings/0/recommendation: '请改用 Promise.all() 并发执行这些独立请求。' does not match '^[ -~]*$'
+PASS  order/top-level-order.yaml  expected=ORDER actual=ORDER
+      ORDER $: keys must follow ['schema_version', 'tool', 'run', 'environment', 'capabilities', 'findings', 'budgets', 'metrics', 'verdict', 'summary', 'suppressed']
+PASS  semantic/findings-unsorted.yaml  expected=SORT actual=SORT
+      SORT findings: must be sorted by (file, line, rule)
+PASS  semantic/summary-mismatch.yaml  expected=COUNT actual=COUNT
+      COUNT summary.findings=9 but findings=0
+PASS  suppressed-missing-reason.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA suppressed/0: 'reason' is a required property
+PASS  unknown-top-level-key.yaml  expected=SCHEMA actual=SCHEMA
+      SCHEMA <root>: Additional properties are not allowed ('notes' was unexpected)
+
+15/15 contract examples behave as declared
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:38+08:00  (GMT+8: 2026-12-30 07:33:38)
+### VERDICT-HINT: PASS

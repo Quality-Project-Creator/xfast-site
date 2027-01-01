@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>validate_yaml_contract.py · Xfast</title>
+<meta name="description" content="#!/usr/bin/env python3">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">validate_yaml_contract.py</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Python</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>validate_yaml_contract.py</h1>
+    <p class="doc-desc">#!/usr/bin/env python3</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/spec/tools/validate_yaml_contract.py">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/spec/tools/validate_yaml_contract.py" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/tools/validate_yaml_contract.py">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/tools/validate_yaml_contract.py</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.9 KB <span class="muted">(7074 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">b21bf9c9b5870a00aa3bc6999af9f58a73c352a0f868085551136be27c4e3f51</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Reference contract validator for Xfast YAML v1.
+
+Not product code (lives under spec/), used by QG1 and by the T-07 acceptance run.
+
+Contract = JSON Schema (spec/yaml-v1.schema.json)
+         + key order (x-xfast-key-order annotations, design §4.5)
+         + deterministic sorting/count invariants.
+
+Requires: pyyaml, jsonschema (draft 2020-12).
+
+Usage:
+    python3 validate_yaml_contract.py FILE...
+    python3 validate_yaml_contract.py --self-check
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Any, Iterable
+
+import yaml
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import best_match
+
+SCHEMA_PATH = Path(__file__).resolve().parent.parent / &quot;yaml-v1.schema.json&quot;
+EXAMPLES_DIR = Path(__file__).resolve().parent.parent / &quot;examples&quot;
+
+# Each invalid example must be rejected for this specific reason.
+EXPECTED_REJECT = {
+    &quot;missing-schema-version.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;bad-schema-version.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;unknown-top-level-key.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;top-level-order.yaml&quot;: &quot;ORDER&quot;,
+    &quot;bad-severity.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;missing-location.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;message-too-long.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;non-ascii-message.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;bad-budget-status.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;suppressed-missing-reason.yaml&quot;: &quot;SCHEMA&quot;,
+    &quot;findings-unsorted.yaml&quot;: &quot;SORT&quot;,
+    &quot;summary-mismatch.yaml&quot;: &quot;COUNT&quot;,
+}
+
+
+def load_yaml(path: Path) -&gt; Any:
+    with path.open(encoding=&quot;utf-8&quot;) as fh:
+        return yaml.safe_load(fh)
+
+
+def resolve(schema: dict, root: dict) -&gt; dict:
+    seen = 0
+    while &quot;$ref&quot; in schema:
+        ref = schema[&quot;$ref&quot;]
+        if not ref.startswith(&quot;#/&quot;):
+            raise ValueError(f&quot;unsupported $ref: {ref}&quot;)
+        node: Any = root
+        for part in ref[2:].split(&quot;/&quot;):
+            node = node[part.replace(&quot;~1&quot;, &quot;/&quot;).replace(&quot;~0&quot;, &quot;~&quot;)]
+        schema = node
+        seen += 1
+        if seen &gt; 32:
+            raise ValueError(&quot;$ref loop&quot;)
+    return schema
+
+
+def pick_branch(schema: dict, value: Any, root: dict) -&gt; dict:
+    &quot;&quot;&quot;Resolve oneOf/anyOf for order checking; order is type-directed.&quot;&quot;&quot;
+    schema = resolve(schema, root)
+    for keyword in (&quot;oneOf&quot;, &quot;anyOf&quot;):
+        if keyword in schema:
+            want = &quot;object&quot; if isinstance(value, dict) else &quot;array&quot; if isinstance(value, list) else None
+            if want:
+                for branch in schema[keyword]:
+                    if resolve(branch, root).get(&quot;type&quot;) == want:
+                        return resolve(branch, root)
+    return schema
+
+
+def check_order(value: Any, schema: dict, root: dict, path: str, errors: list[str]) -&gt; None:
+    schema = pick_branch(schema, value, root)
+
+    if isinstance(value, dict):
+        order = schema.get(&quot;x-xfast-key-order&quot;)
+        if order:
+            present = [order.index(k) for k in value if k in order]
+            if present != sorted(present):
+                errors.append(f&quot;ORDER {path}: keys must follow {order}&quot;)
+        props = schema.get(&quot;properties&quot;, {})
+        for key, child in value.items():
+            if key in props:
+                check_order(child, props[key], root, f&quot;{path}.{key}&quot;, errors)
+    elif isinstance(value, list) and &quot;items&quot; in schema:
+        for i, child in enumerate(value):
+            check_order(child, schema[&quot;items&quot;], root, f&quot;{path}[{i}]&quot;, errors)
+
+
+def check_sorts(doc: dict, errors: list[str]) -&gt; None:
+    for section in (&quot;findings&quot;, &quot;suppressed&quot;):
+        rows = doc.get(section) or []
+        keyed = [
+            (row.get(&quot;location&quot;, {}).get(&quot;file&quot;, &quot;&quot;), row.get(&quot;location&quot;, {}).get(&quot;line&quot;, 0), row.get(&quot;rule&quot;, &quot;&quot;))
+            for row in rows
+        ]
+        if keyed != sorted(keyed):
+            errors.append(f&quot;SORT {section}: must be sorted by (file, line, rule)&quot;)
+
+
+def check_counts(doc: dict, errors: list[str]) -&gt; None:
+    findings = doc.get(&quot;findings&quot;) or []
+    summary = doc.get(&quot;summary&quot;) or {}
+    if summary.get(&quot;findings&quot;) != len(findings):
+        errors.append(f&quot;COUNT summary.findings={summary.get(&#x27;findings&#x27;)} but findings={len(findings)}&quot;)
+    ids = [f.get(&quot;id&quot;) for f in findings]
+    if len(ids) != len(set(ids)):
+        errors.append(&quot;ID findings[].id must be unique&quot;)
+    counts: dict[str, int] = {}
+    for finding in findings:
+        severity = finding.get(&quot;severity&quot;)
+        if severity in (&quot;critical&quot;, &quot;high&quot;, &quot;medium&quot;, &quot;low&quot;):
+            counts[severity] = counts.get(severity, 0) + 1
+    if summary.get(&quot;by_severity&quot;) != counts:
+        errors.append(f&quot;COUNT summary.by_severity={summary.get(&#x27;by_severity&#x27;)} but actual={counts} (zero keys must be omitted)&quot;)
+
+
+def validate(path: Path) -&gt; list[str]:
+    schema = yaml.safe_load(SCHEMA_PATH.read_text(encoding=&quot;utf-8&quot;))
+    doc = load_yaml(path)
+    errors: list[str] = []
+
+    validator = Draft202012Validator(schema)
+    schema_error = best_match(validator.iter_errors(doc))
+    if schema_error is not None:
+        location = &quot;/&quot;.join(str(p) for p in schema_error.absolute_path) or &quot;&lt;root&gt;&quot;
+        errors.append(f&quot;SCHEMA {location}: {schema_error.message}&quot;)
+        return errors  # order/sort checks are meaningless on a schema-invalid document
+
+    check_order(doc, schema, schema, &quot;$&quot;, errors)
+    check_sorts(doc, errors)
+    check_counts(doc, errors)
+    return errors
+
+
+def code_of(errors: Iterable[str]) -&gt; str:
+    for err in errors:
+        return err.split(&quot; &quot;, 1)[0]
+    return &quot;PASS&quot;
+
+
+def self_check() -&gt; int:
+    failures = 0
+    valid_dir = EXAMPLES_DIR / &quot;valid&quot;
+    invalid_dir = EXAMPLES_DIR / &quot;invalid&quot;
+
+    print(&quot;== valid: must pass ==&quot;)
+    for path in sorted(valid_dir.glob(&quot;*.yaml&quot;)):
+        errors = validate(path)
+        status = &quot;PASS&quot; if not errors else &quot;FAIL&quot;
+        print(f&quot;{status}  {path.name}&quot;)
+        for err in errors:
+            print(f&quot;      {err}&quot;)
+        failures += 1 if errors else 0
+
+    print(&quot;== invalid: must be rejected for the declared reason ==&quot;)
+    for path in sorted(invalid_dir.rglob(&quot;*.yaml&quot;)):
+        expected = EXPECTED_REJECT.get(path.name)
+        errors = validate(path)
+        actual = code_of(errors)
+        ok = expected is not None and actual == expected
+        print(f&quot;{&#x27;PASS&#x27; if ok else &#x27;FAIL&#x27;}  {path.relative_to(invalid_dir)}  expected={expected} actual={actual}&quot;)
+        for err in errors[:2]:
+            print(f&quot;      {err}&quot;)
+        failures += 0 if ok else 1
+
+    total = len(list(valid_dir.glob(&#x27;*.yaml&#x27;))) + len(list(invalid_dir.rglob(&#x27;*.yaml&#x27;)))
+    print(f&quot;\n{total - failures}/{total} contract examples behave as declared&quot;)
+    return 0 if failures == 0 else 1
+
+
+def main(argv: list[str]) -&gt; int:
+    if not argv or argv[0] in {&quot;-h&quot;, &quot;--help&quot;}:
+        print(__doc__)
+        return 2 if not argv else 0
+    if argv[0] == &quot;--self-check&quot;:
+        return self_check()
+
+    status = 0
+    for raw in argv:
+        path = Path(raw)
+        errors = validate(path)
+        print(f&quot;{&#x27;PASS&#x27; if not errors else &#x27;FAIL&#x27;}  {path}&quot;)
+        for err in errors:
+            print(f&quot;      {err}&quot;)
+        status |= 0 if not errors else 1
+    return status
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv[1:]))
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="check_fixture_coverage.html"><span class="pn-label">← 上一篇</span><span class="pn-title">check_fixture_coverage.py</span></a><a class="pn-item pn-right" href="../xfd-header.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-09 .xfd 模型头契约（frozen 1.1.0）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

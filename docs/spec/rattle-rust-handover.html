@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rattle → Rust 交接契约 v1.0.0-draft · Xfast</title>
+<meta name="description" content="1. rattle 只能作「设计期工具」，不能是构建期依赖，更不能是运行时依赖。否则 F3+F4+F5 同时击穿「离线、三平台、≤8 MB、≤250 ms」四条硬约束。 2. 源码不构成交接物。 方言源码无法编译；AnTT crates 虽同许可，但同属无版本、无维护，vendoring 进…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">rattle-rust-handover.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>rattle → Rust 交接契约 v1.0.0-draft</h1>
+    <p class="doc-desc">1. rattle 只能作「设计期工具」，不能是构建期依赖，更不能是运行时依赖。否则 F3+F4+F5 同时击穿「离线、三平台、≤8 MB、≤250 ms」四条硬约束。 2. 源码不构成交接物。 方言源码无法编译；AnTT crates 虽同许可，但同属无版本、无维护，vendoring 进…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/rattle-rust-handover.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/rattle-rust-handover.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/rattle-rust-handover.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/rattle-rust-handover.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">16.5 KB <span class="muted">(16846 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-29</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">1cf26711d664b3d1d125c3503889e81bc893bd2a7b1ea601d27800afd0ec177c</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><blockquote>
+<p>依据：变更提案 §7。状态 draft（CR-010）。 背景：模型工程师先用 <code>anthropics/rattle</code> 打通决策树开发，再由 Rust 核心重写。 <strong>用户已澄清</strong>：所谓「语言可直接互通」指 <strong>rattle 与 Rust</strong>，不是 Python 与 Rust。 <strong>Q-01 已完成</strong>（只读调研，无开发）→ 判定 <strong>形态-2 变体</strong>，采纳 <strong>方案 A′（仅产物交接）</strong>；D/B/C 否决。判定与依据见 §1–§2。 原始报告：<code>/home/user/rattle-调研报告.md</code>（26,237 B，MD5 <code>f1a1800a609f9073a937dc1147aa895e</code>，已核对）。§1 六条事实与报告一致；H-9 字段清单已按报告 §5–§6 的构建/运行事实细化（见 §3.3）。</p>
+</blockquote>
+<hr />
+<h2 id="1-q-01-调研结论事实">1. Q-01 调研结论（事实）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>事实</th>
+<th>对本项目的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>rattle 是 Anthropic 的 <strong>Rust 风格、依赖类型研究语言</strong>（方言）；编译器<strong>自举</strong>（首阶段由 AnTT 编译，AnTT 为 Rust，1.24 M 行）；x86/Linux 模型用 <strong>Lean 4 + AnTT</strong></td>
+<td>「像 Rust」≠「是 Rust」：<code>.rs</code> 方言不能进 cargo 构建；它是<strong>语言 + 验证工具链</strong>，不是决策树库——树需我们自写生成程序</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>许可 <strong>Apache-2.0</strong>（<code>third_party/</code> 与部分 NOTICE 覆盖件保留原许可：MIT/Unlicense/0BSD/Unicode v3/Intel XED/Lean 4 等）</td>
+<td>法律上允许改编与再分发；本项目只取数据、不分发其二进制，故不触发 NOTICE 随附义务；<strong>但许可不是可用性</strong></td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td><strong>无 release、无 CI</strong>（无 <code>.github/</code>），单次提交 <code>3237c149…</code>（Initial release, 2026-12-17），标注 research preview / <strong>not maintained</strong>、未做安全审计</td>
+<td>不可作为依赖源：无版本、无回归保障、无安全响应；版本只能靠 commit 锚定</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td><strong>自举</strong>需联网 <strong>4–6 h / 12 核 / 32 GiB</strong>（有编译器后重建 ~45 min；测试需 ~100 GB 磁盘）；仓库无 <code>vendor/</code>、无预编译件、无 release</td>
+<td>不可能进 CI（三平台、离线约束）；普通开发机难以复现；<strong>但已构建的二进制可离线运行</strong>（见 §2.3）</td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td>产物<strong>仅 x86-64 Linux</strong></td>
+<td>与 §2.3 的 win-x64 / linux-x64 / mac-arm64 <strong>三平台</strong>要求直接冲突</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td><strong>不是 cargo 依赖</strong>；互通只能靠 <code>extern C/Rust</code> + rattle shims、Rust 导出注入、<code>.rs</code> 方言源码、AnTT crates 嵌入</td>
+<td>所有互通机制都绑定自举编译器与 x86-64 Linux，<strong>在产物侧不可用</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-由此确定的三条边界">1.1 由此确定的三条边界</h3>
+<ol type="1">
+<li><strong>rattle 只能作「设计期工具」</strong>，不能是构建期依赖，更不能是运行时依赖。否则 F3+F4+F5 同时击穿「离线、三平台、≤8 MB、≤250 ms」四条硬约束。</li>
+<li><strong>源码不构成交接物。</strong> 方言源码无法编译；AnTT crates 虽同许可，但同属无版本、无维护，vendoring 进 ≤8 MB 产物属不可接受风险（体积 + 供应链）。</li>
+<li><strong>唯一可安全渡过的跨语言界面是「静态数据」</strong>：树结构 + 黄金向量 + 生成记录。它们是数据而非代码，因此与 F4/F5 无关。</li>
+</ol>
+<hr />
+<h2 id="2-方案裁定">2. 方案裁定</h2>
+<table>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>原设想</th>
+<th>依 Q-01 的裁定</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A′（采纳，A 的受限变体）</strong></td>
+<td>原型导出树 + 向量，Rust 重写并过 parity</td>
+<td>✅ <strong>采纳</strong></td>
+<td>只取<strong>数据产物</strong>：不依赖 rattle 运行时、不进 CI、不进产物。与 F1–F6 全部相容</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>直接依赖 rattle 的 Rust crate</td>
+<td>❌ <strong>否决</strong></td>
+<td>F6：它不是 crate；F1：方言非 Rust；F3/F4/F5：不可依赖、不可复现、单平台</td>
+</tr>
+<tr class="odd">
+<td>B</td>
+<td>FFI 嵌入 rattle 运行时</td>
+<td>❌ <strong>否决</strong></td>
+<td>F5 破坏三平台；F4 使构建不可复现；F3 供应链不可控；体积/冷启动亦无解</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td>独立进程 + NDJSON</td>
+<td>❌ <strong>否决</strong></td>
+<td>同 B 的平台与可复现问题；IPC 与双进程 RSS 违背 250 ms / 180 MB</td>
+</tr>
+<tr class="odd">
+<td>自研树（形态-3）</td>
+<td>不采用 rattle</td>
+<td>备选，<strong>不启用</strong></td>
+<td>仅在 A′ 产物生成失败时启用（§4.2）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-a-的四条硬约束">2.1 A′ 的四条硬约束</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>约束</th>
+<th>可验证性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A′-1</td>
+<td><strong>产物三件套</strong>：<code>tree.json</code>（H-1）、<code>vectors.jsonl</code>（H-2，≥200）、<code>generation.json</code>（H-9，字段见 §3.3）</td>
+<td>三件套齐全 + 指纹可复算</td>
+</tr>
+<tr class="even">
+<td>A′-2</td>
+<td><strong>CI 与产物零 rattle 依赖</strong>：CI 只跑纯 Rust 的 <code>cargo xtask parity</code>；构建链出现 rattle 即失败</td>
+<td>CI 配置审查 + <code>crates/</code>、<code>.github/</code> 中 <code>grep -r rattle</code> 为空</td>
+</tr>
+<tr class="odd">
+<td>A′-3</td>
+<td><strong>再生成是受控事件</strong>：树/向量的再生成须走 CR，并在 <code>generation.json</code> <strong>追加</strong>记录</td>
+<td>记录只增不减；无记录即视为篡改</td>
+</tr>
+<tr class="even">
+<td>A′-4</td>
+<td><strong>原型源码不入产品树</strong>：方言源码留研究目录（仓库外或 <code>research/</code>，CI 排除），仓库只收产物。<strong>例外</strong>：生成树的 <code>.rt</code> 程序与其编译出的二进制须归档到研究归档区（非产品树、非 CI），否则无法再生成</td>
+<td>目录审查；归档区有 program sha256 与 binary sha256，且与 <code>generation.json</code> 一致</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-为什么-a-比-a-更稳">2.2 为什么 A′ 比 A 更稳</h3>
+<ul>
+<li>判据没变：parity 仍要求 <strong>100% 一致</strong>，ε 仍只能是 0 或 1e-12；</li>
+<li>依赖面更小：A 若允许「原型在环」，就要长期面对 4–6 小时构建；A′ 只在<strong>一次</strong>生成时付这个成本，之后永久脱离；</li>
+<li>与三平台、体积、离线三条门禁<strong>零交互</strong>——B/C/D 都做不到。</li>
+</ul>
+<h3 id="23-代价与对冲">2.3 代价与对冲</h3>
+<table>
+<thead>
+<tr class="header">
+<th>代价</th>
+<th>对冲</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>成本分两层：<strong>重建工具链</strong>极贵（4–6 h/32 GiB/联网），<strong>重跑生成</strong>很便宜（已构建的 <code>rattle</code>/<code>antt</code> 是自包含静态可执行文件，可离线跑，分钟级）</td>
+<td>①<strong>归档二进制 + 生成程序</strong>，把「再生成」从「重建」降级为「重跑」（关键对冲）；②首次生成即冻结（H-7）；③规则演进优先在纯 Rust 侧做裁剪/排序；④必须改树时先评估「手工改 H-1 + 增量补向量」是否足够</td>
+</tr>
+<tr class="even">
+<td>单点环境（x86-64 Linux + 联网窗口）</td>
+<td>H-9 固化环境与命令；保留镜像快照/容器 digest，保证可重放</td>
+</tr>
+<tr class="odd">
+<td>上游不维护</td>
+<td>不依赖其运行时，风险限于设计期；Apache-2.0 保证未来必要时可合法移植</td>
+</tr>
+</tbody>
+</table>
+<h3 id="附录-a已作废仅存档">附录 A（已作废，仅存档）</h3>
+<p>本文件初稿曾以「Python 与 Rust 不互通」立论。用户澄清互通指 rattle↔︎Rust，Q-01 亦证实 rattle 为 Rust 方言而非 Python 实现。<strong>原断点清单不再适用，不得引用。</strong></p>
+<hr />
+<h2 id="3-交接物-h-1h-9">3. 交接物 H-1–H-9</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>交接物</th>
+<th>格式/要求</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H-1</td>
+<td>树 IR</td>
+<td>JSON：`{tree_id, version, nodes:[{id, kind: split</td>
+<td>leaf, feature, op: lt</td>
+</tr>
+<tr class="even">
+<td>H-2</td>
+<td>黄金向量</td>
+<td>≥200 条：<code>{case_id, features:{...}, expect:{leaf_id, rule_id, score}}</code>，含边界</td>
+<td>每叶子 ≥1 条；每 op ≥5 条；边界（阈值 ±1e-12）、缺失、NaN、类型不符各 ≥5 条</td>
+</tr>
+<tr class="odd">
+<td>H-3</td>
+<td>一致性门</td>
+<td><code>cargo xtask parity --tree &lt;ir&gt; --vectors &lt;file&gt; --max-report 5</code></td>
+<td><strong>100% 一致</strong>；不一致时打印首个分歧样本（含路径与两侧值）</td>
+</tr>
+<tr class="even">
+<td>H-4</td>
+<td>数值约定</td>
+<td>f64；比较符语义固定（<code>lt/le/gt/ge</code> 含边界定义）；缺失走 <code>missing_policy</code>（<code>left</code>/<code>right</code>/<code>reject</code>）；NaN 一律按 missing</td>
+<td>边界向量 0 分歧</td>
+</tr>
+<tr class="odd">
+<td>H-5</td>
+<td>并列裁决</td>
+<td>同 <code>score</code>/同 <code>rule_id</code> 冲突 → <code>rule_id</code> 字典序</td>
+<td>与 A5-3 一致</td>
+</tr>
+<tr class="even">
+<td>H-6</td>
+<td>性能</td>
+<td>推理部分 ≤ 原型 × 1.0；单节点 &lt; 1 µs</td>
+<td>基准报告（同机同语料）</td>
+</tr>
+<tr class="odd">
+<td>H-7</td>
+<td>冻结纪律</td>
+<td>树交付后进入冻结；再改必须重出向量并升 <code>tree_id</code></td>
+<td>冻结记录 + sha256</td>
+</tr>
+<tr class="even">
+<td>H-8</td>
+<td>责任边界</td>
+<td>原型期 owner = 模型工程师；Rust 期 owner = Rust 核心；分歧由架构师裁定并记 ADR</td>
+<td>双方联署</td>
+</tr>
+<tr class="odd">
+<td><strong>H-9</strong></td>
+<td><strong>生成记录</strong>（Q-01 后新增，硬要求）</td>
+<td><code>generation.json</code>，三组字段见 <strong>§3.3</strong>（源码标识 / 构建环境 / 生成与校验）；<strong>只增不改</strong></td>
+<td>字段齐备、指纹与产物一致；缺失即拒收</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-为什么-h-2-要边界向量先行">3.1 为什么 H-2 要「边界向量先行」</h3>
+<p>先写向量、后写实现，能把数值分歧压在小样本阶段；反过来会把分歧积压到验收期，届时只能靠调 ε 掩盖——那等于放宽判据。<strong>禁止用 ε 调参让 parity 变绿</strong>：ε 只能是 <code>1e-12</code> 或 0。</p>
+<h3 id="32-h-9-为什么是硬要求">3.2 H-9 为什么是硬要求</h3>
+<p>rattle 无 release、无 CI，自举需 4–6 h / 32 GiB（F3/F4）——产物<strong>事实上不可随时重算</strong>。不留生成记录，日后无人能回答「这份树怎么来的、能否重现」。H-9 是把不可复现性<strong>显式记账</strong>，而不是假装不存在。</p>
+<h3 id="33-h-9-字段清单--已升为-c-7-契约schema-为唯一权威">3.3 H-9 字段清单 → 已升为 C-7 契约（schema 为唯一权威）</h3>
+<p>评审结论：原 H-9 的 12 问盲测只答出 1 项、部分 2 项、答不了 9 项。故字段清单不再写在本文，改为机读契约：</p>
+<table>
+<thead>
+<tr class="header">
+<th>交付</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>spec/generation-record.schema.json</code></td>
+<td><strong>C-7</strong> 机读 schema：A5 + B8 + C15 + <code>bindings</code> + <code>chain</code>；required/conditional/optional 三分；<code>null</code> 语义显式；<code>env_tier</code> 三档条件强制</td>
+</tr>
+<tr class="even">
+<td><code>spec/generation-record.md</code></td>
+<td>语义、null 语义表、绑定三道锚与 manifest 算法、canonical JSON + 哈希链、provenance/quality 拆分、E1/E2/E3、12 问盲测</td>
+</tr>
+</tbody>
+</table>
+<p>P0 五项整改对应关系：</p>
+<table>
+<thead>
+<tr class="header">
+<th>P0</th>
+<th>整改</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① generation.json schema</td>
+<td>C-7 schema，正例 <strong>3/3</strong>、反例 <strong>11/11</strong> 实测通过（E3⊃E2、frozen⇒verdict=pass、真实 tar bundle + placeholder、frozen 前置 prereqs 已补）</td>
+</tr>
+<tr class="even">
+<td>② 绑定机制</td>
+<td>三道锚：tree 内嵌 <code>record_id</code>、产物 sha256、<code>manifest_sha256</code>（<code>generation-record.md</code> §4.2）；<strong>校验器 V1–V8 + V9a</strong>（md §5.4；V9b 真实重算归 QG10/QG11），实现 = T-36</td>
+</tr>
+<tr class="odd">
+<td>③ 日志指纹</td>
+<td>canonical JSON + <code>chain.prev/self</code> 哈希链（V5/V6 校验），只增不改；断链整链作废</td>
+</tr>
+<tr class="even">
+<td>④ provenance/quality 拆分</td>
+<td>过程事实（可自证）与质量主张（由 QG9/QG10 判）分层；<code>correctness_claim.claimed=false</code> 为常量</td>
+</tr>
+<tr class="odd">
+<td>⑤ 环境三档</td>
+<td>E1 最小可判定 / E2 可重跑 / E3 可重建；<code>env_tier</code> 由 <code>if/then</code> 强制非 null</td>
+</tr>
+</tbody>
+</table>
+<p><strong>H-9 的验收方式随之改变</strong>：不再由本文的字段表判定，而是「12 问盲测 12/12 可答」（<code>generation-record.md</code> §10），由非生成者执行并记入冻结记录。</p>
+<h3 id="34-关于缓存的硬规则">3.4 关于缓存的硬规则</h3>
+<p>报告 §6 指出：AnTT 默认开缓存，文档要求「verdict of record」使用<strong>独立空缓存目录</strong>或 <code>--no-cache</code>。因此：</p>
+<ol type="1">
+<li>生成记录中的 <code>antt_cache.mode</code> 只能是 <code>isolated-empty</code> 或 <code>disabled</code>；</li>
+<li>复用旧缓存生成的树/向量<strong>不予验收</strong>（无法排除陈旧派生）；</li>
+<li>若使用 <code>--unproved</code> 跳过证明，<code>generation.json</code> 必须写 <code>proofs: skipped</code>，且<strong>不得</strong>在任何文档中把该生成器描述为「已验证」。</li>
+</ol>
+<hr />
+<h2 id="4-q-01-核实结果2026-12-29-完成报告已核对">4. Q-01 核实结果（2026-12-29 完成，报告已核对）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>核实项</th>
+<th>结论</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>实现语言与形式</td>
+<td>Rattle 编译器用 Rattle 自举；首阶段由 AnTT（Rust，1.24 M 行）编译；x86 模型用 Lean 4 + AnTT</td>
+<td>非 cargo 依赖 → D 否决</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>许可证</td>
+<td>Apache-2.0；<code>third_party/</code> 与部分 NOTICE 覆盖件保留原许可</td>
+<td>法律可行；本项目不再分发 rattle，无额外 NOTICE 义务</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>是否决策树/规则引擎</td>
+<td>它是<strong>语言 + 验证工具链</strong>（含证明助手与 x86 模型），不是决策树库；树需我们自己用 Rattle 程序生成</td>
+<td>方案仍成立，但「导出树」要写生成程序</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>导出面</td>
+<td>Rattle↔︎Rust 边界是 <strong>ABI + 方言 + Bazel 图</strong>，不是 Cargo；四条路径（<code>extern C/Rust</code> + shims、导出注入 + <code>rattle_join</code>、<code>.rs</code> 方言、AnTT crates 嵌入）全部绑定 x86-64 Linux 与自举工具链</td>
+<td>只能导出<strong>数据</strong>，不能导出<strong>可运行组件</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>可作依赖</td>
+<td>✗ 无 <code>rattle/Cargo.toml</code>；AnTT 工作区 <code>publish = false</code>；无 C ABI 对外；无 crates.io</td>
+<td>D/B/C 否决</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>离线与确定性</td>
+<td>构建需网（无 vendor、无预编译、无 release）；<strong>已构建二进制可离线运行</strong>；AnTT 缓存默认开启且陈旧缓存可致错误结论</td>
+<td>向量须在<strong>空隔离缓存</strong>下生成并记账</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>数值类型</td>
+<td>Rattle 语义与 Rust 有差异（溢出/除零/越界一律 panic、cast 截断、float→int 饱和、允许 NaN）</td>
+<td>直接进 H-4；边界向量必须覆盖这些语义</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-a-的执行口径给模型工程师">4.1 A′ 的执行口径（给模型工程师）</h3>
+<ol type="1">
+<li>在<strong>一次性环境</strong>（x86-64 Linux + AVX2，12 核 / 32 GiB / ≥10 GB 盘，联网窗口）按 <code>./bootstrap.sh</code> 自举（4–6 h）；记录 §3.3 B 组全部字段；</li>
+<li>用 Rattle 写<strong>生成程序</strong>（<code>.rt</code>），产出 <code>tree.json</code> + <code>vectors.jsonl</code>；运行时 <code>ANTT_CACHE_DIR</code> 指向空目录或加 <code>--no-cache</code>；是否 <code>--unproved</code> 必须记录；</li>
+<li>三件套提交仓库，<code>generation.json</code> <strong>必须过 C-7 schema</strong>（<code>spec/generation-record.schema.json</code>），并声明 <code>status</code>（draft/candidate/frozen）与 <code>env_tier</code>（e1/e2/e3）；<strong>生成程序与 <code>rattle</code>/<code>antt</code> 二进制归档</strong>（不入产品树、不入 CI），按其 sha256 绑定；</li>
+<li>Rust 侧只读三件套，<code>cargo xtask parity</code> 必须 100%；</li>
+<li>状态按 <strong>Q-09 三段式</strong>推进：<code>draft</code>（可多次，Rust 侧不引用）→ <code>candidate</code>（E2 + ≥200 向量 + 二次重跑一致 + 复核人）→ <code>frozen</code>（CI 与 QG10 唯一认可）。变更走 CR，记录<strong>追加</strong>不改，<code>supersedes</code> 指向旧条；凭归档二进制可「重跑」而非「重建」。</li>
+</ol>
+<h3 id="42-兜底a-失败时">4.2 兜底（A′ 失败时）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>失败点</th>
+<th>兜底</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>自举失败 / 环境不可得</td>
+<td>自研树（手写 H-1 + 自建向量），记 ADR；<strong>不阻塞 beta.1 T0/T1</strong></td>
+</tr>
+<tr class="even">
+<td>无法写出生成程序 / 导出格式无法映射 H-1</td>
+<td>手写 H-1 + 由生成程序仅产出向量；仍不行则同上</td>
+</tr>
+<tr class="odd">
+<td>数值边界无法收敛</td>
+<td><strong>以向量为准</strong>（向量是唯一真相），Rust 侧对齐向量，不反向改向量</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-交接时序a-版">5. 交接时序（A′ 版）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>时点</th>
+<th>动作</th>
+<th>产出</th>
+<th>门</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>beta.1 W1</td>
+<td>一次性环境就绪 + 自举（一次性 4–6 h）</td>
+<td>§3.3 B 组环境记录 + 二进制归档</td>
+<td>自检</td>
+</tr>
+<tr class="even">
+<td>beta.1 W2</td>
+<td>写生成程序 + 树导出 + 首批 50 向量</td>
+<td><code>tree.json</code>、<code>vectors-050.jsonl</code>、<code>generation.json</code></td>
+<td>三件套齐全</td>
+</tr>
+<tr class="odd">
+<td>beta.1 W3</td>
+<td>树 IR 定稿（升 C-6）</td>
+<td><code>spec/model-tree.schema.json</code></td>
+<td>架构师签</td>
+</tr>
+<tr class="even">
+<td>beta.1 W4</td>
+<td>Rust 推理器骨架 + parity 跑通 50 条</td>
+<td><code>cargo xtask parity</code></td>
+<td>50/50</td>
+</tr>
+<tr class="odd">
+<td>beta.2 W1</td>
+<td>向量扩到 ≥200，全绿</td>
+<td>向量集 v1 + 追加生成记录</td>
+<td>200/200</td>
+</tr>
+<tr class="even">
+<td>beta.2 W2</td>
+<td>性能对齐 + 冻结</td>
+<td>基准报告 + 冻结记录</td>
+<td>QG10</td>
+</tr>
+<tr class="odd">
+<td>beta.2 W3</td>
+<td>环境退役（只留三件套 + 归档二进制）</td>
+<td>ADR</td>
+<td>架构师</td>
+</tr>
+</tbody>
+</table>
+<p><strong>红线</strong>：</p>
+<ol type="1">
+<li>CI 与 <code>crates/</code> 中<strong>不得</strong>出现 rattle 依赖或方言源码（A′-2）；</li>
+<li>交付物不得引入外部运行时依赖；</li>
+<li>向量只能由 H-9 记录过的过程产生；手工拼凑向量一律无效；</li>
+<li><strong>不得</strong>用复用缓存的产物冒充「verdict of record」（§3.4）。</li>
+</ol>
+<hr />
+<h2 id="6-核实结论">6. 核实结论</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>结论</th>
+<th>日期</th>
+<th>记录人</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>实现语言与形式</td>
+<td>Rattle 自举；AnTT 为 Rust；x86 模型 Lean 4 + AnTT；非 crate</td>
+<td>2026-12-29</td>
+<td>模型工程师（调研）/ 架构师（裁定）</td>
+</tr>
+<tr class="even">
+<td>许可证</td>
+<td>Apache-2.0（third_party 保留原许可）</td>
+<td>2026-12-29</td>
+<td>同上</td>
+</tr>
+<tr class="odd">
+<td>可导出树 / 可依赖性</td>
+<td>数据可导出（需自写生成程序）；组件不可依赖</td>
+<td>2026-12-29</td>
+<td>同上</td>
+</tr>
+<tr class="even">
+<td>离线/确定性</td>
+<td>构建需网；已建二进制可离线；缓存须隔离</td>
+<td>2026-12-29</td>
+<td>同上</td>
+</tr>
+<tr class="odd">
+<td>采纳方案</td>
+<td><strong>A′（仅产物交接）</strong>；D/B/C 否决</td>
+<td>2026-12-29</td>
+<td>架构师</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-待签字">7. 待签字</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>决策人</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>交接骨架（H-1–H-9）</td>
+<td>架构师 + 模型 + Rust 核心</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>方案 A′（树 + 向量 + 生成记录，仅产物）</td>
+<td>架构师 + 模型 + Rust 核心</td>
+<td>采纳（已裁定，ADR-014）</td>
+</tr>
+<tr class="odd">
+<td>D/B/C 否决（理由见 §2、报告 §7.5）</td>
+<td>架构师</td>
+<td>已裁定</td>
+</tr>
+<tr class="even">
+<td>C-7 生成记录契约（A5+B8+C15 + bindings + chain）</td>
+<td>架构师 + 模型</td>
+<td>采纳；缺项即拒收</td>
+</tr>
+<tr class="odd">
+<td>绑定三道锚与 manifest 算法 / canonical JSON 哈希链</td>
+<td>架构师 + Rust 核心</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>环境三档 E1/E2/E3 与推荐档位</td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>12 问盲测作为冻结前置（12/12）</td>
+<td>架构师 + 测试</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>校验器 V1–V11（实现 T-36；V9b 归 QG11）</td>
+<td>架构师 + Rust 核心</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>缓存隔离硬规则（§3.4）</td>
+<td>架构师 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="even">
+<td>二进制与生成程序归档（A′-4 例外）</td>
+<td>Rust 核心 + 模型</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>树 IR 升为正式契约 C-6</td>
+<td>架构师 + 模型</td>
+<td>采纳（Q-07）</td>
+</tr>
+<tr class="even">
+<td>ε 只能是 0 或 1e-12</td>
+<td>架构师</td>
+<td>采纳（禁止调参变绿）</td>
+</tr>
+<tr class="odd">
+<td>再生成须走 CR（A′-3）</td>
+<td>架构师</td>
+<td>采纳</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="quality-gates.html"><span class="pn-label">← 上一篇</span><span class="pn-title">Xfast v0.8.0-beta.0 当日质量门禁规格（QG1–QG7）</span></a><a class="pn-item pn-right" href="release-assets.html"><span class="pn-label">下一篇 →</span><span class="pn-title">发布物资与模板（T-15）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

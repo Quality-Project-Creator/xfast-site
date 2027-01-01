@@ -1,0 +1,1 @@
+{"v":1,"id":"p1","cmd":"profile","target":"app.py","budget_ms":5000,"collect":["cProfile","tracemalloc"]}

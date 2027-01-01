@@ -1,0 +1,11 @@
+### T-19 彩排 | R-26 model verify
+### start: 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### cmd  : bash -c /tmp/t19/out/xfast model verify 2>&1; echo "exit=$?"; ls -l /tmp/t19/model.xfd 2>&1
+### ---- output ----
+usage: xfast [--version|analyze <dir>|licenses] (got: model)
+exit=2
+ls: cannot access '/tmp/t19/model.xfd': 没有那个文件或目录
+### ---- end ----
+### exit: 2
+### end  : 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### VERDICT-HINT: non-zero

@@ -1,0 +1,12 @@
+// treegen.rt —— 由决策树生成 H-1 树结构与黄金向量（示例夹具，非真实实现）
+// 用法: rattle run treegen.rt --out tree.json
+//       rattle run treegen.rt --emit-vectors vectors.jsonl
+module treegen
+
+type Feature = { name: String, dtype: String, missing: String }
+
+fn main() -> i32 {
+    let f: Feature = { name: "loc", dtype: "u32", missing: "left" };
+    emit_feature(f);
+    0
+}

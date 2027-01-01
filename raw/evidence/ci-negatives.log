@@ -1,0 +1,107 @@
+=== p0_static ===
+error: unused variable: `unused_var`
+  --> src/main.rs:15:9
+   |
+15 |     let unused_var = 42;
+   |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_unused_var`
+   |
+   = note: `-D unused-variables` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_variables)]`
+
+error: could not compile `xfast-drill` (bin "xfast") due to 1 previous error
+NEGATIVE CASE P0: OK (stage fails as expected: /error: unused variable: `unused_var`/)
+
+=== p1_unit ===
+
+running 1 test
+drill_tests::injected_negative --- FAILED
+
+failures:
+
+---- drill_tests::injected_negative stdout ----
+
+thread 'drill_tests::injected_negative' (3394) panicked at src/main.rs:88:9:
+assertion `left == right` failed: injected negative case
+  left: 1
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    drill_tests::injected_negative
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[91merror[0m: test failed, to rerun pass `--bin xfast`
+NEGATIVE CASE P1: OK (stage fails as expected: /test result: FAILED/)
+
+=== p2_contract ===
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 0.07s
+P2 contract gate: PASS (determinism-control)
+P2 contract gate: golden mismatch: label=injected-nondet expected=/tmp/tmp.m1Trkd4GOv/expected.yaml actual=/tmp/tmp.m1Trkd4GOv/nondet.yaml (first diff: line 1)
+--- /tmp/tmp.m1Trkd4GOv/expected.yaml	2026-12-27 15:22:47.067924355 +0800
++++ /tmp/tmp.m1Trkd4GOv/nondet.yaml	2026-12-27 15:22:47.095924216 +0800
+@@ -1,3 +1,4 @@
++# run_serial: 3426
+ schema_version: 1
+ tool:
+   name: xfast
+NEGATIVE CASE P2: OK (stage fails as expected: /P2 contract gate: golden mismatch/)
+
+=== p3_model ===
+stack       metric                baseline  measured     delta  verdict
+react       recall                    0.92     0.925     +0.50  ok
+react       precision                 0.96     0.955     -0.50  ok
+react       false_patch_rate          0.01     0.005     -0.50  ok
+react       suppression_count            3         2            info
+P3 model gate: PASS
+P3 model regression: react.recall dropped 4.00pp (0.8800 vs baseline 0.9200) > 1.00pp tolerance
+stack       metric                baseline  measured     delta  verdict
+react       recall                    0.92      0.88     -4.00  REGRESSED
+react       precision                 0.96      0.96     +0.00  ok
+react       false_patch_rate          0.01      0.01     +0.00  ok
+react       suppression_count            3         3            info
+NEGATIVE CASE P3: OK (stage fails as expected: /P3 model regression: react\.recall dropped/)
+
+=== p4_offline ===
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 0.06s
+P4 control: SKIP — unshare -n not permitted in this environment (run on ubuntu-22.04 runner)
+offline namespace ok: connect failed: Operation timed out (os error 110)
+xfast 0.8.0-beta.0 (capacity: contract-preview)
+NEGATIVE CASE P4: ENV-BLOCKED — no egress in this sandbox, cannot prove the gate is non-vacuous
+  (在 ubuntu-22.04 runner 或任何有出网的环境重跑本脚本即为 OK)
+
+=== p5_package ===
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 0.08s
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2025
+UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+    410712 ->    172876   42.09%   linux/amd64   xfast.packed
+
+Packed 1 file.
+QG5 size gate: injected-oversize 8.97 MiB (9.41 MB) > 8 MiB limit
+artifact : injected-oversize
+bytes    : 9410712
+size     : 8.97 MiB (9.41 MB)
+limit    : 8 MiB (8388608 bytes)
+NEGATIVE CASE P5: OK (stage fails as expected: /QG5 size gate: .* > 8 MiB limit/)
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2025
+UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+
+testing /tmp/tmp.di8mmjeWMh/xfast.packed 
+upx: /tmp/tmp.di8mmjeWMh/xfast.packed: Exception: compressed data violation
+
+Tested 1 file: 0 ok, 1 error.
+NEGATIVE CASE P5: OK (stage fails as expected: /compressed data violation/)
+
+=== 负例汇总（每阶段 1 例，共 6 例）===
+p0_static      OK
+p1_unit        OK
+p2_contract    OK
+p3_model       OK
+p4_offline     ENV-BLOCKED
+p5_package     OK

@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-11 契约评审与冻结记录（4 份契约 + 变更规则） · Xfast</title>
+<meta name="description" content="上游只读引用（不属于契约，但冻结时一并锁定指纹，防止&quot;契约没变、依据变了&quot;）">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">contract-freeze-record.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>T-11 契约评审与冻结记录（4 份契约 + 变更规则）</h1>
+    <p class="doc-desc">上游只读引用（不属于契约，但冻结时一并锁定指纹，防止&quot;契约没变、依据变了&quot;）</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/contract-freeze-record.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/contract-freeze-record.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/contract-freeze-record.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/contract-freeze-record.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">23.5 KB <span class="muted">(24113 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">c764b55a9a49f1d80c917746c6cba1ab983eba935e986aa37498ba2716bf0db3</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-11 契约评审与冻结公告（任务板 D2 收口）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>架构师（签发）；Rust 核心 / 模型（联署，见 §7）</td>
+</tr>
+<tr class="odd">
+<td>截止</td>
+<td>2026-12-29 10:00（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>交付/冻结时刻</td>
+<td><strong>2026-12-27 17:45（提前冻结；早于截止，不改变任何判据）</strong></td>
+</tr>
+<tr class="odd">
+<td>状态</td>
+<td><strong>已生效（C-1/C-2/C-4 = frozen 1.0.0；C-3 = frozen 1.1.0，CR-005）</strong> —— 逐份核对证据见 §3</td>
+</tr>
+<tr class="even">
+<td>验收对照</td>
+<td>四份均标注 frozen 版本号（§1/§4）；CR 流程可查（§5，对应设计文档 §7.0.5 第 909–921 行）</td>
+</tr>
+<tr class="odd">
+<td>冻结语义</td>
+<td>自本记录生效起：<strong>只增字段，不改语义</strong>（设计 §7.3「10:00 G0 契约冻结」）</td>
+</tr>
+<tr class="even">
+<td>基线</td>
+<td>设计文档 v1.0（sha256 <code>329b9247…2cf1da</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-冻结对象与版本号">1. 冻结对象与版本号</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>契约</th>
+<th>冻结版本</th>
+<th>交付文件（owner）</th>
+<th>SHA-256（冻结快照 18:25）</th>
+<th>冻结依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C-1</td>
+<td>YAML v1 输出契约</td>
+<td><strong>frozen 1.0.0</strong></td>
+<td><code>spec/yaml-v1.schema.json</code> + <code>spec/examples/{valid,invalid}/*.yaml</code> + 参考校验器 <code>spec/tools/validate_yaml_contract.py</code>（T-07，Rust 核心）</td>
+<td><code>b30dbf0f…16d82661c</code>（schema）<br><code>b21bf9c9…</code>（校验器，18:50 快照）</td>
+<td>§4.5、§4.6、§4.4</td>
+</tr>
+<tr class="even">
+<td>C-2</td>
+<td>Rule IR 契约</td>
+<td><strong>frozen 1.0.1</strong>（1.0.0 → 1.0.1：CR-008 增 <code>prefer_removal_over_extraction</code> 枚举值，纯增量；X-3 补 <code>x-xfast-contract</code> 元数据）</td>
+<td><code>spec/rule-ir.schema.json</code> + <code>spec/rule-ir-validation.md</code>（T-08，模型）</td>
+<td><code>47d8c1d8…5a245</code>（X-3 后刷新）</td>
+<td>附录 B、§1.3、§5.5</td>
+</tr>
+<tr class="odd">
+<td>C-3</td>
+<td><code>.xfd</code> 模型头契约</td>
+<td><strong>frozen 1.1.0</strong>（CR-005：512B / R01–R18）</td>
+<td><code>spec/xfd-header.md</code>（T-09，模型 + 架构师）</td>
+<td><code>e6b808b0…576aeb</code></td>
+<td>§5.9、§4.1、§5.4</td>
+</tr>
+<tr class="even">
+<td>C-4</td>
+<td>Agent NDJSON 协议</td>
+<td><strong>frozen 1.0.0</strong>（+ v1.1 增量已联署，见 §4 C-4）</td>
+<td><code>spec/agent-protocol.md</code> + <code>spec/examples/agent-protocol/*.ndjson</code>（T-10，架构师 + Rust 核心）</td>
+<td><code>838e2f5c…7bd5e37</code>（CR-009 后刷新）</td>
+<td>§4.2、§3.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>上游只读引用（不属于契约，但冻结时一并锁定指纹，防止"契约没变、依据变了"）</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>SHA-256</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>spec/facts-v0.md</code>（T-06b）</td>
+<td><code>5872c736…04f80047</code></td>
+<td>C-2 的 <code>predicate.fact</code> 取值域；C-1 的 <code>evidence.fact</code> 合法集合</td>
+</tr>
+<tr class="even">
+<td><code>spec/beta0-rules.md</code>（T-06）</td>
+<td><code>82bd4672…e7e72ff</code></td>
+<td>12 条规则集（条数冻结）</td>
+</tr>
+<tr class="odd">
+<td><code>spec/corpus-manifest.yaml</code>（T-03）</td>
+<td><code>6881626c…b538ee2b</code>（19:25 刷新；<code>corpus.commit</code> 仍为 <code>7c180d90…</code>，C-3 绑定不变）</td>
+<td>C-3 的 <code>corpus_*</code> 字段来源</td>
+</tr>
+<tr class="even">
+<td><code>spec/coverage.csv</code>（T-05）</td>
+<td><code>34fce125…db45a10a</code></td>
+<td>覆盖率门禁的计数依据</td>
+</tr>
+<tr class="odd">
+<td><code>spec/quality-gates.md</code>（T-17）</td>
+<td><code>2ece3bac…816aaea</code></td>
+<td>引用 C-1/C-3 命令的门禁</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>指纹口径</strong>：上表为 2026-12-27 <strong>19:25 实测快照</strong>，C-2 已于 X-3 后刷新为 <code>47d8c1d8…</code>；18:25 的旧值（C-2 <code>77ff77e7…</code>、T-03 <code>bba8bc19…</code>）随 CR-008、X-3 与 T-03 更新作废。此后再有任何字节变化 → 按 §5 走 CR 并在契约文件头 <code>changelog</code> 记一行；<code>yaml-v1.schema.json</code> 在 18:00 前后曾被回退过一次（<code>budget.status</code> 从 <code>pass/warn/exceed/unknown</code> 回退为 <code>within/exceed/unknown</code>），属冻结前收敛，不计为变更。</p>
+</blockquote>
+<p>复算命令：</p>
+<pre class="bash"><code>cd /home/user/xfast
+sha256sum -c &lt;(cat &lt;&lt;&#39;EOF&#39;
+b30dbf0f825a0c78b5e13f82f68bcb808c5bffc47cf7ef8eb772f4716d82661c  spec/yaml-v1.schema.json
+47d8c1d8773a3561887bf25e99194d916c7c7190e2dbdac3fcb6460eecd5a245  spec/rule-ir.schema.json
+e6b808b0dc855ea9654af505f6baf0615cc24715578466371c6428ca96576aeb  spec/xfd-header.md
+838e2f5cfdb1c6089ac55a9142db03ede5c28bf67745f61b9c84235877bd5e37  spec/agent-protocol.md
+5872c73633c95608422011d03324591f44ade7d82b892a5b5bee1d8904f80047  spec/facts-v0.md
+EOF
+)</code></pre>
+<p><strong>版本号规则</strong>：<code>MAJOR.MINOR.PATCH</code>。PATCH = 纯纠错（不改字段/值域）；MINOR = 新增<strong>可选</strong>字段；MAJOR = 语义变更/删字段/值域收窄 —— 需"架构师 + owner"联署，且 <strong>01-01 当天禁止 MAJOR</strong>（窗口内没有重跑 golden 的余量）。</p>
+<hr />
+<h2 id="2-冻结口径判定增字段与改语义的唯一标准">2. 冻结口径（判定"增字段"与"改语义"的唯一标准）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>判定</th>
+<th>允许（记 PATCH/MINOR，写文件头 <code>changelog</code>）</th>
+<th>需 CR（架构师 + owner 联署）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>新增<strong>可选</strong>字段（旧消费者忽略即可）</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>新增顶层键（YAML/协议信封）</td>
+<td>❌</td>
+<td>✅ 顶层键序固定，插入即破坏逐字节基线</td>
+</tr>
+<tr class="odd">
+<td>字段改名/改类型/删字段</td>
+<td>❌</td>
+<td>✅ MAJOR</td>
+</tr>
+<tr class="even">
+<td>枚举<strong>新增值</strong></td>
+<td>❌（消费者必须有明确未知值语义）</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>枚举值收窄</td>
+<td>❌</td>
+<td>✅ MAJOR</td>
+</tr>
+<tr class="even">
+<td>必填 ↔︎ 可选 互换</td>
+<td>❌</td>
+<td>✅（必填→可选属放宽，需 CR；可选→必填当天禁止）</td>
+</tr>
+<tr class="odd">
+<td>排序键/键序/缩进/转义</td>
+<td>❌</td>
+<td>✅ 直接破坏 QG1</td>
+</tr>
+<tr class="even">
+<td>文案/示例/错别字</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>"只增字段不改语义"的可执行定义</strong>（三条同时成立）：①diff 只新增可选键；②已有键的名字/类型/必填性/值域零变化；③同输入两次运行仍逐字节相同（QG1 复跑无新 diff）。</p>
+<hr />
+<h2 id="3-冻结核对本次实际执行非声明">3. 冻结核对（本次实际执行，非声明）</h2>
+<h3 id="31-核对命令与结果">3.1 核对命令与结果</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>核对项</th>
+<th>命令</th>
+<th>实测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td>两份 schema 可解析</td>
+<td><code>python3 -c "import json;json.load(open('spec/yaml-v1.schema.json'));json.load(open('spec/rule-ir.schema.json'))"</code></td>
+<td>通过（<code>$id</code>：<code>urn:xfast:yaml:v1</code>、<code>https://xfast.tools/schemas/rule-ir/1.0.1</code>；均为 2020-12）</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td>C-1 正例通过 + 反例按声明原因被拒 + 键序/排序/计数不变量</td>
+<td><code>python3 spec/tools/validate_yaml_contract.py --self-check</code></td>
+<td><strong><code>15/15 contract examples behave as declared</code></strong>（3 valid PASS；12 invalid 分别以 SCHEMA/ORDER/SORT/COUNT 被拒，与 <code>EXPECTED_REJECT</code> 期望一致）</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td>C-2 样例校验（独立复跑，不引用 T-08 记录）</td>
+<td><code>Draft202012Validator(rule-ir.schema.json)</code> 对 9 条 <code>rule-src/samples/*.rule.yaml</code> + 3 条 <code>advisory/samples/*.yaml</code></td>
+<td><strong>12/12 PASS</strong>（无 <code>additionalProperties</code> 违规，<code>conflicts</code> 组—策略条件约束生效）</td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td>C-4 样例帧可解析</td>
+<td>逐行 <code>json.loads</code> 四个 <code>.ndjson</code></td>
+<td>4 文件全通过（帧数 4/2/2/1）</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td>C-3 头字段与拒载判据完备性</td>
+<td>字段级静态断言 + 计数</td>
+<td>512B 头（0–255 used / 256–511 reserved）+ 段表@512；<code>magic/format_version/header_size/endianness/schema/model_id/min_tool_version/corpus_*/nodes/section_count/checksum_algo/payload_crc32c/payload_sha256/dataset_hash/header_crc32c</code> 全定义；拒载 <strong>R01–R18</strong> 共 18 条、错误标识 8 个闭合集（`grep -c '^</td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td>契约与上游一致</td>
+<td><code>facts-v0.md</code> 的事实名 vs C-2 样例 <code>predicate.fact</code></td>
+<td>抽样一致（<code>js.await.*</code>、<code>react.import.*</code>、<code>web.is_lcp_candidate</code> 等均在冻结表内；Rust 核心负责实现期全量比对）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>G0 语义映射</strong>：V1–V6 即 01-01 10:00 G0 门的冻结前身。G0 当天只做<strong>复跑</strong>，不做重新设计。</p>
+<h3 id="32-冻结核对中吸收的差异相对架构师-12-27-初稿的冻结卡">3.2 冻结核对中吸收的差异（相对架构师 12-27 初稿的冻结卡）</h3>
+<blockquote>
+<p>性质：这些差异在<strong>冻结动作内</strong>被核对并采纳，属 1.0.0 的定稿内容，<strong>不是冻结后的变更</strong>（因此不产生 CR）。冻结生效之后再出现同类变更，一律按 §5 走 CR。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>契约</th>
+<th>初稿冻结卡</th>
+<th>交付稿实际（18:25 快照）</th>
+<th>裁定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A-1</td>
+<td>C-1</td>
+<td><code>findings[]</code> 10 个键</td>
+<td>11 个键：末位增 <code>advisory</code>（可选 bool，缺省 false）</td>
+<td><strong>采纳</strong>：B/C 级"仅建议"需显式标记；可选字段，旧消费者无感</td>
+</tr>
+<tr class="even">
+<td>A-2</td>
+<td>C-1</td>
+<td><code>suppressed[].location</code> = <code>{file,line,column}</code> 全必填</td>
+<td><code>column</code> 可选（<code>file</code>+<code>line</code> 必填）</td>
+<td><strong>采纳</strong>：抑制项常无列信息；不改变已有字段语义</td>
+</tr>
+<tr class="odd">
+<td>A-3</td>
+<td>C-1</td>
+<td><code>summary.by_severity</code> 省略零值键</td>
+<td>省略零值键，且<strong>出现的档位必须 ≥1</strong>（<code>minimum: 1</code>）</td>
+<td><strong>一致 + 加严</strong>：显式写 <code>0</code> 与"省略"只能取其一，消除歧义；与设计 §4.5 示例（只列 critical/high）吻合</td>
+</tr>
+<tr class="even">
+<td>A-4</td>
+<td>C-1</td>
+<td><code>budget.status ∈ {within, exceed, unknown}</code></td>
+<td>同左</td>
+<td><strong>一致</strong>（冻结前曾短暂出现 <code>pass/warn/exceed/unknown</code>，已回退；回退发生在冻结动作内，不计变更）</td>
+</tr>
+<tr class="odd">
+<td>A-5</td>
+<td>C-1</td>
+<td><code>capabilities.analysis ∈ {full, partial}</code></td>
+<td>同左</td>
+<td><strong>一致</strong>（"关键能力不可用"由退出码 5 + <code>measurement: unavailable</code> 表达）</td>
+</tr>
+<tr class="even">
+<td>A-6</td>
+<td>C-2</td>
+<td>必填 <code>id/version/source/impact/predicates/payload</code>；无 <code>kind/channel</code></td>
+<td>必填增 <code>kind</code>{rule,advisory,route}、<code>channel</code>{a,b,c,d}、<code>applies_to</code>、<code>impact_weight</code>、<code>automation</code>、<code>provenance</code>；可选 <code>guards/verify/conflicts/precedence</code></td>
+<td><strong>采纳</strong>：四通道与 advisory/route 形态必须可区分；c 通道"人工确认"由 <code>provenance.manual_confirmed + confirmed_by</code> 承载（T-04 验收项）</td>
+</tr>
+<tr class="odd">
+<td>A-7</td>
+<td>C-2</td>
+<td><code>conflicts = [{id, policy}]</code>，policy 四值</td>
+<td><code>conflicts = [{group, rule, policy, resolution, evidence?}]</code>；<code>group</code> 五值对应 §1.3 五组；<code>policy ∈ {prefer_stricter, prefer_higher_impact, prefer_fact_branch, platform_isolation, degrade_measurement}</code>（CR-008 增第 6 值 <code>prefer_removal_over_extraction</code>，<code>memoization</code> const 同步，frozen 1.0.1），并以 <code>allOf</code> <strong>强制组—策略对应</strong></td>
+<td><strong>采纳（更优）</strong>：冲突"属于哪组、怎么裁、依据是什么"进入契约；写错组—策略直接被 schema 拒绝，不依赖评审</td>
+</tr>
+<tr class="even">
+<td>A-8</td>
+<td>C-2</td>
+<td><code>predicates[]</code> 允许表达式串（<code>fact &gt;= 2</code>）</td>
+<td>统一 <code>{fact, op, value, unit?}</code>，<code>op</code> 8 值</td>
+<td><strong>采纳</strong>：结构化谓词才能编译成位测试/浮点比较（§5.4）</td>
+</tr>
+<tr class="odd">
+<td>A-9</td>
+<td>C-4</td>
+<td>命令 <code>{hello, profile, version}</code>；<code>err{code,message}</code>；5 个错误码</td>
+<td>同左（与冻结卡一致）</td>
+<td><strong>一致</strong>；另登记三组 <strong>v1.1 可选增量</strong>（<code>synthetic</code> 主机侧、<code>data.partial</code> 代理侧、<code>hello/version.data</code> 形状），架构师已批、<strong>Rust 核心已联署（2026-12-27，见 <code>spec/agent-protocol-cosign.md</code>）</strong> → 见 §4 C-4</td>
+</tr>
+<tr class="even">
+<td>A-10</td>
+<td>C-3</td>
+<td>头长 256B + 拒载 R1–R7（7 条）</td>
+<td>模型侧实现稿：512B 头 + 18 条拒载判据</td>
+<td><strong>采纳 512B/18 条</strong>（CR-005）：0–255 字段偏移语义不变，256–511 为 reserved（必须全 0）；18 条收敛为 <strong>8 个错误标识</strong>闭合集。理由：预留区使 v1 内补字段不必抬 <code>format_version</code>；拒载判据越细，负例测试越可证伪。<strong>成本为零</strong>（无已生成产物、无实现依赖 1.0.0），故按 S 级生效、<code>format_version</code> 不变</td>
+</tr>
+<tr class="odd">
+<td>A-11</td>
+<td>C-2</td>
+<td>"<code>predicates[].fact</code> 必须在 <code>facts-v0</code> 内"（无限定）</td>
+<td>T-08 的 9 条样例含 rn/web/db/py/swift 事实，而 facts-v0 只覆盖 beta.0 的 React 45 键</td>
+<td><strong>采纳限定</strong>（Rust 核心 X1）：该判据只约束 <strong>beta.0 规则</strong>（<code>applies_to.stack ⊆ {react,next}</code> 且 <code>channel ∈ {a,d}</code> 的 12 条）；非 React 样例允许引用 beta.1 事实，其事实表在 beta.1 冻结。<strong>facts-v0 范围不放宽</strong>（不得为通过校验而塞入非 React 键）</td>
+</tr>
+<tr class="even">
+<td>A-12</td>
+<td>C-2</td>
+<td><code>policy</code> 枚举无 <code>prefer_removal_over_extraction</code></td>
+<td>模型已按 CR-008 增该枚举值（<code>prefer_higher_impact</code> 保留，仅增不改）</td>
+<td><strong>一致</strong>；C-2 版本 1.0.0 → <strong>1.0.1</strong>（纯增量）。<code>x-xfast-contract</code> 已补（X-3 关闭，schema <code>47d8c1d8…5a245</code>），rule-ir 样例复核 <strong>12/12</strong> 通过、YAML 契约 <strong>15/15</strong> 通过</td>
+</tr>
+<tr class="odd">
+<td>A-13</td>
+<td>C-4</td>
+<td>头表格写 <code>agent-protocol-v1.0（冻结候选）</code> + <code>状态：待架构师联署</code>（架构师实已签），且无 <code>frozen X.Y.Z</code> 字面</td>
+<td>架构师改为 <code>frozen 1.0.0</code> + 正确状态行 + <code>x-xfast-contract</code> 元数据行（CR-009）</td>
+<td><strong>已更正</strong>：指纹 <code>ccc2bf1e…</code> → <strong><code>838e2f5c…7bd5e37</code></strong>；R-15（四份契约机器读版本）对 C-4 成立，语义零改动</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-附带修正项不阻塞冻结但必须在指定时点前关闭">3.3 附带修正项（不阻塞冻结，但必须在指定时点前关闭）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>内容</th>
+<th>owner</th>
+<th>截止</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X-1</td>
+<td><code>spec/examples/valid/*.yaml</code> 的 <code>run.model.id</code> 由 <code>xfd-react-0.8.0</code> 改为 <code>xfd-core-0.8.0</code></td>
+<td>Rust 核心</td>
+<td>12-29 10:00</td>
+<td><strong>已完成（2026-12-27）</strong>：valid 3 个 + invalid 12 个示例全量改为 <code>xfd-core-0.8.0</code>；YAML 契约自检 15/15。C-3 §3 要求 <code>run.model.id ≡ 头内 model_id</code>；设计 §5.9 明确 <code>xfd-core-0.8.0</code></td>
+</tr>
+<tr class="even">
+<td>X-2</td>
+<td><del><code>by_severity</code> 四键必填 vs 设计示例</del> → <strong>已消除</strong>：现行为"省略零值键"，与 §4.5 示例一致</td>
+<td>架构师</td>
+<td>已裁定（A-3）</td>
+<td>不再需要额外裁定，示例可直接作为合法输出</td>
+</tr>
+<tr class="odd">
+<td>X-3</td>
+<td><del><code>spec/rule-ir.schema.json</code> 缺 <code>x-xfast-contract</code> 元数据块</del> → <strong>已完成（2026-12-27）</strong>：已补 <code>contract_id=C-2</code>、<code>name=rule-ir</code>、<code>version=1.0.1</code>、<code>status=frozen</code>、<code>frozen_at=2026-12-27</code>、<code>design_ref</code> 与两条 changelog（X-3 / CR-008）；<code>$id</code> 同步 <code>.../1.0.1</code>；runbook R-15 读取通过，rule-ir 12/12</td>
+<td>模型</td>
+<td>✅ 12-27</td>
+<td>G0 机器读版本号已可通过</td>
+</tr>
+<tr class="even">
+<td>X-4</td>
+<td><del><code>xfd-header.md</code> 的模型联署位（段 ID、<code>leaf_payload</code> 编码）</del> → <strong>已确认</strong>（<code>docs/T-02-six-party-signoff.md</code> §3.1.1 条 1/2：段 ID <code>1–4</code>、leaf 用 string_table 的 u32 索引 + 定长 4×u32）；<strong>段表偏移已更正</strong>（§3.1.1 条 3：<code>[512,640)</code>、首段 <code>offset ≥ 640</code>；K-2b 关闭）</td>
+<td>模型</td>
+<td>✅ 12-27</td>
+<td>口径已统一，<code>modelgen</code>/<code>model</code> 无歧义</td>
+</tr>
+<tr class="odd">
+<td>X-5</td>
+<td>C-4 的 v1.1 增量（<code>synthetic</code>/<code>data.partial</code>/<code>hello.version.data</code>）核心联署</td>
+<td>Rust 核心</td>
+<td>12-28 20:00</td>
+<td><strong>已完成（2026-12-27）</strong>：Rust 核心已联署，证据见 <code>spec/agent-protocol-cosign.md</code>（10 帧校验、<code>synthetic</code> 仅主机、<code>partial</code> 语义、<code>version.data.protocol="1"</code>、v1.0.0 前向兼容）；实现可依赖、golden 可引用</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-逐契约冻结卡frozen-100权威版本">4. 逐契约冻结卡（frozen 1.0.0，权威版本）</h2>
+<h3 id="c-1-yaml-v1frozen-100">C-1 YAML v1（frozen 1.0.0）</h3>
+<p><strong>顶层键序（11 键，位置敏感）</strong>：<code>schema_version → tool → run → environment → capabilities → findings → budgets → metrics → verdict → summary → suppressed</code> <strong>必填</strong>：除 <code>environment</code> 外全部（<code>environment</code> 仅 <code>--include-env</code> 时出现）。</p>
+<table>
+<thead>
+<tr class="header">
+<th>结构</th>
+<th>键</th>
+<th>冻结要点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tool</code></td>
+<td><code>name</code>(=<code>xfast</code>) / <code>version</code>(semver) / <code>corpus</code>(<code>&lt;name&gt;@&lt;x.y.z&gt;</code>)</td>
+<td>三者必填</td>
+</tr>
+<tr class="even">
+<td><code>run</code></td>
+<td><code>id</code>(<code>sha256:</code>+64 hex) / <code>mode</code>{analyze,plan,apply,verify} / <code>target</code>(相对路径) / <code>stacks</code>[] / <code>offline</code> / <code>model{id,nodes,checksum}</code></td>
+<td><code>target</code> 禁绝对路径与盘符；<code>model.id</code> 必须与 C-3 一致（X-1）</td>
+</tr>
+<tr class="odd">
+<td><code>capabilities</code></td>
+<td><code>analysis</code>{full,partial} / <code>measurement</code>{full,degraded,unavailable} / <code>degraded_reason</code></td>
+<td>任一非 full → <code>degraded_reason</code> 必填（schema <code>allOf</code> 强制）；<code>degraded_reason</code> 为<strong>闭集</strong>（<code>pyagent_unavailable</code> / <code>no_runtime_metrics_imported</code> / <code>pyagent_timeout</code> / <code>arch_mismatch</code>），新增需 CR</td>
+</tr>
+<tr class="even">
+<td><code>findings[]</code></td>
+<td><code>id</code>(<code>F-###</code>) / <code>rule</code> / <code>severity</code>{critical,high,medium,low} / <code>impact_source</code>(<code>skill#file#IMPACT</code>) / <code>confidence</code>[0,1] / <code>location{file,line,column}</code> / <code>evidence{fact,detail}</code> / <code>decision_path</code>(1–32 项) / <code>recommendation</code>(≤200 ASCII) / <code>patch{id,kind,template,safe}|null</code> / <code>advisory?</code></td>
+<td><code>decision_path</code> 非空（可解释性硬要求）；<code>patch=null</code> 表示无模板</td>
+</tr>
+<tr class="odd">
+<td><code>budgets[]</code></td>
+<td><code>metric</code> / <code>limit</code> / <code>declared_by</code>[]（≥1，<strong>全部出处不得合并</strong>）/ <code>observed</code>(number|null) / <code>status</code>{within,exceed,unknown}</td>
+<td><code>declared_by</code> 是 §1.3 冲突一的表达；取更严者作 <code>limit</code></td>
+</tr>
+<tr class="even">
+<td><code>metrics</code></td>
+<td>自由对象，键为点分小写，值为 number</td>
+<td>无导入时 <code>{}</code></td>
+</tr>
+<tr class="odd">
+<td><code>verdict</code></td>
+<td><code>keep[]</code> / <code>revert[]</code> / <code>ledger</code>(<code>.yaml</code> 相对路径)</td>
+<td>beta.0 恒为空数组（不实现 apply/verify）</td>
+</tr>
+<tr class="even">
+<td><code>summary</code></td>
+<td><code>findings</code> / <code>by_severity</code>（<strong>省略零值档位</strong>，出现档位 ≥1） / <code>estimated_total_gain</code>{none,low,medium,high}</td>
+<td><code>summary.findings</code> 必须等于 <code>findings</code> 长度且等于各档之和（校验器 COUNT 不变量）</td>
+</tr>
+<tr class="odd">
+<td><code>suppressed[]</code></td>
+<td><code>rule</code> / <code>location{file,line,column?}</code> / <code>reason</code>(snake_case) / <code>overruled_by</code></td>
+<td>被抑制项<strong>必须输出</strong>（§1.3 设计结论）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>排序与字符</strong>：<code>findings[]</code>/<code>suppressed[]</code> 按 <code>(file,line,rule)</code> 升序；键名 <code>snake_case</code> 纯 ASCII；文案英文且 ≤200 字符；未识别键忽略（消费者侧）；stdout 只有 YAML（<code>---</code> ≤1 次）。</p>
+<h3 id="c-2-rule-irfrozen-100">C-2 Rule IR（frozen 1.0.0）</h3>
+<p><strong>必填</strong>：<code>id</code> / <code>version</code> / <code>kind</code>{rule,advisory,route} / <code>channel</code>{a,b,c,d} / <code>source{skill,file,upstream_commit}</code> / <code>applies_to{stack[],min_version}</code> / <code>impact</code>{CRITICAL,HIGH,MEDIUM-HIGH,MEDIUM,LOW-MEDIUM,LOW} / <code>impact_weight</code> / <code>automation</code>{auto,advisory,import_only} / <code>predicates[]</code> / <code>payload</code> / <code>provenance</code> <strong>可选</strong>：<code>guards[]</code>（任一为真即抑制）/ <code>verify{metric,direction,min_delta}</code> / <code>conflicts[]</code> / <code>precedence</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>契约点</th>
+<th>冻结规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>predicates</code></td>
+<td>AND 语义；<code>{fact,op,value,unit?}</code>；<code>op=exists</code> 可省 <code>value</code>；<code>fact</code> 取值见 A-11：<strong>beta.0 规则</strong>必须在 <code>facts-v0.md</code> 内，非 React 样例引用 beta.1 事实</td>
+</tr>
+<tr class="even">
+<td><code>kind=rule</code></td>
+<td>强制 <code>verify</code> 与 <code>payload.patch_template/patch_safe</code></td>
+</tr>
+<tr class="odd">
+<td><code>payload.message</code></td>
+<td>≤200 字符英文；<code>message_key</code> 点分小写</td>
+</tr>
+<tr class="even">
+<td><code>conflicts[]</code></td>
+<td><code>group ∈ {js_budget, memoization, lcp_loading, list_virtualization, measurement_priority}</code>（=§1.3 五组）；<code>policy</code> 受 <code>allOf</code> 约束（如 <code>js_budget ⇒ prefer_stricter</code>）；<code>resolution</code> 必填（人可读裁决）</td>
+</tr>
+<tr class="odd">
+<td><code>provenance</code></td>
+<td><code>manual_confirmed=true</code> 时强制 <code>confirmed_by</code>（c 通道人工确认留痕）</td>
+</tr>
+<tr class="even">
+<td>闭合性</td>
+<td><code>additionalProperties: false</code>（未知键直接拒绝，防契约漂移）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>§1.3 五组冲突可表达性</strong>：①②③④由 <code>conflicts.group + policy + resolution</code> 表达；⑤（度量优先级）由 <code>measurement_priority ⇒ degrade_measurement</code> 表达，并与 C-1 的 <code>capabilities.measurement=degraded</code> 对齐。<strong>验收：schema 已能拒绝"组—策略写错"的组合，不依赖人工 review。</strong></p>
+<h3 id="c-3-xfd-头frozen-100详表见-specxfd-headermd">C-3 <code>.xfd</code> 头（frozen 1.0.0，详表见 <code>spec/xfd-header.md</code>）</h3>
+<ul>
+<li>256 字节固定头 + 32 字节段表（4 段：fact_table / node_array(16 B/节点) / leaf_payload / string_table）。</li>
+<li>头内自描述：<code>magic(XFD1)</code>、<code>format_version=1</code>、<code>header_size</code>、<code>endianness=0x01020304</code>、<code>schema=xfd-core-0.8</code>、<code>model_id=xfd-core-0.8.0</code>、<code>min_tool_version</code>、<code>corpus_{name,version,commit(40 hex)}</code>、<code>nodes</code>、<code>section_count</code>、<code>payload_crc32c</code>、<code>payload_sha256</code>、<code>dataset_hash</code>、<code>header_crc32c</code>。</li>
+<li>拒绝加载 R1–R7（<code>model_bad_magic</code> / <code>model_unsupported_format</code> / <code>model_corrupt_header</code> / <code>model_requires_newer_tool</code> / <code>model_checksum_mismatch</code> / <code>model_truncated</code> / <code>model_corpus_mismatch</code>），一律退出码 4、stderr 一行、stdout 无 YAML。</li>
+<li><code>xfast model verify</code> 输出固定一行：<code>model ok: &lt;model_id&gt; corpus &lt;name&gt;@&lt;ver&gt;#&lt;commit&gt; nodes=&lt;n&gt;</code>。</li>
+</ul>
+<h3 id="c-4-agent-ndjsonfrozen-100详表见-specagent-protocolmd">C-4 Agent NDJSON（frozen 1.0.0，详表见 <code>spec/agent-protocol.md</code>）</h3>
+<ul>
+<li>传输：NDJSON/UTF-8 无 BOM，单帧 ≤ 1 MiB；stdout 仅协议帧；一次请求一次响应、<strong>按序</strong>返回；stdin EOF = 会话结束（200 ms 内退出）。</li>
+<li>请求：<code>v=1</code> / <code>id</code>(<code>[A-Za-z0-9._-]{1,32}</code>) / <code>cmd ∈ {hello, profile, version}</code> / <code>target</code> / <code>budget_ms</code>(100–60000，缺省 5000) / <code>collect[] ⊆ {cProfile, tracemalloc}</code>。</li>
+<li>响应：<code>ok:true</code> + <code>data{wall_ms, top[], peak_mem_kb}</code>，或 <code>ok:false</code> + <code>err{code,message}</code>；<code>code ∈ {timeout, oom, unsupported_target, protocol, internal}</code>。</li>
+<li>四类消息可判定：<strong>budget</strong>（请求 <code>budget_ms</code> 到期 → 主机<strong>必须</strong>杀进程并 ≤100 ms 内产出 <code>err.code=timeout</code>）｜<strong>timeout</strong>（同上，或首次 <code>hello</code> 握手超时 3000 ms → <code>degraded_reason=pyagent_unavailable</code>，重试 ≤1 次）｜<strong>error</strong>（协议类终止会话，业务类仅丢弃该请求）｜<strong>degraded</strong>（主机侧写 <code>capabilities</code>；有部分结果时用 <code>data.partial=true</code>，不得用错误码丢弃可用结果）。</li>
+<li>硬规则：首个请求必须 <code>hello</code>；<code>id</code> 会话内唯一、响应按序；stdout 仅协议帧；<code>degraded ≠ error</code>；<code>degraded_reason</code> 由主程序映射为 C-1 闭集，代理只发协议码。</li>
+<li><strong>v1.1 增量已联署（可选，架构师已批 / Rust 核心 2026-12-27）</strong>：<code>synthetic</code>（主机侧合成记录标记）、<code>data.partial</code>（代理侧部分结果）、<code>hello.version.data</code> 形状。已生效：实现可依赖、golden 可引用（见 <code>spec/agent-protocol-cosign.md</code>）。</li>
+</ul>
+<hr />
+<h2 id="5-变更规则cr与执行路径">5. 变更规则（CR）与执行路径</h2>
+<p>依据：设计文档 §7.0.5（第 909–921 行），登记表 <code>design/cr-log.md</code>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>变更</th>
+<th>审批</th>
+<th>记录位置</th>
+<th>有效期</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C-1…C-4 字段增删/值域变化</td>
+<td><strong>架构师 + Rust 核心</strong>（C-2 涉及规则语义时加模型）</td>
+<td>契约文件头 <code>changelog</code> + <code>cr-log.md</code></td>
+<td>自联署时刻生效</td>
+</tr>
+<tr class="even">
+<td>新增可选字段（MINOR）</td>
+<td>同上（4 小时内可异步答复，期间不阻塞实现）</td>
+<td>同上</td>
+<td>当天允许，但不得触发 golden 重录</td>
+</tr>
+<tr class="odd">
+<td>语义变更（MAJOR）</td>
+<td>同上</td>
+<td>同上</td>
+<td><strong>01-01 当天冻结，不允许</strong></td>
+</tr>
+<tr class="even">
+<td>用例/示例补充</td>
+<td>owner</td>
+<td>文件头</td>
+<td>即时</td>
+</tr>
+</tbody>
+</table>
+<p><strong>执行细则</strong></p>
+<ol type="1">
+<li>冻结后改 <code>spec/*.schema.json</code> / <code>agent-protocol.md</code> / <code>xfd-header.md</code> 的 PR，CI 打 <code>CONTRACT CHANGE</code> 标签并 @ 架构师 + 核心（CODEOWNERS 实现，<strong>非新门禁</strong>）。</li>
+<li><code>changelog</code> 格式：<code>YYYY-MM-DD | CR-编号 | 版本 | 一行摘要 | 审批人</code>。</li>
+<li>实现侧以<strong>本记录</strong>为准；文件落后时修文件，不修冻结卡。</li>
+<li>G0（01-01 10:00）之后，与冻结卡不一致的 schema 属于"实现缺陷"，不是"契约变更"。</li>
+</ol>
+<hr />
+<h2 id="6-生效结论与残留风险">6. 生效结论与残留风险</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>四份是否齐备且可核对</td>
+<td>✅ 齐备；V1–V6 全部通过（§3.1）</td>
+</tr>
+<tr class="even">
+<td>是否标注 frozen 版本号</td>
+<td>✅ C-1/C-2/C-4 = <code>frozen 1.0.0</code>；C-3 = <code>frozen 1.1.0</code>（CR-005）</td>
+</tr>
+<tr class="odd">
+<td>CR 流程是否可查</td>
+<td>✅ §5 + 设计 §7.0.5 + <code>design/cr-log.md</code>（CR-000…005）</td>
+</tr>
+<tr class="even">
+<td>冻结时刻</td>
+<td>✅ 2026-12-27 17:45 生效；C-3 于 18:40 经 CR-005 升至 1.1.0（不改变 G0 语义与任何判据）</td>
+</tr>
+<tr class="odd">
+<td>残留风险</td>
+<td>①X-3 已关闭（<code>x-xfast-contract</code> 已补，R-15 通过）；②X-4 已关闭（段表 <code>[512,640)</code> 已在 T-02 §3.1.1 确认）；③X-5 已关闭（C-4 v1.1 增量已联署）；④T-18 <code>budget-assertions.md</code> 缺失（QG5 测法无依据）。X-1 已关闭</td>
+</tr>
+</tbody>
+</table>
+<p><strong>顺延处置（若有人主张本冻结无效）</strong>：按 §7.0.4「T-07~T-10 → T-11」规则，T-11 顺延将占用 D3 时间；本记录已在此刻关闭该风险，<strong>不再接受"文件没写先口头冻结"以外的任何替代形式</strong>（口头本就不成立）。</p>
+<hr />
+<h2 id="7-联署与签发">7. 联署与签发</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>联署内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>架构师</td>
+<td>全部四份冻结卡、§3 delta 裁定（含 A-10/A-11）、§5 变更规则、C-4 的 v1.1 增量确认</td>
+<td><strong>已签（2026-12-27 17:45；18:40 追加 A-10/A-11 与 C-4 增量确认）</strong></td>
+</tr>
+<tr class="even">
+<td>Rust 核心</td>
+<td>C-1 键序与 <code>budget.status</code>、C-4 四类消息与错误码、CR-002（有条件同意）、X-1/X-3 修正、C-2 的 fact 范围限定（X1）、<strong>C-4 frozen 1.0.0 + v1.1 增量（2026-12-27，见 <code>spec/agent-protocol-cosign.md</code>）</strong></td>
+<td><strong>已签（2026-12-27 15:22；C-4 联署同日完成）</strong></td>
+</tr>
+<tr class="odd">
+<td>模型</td>
+<td>C-2 字段集与五组冲突映射、C-3 的 R01–R18 逐条映射与 <code>leaf_payload</code> 编码（CR-005）、<strong>CR-008 的 policy 枚举（12-27 19:20 已确认并落 schema）</strong>、X-3（元数据块仍缺）</td>
+<td><strong>已签（C-2 1.0.1 / CR-008 确认）</strong>；X-3 待补</td>
+</tr>
+<tr class="even">
+<td>测试</td>
+<td>§3.1 的 V2/V3/V4 命令可直接纳入 QG1/QG2</td>
+<td>知会（T-17 时反馈）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>联署合并说明（18:40）</strong>：Rust 核心交接单 <code>spec/handoff-1228.md</code> 的 5 项待裁决已逐条落定 —— X1 → A-11（C-2 fact 范围限定）、X2 → C-4 v1.1 增量由架构师确认、X3 → 待 M0 08:05 骨架落库后接 P0、X4 → CR-002 已生效（<code>spec/dep-rules.md</code> §9）、X6 → 本记录 §3.1 V2 已改用 <code>spec/tools/validate_yaml_contract.py --self-check</code>（不再用 <code>check-jsonschema</code> 裸跑）。</p>
+<p><strong>下游强依赖（不得绕过本记录）</strong>：T-16 fixture 判据、T-17 的 QG1/QG2 命令、T-19 runbook 的 G0 与 12:00 冒烟段、T-26 开工确认的"契约冻结"绿项，均引用本记录版本号（C-1/C-2/C-4 = <code>frozen 1.0.0</code>，C-3 = <code>frozen 1.1.0</code>）。</p>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="ci-stages.html"><span class="pn-label">← 上一篇</span><span class="pn-title">CI 阶段与负例规格（T-14）</span></a><a class="pn-item pn-right" href="corpus-manifest.html"><span class="pn-label">下一篇 →</span><span class="pn-title">corpus-manifest.sha256</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

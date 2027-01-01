@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W6 判定件 · 2027-01-01 M0 开工门裁定 + G0 契约冻结复核 · Xfast</title>
+<meta name="description" content="08:04 日志含 org-access FAIL（gh api 404），08:08 复跑同一脚本却输出 github-auth UNVERIFIED 而无 org-access 行——差异根因是本沙箱环境变量里已无 GHTOKEN（脚本第 27 行：未登录即记 UNVERIFIED 并跳过…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">2027-01-01-W6-decision.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 2 处</span></div>
+    <h1>W6 判定件 · 2027-01-01 M0 开工门裁定 + G0 契约冻结复核</h1>
+    <p class="doc-desc">08:04 日志含 org-access FAIL（gh api 404），08:08 复跑同一脚本却输出 github-auth UNVERIFIED 而无 org-access 行——差异根因是本沙箱环境变量里已无 GHTOKEN（脚本第 27 行：未登录即记 UNVERIFIED 并跳过…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/2027-01-01-W6-decision.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/2027-01-01-W6-decision.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/2027-01-01-W6-decision.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/2027-01-01-W6-decision.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">37.8 KB <span class="muted">(38727 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2027-01-01</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">c1bb81bd191706c7c5a558a5f740b1ddecd47a3c4af88dc34ad572116c5c445d</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文件</td>
+<td><code>evidence/2027-01-01-W6-decision.md</code>（本次唯一新增文件）</td>
+</tr>
+<tr class="even">
+<td>角色</td>
+<td><strong>W6（架构师 / go-no-go 唯一签发人，Q12）</strong></td>
+</tr>
+<tr class="odd">
+<td>覆盖任务</td>
+<td>08:00 M0 判定（T-26 §7）＋ 10:00 G0 契约冻结复核（T-11 §3.1 复跑）＋ QG3 平台矩阵 W6 书面决定（T-17 §11 S4）＋ 仓库兜底架构意见</td>
+</tr>
+<tr class="even">
+<td>基线</td>
+<td>设计文档 v1.0 <code>329b92474c5e38c63fe9f250f10f3d55c31989b4abcaa79b38d9ddb3226cf1da</code>（实测一致）；看板 v1.0.3 <code>441823118d7951cbdc2dcb4065bbc3cde2a81a2db435ce812dbe5bdcdccb544a</code>（实测一致）</td>
+</tr>
+<tr class="odd">
+<td>判定性质</td>
+<td><strong>判定件</strong>：只做「判绿/判红/批准/否决」，<strong>不改设计文档、不改 QG1–QG7 判据、不改看板</strong>（详见 §9 自检）</td>
+</tr>
+<tr class="even">
+<td>出具时刻</td>
+<td>2027-01-01 08:09（GMT+8）；复核区间 08:07:51–08:09:12</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="0-判定摘要一页读完">0. 判定摘要（一页读完）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>事项</th>
+<th>W6 判定</th>
+<th>一句话依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>M0 开工门</strong></td>
+<td>🔴 <strong>不开工 / M0 顺延 2027-01-02 08:00</strong></td>
+<td>T-26 §7 未签发（ARCH 仅预签、PM/TPM 待签）；C2 判红、C3 仍条件绿；禁止「先开工、门禁后补」（R10/R11）</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>G0 四份契约冻结</strong></td>
+<td>🟢 <strong>PASS（4/4）</strong>，另登记 3 项<strong>记录类偏差</strong>（不影响契约效力）</td>
+<td>四份契约版本与 SHA-256 与冻结卡逐字节一致；V1–V5 复跑全绿</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>QG3 矩阵发布（仅 Linux）</strong></td>
+<td>⛔ <strong>否决</strong>（作为 beta 门通过形式）；alpha 不继承 QG3，另见 §4.3</td>
+<td>Windows/macOS 属 <strong>BLOCKED（环境未测）</strong>，非「失败平台」；单平台无法证 A2/A3；且无产品产物</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>今日发布口径</strong></td>
+<td>✅ 按唯一降级路径发 <code>v0.8.0-alpha.0</code>（contract + skeleton preview），<strong>QG1–QG7 一律不放宽</strong>，七门今日全部记「未通过/不可判定」</td>
+<td>设计 §7.4、T-26 §6、ANN-ALPHA</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>仓库兜底（个人账号）</strong></td>
+<td>🟡 <strong>有保留同意</strong>（6 项前置条件，PM 另出书面同意）；今日若连个人仓库/凭据亦不可用 → <strong>今日以「不发」收场</strong></td>
+<td>架构不受 repo slug 影响，但发布身份、QG7 诚实、provenance 受显著影响</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>不得虚标 beta</strong></td>
+<td>🔒 硬约束 8 条（§6），现存 <code>beta.0</code> 命名的 3 件资产<strong>禁止原样上传</strong></td>
+<td>占位产物自述 <code>xfast 0.8.0-beta.0</code>，上传即虚标（QG7）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>08:16 追加（见 §10，本节为最终状态）</strong>：08:15 实测凭据为<strong>只读</strong>（<code>createRepository</code> 被拒、<code>POST /user/repos</code> 403）→ 上表第 4 行（发 alpha.0）与第 5 行（仓库兜底）<strong>均不成立</strong>；今日最终处置 = <strong>不发（NOT RELEASED）</strong>。§1–§9 为 08:09 时点判定，<strong>保留不改写</strong>（时点证据），状态变更一律在本节与 §10 表达。</p>
+</blockquote>
+<hr />
+<h2 id="1-执行时刻与输入核对">1. 执行时刻与输入核对</h2>
+<h3 id="11-实际执行时刻非计划时刻">1.1 实际执行时刻（非计划时刻）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>时刻</th>
+<th>动作</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>08:00</td>
+<td>M0 开工门窗口开启（设计 §7.3）</td>
+<td>W6 于 08:07:51 到岗复核（到岗即判，未拖至 10:00）</td>
+</tr>
+<tr class="even">
+<td>08:04:52</td>
+<td>发布预检（T-24）日志落盘 <code>evidence/2027-01-01-preflight-0800.log</code></td>
+<td><strong>PREFLIGHT: FAIL</strong>（org-access FAIL / unshare-net UNVERIFIED）</td>
+</tr>
+<tr class="odd">
+<td>08:07:51</td>
+<td>基线指纹复算（设计文档、看板）+ 契约指纹（V0）+ V1/V2</td>
+<td>全部一致；C-1 自检 <strong>15/15</strong></td>
+</tr>
+<tr class="even">
+<td>08:07:56</td>
+<td>V3（C-2 样例 12/12）、V4（C-4 帧）、V5（C-3 头）、V6（上游 mtime）、V7（条数）</td>
+<td>全部通过；发现 2 处上游指纹偏差</td>
+</tr>
+<tr class="odd">
+<td>08:08:40</td>
+<td>复跑 <code>tools/preflight/preflight.sh</code></td>
+<td><code>PREFLIGHT: UNVERIFIED</code>，<code>exit=3</code>（本沙箱无 <code>GH_TOKEN</code>，见 §1.3 说明）</td>
+</tr>
+<tr class="even">
+<td>08:09:12</td>
+<td>判定出具（本文件）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>G0 时刻口径</strong>：G0 的设计时刻是 10:00（§7.3），本文件 §3 的复核证据在 08:07–08:09 <strong>提前复跑</strong>完成，原因是 M0 判定必须先读冻结状态。<strong>10:00 的 G0 门不取消</strong>：届时按 §3.1 命令复跑并签认，不新增任何判据；若 10:00 复跑与本文件不一致，以 10:00 复跑为准，并在本文件追加偏差行（不接受口头覆盖）。</p>
+</blockquote>
+<h3 id="12-输入核对含-flow-输入偏差记录">1.2 输入核对（含 Flow 输入偏差记录）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th>Flow 给定</th>
+<th>实测</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>设计文档 sha256</td>
+<td><code>329b9247…2cf1da</code></td>
+<td><code>329b92474c5e38c63fe9f250f10f3d55c31989b4abcaa79b38d9ddb3226cf1da</code></td>
+<td>✅ 一致</td>
+</tr>
+<tr class="even">
+<td>看板 sha256</td>
+<td><code>a9071c…</code>（不匹配）</td>
+<td><code>441823118d7951cbdc2dcb4065bbc3cde2a81a2db435ce812dbe5bdcdccb544a</code>；与 <code>docs/D0-status-summary.md</code> §6 记录一致（两次独立计算相同）</td>
+<td>⚠️ <strong>记录偏差 D-INPUT-1</strong>：Flow 输入值不成立，实测值 = D0 §6 值；<strong>按实测判定，未改看板任何字节</strong></td>
+</tr>
+<tr class="odd">
+<td>预检结论</td>
+<td>FAIL</td>
+<td>08:04 日志 FAIL；08:08 复跑 UNVERIFIED</td>
+<td>二者均非 PASS；<strong>FAIL 与 UNVERIFIED 都不得美化</strong>，本文件按 FAIL 记 M0 时点结论</td>
+</tr>
+<tr class="even">
+<td>T-26 签发</td>
+<td>未签发</td>
+<td><code>design/T-26-M0-start-confirmation.md</code> §7：ARCH「预签（条件：C2 六项 + C3 实名 + K-1…K-6 全关）」、PM「待签」、TPM「待签」</td>
+<td>采信「未签发」</td>
+</tr>
+<tr class="odd">
+<td>目标仓库</td>
+<td>不存在</td>
+<td><code>gh auth status</code> = not logged in；<code>gh api orgs/xfast-tools</code> 无凭据不可判；<code>curl</code> 端点 403（未认证限流）</td>
+<td>采信「不可用/不存在」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-预检口径差异必须记录不得当成后来变绿">1.3 预检口径差异（必须记录，不得当成「后来变绿」）</h3>
+<p>08:04 日志含 <code>org-access FAIL（gh api 404）</code>，08:08 复跑同一脚本却输出 <code>github-auth UNVERIFIED</code> 而无 <code>org-access</code> 行——差异根因是<strong>本沙箱环境变量里已无 <code>GH_TOKEN</code></strong>（脚本第 27 行：未登录即记 UNVERIFIED 并跳过组织探测）。结论：<strong>两次都不是 PASS</strong>；以 08:04（M0 时点、有凭据）的 FAIL 作为 M0 判定证据，08:08 的 UNVERIFIED 只作「本沙箱无法复核」的补充，<strong>不得用于升级任何绿项</strong>。</p>
+<hr />
+<h2 id="2-m0-判定依-designt-26-m0-start-confirmationmd-7">2. M0 判定（依 <code>design/T-26-M0-start-confirmation.md</code> §7）</h2>
+<h3 id="21-c1c4-现状逐项证据">2.1 C1–C4 现状（逐项证据）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>判据</th>
+<th>状态</th>
+<th>证据（实测/文件）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td>设计 v1.0 六方签字；D0–D6 完成</td>
+<td>🟢 绿</td>
+<td>设计文档 sha 实测 = 冻结值；<code>design/T-01-freeze-declaration.md</code> 在位</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td>12-31 前完成非 <code>src/</code> 环境准备（Q10，6 项细分）</td>
+<td>🔴 <strong>红（判红，非「待证据」）</strong></td>
+<td>见 §2.2 逐项；预检 FAIL，且已过 12-31 12:00 关闭时点</td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td>≥5 人当天并行；ARCH+TPM 专职协调</td>
+<td>🟡 条件绿</td>
+<td><code>docs/T-25-roster-and-handover.md</code> 仍为角色代号排班（§2 表「姓名（待补录）/联系方式（待补录）」原样保留，v1.0 未定稿）；T-26 §1 加严点二要求「落到姓名与联系方式，不接受角色占位」→ 条件未满足</td>
+</tr>
+<tr class="even">
+<td>C4</td>
+<td>20:30 唯一 go/no-go 决策人</td>
+<td>🟢 机制已定</td>
+<td>Q12 + T-25 §2 全程岗（<code>ARCH-0</code> 唯一签发）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-c2-六项细分t-26-21架构师加严口径">2.2 C2 六项细分（T-26 §2.1，架构师加严口径）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>项</th>
+<th>实测</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C2-1</td>
+<td>组织与仓库权限</td>
+<td><code>gh api /orgs/xfast-tools</code> 无凭据不可判；08:04 日志 404；<code>gh auth status</code> = not logged in；未认证 <code>curl</code> = 403 限流</td>
+<td>🔴 <strong>不成立</strong></td>
+</tr>
+<tr class="even">
+<td>C2-2</td>
+<td>分支保护生效（含一次直推被拒 GH006）</td>
+<td>目标仓库不存在（<code>api.github.com/repos/xfast-tools/xfast</code> 不可达）；无任何 GH006 输出</td>
+<td>🔴 <strong>不成立</strong></td>
+</tr>
+<tr class="odd">
+<td>C2-3</td>
+<td>CI 空跑 + <strong>故意红</strong> run</td>
+<td>无 token、无仓库 → 无法触发任何 workflow；<code>evidence/gates-20261230.md</code> B-2 记为 BLOCKED</td>
+<td>🔴 <strong>不成立</strong>（加严点一明确「只有全绿 run 不算证明」）</td>
+</tr>
+<tr class="even">
+<td>C2-4</td>
+<td>runner 配额 ≥2000 且 <code>macos-14</code> 可用</td>
+<td>无凭据；08:04 日志 <code>runner-quota PASS（runners api ok）</code> 仅证明接口通，<strong>未给配额数值</strong></td>
+<td>🔴 <strong>不成立</strong>（缺读数，不足以判绿）</td>
+</tr>
+<tr class="odd">
+<td>C2-5</td>
+<td>UPX pin 5.0.2 + 双 sha256</td>
+<td>两次预检均 <code>upx 5.0.2</code>、下载 sha256 匹配</td>
+<td>🟢 <strong>成立（6 项中唯一）</strong></td>
+</tr>
+<tr class="even">
+<td>C2-6</td>
+<td>离线门载体（<code>unshare -n</code> 或 <code>docker --network none</code>）</td>
+<td>实测：<code>unshare -n true</code> → <code>unshare failed: 不允许的操作</code>（exit 1）；<code>unshare -rn true</code> → <strong>exit 0 可用</strong>；无 docker 验证</td>
+<td>🟡 <strong>降级载体可用，但 QG4 的 A0 正例须在 ubuntu-22.04 runner 上判定</strong> → C2-6 不成立</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>C2 判定：<strong>1/6 成立（仅 UPX），无一项可在今日 30 分钟内补齐</strong>（根因是凭据 + 组织/仓库 + 双平台工具链，均非代码可修）。按 §1 原则 2「不得美化」，C2 记 🔴，不记 🟡。</p>
+</blockquote>
+<h3 id="23-裁定">2.3 裁定</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>裁定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M0 开工门</td>
+<td><strong>不签发。M0 顺延至 2027-01-02 08:00（GMT+8）</strong></td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>T-26 §7「若 12-31 18:00 未能签发 → 架构师书面宣布 M0 顺延至 2027-01-02 08:00；同日发布改发 <code>alpha.0</code> 的计划不变；<strong>不允许「先开工、门禁后补」</strong>（R10/R11）」</td>
+</tr>
+<tr class="odd">
+<td>连带（今日必须遵守）</td>
+<td>①<code>src/</code> 保持为空，<strong>不得</strong>落 <code>xfast-api</code> 骨架（T-26 §5 的 08:05 动作不执行）；②CR-002 的条件（<code>spec/dep-rules.md</code> §9）<strong>未被执行</strong>，DR-2/DR-3 今日不启用；③今日不执行 §7.3 的 G1–G6 时刻表（无 M0 则整条 beta 流程无对象）；④产品实现（规则引擎、<code>xfast-modelgen</code>、<code>.xfd</code>）今日不得出现</td>
+</tr>
+<tr class="even">
+<td>01-02 恢复前提（不自动解锁）</td>
+<td>C2 六项全部有证据（组织/仓库/保护/CI 空跑 + 故意红/配额读数/离线载体正例）+ C3 落到姓名与联系方式 + PM/TPM 补签；由 W6 于 01-02 08:00 <strong>重新判定</strong>，顺延不等于预批准</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-g0-契约冻结复核复跑不重新设计">3. G0 契约冻结复核（复跑，不重新设计）</h2>
+<h3 id="31-可复算命令任何人可执行">3.1 可复算命令（任何人可执行）</h3>
+<pre class="bash"><code>cd /home/user/xfast
+sha256sum spec/yaml-v1.schema.json spec/rule-ir.schema.json spec/xfd-header.md spec/agent-protocol.md
+python3 spec/tools/validate_yaml_contract.py --self-check        # 期望 15/15
+python3 - &lt;&lt;&#39;PY&#39;                                                  # 期望 12/12
+import json,glob,yaml
+from jsonschema import Draft202012Validator as V
+v=V(json.load(open(&#39;spec/rule-ir.schema.json&#39;)))
+fs=sorted(glob.glob(&#39;rule-src/samples/*.rule.yaml&#39;))+sorted(glob.glob(&#39;advisory/samples/*.yaml&#39;))
+print(sum(1 for f in fs if not list(v.iter_errors(yaml.safe_load(open(f))))),&#39;/&#39;,len(fs))
+PY
+grep -c &#39;^| R[0-9]&#39; spec/xfd-header.md                            # 期望 18</code></pre>
+<h3 id="32-四份契约逐份判定">3.2 四份契约逐份判定</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>契约</th>
+<th>冻结版本</th>
+<th>冻结卡记录值</th>
+<th>08:07 实测值</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C-1</td>
+<td>YAML v1 输出契约 <code>spec/yaml-v1.schema.json</code></td>
+<td><strong>1.0.0</strong></td>
+<td><code>b30dbf0f…16d82661c</code></td>
+<td><code>b30dbf0f825a0c78b5e13f82f68bcb808c5bffc47cf7ef8eb772f4716d82661c</code></td>
+<td>🟢 <strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>C-2</td>
+<td>Rule IR <code>spec/rule-ir.schema.json</code></td>
+<td><strong>1.0.1</strong>（CR-008 纯增量）</td>
+<td><code>47d8c1d8…5a245</code></td>
+<td><code>47d8c1d8773a3561887bf25e99194d916c7c7190e2dbdac3fcb6460eecd5a245</code></td>
+<td>🟢 <strong>PASS</strong></td>
+</tr>
+<tr class="odd">
+<td>C-3</td>
+<td><code>.xfd</code> 模型头 <code>spec/xfd-header.md</code></td>
+<td><strong>1.1.0</strong>（CR-005）</td>
+<td><code>e6b808b0…576aeb</code></td>
+<td><code>e6b808b0dc855ea9654af505f6baf0615cc24715578466371c6428ca96576aeb</code></td>
+<td>🟢 <strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>C-4</td>
+<td>Agent NDJSON <code>spec/agent-protocol.md</code></td>
+<td><strong>1.0.0</strong>（CR-009）</td>
+<td><code>838e2f5c…7bd5e37</code></td>
+<td><code>838e2f5cfdb1c6089ac55a9142db03ede5c28bf67745f61b9c84235877bd5e37</code></td>
+<td>🟢 <strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>机器可读版本（R-15 口径）实测</strong>：C-1 <code>x-xfast-contract.version=1.0.0 / status=frozen / frozen_at=2026-12-27</code>；C-2 <code>contract_id=C-2 / version=1.0.1 / status=frozen</code>、<code>$id=https://xfast.tools/schemas/rule-ir/1.0.1</code>；C-3 头表 <code>冻结版本 = frozen 1.1.0</code>；C-4 头表 <code>版本 = frozen 1.0.0</code> + <code>x-xfast-contract</code> 行。</p>
+<h3 id="33-复核项-v0v7本次实测非声明">3.3 复核项 V0–V7（本次实测，非声明）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>项</th>
+<th>命令</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V0</td>
+<td>指纹</td>
+<td><code>sha256sum</code>（四契约 + 上游 5 件）</td>
+<td>四契约全中；<strong>上游 2 件偏差</strong>，见 §3.4</td>
+</tr>
+<tr class="even">
+<td>V1</td>
+<td>schema 可解析 + <code>$id</code> + 方言</td>
+<td><code>json.load</code></td>
+<td>通过；两者均 draft 2020-12；<code>urn:xfast:yaml:v1</code>、<code>…/rule-ir/1.0.1</code></td>
+</tr>
+<tr class="odd">
+<td>V2</td>
+<td>C-1 正/反例 + 键序/排序/计数不变量</td>
+<td><code>validate_yaml_contract.py --self-check</code></td>
+<td><strong><code>15/15 contract examples behave as declared</code></strong>（3 valid PASS；12 invalid 分别以 SCHEMA/ORDER/SORT/COUNT 被拒，与期望一致；含 <code>budget.status ∈ {within,exceed,unknown}</code>、11 键顶层键序）</td>
+</tr>
+<tr class="even">
+<td>V3</td>
+<td>C-2 样例独立复跑</td>
+<td><code>Draft202012Validator</code> × 12</td>
+<td><strong>12/12 PASS</strong>（0 个 <code>additionalProperties</code> 违规；组—策略 <code>allOf</code> 约束生效）</td>
+</tr>
+<tr class="odd">
+<td>V4</td>
+<td>C-4 帧可解析</td>
+<td>逐行 <code>json.loads</code></td>
+<td>4 文件全通过（帧数 4/2/2/1；<code>err.code</code> 出现 <code>timeout</code>、<code>unsupported_target</code>，与闭集一致）</td>
+</tr>
+<tr class="even">
+<td>V5</td>
+<td>C-3 头 + 拒载判据</td>
+<td>静态断言 + 计数</td>
+<td>512B 头（0–255 used / 256–511 reserved）；段表自 <code>header_size=512</code> 起；拒载判据行（<code>R01</code>–<code>R18</code>）计数 = <strong>18</strong>；错误标识收敛为 8 个闭合集（<code>model_bad_magic</code> / <code>model_unsupported_format</code> / <code>model_corrupt_header</code> / <code>model_corrupt_section</code> / <code>model_requires_newer_tool</code> / <code>model_checksum_mismatch</code> / <code>model_truncated</code> / <code>model_corpus_mismatch</code>）</td>
+</tr>
+<tr class="odd">
+<td>V6</td>
+<td>上游指纹</td>
+<td><code>sha256sum</code> + <code>stat</code></td>
+<td><code>facts-v0.md</code> ✅ / <code>corpus-manifest.yaml</code> ✅ / <code>coverage.csv</code> ✅；<code>beta0-rules.md</code>、<code>quality-gates.md</code> ✗（§3.4）</td>
+</tr>
+<tr class="even">
+<td>V7</td>
+<td>条数与版本字面</td>
+<td><code>grep -c</code>、头表</td>
+<td><code>beta0-rules.md</code> 规则行 = <strong>12</strong>；<code>quality-gates.md</code> = v1.0 / 2026-12-27，QG1–QG7 七节 + §10「不允许」表在位；四契约均有 <code>frozen X.Y.Z</code> 字面</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-g0-偏差登记记录类不改变契约效力">3.4 G0 偏差登记（记录类，不改变契约效力）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>偏差</th>
+<th>实测</th>
+<th>影响与处置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>G0-D-01</strong></td>
+<td>上游 <code>spec/beta0-rules.md</code> 指纹不符</td>
+<td>冻结卡 §1 记录 <code>82bd4672…e7e72ff</code>；实测 <code>ac8ada5c25d1f85ae57da518fb8a560e142c6e74e3d174b9438d25afcaf03297</code>；<code>/home/user/xfast-rehearsal</code> 独立副本同值；mtime 2026-12-27 15:31:51</td>
+<td>两独立副本一致 → <strong>非本地篡改</strong>，属冻结卡记录值过期/笔误。内容抽样核对与冻结卡一致（12 条规则、R1–R12 编号与事实键映射在位），但<strong>无基线副本可逐字节比对</strong>，故不宣称「内容零变更」。<strong>今日不改文件</strong>；建议 beta.1 前按 §2「文案/示例」「允许」做编辑级更正（E 级，无需 CR）</td>
+</tr>
+<tr class="even">
+<td><strong>G0-D-02</strong></td>
+<td>上游 <code>spec/quality-gates.md</code> 指纹不符</td>
+<td>记录 <code>2ece3bac…816aaea</code>；实测 <code>e815059f8e96e063ec0c29bd9f90122693ae6aafcf4b19a29895d6896d82ac4b</code>；副本同值；mtime 2026-12-27 15:41:41（晚于冻结记录落盘 15:38）</td>
+<td>最可能成因：CR-007（QG5 体积单位）落在 15:41，晚于冻结卡抓取快照。<strong>判据零改动</strong>（QG1–QG7 七门与 §10 不放宽表全在位，V7 已核）。<strong>今日不改判据文件</strong>；同上做编辑级更正</td>
+</tr>
+<tr class="odd">
+<td><strong>G0-D-03</strong></td>
+<td>冻结记录内部版本字样不一致</td>
+<td><code>contract-freeze-record.md</code> §4 标题仍写「C-2 …（frozen 1.0.0）」「C-3 …（frozen <strong>1.0.0</strong>）」，而 §1/§3.2/§6 与机器可读元数据为 1.0.1 / 1.1.0；§7 模型行仍写「X-3 待补」（§3.3 已记完成）</td>
+<td><strong>不产生契约歧义</strong>：以机器可读元数据（R-15）为权威 = C-1 1.0.0 / C-2 1.0.1 / C-3 1.1.0 / C-4 1.0.0。<strong>今日不改</strong>；建议同批做文案级更正</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-g0-结论">3.5 G0 结论</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>四份契约冻结是否有效</td>
+<td>🟢 <strong>有效</strong>：版本 4/4 匹配、指纹 4/4 逐字节一致、V1–V5 复跑全绿</td>
+</tr>
+<tr class="even">
+<td>是否发现契约内容变更</td>
+<td>❌ 无（四份契约零漂移）</td>
+</tr>
+<tr class="odd">
+<td>记录层偏差</td>
+<td>⚠️ 3 项（G0-D-01/02/03），均为<strong>记录/文案</strong>性质，<strong>不影响 QG1 的逐字节基线与任何判据</strong>，今日不作修补以免污染发布当日证据</td>
+</tr>
+<tr class="even">
+<td>对今日流程的作用</td>
+<td>M0 未开工 → G0 不触发任何开工/落库动作；G0 结论只用于确认「alpha.0 可对外称契约已冻结」这一事实</td>
+</tr>
+<tr class="odd">
+<td>G0 判定</td>
+<td><strong>PASS（附 3 项记录类偏差）</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-qg3-平台矩阵仅-linux-w6-书面决定">4. QG3 平台矩阵（仅 Linux）· W6 书面决定</h2>
+<h3 id="41-事实">4.1 事实</h3>
+<table>
+<thead>
+<tr class="header">
+<th>平台</th>
+<th>现状</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linux x86_64</td>
+<td>有占位骨架产物（ELF 静态，172,876 B，UPX 后），<code>--version</code> 可跑</td>
+<td><code>evidence/0753-R32-R38-package-linux.log</code>；<code>dist/xfast-slim-v0.8.0-beta.0-linux-x86_64</code></td>
+</tr>
+<tr class="even">
+<td>Windows x86_64</td>
+<td><strong>BLOCKED</strong>：<code>x86_64-w64-mingw32-gcc</code> 不存在，交叉构建 <code>exit=101</code></td>
+<td><code>evidence/0752-R32b-windows-crossbuild.log</code>（<code>linker not found</code>）</td>
+</tr>
+<tr class="odd">
+<td>macOS arm64</td>
+<td><strong>BLOCKED</strong>：无 mac 主机 → 无 <code>codesign</code>/<code>xattr</code>/Mach-O</td>
+<td><code>evidence/gates-20261230.md</code> B-3</td>
+</tr>
+<tr class="even">
+<td>CI</td>
+<td>不可触发（无 token、无仓库）</td>
+<td>08:04/08:08 预检；<code>gates-20261230.md</code> B-2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-决定否决作为-beta-门的-qg3-通过形式">4.2 决定：<strong>否决</strong>（作为 beta 门的 QG3 通过形式）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>否决理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>前提不成立</strong>：§7.4/§3.3 的矩阵例外针对「某平台<strong>产物失败</strong>」；本项目 Windows/macOS 是<strong>因环境缺失而未被测试</strong>（BLOCKED）。把「未测」记成「失败」，等于把环境缺口一次性洗成已接受的范围缩减</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>判据不可证</strong>：QG3-A2 要求三平台 <code>analyze react-mini</code> 输出逐字节一致；单平台无法自证；QG3-A3 要求 mac <code>Signature=adhoc</code>，无 mac 主机则永不可证</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>无「产物」可判</strong>：唯一可执行文件是 <code>tools/drill</code> 占位程序（源码首行自述「<strong>不是产品实现</strong>」），QG3-A1 的 <code>capacity: contract-preview</code> 只说明它是占位骨架 → 对其做「产物门」判定无意义</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>无 beta 对象</strong>：M0 未开工、<code>src/</code> 为空、无规则引擎/无 <code>.xfd</code> → <code>v0.8.0-beta.0</code> 本身不可发，为其预先批准矩阵 = 预授权一个不可达的门</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>附加约束：本否决<strong>不阻断今日 alpha</strong>（alpha 是降级路径，不继承任何 QG 结论，见 §5）；也不阻断将来合法的矩阵发布——但必须按 §4.4 重新申请。</p>
+</blockquote>
+<h3 id="43-与-alpha-的关系避免被误读为不能发-linux">4.3 与 alpha 的关系（避免被误读为「不能发 Linux」）</h3>
+<ul>
+<li>alpha.0 <strong>不声称</strong>通过 QG3，也<strong>不使用</strong>「矩阵发布」这个词；</li>
+<li>若今日确实上架 Linux 骨架资产，Release 必须写：「<strong>QG3 未通过</strong>：Windows/macOS 无产物（环境与工具链缺失，非实现缺陷）；Linux 仅占位骨架（非产品实现）」；</li>
+<li><code>SHA256SUMS</code> 只列实发文件，缺失平台不得留空占位行。</li>
+</ul>
+<h3 id="44-将来批准的条件对-01-02-之后的-beta-有效">4.4 将来批准的条件（对 01-02 之后的 beta 有效）</h3>
+<p>同时满足才给书面批准：①每平台有「冒烟实测日志」，失败平台须附<strong>首次失败日志</strong>（只允许 1 次重试，§3.3）；②失败归因于<strong>实现</strong>而非环境/凭据；③<code>RELEASE.md</code> 逐条写明缺失平台、原因、跟踪 issue；④<code>SHA256SUMS</code> 只列实发；⑤W6 书面批准 + PM 知会（QG7 交叉核对）；⑥擦线体积（ADR-013 D-2）单独表态。</p>
+<hr />
+<h2 id="5-v080-alpha0-降级依据与口径">5. <code>v0.8.0-alpha.0</code> 降级依据与口径</h2>
+<h3 id="51-依据链全部为既有条文本次未新增判据">5.1 依据链（全部为既有条文，本次未新增判据）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>依据</th>
+<th>原文要点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>设计 §7.4</td>
+<td>「<strong>唯一降级路径</strong>（QG3 的矩阵发布除外）：任一硬门失败且无法在 30 分钟内修复 → 发 <code>v0.8.0-alpha.0</code>（同日、同仓库），Release 标题写 "contract + skeleton preview"，明确「规则集 12 条、无 apply/verify」。<strong>允许不达标能力，不允许不诚实标注</strong>」</td>
+</tr>
+<tr class="even">
+<td>设计 §7.1 / Q9</td>
+<td>若 C1 未满足则退 <code>alpha.0</code></td>
+</tr>
+<tr class="odd">
+<td>T-26 §6</td>
+<td>「唯一降级路径 = 同日改发 <code>v0.8.0-alpha.0</code>（<code>contract + skeleton preview</code>，明示「12 条规则、无 apply/verify」）；<strong>允许不达标能力，不允许不诚实标注</strong>」</td>
+</tr>
+<tr class="even">
+<td>T-26 §7</td>
+<td>「同日发布改发 <code>alpha.0</code> 的计划不变」</td>
+</tr>
+<tr class="odd">
+<td>ANN-ALPHA</td>
+<td>模板 B：使用时机、必填 6 项事实、§4 两句必现、§7 禁用表述自查</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-今日触发原因比模板情形更靠前一级">5.2 今日触发原因（比模板情形更靠前一级）</h3>
+<p>模板的触发条件是「21:00 前任一硬门失败且 30 分钟不可修」；今日是<strong>更早、更强</strong>的失守：<strong>M0 未签发 → 不开工 → 无产品实现</strong>。因此七门并非「跑了但红了」，而是<strong>没有可判定对象</strong>（QG2 无规则引擎、QG3 无产品产物、QG5 无真实 slim、QG6 无 <code>licenses</code> 子命令、QG7 无当日 <code>RELEASE.md</code>）。「30 分钟内修复」对本情形不成立——根因是凭据/组织/仓库 + 双平台工具链 + 未开工，均非当日代码可修。</p>
+<h3 id="53-今日-alpha0-的实际能力口径必须照此写不得加码">5.3 今日 alpha.0 的<strong>实际</strong>能力口径（必须照此写，不得加码）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>交付</th>
+<th>有 / 无</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>四份冻结契约（C-1 1.0.0 / C-2 1.0.1 / C-3 1.1.0 / C-4 1.0.0）</td>
+<td>✅ 有</td>
+<td>可对外称「契约已冻结」，附 sha256</td>
+</tr>
+<tr class="even">
+<td>契约样例集（YAML 15/15、Rule IR 12/12、NDJSON 4 文件、18 条拒载判据）</td>
+<td>✅ 有</td>
+<td>可作为预览证据</td>
+</tr>
+<tr class="odd">
+<td>可执行的<strong>占位骨架</strong>（<code>tools/drill</code>）</td>
+<td>⚠️ 有但<strong>非产品</strong></td>
+<td>只证明出包/体积/确定性链路，不含规则引擎；对外必须写明「演练占位，不是产品实现」</td>
+</tr>
+<tr class="even">
+<td>规则引擎 / 12 条规则可判定</td>
+<td>❌ <strong>无（0 条）</strong></td>
+<td>不得写「规则集 12 条」</td>
+</tr>
+<tr class="odd">
+<td><code>.xfd</code> 模型 / <code>xfast-modelgen</code> / <code>model verify</code></td>
+<td>❌ 无</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>apply</code> / <code>verify</code> / ledger</td>
+<td>❌ 无（设计本就禁止）</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Windows / macOS 产物</td>
+<td>❌ 无</td>
+<td>不得写「三平台」</td>
+</tr>
+<tr class="even">
+<td>七门 PASS</td>
+<td>❌ <strong>0/7</strong></td>
+<td>七门全部记「未通过 / 不可判定」，与 12-30 彩排 <code>NO-GO</code> 一致</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>与模板的偏离及理由</strong>：ANN-ALPHA §4 要求逐字出现「规则集 12 条、无 apply/verify」。<strong>今日该句与事实相反</strong>（0 条可执行），照抄即违反 QG7。故按模板 §7「稿件定位：降口径，不降诚实」下调为： <strong>「无规则引擎实现（0 条规则可执行）、无 apply/verify；仅契约预览 + 占位骨架」</strong>。 这是<strong>降低能力声明</strong>，不是放宽判据——判据侧零改动。</p>
+</blockquote>
+<h3 id="54-七门今日记法统一三态禁美化">5.4 七门今日记法（统一三态，禁美化）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>门</th>
+<th>今日记法</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG1 契约</td>
+<td><strong>契约侧 PASS（本文件 §3）/ 产品门 N/A</strong></td>
+<td>冻结有效，但无产品输出可做逐字节 QG1</td>
+</tr>
+<tr class="even">
+<td>QG2 规则</td>
+<td><strong>不可判定</strong></td>
+<td>无规则引擎、无 <code>expected.yaml</code></td>
+</tr>
+<tr class="odd">
+<td>QG3 产物</td>
+<td><strong>未通过（否决矩阵发布，§4）</strong></td>
+<td>仅 1 平台且为占位</td>
+</tr>
+<tr class="even">
+<td>QG4 离线</td>
+<td><strong>不可判定</strong></td>
+<td><code>unshare -n</code> 被禁；<code>unshare -rn</code> 可用但 A0 正例须 runner</td>
+</tr>
+<tr class="odd">
+<td>QG5 体积</td>
+<td><strong>不可判定（占位读数不算）</strong></td>
+<td>172,876 B 来自占位产物（<code>gates-20261230.md</code> F-13）</td>
+</tr>
+<tr class="even">
+<td>QG6 合规</td>
+<td><strong>未通过</strong></td>
+<td><code>xfast licenses</code> 未内嵌 5 份 MIT 全文</td>
+</tr>
+<tr class="odd">
+<td>QG7 诚实</td>
+<td><strong>由本文件与本日 Release 文案共同满足/不满足</strong></td>
+<td>文案若出现「beta」「12 条规则」「三平台」即判不通过</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-不得虚标-beta-的硬约束8-条逐条可核查">6. 不得虚标 beta 的硬约束（8 条，逐条可核查）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>约束</th>
+<th>现状核查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>资产文件名<strong>不得</strong>含 <code>beta.0</code></td>
+<td>⚠️ 现存 3 件（<code>dist/xfast-slim-v0.8.0-beta.0-linux-x86_64</code>、<code>.raw</code>、<code>-sbom.cdx.json</code>）→ <strong>禁止原样上传</strong>，须按 alpha 重命名或不上传</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>二进制 <code>--version</code> 不得自述 beta</td>
+<td>⚠️ 实测 <code>xfast 0.8.0-beta.0 (capacity: contract-preview)</code> → 上传即虚标；须重编为 alpha 或不上传二进制</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>YAML <code>tool.version</code> 不得为 beta</td>
+<td>⚠️ 占位产物输出 <code>version: 0.8.0-beta.0</code> → 同上</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Release 标题/tag/正文不得出现 <code>beta</code></td>
+<td>标题固定 <code>Xfast v0.8.0-alpha.0 — contract + skeleton preview</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>不得声称任何 QG PASS</td>
+<td>七门 0/7（§5.4）；不得引用 12-30 彩排的单点读数当门禁通过</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>不得写「三平台」「已交付」</td>
+<td>只能写「仅 Linux 占位骨架；Windows/macOS 无产物」</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>不得改写设计文档/判据/看板以「对齐」现实</td>
+<td>本日复核：设计 <code>329b9247…</code>、看板 <code>4418231…</code>、四契约指纹<strong>全部未变</strong>（§9）</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>SBOM / THIRD-PARTY-NOTICES / licenses 必须与实发资产一致</td>
+<td><code>-sbom.cdx.json</code> 内含 <code>0.8.0-beta.0</code> 两处 → 随资产重生成，否则不随包发布</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>一句话：<strong>今日只能发「契约冻结 + 占位骨架」的 alpha；任何「beta 口径」「12 条规则」「三平台」表述都属 QG7 违规，按门禁无效处理。</strong></p>
+</blockquote>
+<hr />
+<h2 id="7-仓库兜底个人账号-quality-project-creatorxfast先私有后公开-架构侧意见">7. 仓库兜底（个人账号 <code>Quality-Project-Creator/xfast</code>，先私有后公开）· 架构侧意见</h2>
+<h3 id="71-架构结论">7.1 架构结论</h3>
+<p><strong>有保留同意（条件式）</strong>。理由：仓库是<strong>交付载体</strong>，不是架构组件——四份契约的指纹、QG4 离线、QG5 体积、QG1 逐字节基线<strong>均与 repo slug 无关</strong>，故本次兜底<strong>不改变任何架构决策、不触发 CR</strong>。但它同时改变三件与「诚实/可追溯」直接相关的事：发布身份、文档中的 URL 事实、以及 provenance 归属。</p>
+<h3 id="72-风险按架构影响排序">7.2 风险（按架构影响排序）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>风险</th>
+<th>说明</th>
+<th>缓解</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-1</td>
+<td><strong>路径硬编码导致「查到不存在的仓库」</strong></td>
+<td><code>spec/quality-gates.md</code> §3.1 <code>gh release download … -R xfast-tools/xfast</code>；<code>tools/release/publish_drill.sh</code>；runbook R-52</td>
+<td>今日所有发布命令<strong>显式</strong>传 <code>-R Quality-Project-Creator/xfast</code>；文档里的 org URL 一律<strong>不写入本日 Release</strong></td>
+</tr>
+<tr class="even">
+<td>R-2</td>
+<td><strong>QG7 诚实风险</strong></td>
+<td>公告/安装说明若沿用 <code>github.com/xfast-tools/xfast</code> 即虚标来源</td>
+<td>Release 只写<strong>真实</strong> URL，并注明「组织仓库待开通，当前为临时承载」</td>
+</tr>
+<tr class="odd">
+<td>R-3</td>
+<td><strong>provenance / 签名身份不可迁移</strong></td>
+<td>若做 cosign/SBOM 证明，身份绑定个人账号；转移到 org 后旧证明仍指向个人身份</td>
+<td>今日<strong>不做</strong>签名声明（beta 前 <code>T19-CR006-cosign.log</code> 的记录也不引用）；SBOM 只作物料清单，不作证明</td>
+</tr>
+<tr class="even">
+<td>R-4</td>
+<td><strong>分支保护/required checks 未建即首推</strong></td>
+<td>C2-2 要求「含 P0/P1/P2 三个 context + 直推被拒」</td>
+<td>首推前跑 <code>tools/release/apply_branch_protection.sh</code> 并留 <code>verify_branch_protection.sh</code> 输出；<strong>未建保护不得公开</strong></td>
+</tr>
+<tr class="odd">
+<td>R-5</td>
+<td><strong>私有→公开时序</strong></td>
+<td>先公开再补保护 = 把可回滚窗口关掉</td>
+<td>严格「先私有（含保护）→ 校验 → 再公开」；公开后 5 min 内可撤销（撤稿演练口径）</td>
+</tr>
+<tr class="even">
+<td>R-6</td>
+<td><strong>单点可用性</strong></td>
+<td>个人账号 2FA/封禁/转让都会让「同日同仓库」承诺失效</td>
+<td>公开前把 owner 变更计划（转移到 org 的时点与公告）写入 RELEASE；转移本身用 GitHub 原生 transfer（保留 redirect）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-同意的-6-项前置条件缺一即不成立">7.3 同意的 6 项前置条件（缺一即不成立）</h3>
+<ol type="1">
+<li><strong>PM 书面同意</strong>先行（本文件不代替 PM 的同意书）；</li>
+<li>一律「<strong>先私有 + 先建分支保护</strong>」，并有 <code>verify_branch_protection.sh</code> 输出为证；</li>
+<li>发布命令全部显式 slug，<strong>不得</strong>使用默认 <code>xfast-tools/xfast</code>；</li>
+<li>Release 写明真实 URL + 「组织仓库待开通」+ 转移计划；</li>
+<li>不基于个人账号做任何<strong>签名/证明</strong>声明；SBOM 仅作物料清单；</li>
+<li>若今日凭据/仓库仍不可用（实测 <code>gh auth status</code> = not logged in、未认证 API 403 限流），<strong>今日以「不发」收场</strong>（按 <code>release-retraction.md</code> 的口径公告），<strong>不得</strong>为了「有产物」而降格发布——这同样是 QG7 的一部分。</li>
+</ol>
+<blockquote>
+<p>现状提示：连个人账号是否存在都无法验证（未认证请求被限流 403）。因此 R-1…R-6 的缓解措施<strong>今日多数无法执行</strong>，兜底方案当前处于「未验证可行」状态，请 PM/BUILD 以凭据实测结果为准。</p>
+</blockquote>
+<hr />
+<h2 id="8-对下游的当日指令不改他人任务只作判定与约束">8. 对下游的当日指令（不改他人任务，只作判定与约束）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>指令</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>W1–W5</td>
+<td>今日<strong>不落任何产品代码</strong>：<code>src/</code> 保持为空，<code>xfast-api</code> 骨架、四份 schema 落库、<code>dep-check</code> 全部推迟到 01-02 M0 重新判定之后</td>
+</tr>
+<tr class="even">
+<td>BUILD</td>
+<td>若执行 alpha 发布：先按 §6 处理 3 件 <code>beta.0</code> 命名资产（重生成或不上传）；<code>SHA256SUMS</code> 只列实发；发布后 30 min 内下载复验</td>
+</tr>
+<tr class="odd">
+<td>PM</td>
+<td>①出仓库兜底的书面同意（§7.3 六条）；②alpha 文案按 §5.3 能力表 + §5.3 替代句撰写，禁用词见 §6；③补 C3 姓名/联系方式（01-02 前）</td>
+</tr>
+<tr class="even">
+<td>QA</td>
+<td>alpha 文案的 QG7 逐条对账（§5.3 / §6 / §5.4 三张表），双人签字</td>
+</tr>
+<tr class="odd">
+<td>TPM</td>
+<td>副署本判定；01-02 08:00 M0 重判的议程与证据位准备</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-自检本判定件的口径">9. 自检（本判定件的口径）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>是否修改设计文档</td>
+<td>❌ 否：<code>design/Xfast-v0.8.0-beta-design.md</code> = <code>329b9247…2cf1da</code>（与输入一致）</td>
+</tr>
+<tr class="even">
+<td>是否修改看板</td>
+<td>❌ 否：<code>design/day1-task-board.md</code> = <code>4418231…cb544a</code>（与 D0 §6 一致；Flow 输入 <code>a9071c…</code> 已记为偏差 D-INPUT-1）</td>
+</tr>
+<tr class="odd">
+<td>是否修改门禁判据</td>
+<td>❌ 否：<code>spec/quality-gates.md</code> 未动（其自身指纹偏差 G0-D-02 只登记、不修补）</td>
+</tr>
+<tr class="even">
+<td>是否修改四份契约</td>
+<td>❌ 否：四份 sha256 与冻结卡逐字节一致（§3.2）</td>
+</tr>
+<tr class="odd">
+<td>是否把 🟡 写成 🟢</td>
+<td>❌ 否：C2 判 🔴（非 🟡）、C3 维持 🟡、QG3 否决、七门 0/7</td>
+</tr>
+<tr class="even">
+<td>是否新增 Q13+ / 新判据</td>
+<td>❌ 否：全部引用既有条文（设计 §7.2/§7.4、T-26 §6/§7、T-17 §3/§10/§11、ANN-ALPHA）</td>
+</tr>
+<tr class="odd">
+<td>是否美化时刻</td>
+<td>❌ 否：G0 证据 08:07–08:09 <strong>提前复跑</strong>已如实标注，10:00 门时刻保留</td>
+</tr>
+<tr class="even">
+<td>本次新增文件</td>
+<td>仅本文件 <code>evidence/2027-01-01-W6-decision.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-追加判定2027-01-01-0815-凭据证据--处理时刻-0816">10. 追加判定（2027-01-01 08:15 凭据证据 / 处理时刻 08:16）</h2>
+<h3 id="101-新证据外部实测0815">10.1 新证据（外部实测，08:15）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>实测</th>
+<th>返回</th>
+<th>架构含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E-1</td>
+<td><code>gh repo create Quality-Project-Creator/xfast --private</code></td>
+<td>GraphQL <code>Resource not accessible by integration (createRepository)</code></td>
+<td>当前凭据为 <strong>GitHub App installation token，且未授予 <code>createRepository</code></strong> → 无法建个人仓库</td>
+</tr>
+<tr class="even">
+<td>E-2</td>
+<td>REST <code>POST /user/repos</code></td>
+<td><code>403</code></td>
+<td>无 user scope（非 OAuth user token）→ 组织/个人<strong>两条建仓路径同时关闭</strong></td>
+</tr>
+<tr class="odd">
+<td>E-3</td>
+<td>账号 2FA 状态查询（GraphQL 字段 / REST 字段）</td>
+<td>GraphQL <strong>无该字段</strong>；REST 返回 <code>null</code></td>
+<td>R-3 的「已开启 2FA」<strong>无法经 API 举证</strong>；<code>null</code> 不等于「已开启」</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>证据落盘：本次为 Flow 实测转述，本文件<strong>不伪造日志</strong>；请 BUILD 落盘为 <code>evidence/2027-01-01-gh-permission-0815.log</code>（命令 + 完整返回 + 时刻）。在落盘前，本节仅作「有转述、无原件」的次级证据记录。</p>
+</blockquote>
+<h3 id="102-问题-1是否触发-736今日不发-是已生效">10.2 问题 1：是否触发 §7.3(6)「今日不发」→ <strong>是，已生效</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>被触发条文</td>
+<td>本文件 §7.3 第 6 条：「若今日凭据/仓库仍不可用……<strong>今日以「不发」收场</strong>……不得为了「有产物」而降格发布——这同样是 QG7 的一部分」</td>
+</tr>
+<tr class="even">
+<td>触发方式</td>
+<td><strong>不是新增判据</strong>，而是 08:09 判定所设的<strong>前置条件被证伪</strong>：E-1/E-2 证明「凭据/仓库不可用」不是「暂时 403 限流」，而是<strong>权限模型层面不可写</strong></td>
+</tr>
+<tr class="odd">
+<td>生效范围</td>
+<td>§0 第 4 行（发 alpha.0）、第 5 行（仓库兜底）→ <strong>均转不成立</strong>；§5（alpha 依据链）、§7（兜底意见）保留为「方法与条件」，不再作为今日行动依据</td>
+</tr>
+<tr class="even">
+<td>性质澄清</td>
+<td><strong>今日是「不发」，不是「撤稿」</strong>：未创建任何 Release、未打 tag、未上传任何资产 → 无撤回动作；<code>release-retraction.md</code> 的撤回流程<strong>不启用</strong>，只引用其 §4 的结论口径「若无第二个发布窗口，<strong>当日结论为「不发」</strong>」</td>
+</tr>
+<tr class="odd">
+<td>不追改原则</td>
+<td>§1–§9 不回改（时点证据不可重写）；本日结论以本节为准，读文件者按「§0 追加行 → §10」顺序读</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103-问题-2v080-alpha0-还能不能发--不能发今日">10.3 问题 2：<code>v0.8.0-alpha.0</code> 还能不能发 → <strong>不能发（今日）</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>alpha 发布的必要条件</th>
+<th>现状</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>仓库载体</strong>（同日、同仓库，§7.4 原文）</td>
+<td>E-1/E-2：组织不可建、个人不可建</td>
+<td>✗</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>可发布资产</strong></td>
+<td>唯一可执行件是 <code>tools/drill</code> 占位（自述「不是产品实现」）；现存 3 件 <code>beta.0</code> 命名资产按 §6 禁止原样上传</td>
+<td>✗</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RELEASE.md</code> 生成 + QG7-A0 可判</td>
+<td>仓库只有 <code>RELEASE.template.md</code>；无仓库即无处放置 <code>RELEASE.md</code></td>
+<td>✗</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>发布后 <strong>30 min 下载复验</strong>（§5.4 / ANN-ALPHA §6）</td>
+<td>无 Release → 无下载对象 → 复验不可能</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
+<p><strong>定义性理由（比条件更硬）</strong>：设计 §7.4 与 T-26 §6 把降级路径写死为「<strong>同日、同仓库</strong>发布 <code>alpha.0</code>」。仓库不存在时，<code>alpha.0</code> 的定义<strong>本身不成立</strong>——不是「发得不好」，而是「没有可发的载体」。</p>
+<p><strong>附加架构约束（禁止的替代渠道）</strong>：</p>
+<table>
+<thead>
+<tr class="header">
+<th>禁止手法</th>
+<th>为什么禁止</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>改用 Gist / 网盘 / 邮件附件 / 本地 zip 对外分发</td>
+<td>破坏「同日同仓库 + 可复验 + 5 分钟可撤」三个前提，等于把不可撤回的东西发出去</td>
+</tr>
+<tr class="even">
+<td>把 12-30 的 <code>beta.0</code> 命名资产改名后充当 alpha</td>
+<td>§6 约束 1–3：自述版本仍是 <code>0.8.0-beta.0</code> → 虚标</td>
+</tr>
+<tr class="odd">
+<td>只发「契约 4 份 schema」压缩包</td>
+<td>无 <code>SHA256SUMS</code> 复核载体、无 Release 元数据、无 QG7 对账页 → 仍属「发布」但没有任何门禁保护</td>
+</tr>
+<tr class="even">
+<td>先在个人 gist 占位、次日再搬</td>
+<td>产生两处对外事实，且首处不可撤 → 违反 QG7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：<code>v0.8.0-alpha.0</code> 今日状态 = <strong>已准备、未发布（HOLD，非失效）</strong>；本日发布结论记 <strong><code>NOT RELEASED</code></strong>（不是 <code>RETRACTED</code>，也不是 <code>GO</code>）。</p>
+<h3 id="104-问题-3公告稿与-pm-同意书的最终状态">10.4 问题 3：公告稿与 PM 同意书的最终状态</h3>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>最终状态</th>
+<th>依据</th>
+<th>重启条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docs/announcements/2027-01-01-alpha.0-draft.md</code></td>
+<td>🟡 <strong>暂缓（HOLD，不失效）</strong></td>
+<td>其 §0.1 <strong>六条硬阻断 B-1…B-6 全部未关闭</strong>：B-1（<code>--version</code> 仍自述 beta）、B-2（<code>analyze</code> 产出伪报告，4 处不符 C-1）、B-3（无 <code>RELEASE.md</code>）、<strong>B-4（仓库与临时地址未落地 = 本文件 E-1/E-2 的同一事实）</strong>、B-5（资产数值 <code>{{...}}</code> 未填）、B-6（<code>licenses</code> 未内嵌全文）；且今日无仓库可承载 → 即使全关也不能发</td>
+<td>①有可写仓库；②B-1…B-6 逐条关闭并留证据；③ARCH 重新签发；④QA+PM 重做 QG7 对账</td>
+</tr>
+<tr class="even">
+<td><code>docs/announcements/2027-01-01-alpha-repo-consent.md</code>（PM，标注签署 08:35）</td>
+<td>🔴 <strong>失效（当前不生效），保留重启通道</strong></td>
+<td>其「生效条件 = R-1/R-2/R-3 有证据 + ARCH 回执」：<strong>R-1（仓库存在）不可能</strong>（E-1/E-2）；<strong>R-3（2FA 证据）不可得</strong>（E-3）；其 §6 规定「R-3 无证据 → 自动回退方案 B（私有预览）」，而<strong>方案 B 同样需要建仓</strong> → 亦不可执行</td>
+<td>①用户以具备 <code>createRepository</code> 的凭据建仓（或直接授权组织）；②2FA 以<strong>人工截图（脱敏）+ 签署人书面确认</strong>举证；③PM <strong>重新签署</strong>（不是沿用 08:35 版本）；④ARCH 重新出回执</td>
+</tr>
+</tbody>
+</table>
+<p><strong>架构侧对 R-3 取证口径的裁定</strong>（不改 PM 文件，仅作判定依据）：</p>
+<ol type="1">
+<li><strong>2FA 只能人工举证</strong>：账号安全页截图（脱敏）或用户书面确认，二者之一即可；</li>
+<li><strong>API 返回 <code>null</code> / 无该字段，不构成「已开启」证据</strong>，更<strong>不得</strong>写成「API 查不到故默认已开启」——那属「把 🟡 写成 🟢」，与 T-26 §1 原则 2 直接冲突；</li>
+<li>建议 PM 在重启版同意书中把 R-3 的证据形式固定为「截图 + 签署人确认」，避免同一处再卡一次。</li>
+</ol>
+<blockquote>
+<p><strong>D-INPUT-2（证据完整性登记）</strong>：两份 PM 侧文件均出现<strong>前填时刻</strong>——同意书标注签署 <strong>08:35</strong>、公告稿 §0.1 标注「08:40 实测」，均晚于其 mtime（08:13 / 08:14）与本判定处理时刻（08:16）。本判定<strong>采信其条件与事实内容、不采信其生效/时刻</strong>（生效条件本身已不满足，§10.4），请 PM 自行核对更正；W6 不改他人文件。</p>
+</blockquote>
+<h3 id="105-问题-401-02-m0-与-beta1-的交接输入">10.5 问题 4：01-02 M0 与 beta.1 的交接输入</h3>
+<p><strong>A. 01-02 08:00 M0 重判输入</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>输入</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A-1</td>
+<td><strong>新增阻塞 B-0：GitHub 写权限</strong></td>
+<td>性质从「无凭据」升级为「<strong>有凭据但只读（缺 <code>createRepository</code>）</strong>」；C2-1 的前置。恢复标志：<code>gh repo create --private</code> 成功 <strong>或</strong> <code>POST /orgs/xfast-tools/repos</code> 成功</td>
+</tr>
+<tr class="even">
+<td>A-2</td>
+<td>C2-1…C2-6 证据位（不变）</td>
+<td>C2-1 仓库 <code>private:true</code>；C2-2 保护含 P0/P1/P2 + <strong>一次直推被拒 GH006</strong>；C2-3 全绿 run + <strong>一次故意红 run</strong>；C2-4 配额<strong>数值</strong> ≥2000 且 <code>macos-14</code> 可用；C2-5 UPX 5.0.2（已成立，沿用）；C2-6 <code>unshare -n</code> A0 正例（须 ubuntu-22.04 runner）</td>
+</tr>
+<tr class="odd">
+<td>A-3</td>
+<td>C3</td>
+<td>姓名 + 联系方式落到排班表；不接受角色占位</td>
+</tr>
+<tr class="even">
+<td>A-4</td>
+<td>签字</td>
+<td>PM 副署 + TPM 副署</td>
+</tr>
+<tr class="odd">
+<td>A-5</td>
+<td>判定规则</td>
+<td>仍未满足 → <strong>再次顺延，不预批准</strong>；M0 未签发期间 <code>src/</code> 保持空、CR-002 条件不执行、DR-2/DR-3 不启用</td>
+</tr>
+<tr class="even">
+<td>A-6</td>
+<td>今日产出定性</td>
+<td>01-01 交付物 = <strong>零产品代码 + 契约冻结有效 + 本判定件 + 证据集</strong>；不得把 <code>tools/drill</code> 当作产品基线</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. beta.1 输入</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>输入</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B-1</td>
+<td>契约基线</td>
+<td>C-1 <code>1.0.0</code> / C-2 <code>1.0.1</code> / C-3 <code>1.1.0</code> / C-4 <code>1.0.0</code>，四份指纹见 §3.2，<strong>beta.1 不得改语义</strong>（仍禁 MAJOR）</td>
+</tr>
+<tr class="even">
+<td>B-2</td>
+<td>记录类更正（3 项，编辑级、无需 CR）</td>
+<td>G0-D-01/02/03：<code>beta0-rules.md</code>、<code>quality-gates.md</code> 的上游指纹按实测重记；冻结记录内部版本字样统一为 1.0.0/1.0.1/1.1.0/1.0.0。<strong>判据本身不改</strong></td>
+</tr>
+<tr class="odd">
+<td>B-3</td>
+<td>待实现清单</td>
+<td>12 条规则引擎；<code>.xfd</code> + <code>xfast-modelgen</code> + <code>model verify</code>；<code>xfast licenses</code> 内嵌 5 份 MIT 全文；Windows（mingw-w64 或 windows runner）与 macOS（macos-14 runner）工具链</td>
+</tr>
+<tr class="even">
+<td>B-4</td>
+<td>门禁重做</td>
+<td>QG3 矩阵申请须按 §4.4 六条<strong>重新提</strong>（不沿用今日否决）；QG5 体积须用<strong>真实 slim</strong> 重测（172,876 B 占位读数作废）并做擦线（ADR-013 D-2）表态；QG4 A0 正例须在 runner 上判定</td>
+</tr>
+<tr class="odd">
+<td>B-5</td>
+<td>演练</td>
+<td>T-22 撤稿演练需在<strong>真实 Release</strong> 上补做一次（今日无 Release，演练仍未闭环）</td>
+</tr>
+<tr class="even">
+<td>B-6</td>
+<td>口径一致性</td>
+<td>01-01 对外结论为「<strong>不发</strong>」，<strong>不是</strong>「已发并撤稿」；beta.1 的 Release/交接单须如此表述，避免把「未发布」写成「撤回」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="106-本节自检">10.6 本节自检</h3>
+<table>
+<thead>
+<tr class="header">
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>是否修改已冻结判据</td>
+<td>❌ 否：<code>spec/quality-gates.md</code> = <code>e815059f…</code>（未动）；四份契约指纹与 §3.2 一致；<code>beta0-rules.md</code> 未动</td>
+</tr>
+<tr class="even">
+<td>是否修改设计文档 / 看板</td>
+<td>❌ 否：<code>329b92474c5e38c6…</code>、<code>441823118d7951cb…</code>（未动）</td>
+</tr>
+<tr class="odd">
+<td>是否改写 08:09 原判定</td>
+<td>❌ 否：§1–§9 原样保留，状态变更只在 §0 追加行与 §10</td>
+</tr>
+<tr class="even">
+<td>是否把 <code>null</code>/<code>BLOCKED</code>/<code>UNVERIFIED</code> 写成绿</td>
+<td>❌ 否：E-3 明确「<code>null</code> ≠ 已开启」；七门仍 0/7</td>
+</tr>
+<tr class="odd">
+<td>是否新增 Q13+ / 新判据</td>
+<td>❌ 否：本节只做前置条件证伪后的处置，条文全部引用既有文档</td>
+</tr>
+<tr class="even">
+<td>是否伪造证据</td>
+<td>❌ 否：E-1/E-2/E-3 标注为「Flow 实测转述，待 BUILD 落盘原件」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>W6 签发（初次判定）</strong>：架构师 / 2027-01-01 08:09（GMT+8） <strong>W6 追加签发（凭据证据后的最终处置）</strong>：架构师 / 2027-01-01 08:16（GMT+8）—— <strong>今日结论：<code>NOT RELEASED</code>（不发）</strong> <strong>副署</strong>：TPM（待签）　<strong>PM 同意（仅 §7 仓库兜底）</strong>：已出稿但<strong>不生效</strong>（§10.4）</p>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="2027-01-01-QA-gate-report.html"><span class="pn-label">← 上一篇</span><span class="pn-title">2027-01-01 QA 独立核验门报告 — Xfast v0.8.0-alpha.0（NOT RELEASED / HOLD）</span></a><a class="pn-item pn-right" href="2027-01-01-alt-origin-drill.html"><span class="pn-label">下一篇 →</span><span class="pn-title">2027-01-01-alt-origin-drill.log</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

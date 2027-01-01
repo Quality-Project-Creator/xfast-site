@@ -1,0 +1,15 @@
+### T-21 Windows 交叉构建尝试 2026-12-27T15:20:03+08:00 @ Linux x86_64（无 mingw-w64）
+
+$ RUSTFLAGS='-C linker=rust-lld -C link-self-contained=yes' cargo build --release --target x86_64-pc-windows-gnu
+          lld: error: unable to find library -lmingwex
+          lld: error: unable to find library -lmingw32
+          lld: error: unable to find library -lgcc
+          lld: error: unable to find library -lmsvcrt
+          lld: error: unable to find library -lmingwex
+          lld: error: unable to find library -luser32
+          lld: error: unable to find library -lkernel32
+          
+
+[1m[91merror[0m: could not compile `xfast-drill` (bin "xfast") due to 1 previous error
+
+结论：lld 缺 mingw-w64 导入库（libmingwex/libmingw32/msvcrt/libuser32/libkernel32），本沙箱无 root 且无 mingw；Windows 产物只能由 windows-2022 runner 产出。

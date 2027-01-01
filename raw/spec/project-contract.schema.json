@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xfast.dev/contracts/project-contract/v1.0",
+  "title": "Xfast Project Contract",
+  "description": "DRAFT 1.0.0 — v1.1 变更稿（CR-010）。用户提供的项目契约：决策树在下任何判断前必须先读本契约。签字前不得据本 schema 生成正式产物。",
+  "x-xfast-contract": {
+    "contract_id": "C-5",
+    "name": "project-contract",
+    "version": "1.0.0-draft",
+    "status": "draft",
+    "frozen_at": null,
+    "design_ref": "design/Xfast-v0.8.0-beta-design-v1.1-CHANGE-PROPOSAL.md §3",
+    "owner": "架构师",
+    "changelog": [
+      "1.0.0-draft 2026-12-29 初稿：project/commands/entrypoints/bench/scope/constraints/baseline 七段；forbidden_paths 必填非空"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project", "commands", "entrypoints", "scope"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "description": "契约版本。不匹配时决策树必须拒绝执行（不得降级猜测）。"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "root", "language"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
+        "root": { "type": "string", "description": "相对或绝对路径；解析后必须是目录。" },
+        "language": { "enum": ["rust", "python", "ts", "go", "java", "mixed"] },
+        "vcs": { "enum": ["git", "none"], "default": "git" },
+        "scale_hint": {
+          "enum": ["s", "m", "l", "xl"],
+          "description": "可选提示。仅作调度初值，实际规模以扫描结果为准（不得据此跳过扫描）。"
+        }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build", "test"],
+      "properties": {
+        "build": { "$ref": "#/$defs/command" },
+        "test": { "$ref": "#/$defs/command" },
+        "run": { "$ref": "#/$defs/command" },
+        "bench": { "$ref": "#/$defs/command" },
+        "lint": { "$ref": "#/$defs/command" },
+        "typecheck": { "$ref": "#/$defs/command" }
+      },
+      "description": "build/test 为必填：没有可复现的构建与测试，任何优化结论都不可验证。"
+    },
+    "entrypoints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind"],
+        "properties": {
+          "path": { "type": "string" },
+          "kind": { "enum": ["cli", "http", "lib", "worker", "bench"] },
+          "probe": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "input": { "type": "string" },
+              "expect_exit": { "type": "integer" },
+              "timeout_s": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          },
+          "hot": { "type": "boolean", "default": false, "description": "标记为热路径：优化候选优先级提升，但不改变规则判定。" }
+        }
+      }
+    },
+    "bench": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric"],
+      "properties": {
+        "metric": { "enum": ["wall_ms", "cpu_ms", "alloc_bytes", "peak_rss_kb", "throughput_ops_s"] },
+        "dataset": { "type": "string" },
+        "samples": { "type": "integer", "minimum": 3, "maximum": 100, "default": 7 },
+        "warmup": { "type": "integer", "minimum": 0, "maximum": 20, "default": 1 },
+        "regression_budget_pct": { "type": "number", "minimum": 0, "maximum": 20, "default": 5 },
+        "improve_target_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "description": "bench 段存在时，量测与改进声明必须走本段口径；缺失时不得声称性能改进（只能报结构性发现）。"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["forbidden_paths"],
+      "properties": {
+        "allowed_paths": {
+          "type": "array",
+          "maxItems": 256,
+          "items": { "type": "string" },
+          "description": "为空表示全仓可动（受 forbidden_paths 约束）。"
+        },
+        "forbidden_paths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": { "type": "string" },
+          "description": "必填且非空：禁止出现「未声明禁区」的契约，否则误改不可控。"
+        },
+        "max_files_changed": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "max_diff_lines": { "type": "integer", "minimum": 1 },
+        "allow_dependency_change": { "type": "boolean", "default": false },
+        "allow_public_api_change": { "type": "boolean", "default": false },
+        "allow_test_edit": { "type": "boolean", "default": false, "description": "默认禁止改测试：改测试后「测试通过」不再构成证据。" }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "budget_wall_s": { "type": "integer", "minimum": 1, "maximum": 7200, "default": 600 },
+        "max_tier": { "enum": ["t0", "t1", "t2", "t3"], "default": "t1" },
+        "network": { "enum": ["deny", "allow"], "default": "deny" },
+        "cpu_cores": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "memory_mb": { "type": "integer", "minimum": 256, "maximum": 65536 },
+        "workers": { "type": "integer", "minimum": 1, "maximum": 16, "description": "并行推理 worker 数上限；缺省由工具按 min(cores,4) 与内存预算推导。" }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "commit": { "type": "string" },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        }
+      },
+      "description": "可选基线。存在时改进声明必须相对本基线；缺失时只能报「相对本次测量」并标注不可比。"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cmd"],
+      "properties": {
+        "cmd": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "cwd": { "type": "string" },
+        "timeout_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 3600, "default": 600 },
+        "env": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "maxProperties": 64
+        },
+        "expect_exit": {
+          "oneOf": [
+            { "type": "integer" },
+            { "type": "array", "items": { "type": "integer" }, "minItems": 1, "maxItems": 8 }
+          ],
+          "default": 0
+        }
+      }
+    }
+  }
+}

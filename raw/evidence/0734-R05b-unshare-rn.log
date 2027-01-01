@@ -1,0 +1,24 @@
+### T-19 彩排 | R-05 降级路径：unshare -rn 可用性 + netns 无网络自检（QG4-A0 前置）
+### start: 2026-12-30T07:32:50+08:00  (GMT+8: 2026-12-30 07:32:50)
+### cmd  : bash -c 
+set -x
+unshare -rn true && echo "unshare -rn: OK"
+unshare -rn sh -c "timeout 3 bash -c \"exec 3<>/dev/tcp/1.1.1.1/443\" 2>/dev/null && echo NET-REACHABLE-BAD || echo NET-BLOCKED-OK(A0)"
+XFAST_FAULT=network unshare -rn evidence/artifacts/xfast analyze tests/fixtures/react-mini >/dev/null 2>/tmp/t19/a0.err; echo "fault-network-in-netns exit=$?"; cat /tmp/t19/a0.err
+
+### ---- output ----
++ unshare -rn true
++ echo 'unshare -rn: OK'
+unshare -rn: OK
++ unshare -rn sh -c 'timeout 3 bash -c "exec 3<>/dev/tcp/1.1.1.1/443" 2>/dev/null && echo NET-REACHABLE-BAD || echo NET-BLOCKED-OK(A0)'
+sh: 1: Syntax error: "(" unexpected
++ XFAST_FAULT=network
++ unshare -rn evidence/artifacts/xfast analyze tests/fixtures/react-mini
++ echo 'fault-network-in-netns exit=0'
+fault-network-in-netns exit=0
++ cat /tmp/t19/a0.err
+offline namespace ok: connect failed: Network unreachable (os error 101)
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:32:50+08:00  (GMT+8: 2026-12-30 07:32:50)
+### VERDICT-HINT: PASS

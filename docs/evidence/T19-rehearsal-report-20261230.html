@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-19 发布日彩排报告（2026-12-30，压缩执行） · Xfast</title>
+<meta name="description" content="1. 管线可执行、门可判定：56 份权威证据日志中，preflight、sizeassert、coldstart、assemble、checkassets、checklicenses、goldenall、depcheck、stdoutpurity、validateyamlcontract、pu…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">T19-rehearsal-report-20261230.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 11 处</span></div>
+    <h1>T-19 发布日彩排报告（2026-12-30，压缩执行）</h1>
+    <p class="doc-desc">1. 管线可执行、门可判定：56 份权威证据日志中，preflight、sizeassert、coldstart、assemble、checkassets、checklicenses、goldenall、depcheck、stdoutpurity、validateyamlcontract、pu…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/T19-rehearsal-report-20261230.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/T19-rehearsal-report-20261230.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/T19-rehearsal-report-20261230.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/T19-rehearsal-report-20261230.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">35.3 KB <span class="muted">(36178 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-30</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">c5c1e8b49bfd5102e8d30e6fabe9da436bad2f3423a5d08789e43f81693c524a</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-19 彩排 runbook 执行（D5；阻断 T-26）</td>
+</tr>
+<tr class="even">
+<td>对象</td>
+<td><code>xfast-rehearsal</code>（§5 降级为本地一次性仓库 <code>/home/user/xfast-rehearsal</code>）</td>
+</tr>
+<tr class="odd">
+<td>runbook</td>
+<td><code>spec/dress-rehearsal.md</code> <strong>v1.0</strong>（未修改；全部偏差记本报告 §4）</td>
+</tr>
+<tr class="even">
+<td>判据</td>
+<td><code>spec/quality-gates.md</code> v1.0（QG1–QG7）、<code>spec/release-assets.md</code> §8、<code>spec/budget-assertions.md</code>（<strong>与 12-31 正式发布完全相同，未放宽、未跳过</strong>）</td>
+</tr>
+<tr class="odd">
+<td>执行方式</td>
+<td>会话内按阶段顺序压缩执行（不真实等待到 20:30/21:00），实际时刻见 §4</td>
+</tr>
+<tr class="even">
+<td>执行人</td>
+<td>构建发布（W4）。W1/W2/W3/W5/W6 未在岗 → 见问题单 I-01（代记与代判定点已被逐条标注）</td>
+</tr>
+<tr class="odd">
+<td>执行时长</td>
+<td>07:32:34 → 07:35:56（GMT+8，约 3 分 22 秒；当日 63 份日志 = 56 份权威 + 7 份作废/被替代，见证据索引）</td>
+</tr>
+<tr class="even">
+<td><strong>最终结论</strong></td>
+<td><strong>NO-GO</strong>：QG1–QG7 全红（0/7），4 项 BLOCKED 未消除；不得发布 <code>v0.8.0-beta.0</code>，<code>alpha.0</code> 路径同样不成立</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-执行摘要">1. 执行摘要</h2>
+<ol type="1">
+<li><strong>管线可执行、门可判定</strong>：56 份权威证据日志中，<code>preflight</code>、<code>size_assert</code>、<code>coldstart</code>、<code>assemble</code>、<code>check_assets</code>、<code>check_licenses</code>、<code>golden_all</code>、<code>dep_check</code>、<code>stdout_purity</code>、<code>validate_yaml_contract</code>、<code>publish_drill --dry-run</code> 全部按 runbook 的入口真实跑通或按设计判红；没有一条门被跳过、放宽或记成 <code>N/A</code>。</li>
+<li><strong>门禁结论是红的，且红得具体</strong>：G0 = FAIL（<code>dep_check</code> 退出 2，按 T-13 视为失败）；G1 = FAIL（<code>summary.by_severity</code> 缺失、JSON 出口未实现）；G2 = FAIL（无模型/无规则输出）；G3 = FAIL（1/3 平台）；G4 = FAIL（体积/冷启动只够 Linux 一份读数）；G5 = FAIL（缺 2 平台资产、缺 zip、缺 <code>RELEASE.md</code>、<code>xfast licenses</code> 无 5 段全文）；QG7 = FAIL（无当日 <code>RELEASE.md</code>）。</li>
+<li><strong>BLOCKED 单独记账，未折算成 PASS</strong>：R-01/R-02/R-06（凭据）、R-07/R-08/R-09（建仓与保护）、R-18（issue 通道）、R-27（工具未交付）、R-31（CI 实跑）、R-34/R-35（mac 签名）、R-52–R-55 与 R-58（发布/撤稿）共 <strong>16 步</strong>判 <code>BLOCKED</code>（另 R-56/R-57 的"真实下载/容器"段落亦 <code>BLOCKED</code>，仅有等价本地复验）；根因三类：<strong>无 <code>GH_TOKEN</code></strong>（<code>api.github.com</code> 对 <code>xfast-tools</code> 与 <code>xfast-tools/xfast-rehearsal</code> 均返回 404）、<strong>无 mac 主机/无 runner</strong>、<strong>工具未交付</strong>。</li>
+<li><strong>彩排暴露的真问题不在流程，而在"被测对象尚不存在"</strong>：仓库无 <code>src/</code>、无根 <code>Cargo.toml</code>（M0 开工门 2027-01-01 08:00 才允许产品 crate），fixture 数据只有 <code>react-mini/input</code>（无任何 <code>expected.yaml</code>），<code>tools/ci/rule_count.py</code> 与 <code>cargo xtask</code> 未交付。这使 G1–G5 在本日只能用占位产物验证"管线"，不能验证"产品"。按 <code>dress-rehearsal-findings.md</code> F-13 的纪律，本报告<strong>不</strong>把占位产物的绿灯当作 QG5/QG2 已通过。</li>
+<li><strong>未产生任何真实 Release</strong>：<code>gh release create</code> 直接执行返回 <code>gh: ... set the GH_TOKEN ...</code>（exit 4），未改用个人账号；发布段全部以 <code>publish_drill.sh --dry-run</code> + payload 静态预演 + 404 探针取证。</li>
+</ol>
+<hr />
+<h2 id="2-判定汇总7-门">2. 判定汇总（7 门）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>门</th>
+<th>判定</th>
+<th>一句话原因</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG1 契约</td>
+<td><strong>FAIL</strong></td>
+<td>schema 出口缺 <code>summary.by_severity</code>；JSON 出口未实现；6 例只 1 例</td>
+<td><code>evidence/0746-R21-schema-valid.log</code>、<code>0746-R23-json-output.log</code></td>
+</tr>
+<tr class="even">
+<td>QG2 规则</td>
+<td><strong>FAIL</strong></td>
+<td>无 <code>xfast-modelgen</code>/<code>.xfd</code>/<code>model verify</code>；fixture 期望全缺，recall/precision 不可计算</td>
+<td><code>evidence/0748-R25-modelgen.log</code>、<code>0749-R28-golden.log</code></td>
+</tr>
+<tr class="odd">
+<td>QG3 产物</td>
+<td><strong>FAIL</strong></td>
+<td>仅 Linux 产物；Windows/macOS <code>BLOCKED</code></td>
+<td><code>evidence/0753-R32-R38-package-linux.log</code>、<code>0753-R32-missing-platforms.log</code></td>
+</tr>
+<tr class="even">
+<td>QG4 离线</td>
+<td><strong>FAIL</strong></td>
+<td>A0 自检 PASS + 单例通过，但 6 例覆盖 1/6；<code>sudo unshare -n</code> 被 seccomp 拒，降级 <code>unshare -rn</code></td>
+<td><code>evidence/0758-R39-offline-gate.log</code></td>
+</tr>
+<tr class="odd">
+<td>QG5 体积</td>
+<td><strong>FAIL</strong></td>
+<td>Linux 读数全 PASS（172,876 B / 0.42 / 19.2 ms），另两平台无读数</td>
+<td><code>evidence/0755-R37-size-assert.log</code>、<code>evidence/budget-0.8.0-beta.0-linux-x86_64.yaml</code></td>
+</tr>
+<tr class="even">
+<td>QG6 合规</td>
+<td><strong>FAIL</strong></td>
+<td>文件级 6 份声明 PASS；<code>xfast licenses</code> 输出 0 段全文</td>
+<td><code>evidence/0802-R47-licenses.log</code></td>
+</tr>
+<tr class="odd">
+<td>QG7 诚实</td>
+<td><strong>FAIL</strong></td>
+<td>无当日 <code>RELEASE.md</code>（仅模板）</td>
+<td><code>evidence/0803-QG7-honesty.log</code></td>
+</tr>
+</tbody>
+</table>
+<p>七门证据表正本：<code>/home/user/xfast/evidence/gates-20261230.md</code>（R-48/R-49 的读取与计数见 <code>evidence/0810-R48-gates-read.log</code>、<code>evidence/0813-R49-gates-count.log</code>：PASS 门数 <strong>0/7</strong>，空值占位 <strong>0</strong>）。</p>
+<hr />
+<h2 id="3-环境事实影响判定的硬前提">3. 环境事实（影响判定的硬前提）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>实测</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GitHub 凭据</td>
+<td><code>gh auth status</code> = 未登录；<code>api.github.com/repos/xfast-tools/xfast-rehearsal</code> = <strong>404</strong>；<code>/orgs/xfast-tools</code> = <strong>404</strong></td>
+<td>建仓/保护/CI/发布/撤稿全 <code>BLOCKED</code></td>
+</tr>
+<tr class="even">
+<td>仓库形态</td>
+<td><code>/home/user/xfast</code> <strong>不是 git 仓库</strong>；§5 降级：快照到 <code>/home/user/xfast-rehearsal</code> 后 <code>git init</code> → 基线 <code>7aa33d3</code></td>
+<td>R-07/R-11/R-12 仅验证 git 管道</td>
+</tr>
+<tr class="odd">
+<td>产品代码</td>
+<td>无 <code>src/</code>、无根 <code>Cargo.toml</code>；只有 <code>tools/drill</code>（占位 crate，410,712 B → UPX 172,876 B）</td>
+<td>G1/G2/G3/G5 的被测对象是占位产物</td>
+</tr>
+<tr class="even">
+<td>工具链</td>
+<td>rustc/cargo 1.96.0（<code>~/.cargo/bin</code>，仓库无 <code>rust-toolchain.toml</code>）；<code>jq</code>、<code>jsonschema 4.26</code>、<code>pyyaml 6.0.3</code>、<code>zip/unzip</code>、<code>sha256sum</code> 可用；<strong>无 <code>docker</code>、无 <code>file(1)</code>、无 <code>codesign/xattr</code>、无 mingw 链接器</strong></td>
+<td>R-05/R-33/R-34/R-35/R-57 需降级或 <code>BLOCKED</code></td>
+</tr>
+<tr class="odd">
+<td>离线载体</td>
+<td><code>unshare -n</code>（含 <code>sudo</code>）被 seccomp 拒；<code>unshare -rn</code> 可用，且 A0 自检证明 netns 内 <code>1.1.1.1:443</code> 不可达</td>
+<td>QG4 用 rootless 路径判定（偏差已记）</td>
+</tr>
+<tr class="even">
+<td>UPX</td>
+<td>5.0.2 已在本机（<code>~/tools/upx-5.0.2-amd64_linux/upx</code>），<code>preflight</code> 的 <code>upx-pin-download</code> 与 <code>upx-installed</code> 均 PASS</td>
+<td>QG5 的 pin 口径与正式一致</td>
+</tr>
+<tr class="odd">
+<td>fixture</td>
+<td><code>tests/fixtures/</code> 仅 <code>react-mini/input</code>、<code>agent-protocol/</code>、<code>spec/</code>；<strong>无任何 <code>expected.yaml</code> / <code>expected.findings.json</code></strong>，缺 5 个 fixture 目录</td>
+<td>QG1/QG2/QG4 无法按 6 例判定</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-偏差记录runbook-7-要求-15-min-必须写原因">4. 偏差记录（runbook §7 要求：&gt; 15 min 必须写原因）</h2>
+<h3 id="41-时刻偏差全部为压缩彩排偏差非流程偏差">4.1 时刻偏差（全部为「压缩彩排」偏差，非流程偏差）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>计划</th>
+<th>实际开始</th>
+<th>实际结束</th>
+<th>偏差</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>预检</td>
+<td>07:30</td>
+<td>07:32:34</td>
+<td>07:32:50</td>
+<td>+2 min</td>
+<td>会话起手读规格；无「等待」类偏差</td>
+</tr>
+<tr class="even">
+<td>开工门</td>
+<td>08:00</td>
+<td>07:33:06</td>
+<td>07:33:29</td>
+<td><strong>−27 min</strong></td>
+<td>压缩彩排：不真实等到 08:00；凭据层本节无法产生有效结论（BLOCKED），等待无收益</td>
+</tr>
+<tr class="odd">
+<td>G0</td>
+<td>10:00</td>
+<td>07:33:37</td>
+<td>07:33:40</td>
+<td><strong>−146 min</strong></td>
+<td>压缩彩排（同上）</td>
+</tr>
+<tr class="even">
+<td>G1</td>
+<td>12:00</td>
+<td>07:33:58</td>
+<td>07:34:05</td>
+<td><strong>−266 min</strong></td>
+<td>压缩彩排（同上）</td>
+</tr>
+<tr class="odd">
+<td>G2</td>
+<td>14:00</td>
+<td>07:34:05</td>
+<td>07:34:05</td>
+<td><strong>−386 min</strong></td>
+<td>压缩彩排（同上）；本节 6 步全红/阻塞，无一需要「修后复跑」的时间窗</td>
+</tr>
+<tr class="even">
+<td>G3</td>
+<td>16:30</td>
+<td>07:34:10</td>
+<td>07:34:26</td>
+<td><strong>−536 min</strong></td>
+<td>压缩彩排（同上）；Windows/macOS 无 runner，等待排队无意义</td>
+</tr>
+<tr class="odd">
+<td>G4</td>
+<td>18:00</td>
+<td>07:34:33</td>
+<td>07:34:40</td>
+<td><strong>−686 min</strong></td>
+<td>压缩彩排（同上）</td>
+</tr>
+<tr class="even">
+<td>G5</td>
+<td>19:30</td>
+<td>07:34:48</td>
+<td>07:34:57</td>
+<td><strong>−776 min</strong></td>
+<td>压缩彩排（同上）</td>
+</tr>
+<tr class="odd">
+<td>G6</td>
+<td>20:30</td>
+<td>07:35:35</td>
+<td>07:35:56</td>
+<td><strong>−894 min</strong></td>
+<td>压缩彩排（同上）</td>
+</tr>
+<tr class="even">
+<td>发布</td>
+<td>21:00</td>
+<td>07:35:49</td>
+<td>07:35:50</td>
+<td><strong>−805 min</strong></td>
+<td>压缩彩排；且凭据缺失，<code>gh release create</code> 不可能成功</td>
+</tr>
+<tr class="odd">
+<td>复验</td>
+<td>21:30</td>
+<td>07:35:50</td>
+<td>07:35:56</td>
+<td><strong>−834 min</strong></td>
+<td>压缩彩排；无 release 可下载，只能做等价本地复验</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：上表时间为<strong>真实墙钟</strong>（<code>date -Iseconds</code>，GMT+8），未伪造；所有偏差同一根因（任务要求压缩执行），不涉及判据时刻与阈值——runbook §3 的「门在几点判定」在本次彩排中未被改写，只是被压缩。</p>
+</blockquote>
+<h3 id="42-步骤级偏差含降级与替代手段">4.2 步骤级偏差（含降级与替代手段）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>步骤</th>
+<th>runbook 写法</th>
+<th>实际做法</th>
+<th>理由 / 是否改变判据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D-1</td>
+<td>R-01/R-02</td>
+<td>期望 <code>PREFLIGHT: PASS</code>（4 行 PASS）</td>
+<td>实得 <code>PREFLIGHT: UNVERIFIED</code>（exit 3）：12 PASS / 3 UNVERIFIED（<code>github-auth</code>、<code>runner-quota</code>、<code>unshare-net</code>）</td>
+<td>判 <code>BLOCKED</code>（凭据 + 沙箱 seccomp），<strong>不改判据</strong></td>
+</tr>
+<tr class="even">
+<td>D-2</td>
+<td>R-03</td>
+<td><code>timedatectl | grep synchronized</code> = yes</td>
+<td>本机有 <code>timedatectl</code> 但无 systemd 总线，<code>synchronized</code> 无输出；以 <code>date -u</code> 与 <code>TZ=Asia/Shanghai date</code> 相差 8 h 作为时钟正确性证据</td>
+<td>记录偏差，不阻断（runbook 原文允许记录）</td>
+</tr>
+<tr class="odd">
+<td>D-3</td>
+<td>R-04</td>
+<td>与 <code>rust-toolchain.toml</code> 比对</td>
+<td>仓库<strong>无</strong> <code>rust-toolchain.toml</code>；记录 rustc/cargo 1.96.0</td>
+<td>runbook 原文「记录偏差；不阻断」</td>
+</tr>
+<tr class="even">
+<td>D-4</td>
+<td>R-05</td>
+<td><code>docker run --network none</code></td>
+<td>无 docker；<code>sudo unshare -n</code> 被 seccomp 拒；改用 <code>unshare -rn</code> 并做 A0 自检（netns 内不可达）</td>
+<td>runbook §3.1 R-05 失败分支 + T-17 §4.1 的 rootless 备选；<strong>未放宽门</strong></td>
+</tr>
+<tr class="odd">
+<td>D-5</td>
+<td>R-07/R-08/R-09</td>
+<td><code>gh repo view / gh api ...</code></td>
+<td><code>BLOCKED</code>；按 §5 用本地 <code>git init</code> + payload 静态校验（<code>jq</code> 断言 contexts/enforce_admins/force_push/deletions）</td>
+<td>§5 明文允许；<code>BLOCKED</code> 不计 PASS</td>
+</tr>
+<tr class="even">
+<td>D-6</td>
+<td>R-14</td>
+<td><code>cargo xtask yaml-keyorder --dir spec/examples/valid</code></td>
+<td>入口不存在（无 workspace/xtask）；降级用 <code>spec/tools/validate_yaml_contract.py</code> 对 3 个 valid 示例逐文件（含 ORDER/键序断言）→ 3/3 PASS</td>
+<td>工具未就绪记 I-08；判据（键序）未变</td>
+</tr>
+<tr class="odd">
+<td>D-7</td>
+<td>R-19…R-23</td>
+<td><code>./target/release/xfast</code></td>
+<td>无该路径；改用 <code>tools/release/build_drill.sh linux</code> 产出的占位产物 <code>/tmp/t19/out/xfast</code></td>
+<td>§8「彩排可用占位产物，管线真实」；占位产物非手工构造（管线脚本产出），不适用 <code>injected-</code> 命名</td>
+</tr>
+<tr class="even">
+<td>D-8</td>
+<td>R-31/R-32</td>
+<td><code>gh workflow run</code> + <code>gh run download -D out/</code></td>
+<td><code>BLOCKED</code>；改本地单平台构建 + UPX 5.0.2</td>
+<td>§5 降级；产物标注「彩排占位」</td>
+</tr>
+<tr class="odd">
+<td>D-9</td>
+<td>R-33</td>
+<td><code>file out/xfast-slim-*</code></td>
+<td>镜像无 <code>file(1)</code>；用 ELF 头解析（<code>ELF 64-bit LSB, e_type=3 DYN/PIE, machine=x86_64</code>）+ <code>ldd</code> = 「不是动态可执行文件」</td>
+<td>判定等价（架构/静态性），偏差已记 I-11</td>
+</tr>
+<tr class="even">
+<td>D-10</td>
+<td>R-34/R-35</td>
+<td><code>codesign --verify</code> / <code>xattr -d</code></td>
+<td><code>BLOCKED</code>（无 mac 产物、无 mac 主机）</td>
+<td>不降级、不跳过；记 B-3</td>
+</tr>
+<tr class="odd">
+<td>D-11</td>
+<td>R-39</td>
+<td><code>sudo unshare -n</code></td>
+<td><code>unshare -rn</code>（rootless）+ A0 自检</td>
+<td>同 D-4</td>
+</tr>
+<tr class="even">
+<td>D-12</td>
+<td>R-43</td>
+<td>三平台全量 <code>assemble.sh</code></td>
+<td>先按原样执行（exit 1，缺 win/mac/zip/RELEASE.md），再以 <code>--allow-partial</code> 组装可用子集，<strong>仅为继续 R-45/R-46</strong></td>
+<td>不改变 G5 红判定；两次日志并列留档</td>
+</tr>
+<tr class="odd">
+<td>D-13</td>
+<td>R-52</td>
+<td><code>gh release create --draft</code></td>
+<td>直接执行被凭据阻塞（exit 4）；<code>publish_drill.sh --dry-run</code> 预演</td>
+<td>§5 明文；<strong>未改用真实账号</strong></td>
+</tr>
+<tr class="even">
+<td>D-14</td>
+<td>R-56/R-57</td>
+<td><code>gh release download</code> + <code>docker run --network none</code></td>
+<td>无 release 可下载 → 用 <code>dist/</code> 复制到干净目录 <code>/tmp/t19/dl</code> 做 <code>sha256sum -c</code>；无 docker → <code>unshare -rn</code> 跑下载件</td>
+<td>判 <code>BLOCKED</code>（真实下载）/<code>PASS</code>（等价本地复验），两者分开写，不混算</td>
+</tr>
+<tr class="odd">
+<td>D-15</td>
+<td>执行顺序</td>
+<td>G6(20:30) → 发布(21:00) → 复验(21:30)</td>
+<td>首轮把 R-52…R-55 提前到 07:35:04（早于 G6 的 07:35:35），随后已按序重跑（07:35:49）。首轮日志 <code>0805/0806/0807/0808</code> 保留并在索引中标注为「早跑探针」</td>
+<td>顺序偏差 31 s，属执行纪律问题 → I-14</td>
+</tr>
+<tr class="even">
+<td>D-16</td>
+<td>门禁报表</td>
+<td>T-17 §0.2 要求每门出 <code>artifacts/qg&lt;N&gt;/gate-report-&lt;STAMP&gt;.md</code></td>
+<td>本次以 <code>evidence/gates-20261230.md</code> 七门汇总 + 56 份逐命令日志替代，未逐门生成 gate-report 文件</td>
+<td>记偏差 I-15；正式日必须逐门出表</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-逐阶段判定r-01r-58与-runbook-7-记录表">5. 逐阶段判定（R-01…R-58）与 runbook §7 记录表</h2>
+<p>判定口径：<code>PASS</code> = 期望达成且有证据；<code>PASS(降级)</code> = 期望以等价手段达成，偏差已记 §4.2；<code>FAIL</code> = 期望未达成；<code>BLOCKED</code> = 因外部能力缺失无法判定（<strong>不计 PASS</strong>）。W6 代判定处以「代」标注（I-01）。</p>
+<h3 id="51-预检-0730r-01r-06">5.1 预检 07:30（R-01…R-06）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-01</td>
+<td><code>PREFLIGHT: PASS</code>（含 upx-pin/org-access/runner-quota PASS）</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0741-R01-preflight.log</code></td>
+<td>exit 3：12 PASS、3 UNVERIFIED；upx-pin-download 与 upx-installed 均 PASS（5.0.2）</td>
+</tr>
+<tr class="even">
+<td>R-02</td>
+<td>4 行全 PASS 且含 upx 5.0.2</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0733-R02-preflight-grep.log</code></td>
+<td>实得 2 行：<code>upx-pin-download PASS</code>、<code>runner-quota UNVERIFIED</code>；<code>org-access</code> 因无凭据未执行</td>
+</tr>
+<tr class="odd">
+<td>R-03</td>
+<td>时钟同步 yes + UTC/本地差 8 h</td>
+<td><strong>PASS(降级)</strong></td>
+<td><code>evidence/0733-R03-clock.log</code></td>
+<td>2026-12-29 23:32:44 UTC / 2026-12-30 07:32:44 GMT+8；无 systemd 故 <code>synchronized</code> 不可读</td>
+</tr>
+<tr class="even">
+<td>R-04</td>
+<td>与 <code>rust-toolchain.toml</code> 一致</td>
+<td><strong>PASS(降级)</strong></td>
+<td><code>evidence/0733-R04-toolchain.log</code></td>
+<td>rustc 1.96.0 / cargo 1.96.0；仓库无 toolchain 文件（偏差）</td>
+</tr>
+<tr class="odd">
+<td>R-05</td>
+<td><code>docker run --network none ... echo ok</code></td>
+<td><strong>PASS(降级)</strong></td>
+<td><code>evidence/0733-R05-container-offline.log</code>、<code>0734-R05b-unshare-rn.log</code></td>
+<td>无 docker；<code>unshare -rn</code> 可用，A0 自检「Network unreachable」</td>
+</tr>
+<tr class="even">
+<td>R-06</td>
+<td>rate_limit ≥ 4000</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0733-R06-gh-ratelimit.log</code></td>
+<td><code>GH_TOKEN</code> 未设置，exit 4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-开工门-0800r-07r-12">5.2 开工门 08:00（R-07…R-12）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-07</td>
+<td>私有仓库、默认 main</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0736-R07-repo.log</code></td>
+<td>gh exit 4；§5 降级：本地仓库 <code>git init</code> + 基线 commit <code>7aa33d3</code></td>
+</tr>
+<tr class="even">
+<td>R-08</td>
+<td>分支保护 5 项 contexts</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0737-R08-branch-protection.log</code></td>
+<td><code>setup_protection.sh</code> exit 3；payload 静态校验通过（contexts/enforce_admins/force-push/deletions 全部合规）</td>
+</tr>
+<tr class="odd">
+<td>R-09</td>
+<td>Actions 已启用</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0737-R09-actions-permission.log</code></td>
+<td>gh exit 4；本地两套 workflow 的 P0/P1/P2 阶段名与分支保护一致</td>
+</tr>
+<tr class="even">
+<td>R-10</td>
+<td>六方签名 6/6</td>
+<td><strong>PASS</strong></td>
+<td><code>evidence/0738-R10-six-party.log</code></td>
+<td>6 行齐（PM/ARCH/CORE/MODEL/BUILD/QA），含签署时刻</td>
+</tr>
+<tr class="odd">
+<td>R-11</td>
+<td>工作区干净或仅 evidence</td>
+<td><strong>PASS(降级)</strong></td>
+<td><code>evidence/0738-R11-worktree.log</code></td>
+<td>本地仓库 <code>status --porcelain</code> 为空；<strong>同时暴露</strong>无 <code>src/</code>、无根 <code>Cargo.toml</code></td>
+</tr>
+<tr class="even">
+<td>R-12</td>
+<td>W6 宣布开始 + 基线 commit</td>
+<td><strong>PASS(代)</strong></td>
+<td><code>evidence/0819-R12-baseline.log</code></td>
+<td>基线 <code>7aa33d3</code>；W6 未在岗，由执行人代记（I-01）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-g0-契约冻结-1000r-13r-18-g0--fail">5.3 G0 契约冻结 10:00（R-13…R-18）→ <strong>G0 = FAIL</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-13</td>
+<td><code>15/15 contract examples behave as declared</code></td>
+<td><strong>PASS</strong></td>
+<td><code>evidence/0740-R13-contract-selfcheck.log</code></td>
+<td>15/15，含 12 条 invalid 的「按声明理由被拒」</td>
+</tr>
+<tr class="even">
+<td>R-14</td>
+<td><code>keyorder: 3 files ok</code></td>
+<td><strong>PASS(降级)</strong></td>
+<td><code>evidence/0740-R14-keyorder.log</code></td>
+<td>入口 <code>cargo xtask</code> 不存在（I-08）；参考校验器 3/3 PASS（含 ORDER 断言）</td>
+</tr>
+<tr class="odd">
+<td>R-15</td>
+<td>C-1…C-4 均有 name/version/status/frozen_at</td>
+<td><strong>PASS(附缺陷)</strong></td>
+<td><code>evidence/0741-R15-contract-metadata.log</code></td>
+<td>C-1/C-2 四字段齐（1.0.0 / 1.0.1）；C-4 有 <code>x-xfast-contract</code> 元数据行；C-3 为 md 表格（冻结版本 1.1.0 有，四元组未字段化）→ 记 G0 附属缺陷，不阻断</td>
+</tr>
+<tr class="even">
+<td>R-16</td>
+<td>指纹与 T-11 快照一致</td>
+<td><strong>PASS</strong></td>
+<td><code>evidence/0741-R16-fingerprints.log</code></td>
+<td>5/5 <code>OK</code>（schema/rule-ir/xfd-header/agent-protocol/facts-v0）</td>
+</tr>
+<tr class="odd">
+<td>R-17</td>
+<td><code>dep-check: 0 violations</code></td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0742-R17-dep-check.log</code></td>
+<td>exit 2「仓库尚无 Cargo.toml」；按 T-13，退出 2 <strong>视为失败</strong>，不得当 PASS</td>
+</tr>
+<tr class="even">
+<td>R-18</td>
+<td>W1 在 issue #1 贴 G0 结论</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0819-R18-g0-conclusion.log</code></td>
+<td>无 issue 通道；结论仅落 evidence</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-g1-冒烟-1200r-19r-24-g1--fail">5.4 G1 冒烟 12:00（R-19…R-24）→ <strong>G1 = FAIL</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-19</td>
+<td><code>analyze --format yaml</code> 退出 0</td>
+<td><strong>PASS</strong></td>
+<td><code>evidence/0745-R19-smoke-analyze.log</code></td>
+<td>exit 0；输出为占位骨架（<code>findings: []</code>），<code>./target/release/xfast</code> 不存在</td>
+</tr>
+<tr class="even">
+<td>R-20</td>
+<td><code>stdout purity: ok</code></td>
+<td><strong>PASS</strong></td>
+<td><code>evidence/0745-R20-stdout-purity.log</code></td>
+<td><code>P4 stdout purity: PASS</code></td>
+</tr>
+<tr class="odd">
+<td>R-21</td>
+<td>契约校验 <code>valid</code></td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0746-R21-schema-valid.log</code></td>
+<td><code>SCHEMA summary: 'by_severity' is a required property</code>（占位实现未跟上 C-1 1.0.0，I-09）</td>
+</tr>
+<tr class="even">
+<td>R-22</td>
+<td>两次哈希相同</td>
+<td><strong>PASS</strong></td>
+<td><code>evidence/0746-R22-determinism.log</code></td>
+<td>两次 <code>aa1b85ef…</code>，<code>diff</code> 为空</td>
+</tr>
+<tr class="odd">
+<td>R-23</td>
+<td>合法 JSON 且与 YAML 等价</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0746-R23-json-output.log</code></td>
+<td><code>--format json</code> 被忽略，输出仍是 YAML，<code>json.load</code> 报错</td>
+</tr>
+<tr class="even">
+<td>R-24</td>
+<td>W3 记录 <code>G1 PASS @ ts</code></td>
+<td><strong>FAIL（记录为 G1 红）</strong></td>
+<td>同上</td>
+<td>记录结论 = G1 FAIL（代 W3 记录）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-g2-规则与模型冻结-1400r-25r-30-g2--fail">5.5 G2 规则与模型冻结 14:00（R-25…R-30）→ <strong>G2 = FAIL</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-25</td>
+<td>生成 <code>model.xfd</code> 无 warning</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0748-R25-modelgen.log</code></td>
+<td><code>could not find Cargo.toml</code>（无 workspace，无 <code>xfast-modelgen</code>）</td>
+</tr>
+<tr class="even">
+<td>R-26</td>
+<td><code>model ok: xfd-core-0.8.0 … nodes=&lt;n&gt;</code></td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0748-R26-model-verify.log</code></td>
+<td><code>model</code> 子命令不存在（usage exit 2），无 <code>.xfd</code></td>
+</tr>
+<tr class="odd">
+<td>R-27</td>
+<td><code>12 rules: async 6 / bundle 4 / rerender 2</code></td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0748-R27-rule-count.log</code></td>
+<td><code>tools/ci/rule_count.py</code> 未交付（runbook §9.1 缺口 #2，I-07）；<code>rule-src/samples</code> 9 个文件<strong>仅作旁证，未计 PASS</strong></td>
+</tr>
+<tr class="even">
+<td>R-28</td>
+<td><code>6/6 pass</code></td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0749-R28-golden.log</code></td>
+<td><code>no golden fixtures found under --subset</code>（脚本不支持 <code>--subset</code>，且无 <code>expected.yaml</code>）→ I-06</td>
+</tr>
+<tr class="odd">
+<td>R-29</td>
+<td>≥ 6 个 <code>- id:</code> 且 ID ⊆ 冻结集</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0749-R29-rule-ids.log</code></td>
+<td>计数 0</td>
+</tr>
+<tr class="even">
+<td>R-30</td>
+<td><code>G2 PASS @ ts, model=&lt;bytes&gt;</code></td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0749-R30-model-size.log</code></td>
+<td>无模型产物可记账</td>
+</tr>
+</tbody>
+</table>
+<h3 id="56-g3-三平台出包-1630r-31r-35-g3--fail">5.6 G3 三平台出包 16:30（R-31…R-35）→ <strong>G3 = FAIL</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-31</td>
+<td>CI 5 阶段全绿</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0751-R31-ci-workflow.log</code></td>
+<td><code>gh workflow run</code> 需凭据；B-2</td>
+</tr>
+<tr class="even">
+<td>R-32</td>
+<td>三平台各 1 个非空可执行</td>
+<td><strong>FAIL</strong>（1/3，2 平台 BLOCKED）</td>
+<td><code>evidence/0753-R32-R38-package-linux.log</code>、<code>0753-R32-missing-platforms.log</code>、<code>0752-R32b-windows-crossbuild.log</code></td>
+<td>Linux 172,876 B；Windows 交叉构建失败（<code>x86_64-w64-mingw32-gcc</code> not found）；macOS 无主机</td>
+</tr>
+<tr class="odd">
+<td>R-33</td>
+<td><code>file</code> 显示正确架构</td>
+<td><strong>PASS(降级，仅 Linux)</strong></td>
+<td>同上</td>
+<td><code>ELF 64-bit LSB, e_type=3 (PIE), machine=x86_64</code>；<code>ldd</code> = 不是动态可执行文件（静态）；Windows/mac 不可判</td>
+</tr>
+<tr class="even">
+<td>R-34</td>
+<td>mac <code>codesign --verify</code> + <code>Signature=adhoc</code></td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0753-R32-missing-platforms.log</code></td>
+<td>无 mac 产物、无 <code>codesign</code>；B-3</td>
+</tr>
+<tr class="odd">
+<td>R-35</td>
+<td>去隔离后可运行</td>
+<td><strong>BLOCKED</strong></td>
+<td>同上</td>
+<td>无 <code>xattr</code>、无 mac 产物</td>
+</tr>
+</tbody>
+</table>
+<h3 id="57-g4-打包冻结-1800r-36r-42-g4--fail">5.7 G4 打包冻结 18:00（R-36…R-42）→ <strong>G4 = FAIL</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-36</td>
+<td>每条 <code>QG5 size gate: PASS</code> / <code>coldstart gate: PASS</code></td>
+<td><strong>PASS(仅 Linux)</strong></td>
+<td><code>evidence/0755-R36-R41-g4-measure.log</code></td>
+<td>size 0.16 MiB PASS；冷启动中位 19.2 ms PASS</td>
+</tr>
+<tr class="even">
+<td>R-37</td>
+<td>逐平台 ≤ 8,388,608 B</td>
+<td><strong>FAIL</strong>（1/3 有读数）</td>
+<td><code>evidence/0755-R37-size-assert.log</code></td>
+<td>Linux 172,876 B PASS、压缩比 0.42、<code>size_band: ok</code>；win/mac 文件不存在</td>
+</tr>
+<tr class="odd">
+<td>R-38</td>
+<td><code>upx --test</code> 0 error（Win/Linux）</td>
+<td><strong>FAIL</strong>（仅 Linux）</td>
+<td><code>evidence/0756-R38-upx-test.log</code></td>
+<td>Linux <code>[OK] Tested 1 file</code>；Windows 文件缺失 <code>Tested 0 files</code></td>
+</tr>
+<tr class="even">
+<td>R-39</td>
+<td>netns 内 6 例全流程</td>
+<td><strong>FAIL（覆盖不足）/ PASS（机制）</strong></td>
+<td><code>evidence/0758-R39-offline-gate.log</code></td>
+<td>A0 PASS、A1/A2 PASS，但 fixture 覆盖 1/6；<code>sudo unshare -n</code> 不可用 → <code>unshare -rn</code></td>
+</tr>
+<tr class="odd">
+<td>R-40</td>
+<td><code>P2 contract gate: PASS (6 cases)</code></td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0757-R40-golden-g4.log</code></td>
+<td><code>no golden fixtures found</code></td>
+</tr>
+<tr class="even">
+<td>R-41</td>
+<td>中位 &lt; 250 ms（mac 150）</td>
+<td><strong>PASS(仅 Linux)</strong></td>
+<td><code>evidence/0755-R36-R41-g4-measure.log</code></td>
+<td>中位 19.2 ms（min/max 18.8/20.7，p90 20.7）；无 <code>drop_caches</code> 权限（0/7）→ 已如实记录</td>
+</tr>
+<tr class="odd">
+<td>R-42</td>
+<td>三份 <code>budget-&lt;ver&gt;-&lt;platform&gt;.yaml</code></td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0820-R42-budget-records.log</code>、<code>evidence/budget-0.8.0-beta.0-linux-x86_64.yaml</code></td>
+<td>实得 1 份（Linux）；T-18 §6 格式齐（含 UPX 版本与压缩比）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="58-g5-合规物资-1930r-43r-47qg7-g5--fail">5.8 G5 合规物资 19:30（R-43…R-47、QG7）→ <strong>G5 = FAIL</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-43</td>
+<td><code>dist/</code> 含 7 类资产</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0800-R43-assemble.log</code>、<code>0800-R43b-assemble-partial.log</code></td>
+<td>全量参数 → exit 1（缺 win/mac/zip/RELEASE.md）；<code>--allow-partial</code> 后产出 5 项（linux、sbom、NOTICES、licenses、SHA256SUMS）</td>
+</tr>
+<tr class="even">
+<td>R-44</td>
+<td>7 项逐项 PASS</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0801-R44-check-assets.log</code></td>
+<td><code>missing windows.exe / windows.zip / macos-arm64</code>、<code>missing RELEASE.md</code>、SHA256SUMS 未覆盖 3 项</td>
+</tr>
+<tr class="odd">
+<td>R-45</td>
+<td><code>sha256sum -c</code> 全 OK</td>
+<td><strong>PASS（覆盖内）</strong></td>
+<td><code>evidence/0801-R45-sha256.log</code></td>
+<td>3 个文件 <code>OK</code>；覆盖范围不全（缺 2 平台）已在 R-44 判红</td>
+</tr>
+<tr class="even">
+<td>R-46</td>
+<td>SBOM <code>bomFormat == CycloneDX</code></td>
+<td><strong>PASS</strong></td>
+<td><code>evidence/0802-R46-sbom.log</code></td>
+<td>CycloneDX 1.5，1 component（部分组装）</td>
+</tr>
+<tr class="odd">
+<td>R-47</td>
+<td>5 段许可 + PSF</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0802-R47-licenses.log</code></td>
+<td><code>xfast licenses</code> 输出 <code>## </code> 段数 <strong>0</strong>（期望 5）；<code>THIRD-PARTY-NOTICES.md</code> 含 PSF（6 处）；文件级 <code>check_licenses.sh</code> <strong>PASS</strong>（5 MIT + PSF = 6 份）</td>
+</tr>
+<tr class="even">
+<td>QG7</td>
+<td><code>RELEASE.md</code> 八项 + 缺口 + 8 行</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0803-QG7-honesty.log</code></td>
+<td>无当日 <code>RELEASE.md</code>（仅 <code>RELEASE.template.md</code>）；模板缺口关键词齐全；<code>--version</code> 含 <code>capacity: contract-preview</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="59-g6-gono-go-2030r-48r-51-no-go">5.9 G6 go/no-go 20:30（R-48…R-51）→ <strong>NO-GO</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-48</td>
+<td>七门各有 PASS + 证据路径</td>
+<td><strong>PASS（表已生成）</strong></td>
+<td><code>evidence/0810-R48-gates-read.log</code>、<code>evidence/gates-20261230.md</code></td>
+<td>表内 7 门均为 FAIL，证据路径逐条可点</td>
+</tr>
+<tr class="even">
+<td>R-49</td>
+<td>7 行全 PASS、无 <code>N/A</code></td>
+<td><strong>PASS（检查动作）→ 内容为红</strong></td>
+<td><code>evidence/0813-R49-gates-count.log</code></td>
+<td>PASS 门数 <strong>0/7</strong>；空值占位 <strong>0</strong>（未用 N/A 掩盖）</td>
+</tr>
+<tr class="odd">
+<td>R-50</td>
+<td>复核擦线标注</td>
+<td><strong>PASS</strong></td>
+<td><code>evidence/0811-R50-size-band.log</code></td>
+<td>Linux <code>size_band: ok</code>，距擦线下界 7,827,124 B，无需单列；另两平台无读数（已在 QG5 备注）</td>
+</tr>
+<tr class="even">
+<td>R-51</td>
+<td>W6 签发 GO / NO-GO</td>
+<td><strong>NO-GO（W6 未签发 → 默认 NO-GO）</strong></td>
+<td><code>evidence/0811-R51-gonogo-decision.log</code></td>
+<td>执行人记录 NO-GO 建议；W6 不在岗（I-01）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="510-发布-2100r-52r-55-blocked">5.10 发布 21:00（R-52…R-55）→ <strong>BLOCKED</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-52</td>
+<td>草稿含 7 资产</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0815-R52-release-create-rerun.log</code>（首轮 <code>0805-…</code>）</td>
+<td><code>gh release create</code> exit 4（无 <code>GH_TOKEN</code>）；<code>publish_drill.sh --dry-run</code> 完整打印 7 资产命令序列</td>
+</tr>
+<tr class="even">
+<td>R-53</td>
+<td><code>assets == 7</code></td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0816-R53-R55-release-verify-rerun.log</code></td>
+<td>gh exit 4</td>
+</tr>
+<tr class="odd">
+<td>R-54</td>
+<td>转公开 + 仓库转 public</td>
+<td><strong>BLOCKED</strong></td>
+<td>同上</td>
+<td>gh exit 4（两条命令均被拦）</td>
+</tr>
+<tr class="even">
+<td>R-55</td>
+<td><code>HTTP/2 200</code>（A1 ≤ 600 s）</td>
+<td><strong>BLOCKED</strong></td>
+<td>同上</td>
+<td>release API <strong>404</strong>（release 从未创建）；<code>dist/</code> 本地只有 5 项，资产数为 5/7</td>
+</tr>
+</tbody>
+</table>
+<h3 id="511-复验与撤稿-2130r-56r-58-blocked真实-pass等价本地复验">5.11 复验与撤稿 21:30（R-56…R-58）→ <strong>BLOCKED（真实）/ PASS（等价本地复验）</strong></h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>期望</th>
+<th>判定</th>
+<th>证据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-56</td>
+<td>下载后 <code>sha256sum -c</code> 全 OK</td>
+<td><strong>BLOCKED（真实下载）/ PASS（等价）</strong></td>
+<td><code>evidence/0817-R56-R57-download-reverify.log</code></td>
+<td>无 release→用 <code>dist/</code> 复制到 <code>/tmp/t19/dl</code>；3 文件 <code>OK</code></td>
+</tr>
+<tr class="even">
+<td>R-57</td>
+<td>容器内离线运行下载件</td>
+<td><strong>BLOCKED（docker）/ PASS（等价）</strong></td>
+<td>同上</td>
+<td><code>unshare -rn</code> 内运行 <code>/tmp/t19/dl</code> 的 Linux 产物 → 退出 0</td>
+</tr>
+<tr class="odd">
+<td>R-58</td>
+<td>撤稿 ≤ 5 min</td>
+<td><strong>BLOCKED</strong></td>
+<td><code>evidence/0818-R58-retraction-drill.log</code></td>
+<td>未创建真实 release；本地 tag 往返 240 ms（仅证明 tag 动作）；撤稿命令序列已静态预演；权限前提（repo admin）未满足（F-04 未关闭）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="512-runbook-7-记录表填写结果">5.12 runbook §7 记录表（填写结果）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>计划时刻</th>
+<th>实际开始</th>
+<th>实际结束</th>
+<th>偏差</th>
+<th>结论（PASS/FAIL/BLOCKED）</th>
+<th>证据</th>
+<th>记录人</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>预检</td>
+<td>07:30</td>
+<td>07:32:34</td>
+<td>07:32:50</td>
+<td>+2 min</td>
+<td><strong>BLOCKED</strong>（局部 PASS：upx pin/工具链/离线载体）</td>
+<td><code>evidence/0741-R01-preflight.log</code> 等 6 份</td>
+<td>构建发布</td>
+</tr>
+<tr class="even">
+<td>开工门</td>
+<td>08:00</td>
+<td>07:33:06</td>
+<td>07:33:29</td>
+<td>−27 min（压缩）</td>
+<td><strong>BLOCKED</strong>（R-07/08/09；R-10/11/12 分别 PASS/降级/代记）</td>
+<td><code>evidence/0736-R07-repo.log</code> 等 6 份</td>
+<td>构建发布（W6 代）</td>
+</tr>
+<tr class="odd">
+<td>G0</td>
+<td>10:00</td>
+<td>07:33:37</td>
+<td>07:33:40</td>
+<td>−146 min（压缩）</td>
+<td><strong>FAIL</strong>（R-17 exit 2；R-18 BLOCKED）</td>
+<td><code>evidence/0740…0742</code> 6 份</td>
+<td>构建发布（W1 代）</td>
+</tr>
+<tr class="even">
+<td>G1</td>
+<td>12:00</td>
+<td>07:33:58</td>
+<td>07:34:05</td>
+<td>−266 min（压缩）</td>
+<td><strong>FAIL</strong>（R-21、R-23 红）</td>
+<td><code>evidence/0745…0746</code> 5 份</td>
+<td>构建发布（W3 代）</td>
+</tr>
+<tr class="odd">
+<td>G2</td>
+<td>14:00</td>
+<td>07:34:05</td>
+<td>07:34:05</td>
+<td>−386 min（压缩）</td>
+<td><strong>FAIL</strong>（R-25/26/28/29/30 红；R-27 BLOCKED）</td>
+<td><code>evidence/0748…0749</code> 6 份</td>
+<td>构建发布（W2 代）</td>
+</tr>
+<tr class="even">
+<td>G3</td>
+<td>16:30</td>
+<td>07:34:10</td>
+<td>07:34:26</td>
+<td>−536 min（压缩）</td>
+<td><strong>FAIL</strong>（1/3 平台；R-31/34/35 BLOCKED）</td>
+<td><code>evidence/0751…0753</code> 4 份</td>
+<td>构建发布</td>
+</tr>
+<tr class="odd">
+<td>G4</td>
+<td>18:00</td>
+<td>07:34:33</td>
+<td>07:34:40</td>
+<td>−686 min（压缩）</td>
+<td><strong>FAIL</strong>（R-37/38/40/42 红）</td>
+<td><code>evidence/0755…0758</code> 6 份 + 1 份 budget yaml</td>
+<td>构建发布</td>
+</tr>
+<tr class="even">
+<td>G5</td>
+<td>19:30</td>
+<td>07:34:48</td>
+<td>07:34:57</td>
+<td>−776 min（压缩）</td>
+<td><strong>FAIL</strong>（R-43/44/47、QG7 红）</td>
+<td><code>evidence/0800…0803</code> 6 份</td>
+<td>构建发布</td>
+</tr>
+<tr class="odd">
+<td>G6</td>
+<td>20:30</td>
+<td>07:35:35</td>
+<td>07:35:56</td>
+<td>−894 min（压缩）</td>
+<td><strong>NO-GO</strong>（0/7 门 PASS）</td>
+<td><code>evidence/gates-20261230.md</code> + <code>0810…0813</code></td>
+<td>构建发布（W6 未签发）</td>
+</tr>
+<tr class="even">
+<td>发布</td>
+<td>21:00</td>
+<td>07:35:49</td>
+<td>07:35:50</td>
+<td>−805 min（压缩）</td>
+<td><strong>BLOCKED</strong>（凭据）</td>
+<td><code>evidence/0815-R52…0816-R55</code></td>
+<td>构建发布</td>
+</tr>
+<tr class="odd">
+<td>复验</td>
+<td>21:30</td>
+<td>07:35:50</td>
+<td>07:35:56</td>
+<td>−834 min（压缩）</td>
+<td><strong>BLOCKED</strong>（真实）/PASS（等价本地）</td>
+<td><code>evidence/0817…0818</code></td>
+<td>构建发布</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>复盘素材（T-23 输入）：本表 + <code>evidence/</code> 56 份权威日志（索引见 <code>T19-index-20261230.md</code>）+ §4 偏差表 + §6 问题单。失败分支的实际走向：<strong>未走 D1/D2</strong>（体积不是瓶颈）、<strong>未走 alpha.0</strong>（alpha 同样需要三平台资产与合规文档，当前红因不在"阈值"而在"实现缺失"）。</p>
+</blockquote>
+<hr />
+<h2 id="6-问题单owner--时限--影响门禁">6. 问题单（owner / 时限 / 影响门禁）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>问题</th>
+<th>证据</th>
+<th>影响</th>
+<th>owner</th>
+<th>时限</th>
+<th>处置建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>I-01</strong></td>
+<td>W6 全程未在岗：go/no-go 未签发、§7 记录人由执行人代记、"失败即停"之后的"继续并记录"亦由执行人代行</td>
+<td>本报告 §5.2/§5.9；<code>evidence/0811-R51-gonogo-decision.log</code></td>
+<td>G6 决策权（Q12）</td>
+<td>架构师（W6）</td>
+<td>12-30 12:00 前追认本次代记；正式日全程在岗</td>
+<td>逐条追认或推翻；正式日 W6 必须现场签发</td>
+</tr>
+<tr class="even">
+<td><strong>I-02</strong></td>
+<td>GitHub 凭据缺失（<code>GH_TOKEN</code> 未注入；org <code>xfast-tools</code> 与 repo <code>xfast-rehearsal</code> 均 404）</td>
+<td><code>evidence/0733-R06…</code>、<code>0736-R07…</code>、<code>0816-R53-R55…</code></td>
+<td>R-07/08/09、R-31、R-52–R-55、R-58（B-1/B-2/B-4）</td>
+<td>构建发布 + PM</td>
+<td><strong>12-31 12:00</strong>（T-26 前）</td>
+<td>按 §5 升级：拿到 token 或书面接受"发布动作未彩排"；不得改用个人账号</td>
+</tr>
+<tr class="odd">
+<td><strong>I-03</strong></td>
+<td>三平台 runner 配额无法验证；本机无 mingw 链接器 → Windows 产物无法产出</td>
+<td><code>evidence/0741-R01…</code>、<code>0752-R32b-windows-crossbuild.log</code></td>
+<td>G3/G4/G5（2/3 平台缺产物）</td>
+<td>构建发布</td>
+<td>12-31 12:00（T-24）</td>
+<td>确认 runner 配额；或按 §5 降级为"双平台 + mac 本地构建"并取得 W6 批准</td>
+</tr>
+<tr class="even">
+<td><strong>I-04</strong></td>
+<td>macOS 无主机/runner → <code>codesign --verify</code>、<code>xattr</code>、Mach-O 产物均无法彩排</td>
+<td><code>evidence/0753-R32-missing-platforms.log</code></td>
+<td>QG3-A3、R-34/R-35（B-3）</td>
+<td>构建发布</td>
+<td>12-31 12:00</td>
+<td>落实 mac runner；对应 F-01/F-06 仍未验证</td>
+</tr>
+<tr class="odd">
+<td><strong>I-05</strong></td>
+<td>产品 crate 未落 <code>src/</code>、无根 <code>Cargo.toml</code>（M0 开工门未到）→ G1–G5 只能验证"管线"，不能验证"产品"</td>
+<td><code>evidence/0738-R11-worktree.log</code>、<code>0742-R17-dep-check.log</code>、<code>0748-R25-modelgen.log</code></td>
+<td>QG1/QG2/QG3/QG5/QG6 的全部断言</td>
+<td>架构师 + Rust 核心</td>
+<td>按 M0 计划 2027-01-01 08:00；彩排侧影响需在 T-23 明确写入</td>
+<td>正式日 18:00 前不得引用彩排的绿灯（F-13）</td>
+</tr>
+<tr class="even">
+<td><strong>I-06</strong></td>
+<td>T-16 fixture 数据未交付：<code>tests/fixtures/</code> 只有 <code>react-mini/input</code>，无任何 <code>expected.yaml</code>/<code>expected.findings.json</code>，缺 5 个 fixture 目录</td>
+<td><code>evidence/0749-R28-golden.log</code>、<code>0757-R40-golden-g4.log</code></td>
+<td>QG1（6 例）、QG2（recall/precision）、QG4（6 例）</td>
+<td>测试（W5）+ 架构师（T-16）</td>
+<td><strong>12-31 12:00</strong></td>
+<td>交付 6 例 input + 两份期望文件并锁定；否则 G1/G2/G4 在正式日同样不可判定</td>
+</tr>
+<tr class="odd">
+<td><strong>I-07</strong></td>
+<td><code>tools/ci/rule_count.py</code> 未交付（runbook §9.1 缺口 #2 未关闭）</td>
+<td><code>evidence/0748-R27-rule-count.log</code></td>
+<td>R-27（G2）</td>
+<td>测试（W5）</td>
+<td>12-31 12:00</td>
+<td>落库该脚本；本次按 §9.1 记 <code>BLOCKED</code>，未用人工数数代替</td>
+</tr>
+<tr class="even">
+<td><strong>I-08</strong></td>
+<td><code>cargo xtask yaml-keyorder</code> 入口不存在（无 workspace/xtask）</td>
+<td><code>evidence/0740-R14-keyorder.log</code></td>
+<td>R-14</td>
+<td>Rust 核心</td>
+<td>12-31 12:00</td>
+<td>实现 xtask 或按 CR 修订 runbook 路径</td>
+</tr>
+<tr class="odd">
+<td><strong>I-09</strong></td>
+<td>占位产物与 C-1 冻结契约漂移：<code>summary.by_severity</code> 缺失、<code>--format json</code> 未实现、<code>licenses</code> 无全文段</td>
+<td><code>evidence/0746-R21…</code>、<code>0746-R23…</code>、<code>0802-R47…</code></td>
+<td>G1/QG6 的彩排判红；也说明 drill 未随契约更新</td>
+<td>构建发布（drill 维护）</td>
+<td>12-31 12:00</td>
+<td>更新 <code>tools/drill</code> 以对齐 C-1 1.0.0（仅为让彩排能验证管线，不进 <code>src/</code>）</td>
+</tr>
+<tr class="even">
+<td><strong>I-10</strong></td>
+<td><code>preflight.sh</code> 的离线自检只试 <code>unshare -n</code>，未覆盖 rootless <code>unshare -rn</code>，在本沙箱误报 UNVERIFIED（实际可用）</td>
+<td><code>evidence/0741-R01-preflight.log</code>、<code>0734-R05b-unshare-rn.log</code></td>
+<td>07:30 预检的"0 个待确认"要求（T-24）</td>
+<td>构建发布</td>
+<td>12-31 12:00</td>
+<td>自检加 <code>unshare -rn</code> 备选分支（不改任何门禁判据）</td>
+</tr>
+<tr class="odd">
+<td><strong>I-11</strong></td>
+<td>镜像缺 <code>file(1)</code> 与 <code>docker</code>；R-33/R-57 只能用等价手段（ELF 头解析 / <code>unshare -rn</code>）</td>
+<td><code>evidence/0753-R32-R38-package-linux.log</code>、<code>0817-R56-R57…</code></td>
+<td>R-33/R-57 的取证方式</td>
+<td>构建发布</td>
+<td>12-31 12:00</td>
+<td>正式日在标准镜像（含 <code>file</code>、<code>docker</code>）上执行，避免取证口径争议</td>
+</tr>
+<tr class="even">
+<td><strong>I-12</strong></td>
+<td>无当日 <code>RELEASE.md</code>（仅 <code>RELEASE.template.md</code>）→ QG7 无法判定</td>
+<td><code>evidence/0803-QG7-honesty.log</code>、<code>0801-R44-check-assets.log</code></td>
+<td>QG7、G5 资产门</td>
+<td>PM + 架构师（T-15/T-27）</td>
+<td>12-31 19:30</td>
+<td>按模板生成当日 <code>RELEASE.md</code>（含 8 行范围表 + 缺口 + mac 去隔离）</td>
+</tr>
+<tr class="odd">
+<td><strong>I-13</strong></td>
+<td>runbook 路径与实际仓库不符：<code>./target/release/xfast</code>、<code>cargo run -p xfast-modelgen</code>、<code>tools/validate_yaml_contract.py</code>（实际在 <code>spec/tools/</code>）、<code>golden_all.sh --subset</code>（脚本无此参数）</td>
+<td>各步日志</td>
+<td>R-19/R-25/R-28 等 5 处</td>
+<td>架构师 + 构建发布</td>
+<td>12-31 前提 CR-010</td>
+<td><strong>当天不改 runbook</strong>（遵守 §1 判据不变），走 CR 修订</td>
+</tr>
+<tr class="even">
+<td><strong>I-14</strong></td>
+<td>发布段首轮在 G6 之前执行（07:35:04 vs 07:35:35），违反"G6 未签发不得发布"的顺序约束（已按序重跑）</td>
+<td><code>evidence/0805-…</code>（首轮）、<code>0815-…</code>（按序重跑）</td>
+<td>流程纪律</td>
+<td>构建发布</td>
+<td>即时</td>
+<td>压缩执行时也必须守住"门 → 决策 → 发布"顺序；日志并列留档</td>
+</tr>
+<tr class="odd">
+<td><strong>I-15</strong></td>
+<td>未逐门生成 <code>artifacts/qg&lt;N&gt;/gate-report-&lt;STAMP&gt;.md</code>（T-17 §0.2 要求），以 <code>evidence/gates-20261230.md</code> 汇总替代</td>
+<td>本报告 §4.2 D-16</td>
+<td>门禁报表规范</td>
+<td>测试（W5）+ 构建发布</td>
+<td>12-31 12:00</td>
+<td>正式日逐门出报表；本次差异需在 T-23 备案</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-gono-go-模拟结论">7. go/no-go 模拟结论</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>七门状态</td>
+<td>QG1 FAIL / QG2 FAIL / QG3 FAIL / QG4 FAIL / QG5 FAIL / QG6 FAIL / QG7 FAIL（0/7 PASS，0 个空值占位）</td>
+</tr>
+<tr class="even">
+<td>BLOCKED</td>
+<td><strong>16 步</strong>（B-1 建仓与保护、B-2 CI 实跑、B-3 mac 签名、B-4 发布/撤稿；另 R-18 issue 通道、R-27 工具未交付，及 R-56/R-57 的真实下载/容器段落），<strong>未折算为 PASS</strong></td>
+</tr>
+<tr class="odd">
+<td>唯一降级路径（alpha.0）</td>
+<td><strong>不适用</strong>：alpha 同样要求三平台资产（或矩阵发布批准）、6 份合规声明与 <code>RELEASE.md</code>；当前红因是"实现与资产缺失"，不是"阈值超标"，降级不解决任何红项</td>
+</tr>
+<tr class="even">
+<td>矩阵发布（QG3 例外）</td>
+<td><strong>不可用</strong>：需 W6 书面批准 + <code>RELEASE.md</code> 显式标注；W6 未在岗且 <code>RELEASE.md</code> 不存在</td>
+</tr>
+<tr class="odd">
+<td>签发</td>
+<td><strong>W6 未签发</strong> → 按 runbook §3.9 默认 <strong>NO-GO</strong></td>
+</tr>
+<tr class="even">
+<td><strong>模拟判定</strong></td>
+<td><strong>NO-GO</strong>：<code>v0.8.0-beta.0</code> 不具备发布条件；彩排本身也只证明了"管线可执行 + 门可判定"，未证明"产品达标"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-彩排-vs-正式未覆盖部分必须显式承认">8. 彩排 vs 正式：未覆盖部分（必须显式承认）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>未覆盖项</th>
+<th>原因</th>
+<th>正式日（12-31）需要什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U-1</td>
+<td>GitHub 建仓、分支保护、Actions 权限</td>
+<td>无凭据（B-1）</td>
+<td>有效 <code>GH_TOKEN</code>（repo admin/org owner）；<code>apply_branch_protection.sh</code> 真跑一次</td>
+</tr>
+<tr class="even">
+<td>U-2</td>
+<td>三平台 CI 实跑（P0–P5）</td>
+<td>无凭据/无 runner（B-2）</td>
+<td>runner 配额确认；<code>ci.yml</code> 真跑；macOS 排队时间实测（F-01）</td>
+</tr>
+<tr class="odd">
+<td>U-3</td>
+<td>Windows 产物 + <code>upx --test</code></td>
+<td>无 runner、无 mingw（I-03）</td>
+<td><code>windows-2022</code> runner 产出 <code>.exe</code> 并用 pinned UPX 压测</td>
+</tr>
+<tr class="even">
+<td>U-4</td>
+<td>macOS 产物 + ad-hoc 签名 + 去隔离</td>
+<td>无 mac 主机（B-3）</td>
+<td><code>macos-14</code> runner；<code>strip -x → codesign -s - --force --deep → codesign --verify --strict</code> 顺序验证（F-06）</td>
+</tr>
+<tr class="odd">
+<td>U-5</td>
+<td>真实产物的体积/冷启动</td>
+<td>占位程序 0.17 MiB，不加载模型（F-13）</td>
+<td>真实 slim（预期 4–7 MiB）、<code>drop_caches</code> 权限、真机读数</td>
+</tr>
+<tr class="even">
+<td>U-6</td>
+<td>Release 草稿 → 公开 → 下载 → 撤稿全链</td>
+<td>无凭据（B-4）</td>
+<td>token + 仓库；撤稿权限前提（F-04，repo admin）先解决</td>
+</tr>
+<tr class="odd">
+<td>U-7</td>
+<td>干净机/真机下载复验</td>
+<td>只有容器与 rootless netns（F-08）</td>
+<td>一台真机 + 一台 VM 并行；含 AV 误报观察</td>
+</tr>
+<tr class="even">
+<td>U-8</td>
+<td>issue #1 协作回执、六方现场签名</td>
+<td>无 issue 通道</td>
+<td>仓库可用后补录，作为 G0/G1 的团队可见回执</td>
+</tr>
+<tr class="odd">
+<td>U-9</td>
+<td>逐门 <code>artifacts/qg&lt;N&gt;/gate-report-&lt;STAMP&gt;.md</code></td>
+<td>以汇总表替代（D-16/I-15）</td>
+<td>正式日按 T-17 §0.2 逐门出报表</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-建议均不改判据">9. 建议（均不改判据）</h2>
+<ol type="1">
+<li><strong>12-31 12:00 前必须关闭</strong>：I-02（凭据）、I-06（fixture 数据）、I-07（<code>rule_count.py</code>）、I-03/I-04（runner 与 mac）；否则 G1/G2/G4 在正式日仍不可判定，发布必然 NO-GO。</li>
+<li><strong>彩排数据不得用于正式日的体积/启动结论</strong>：占位产物的 172,876 B / 19.2 ms 只证明断言链路可用（F-13）。</li>
+<li><strong>对 runbook 的修订走 CR（I-13）</strong>：<code>./target/release/xfast</code>、<code>cargo run -p xfast-modelgen</code>、<code>tools/validate_yaml_contract.py</code> 路径、<code>golden_all.sh --subset</code> 参数，四处与仓库现状不符；当天不改，彩排按降级路径执行并留证。</li>
+<li><strong><code>preflight.sh</code> 增补 rootless 离线自检（I-10）</strong>，避免 T-24 的"0 个待确认"被工具缺陷误伤。</li>
+<li><strong>保持"BLOCKED ≠ PASS"的记账习惯</strong>：本次 16 步 BLOCKED 全部单列，未出现在任何 PASS 计数里；这是本报告最需要被复核的部分（§5 的 BLOCKED 行 + §2 的表）。</li>
+<li><strong>T-23 复盘输入</strong>：本报告 §4（偏差）+ §5（逐条判定）+ §6（问题单）+ <code>evidence/gates-20261230.md</code>；<code>dress-rehearsal-findings.md</code> 的 F-01/F-04/F-06/F-08/F-13 在本日<strong>均未被证明已关闭</strong>（F-02 仍为已关闭）。</li>
+</ol>
+<hr />
+<h2 id="10-证据索引">10. 证据索引</h2>
+<ul>
+<li>证据目录：<code>/home/user/xfast/evidence/</code>（当日 63 份日志，其中 56 份权威 + <code>gates-20261230.md</code> + 1 份 budget yaml）</li>
+<li>索引与作废/替代关系：<code>/home/user/xfast/evidence/T19-index-20261230.md</code></li>
+<li>七门证据表：<code>/home/user/xfast/evidence/gates-20261230.md</code></li>
+<li>本报告（正本）：<code>/home/user/xfast/evidence/T19-rehearsal-report-20261230.md</code></li>
+<li>可交付副本：<code>[workspace]/T19-dress-rehearsal-report-20261230.md</code>、<code>[workspace]/T19-issues-20261230.md</code>、<code>[workspace]/T19-evidence/</code>（日志副本）</li>
+</ul>
+<p><strong>声明</strong>：本报告未修改 <code>spec/dress-rehearsal.md</code> 与任何判据文件；未写入 <code>src/</code>；未创建任何真实 Release；所有 <code>BLOCKED</code> 均按 runbook §5 标注且未计入 PASS。</p>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T19-index-20261230.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-19 彩排证据索引（2026-12-30）</span></a><a class="pn-item pn-right" href="T20-config-check.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T20-config-check.log</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

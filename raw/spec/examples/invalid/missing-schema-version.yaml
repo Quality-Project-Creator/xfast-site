@@ -1,0 +1,30 @@
+tool:
+  name: xfast
+  version: 0.8.0-beta.0
+  corpus: performance-experts@1.0.3
+run:
+  id: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  mode: analyze
+  target: .
+  stacks: [react]
+  offline: true
+  model:
+    id: xfd-core-0.8.0
+    nodes: 1842
+    checksum: sha256:1111111111111111111111111111111111111111111111111111111111111111
+capabilities:
+  analysis: full
+  measurement: degraded
+  degraded_reason: no_runtime_metrics_imported
+findings: []
+budgets: []
+metrics: {}
+verdict:
+  keep: []
+  revert: []
+  ledger: .xfast/ledger.yaml
+summary:
+  findings: 0
+  by_severity: {}
+  estimated_total_gain: none
+suppressed: []

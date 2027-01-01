@@ -1,0 +1,22 @@
+### T-19 彩排 | R-47 licenses 输出 + PSF 段 + 文件级许可门
+### start: 2026-12-30T07:34:50+08:00  (GMT+8: 2026-12-30 07:34:50)
+### cmd  : bash -c 
+echo "--- xfast licenses 段数（期望 5 段 \x27## \x27） ---"
+./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 licenses | tee /tmp/t19/licenses.txt | grep -c "^## "
+echo "--- PSF 段（THIRD-PARTY-NOTICES.md） ---"
+grep -c "PSF" THIRD-PARTY-NOTICES.md
+echo "--- 文件级许可门（QG6-A1 增补） ---"
+bash tools/release/check_licenses.sh --dir corpus/licenses --notices THIRD-PARTY-NOTICES.md; echo "check_licenses exit=$?"
+
+### ---- output ----
+--- xfast licenses 段数（期望 5 段 \x27## \x27） ---
+0
+--- PSF 段（THIRD-PARTY-NOTICES.md） ---
+6
+--- 文件级许可门（QG6-A1 增补） ---
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）
+check_licenses exit=0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:51+08:00  (GMT+8: 2026-12-30 07:34:51)
+### VERDICT-HINT: PASS

@@ -1,0 +1,10 @@
+### T-19 彩排 | R-46 SBOM 合法性
+### start: 2026-12-30T07:34:50+08:00  (GMT+8: 2026-12-30 07:34:50)
+### cmd  : bash -c ls -l dist/*sbom* 2>&1; python3 -c "import json,glob;f=glob.glob(\"dist/*sbom.cdx.json\")[0];d=json.load(open(f));assert d[\"bomFormat\"]==\"CycloneDX\";print(\"SBOM ok:\",d[\"specVersion\"],\"components:\",len(d.get(\"components\",[])))"
+### ---- output ----
+-rw-r--r-- 1 user user 609 12月 30 07:34 dist/xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+SBOM ok: 1.5 components: 1
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:50+08:00  (GMT+8: 2026-12-30 07:34:50)
+### VERDICT-HINT: PASS

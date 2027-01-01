@@ -1,0 +1,20 @@
+### T-19 彩排 | R-11 工作区状态（降级：本地彩排仓库）
+### start: 2026-12-30T07:33:29+08:00  (GMT+8: 2026-12-30 07:33:29)
+### cmd  : bash -c 
+git -C /home/user/xfast-rehearsal log --oneline -1
+echo "--- status --porcelain（期望空） ---"
+git -C /home/user/xfast-rehearsal status --porcelain; echo "status exit=$?"
+echo "--- 产品源码树检查（M0 开工门前不应存在 src/ 与根 Cargo.toml） ---"
+ls /home/user/xfast/src /home/user/xfast/Cargo.toml 2>&1
+
+### ---- output ----
+7aa33d3 chore(T-19): rehearsal baseline snapshot (local-only, §5 degraded)
+--- status --porcelain（期望空） ---
+status exit=0
+--- 产品源码树检查（M0 开工门前不应存在 src/ 与根 Cargo.toml） ---
+ls: cannot access '/home/user/xfast/src': 没有那个文件或目录
+ls: cannot access '/home/user/xfast/Cargo.toml': 没有那个文件或目录
+### ---- end ----
+### exit: 2
+### end  : 2026-12-30T07:33:29+08:00  (GMT+8: 2026-12-30 07:33:29)
+### VERDICT-HINT: non-zero

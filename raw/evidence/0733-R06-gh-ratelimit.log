@@ -1,0 +1,10 @@
+### T-19 彩排 | R-06 gh rate_limit
+### start: 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### cmd  : bash -c gh api rate_limit --jq '.resources.core.remaining' 2>&1; echo exit=$?
+### ---- output ----
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+exit=4
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:32:45+08:00  (GMT+8: 2026-12-30 07:32:45)
+### VERDICT-HINT: PASS

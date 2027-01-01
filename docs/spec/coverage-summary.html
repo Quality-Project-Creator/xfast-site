@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-05 覆盖登记表 — 计数闭合说明 · Xfast</title>
+<meta name="description" content="317 = 289 (rule-src) + 28 (advisory)；rejected 12 条不计入 317（均为 SwiftUI 原始 122 条 bullet 中被判定为非规则/重复的项，counted=false）。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">coverage-summary.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>T-05 覆盖登记表 — 计数闭合说明</h1>
+    <p class="doc-desc">317 = 289 (rule-src) + 28 (advisory)；rejected 12 条不计入 317（均为 SwiftUI 原始 122 条 bullet 中被判定为非规则/重复的项，counted=false）。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/coverage-summary.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/coverage-summary.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/coverage-summary.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/coverage-summary.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">7.1 KB <span class="muted">(7304 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">eb6675c28667648f134921044d6e793dbab56e926953ececb686cae18c0065b2</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-05（覆盖登记表）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>模型（决策树模型工程师）+ 测试（联署待签）</td>
+</tr>
+<tr class="odd">
+<td>截止</td>
+<td>2026-12-28 18:00 GMT+8</td>
+</tr>
+<tr class="even">
+<td>产出物</td>
+<td><code>spec/coverage.csv</code>（332 数据行）+ 本说明</td>
+</tr>
+<tr class="odd">
+<td>上游</td>
+<td>T-03 <code>spec/corpus-manifest.yaml</code>、T-04 <code>rule-src/samples/</code> 与 <code>advisory/samples/</code></td>
+</tr>
+<tr class="even">
+<td>口径</td>
+<td><code>disposition ∈ {rule-src, advisory, rejected}</code>；<code>counted=true</code> 表示计入 T-03 六类规则计数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-计数闭合与-t-03-对得上">1. 计数闭合（与 T-03 对得上）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Skill</th>
+<th style="text-align: right;">T-03 计数</th>
+<th style="text-align: right;">登记行（counted）</th>
+<th style="text-align: right;">rule-src</th>
+<th style="text-align: right;">advisory</th>
+<th style="text-align: right;">rejected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>vercel-react-best-practices</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>vercel-react-native-skills</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>swiftui-pro</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td>core-web-vitals</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>performance-optimization</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>python-performance-optimization</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>317</strong></td>
+<td style="text-align: right;"><strong>317</strong></td>
+<td style="text-align: right;"><strong>289</strong></td>
+<td style="text-align: right;"><strong>28</strong></td>
+<td style="text-align: right;"><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>317 = 289 (rule-src) + 28 (advisory)</code>；<code>rejected</code> 12 条<strong>不计入</strong> 317（均为 SwiftUI 原始 122 条 bullet 中被判定为非规则/重复的项，<code>counted=false</code>）。</li>
+<li>SwiftUI：原始 122 条 bullet − 12 条 rejected = <strong>110</strong>，与 §1.1 的 110 一致；12 条排除项逐条列在 <code>corpus-manifest.yaml → swiftui_exclusions</code>，原因写在 <code>coverage.csv → reason</code>。</li>
+<li>补充登记（<code>counted=false</code>，不进入六类计数）：
+<ul>
+<li><code>router.first_load</code>、<code>router.backend_api</code>：通道 d 症状决策树节点，转译 L1 Router 骨架（2 行）。</li>
+<li><code>web.performance.suggestions</code>：<code>skills/performance/SKILL.md</code> 的散文建议（约 45 条）无法确定性枚举条目边界，按文件级登记，beta.2 展开（1 行）。</li>
+</ul></li>
+<li>行数核对：<code>317 + 12 rejected + 2 router + 1 文件级 = 332</code>。</li>
+</ul>
+<h2 id="2-批次分布counted-行">2. 批次分布（counted 行）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Skill</th>
+<th style="text-align: right;">beta.0</th>
+<th style="text-align: right;">beta.1</th>
+<th style="text-align: right;">beta.2</th>
+<th style="text-align: right;">D1（样例）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>React</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0（样例已含在 beta.0 12 条内）</td>
+</tr>
+<tr class="even">
+<td>React Native</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>SwiftUI</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Core Web Vitals</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">3（1 条 rule-src + 2 条 advisory）</td>
+</tr>
+<tr class="odd">
+<td>performance-optimization</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">2（1 条 rule-src + 1 条 advisory）</td>
+</tr>
+<tr class="even">
+<td>Python</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>12</strong></td>
+<td style="text-align: right;"><strong>93</strong></td>
+<td style="text-align: right;"><strong>204</strong></td>
+<td style="text-align: right;"><strong>8</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>beta.0</code> 的 12 条与 T-06 <code>spec/beta0-rules.md</code> 一一对应（async 6 / bundle 4 / rerender 2）。</li>
+<li><code>D1</code> 8 行 = 5 条语料条目（RN 1、CWV 1、perf-opt 1、SwiftUI 1、Python 1）+ 3 条 advisory 样例；另有 <code>react.async.parallel</code>、<code>react.bundle.barrel_imports</code> 两条样例落在 <code>beta.0</code>（T-06 选定），与 d 通道 2 条补充行合计构成 T-04 的 9 条 Rule IR 样例。
+<ul>
+<li>9 条 Rule IR 样例对应：<code>react.async.parallel</code>、<code>react.bundle.barrel_imports</code>、<code>rn.list.performance_virtualize</code>、<code>web.cwv.lcp.02</code>、<code>perf.checklist.database.01</code>、<code>swift.api.01</code>、<code>py.pattern.07</code> + <code>router.first_load</code>、<code>router.backend_api</code>。</li>
+<li>3 条 advisory 样例对应：<code>web.cwv.lcp.01</code>、<code>web.cwv.inp.01</code>、<code>perf.checklist.database.04</code>。</li>
+</ul></li>
+</ul>
+<h2 id="3-判定口径保证可复核不依赖人工印象">3. 判定口径（保证可复核，不依赖人工印象）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>disposition</th>
+<th>判定标准</th>
+<th>输出位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rule-src</code></td>
+<td>条目可归约为 ≥1 个可执行事实谓词（<code>automation=auto</code> 或 <code>advisory</code>；advisory 仅表示不自动改写）</td>
+<td><code>rule-src/&lt;skill&gt;/&lt;entry_id&gt;.rule.yaml</code> 或样例路径</td>
+</tr>
+<tr class="even">
+<td><code>advisory</code></td>
+<td>无可静态判定谓词，必须依赖导入的测量产物、运行期数据或基础设施配置</td>
+<td><code>advisory/&lt;skill&gt;/&lt;entry_id&gt;.yaml</code></td>
+</tr>
+<tr class="odd">
+<td><code>rejected</code></td>
+<td>非规则：逐字重复、纯信息说明、无违规形态、工具偏好、总则式表述</td>
+<td>无（<code>reason</code> 必填）</td>
+</tr>
+</tbody>
+</table>
+<p><code>automation</code> 三值：<code>auto</code>（允许自动判定，patch 另受 G1–G4 闸门约束）、<code>advisory</code>（判定但不自动改写）、<code>import_only</code>（仅在用户导入 Lighthouse/trace/配置事实后可判定）。</p>
+<h2 id="4-复核命令可直接复制">4. 复核命令（可直接复制）</h2>
+<pre class="bash"><code># 4.1 语料哈希与文件数（137 ZIP 文件；另有 2 份 QG6 补充许可见 §5.1）
+cd &lt;corpus-root&gt; &amp;&amp; sha256sum -c /home/user/xfast/spec/corpus-manifest.sha256 | tail -1
+
+# 4.2 六类计数原始复算
+ls skills/vercel-react-best-practices/rules/*.md | grep -v &#39;/_&#39; | wc -l        # 70
+ls skills/vercel-react-native-skills/rules/*.md  | grep -v &#39;/_&#39; | wc -l        # 36
+grep -h &#39;^- &#39; skills/swiftui-pro/references/*.md | wc -l                      # 122 原始；减 12 = 110
+grep -c &#39;^- \[ \]&#39; skills/core-web-vitals/SKILL.md                            # 22
+grep -c &#39;^- \[ \]&#39; skills/performance-optimization/references/performance-checklist.md  # 59
+grep -hc &#39;^### Pattern [0-9]&#39; skills/python-performance-optimization/references/*.md | paste -sd+ | bc  # 20
+
+# 4.3 覆盖表闭合（317 counted；12 rejected 且 reason 非空）
+python3 - &lt;&lt;&#39;PY&#39;
+import csv
+rows = list(csv.DictReader(open(&#39;spec/coverage.csv&#39;, encoding=&#39;utf-8&#39;)))
+counted = [r for r in rows if r[&#39;counted&#39;] == &#39;true&#39;]
+rej = [r for r in rows if r[&#39;disposition&#39;] == &#39;rejected&#39;]
+assert len(counted) == 317, len(counted)
+assert len(rej) == 12 and all(r[&#39;reason&#39;].strip() for r in rej)
+from collections import Counter
+print(Counter((r[&#39;skill&#39;], r[&#39;disposition&#39;]) for r in counted))
+print(&#39;rows&#39;, len(rows))
+PY</code></pre>
+<h2 id="5-结论与遗留">5. 结论与遗留</h2>
+<ul>
+<li>计数闭合：317 条 counted 行全部有唯一归属；12 条 rejected 均带原因；与 <code>corpus-manifest.yaml</code> 的 <code>counts</code>、<code>files[].rule_entries</code> 之和一致。</li>
+<li>唯一需要在第二台机器/独立 Agent 复核的是 T-03 的哈希基线（<code>corpus-manifest.sha256</code>），coverage 本身可在单机由 4.3 命令复算。</li>
+<li>未发现需修正 manifest 的计数偏差；SwiftUI 的 122→110 差异已通过显式排除表解释，不是"大概对"。</li>
+</ul>
+<h2 id="51-qg6-许可补充2026-12-27">5.1 QG6 许可补充（2026-12-27）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>来源</th>
+<th>sha256</th>
+<th style="text-align: right;">字节</th>
+<th>性质</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>licenses/MIT-VERCEL.txt</code></td>
+<td><code>vercel-labs/agent-skills@7c180d90</code>；上游无 LICENSE 文件（GitHub tree + <code>/license</code> API 均 404），MIT 由两份 <code>SKILL.md</code> 声明；按标准 MIT 模板重建全文，版权方记 Vercel, Inc.</td>
+<td><code>779258e3…3e92ee</code></td>
+<td style="text-align: right;">1069</td>
+<td>补充（不在 ZIP 内）</td>
+</tr>
+<tr class="even">
+<td><code>licenses/PSF-2.0.txt</code></td>
+<td>BUILD（T-15）占位：slim 不捆绑 CPython/libpython，PSF 义务未触发；声明 standard 变体起生效（ADR-010/Q3）</td>
+<td><code>a1852981…74f567</code></td>
+<td style="text-align: right;">864</td>
+<td>补充（不在 ZIP 内）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>文件数口径：<strong>137（ZIP 原始）+ 2（QG6 补充）= 139（磁盘实际）</strong>；六类规则计数仍为 317，<code>coverage.csv</code> 不变。</li>
+<li>QG6-A1：<code>grep -c 'Permission is hereby granted' licenses/*.txt</code> = <strong>5</strong>（4 份原有 + MIT-VERCEL）；QG6-A3 的 PSF 段存在且注明 standard 变体。</li>
+<li>manifest：<code>corpus.supplemental_file_count=2</code>、<code>effective_file_count=139</code>；<code>supplemental_files[]</code> 含两文件来源与重建说明；<code>qg6.status=closed</code>。</li>
+<li>校验文件：<code>spec/corpus-manifest.sha256</code>（137 行）+ <code>spec/corpus-supplemental.sha256</code>（2 行）。</li>
+<li>新 manifest sha256：<code>6881626c…38ee2b</code>（QG6 补充后重算；T-11 的 T-03 快照需同步刷新）。</li>
+</ul>
+<h2 id="6-联署">6. 联署</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>结论</th>
+<th>签名 / 日期</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>模型（决策树模型工程师）</td>
+<td>计数闭合，提交联署</td>
+<td>已签 · 2026-12-27</td>
+</tr>
+<tr class="even">
+<td>测试（QA）</td>
+<td>待复核 4.1–4.3 命令输出后签字</td>
+<td>待签</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="corpus-supplemental.html"><span class="pn-label">← 上一篇</span><span class="pn-title">corpus-supplemental.sha256</span></a><a class="pn-item pn-right" href="coverage.html"><span class="pn-label">下一篇 →</span><span class="pn-title">coverage.csv</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

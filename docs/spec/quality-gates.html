@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xfast v0.8.0-beta.0 当日质量门禁规格（QG1–QG7） · Xfast</title>
+<meta name="description" content="所有门禁命令都在仓库根执行，且假设下列变量已导出（附录 A 给出一次性设置）：">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">quality-gates.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>Xfast v0.8.0-beta.0 当日质量门禁规格（QG1–QG7）</h1>
+    <p class="doc-desc">所有门禁命令都在仓库根执行，且假设下列变量已导出（附录 A 给出一次性设置）：</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/quality-gates.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/quality-gates.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/quality-gates.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/quality-gates.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">44.7 KB <span class="muted">(45764 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">e815059f8e96e063ec0c29bd9f90122693ae6aafcf4b19a29895d6896d82ac4b</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-17 QG1–QG7 门禁规格</td>
+</tr>
+<tr class="even">
+<td>版本</td>
+<td>v1.0</td>
+</tr>
+<tr class="odd">
+<td>日期</td>
+<td>2026-12-27</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>测试（判据与命令 owner）／架构师（联署，go/no-go 签发）</td>
+</tr>
+<tr class="odd">
+<td>依据</td>
+<td><code>design/Xfast-v0.8.0-beta-design.md</code> v1.0 §7.4（判据原文）、§7.2（范围表）、§7.3（时刻表）、§6.2/§6.4、§4.5/§4.6；<code>design/adr-013-toolchain-pin-and-size-unit.md</code>（D-2 体积单位）；<code>design/cr-log.md</code> CR-006/CR-007；<code>design/day1-task-board.md</code> T-17</td>
+</tr>
+<tr class="even">
+<td>直接上游</td>
+<td><code>tests/fixtures/spec/00-overview.md</code>（T-16 v2.0）、<code>spec/ci-stages.md</code>（T-14）、<code>spec/budget-assertions.md</code>（T-18）、<code>spec/dress-rehearsal.md</code>（T-19 v1.0）</td>
+</tr>
+<tr class="odd">
+<td>状态</td>
+<td>判据已定稿；<strong>CR-007 / QG5 读数口径已联署（12-27）</strong>；§11 其余联署项待架构师确认</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>总则（不可协商）</strong>：本文件把 §7.4 的七道门翻译成可执行命令与判定脚本，<strong>判据一律不放宽</strong>。任何"临时调低阈值、删 fixture 期望、跳过某个平台、把 UPX 关掉再测体积、把 <code>--fail-on</code> 抬高让退出码变 0"的做法都属违规，唯一合法降级是 §7.4 的 <code>v0.8.0-alpha.0</code> 路径（以及 QG3 的矩阵发布例外）。判据可执行化过程中暴露的契约歧义，走 §7.0.5 的 CR 回设计文档修，不在本文件私改。</p>
+</blockquote>
+<hr />
+<h2 id="0-使用约定">0. 使用约定</h2>
+<h3 id="01-环境变量与前置">0.1 环境变量与前置</h3>
+<p>所有门禁命令都在<strong>仓库根</strong>执行，且假设下列变量已导出（附录 A 给出一次性设置）：</p>
+<pre class="bash"><code>set -euo pipefail
+export REPO=&quot;$(pwd)&quot;                                   # 仓库根
+export XFAST=&quot;${XFAST:-$REPO/target/release/xfast}&quot;    # 被测二进制
+export FIX=&quot;$REPO/tests/fixtures&quot;
+export ART=&quot;$REPO/artifacts&quot;                           # 证据落盘目录
+export STAMP=&quot;$(date +%Y%m%dT%H%M%S)&quot;                  # GMT+8
+mkdir -p &quot;$ART&quot;/qg{1,2,3,4,5,6,7}</code></pre>
+<p>前置检查（07:30 预检项，T-24 的一部分；缺项按 §7.3 立即上报 W6，<strong>不在门禁现场改判据</strong>）：</p>
+<table>
+<thead>
+<tr class="header">
+<th>前置</th>
+<th>检查命令</th>
+<th>缺了怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>二进制存在且可执行</td>
+<td><code>test -x "$XFAST" &amp;&amp; "$XFAST" --version</code></td>
+<td>停在 QG1 之前，属构建未完成（W4）</td>
+</tr>
+<tr class="even">
+<td>JSON Schema 校验器可用</td>
+<td><code>python3 -c 'import jsonschema; print(jsonschema.__version__)'</code></td>
+<td>上报 W6；预检未过不允许进入 20:30 G6</td>
+</tr>
+<tr class="odd">
+<td><code>jq</code> 可用</td>
+<td><code>jq --version</code></td>
+<td>同上（QG2/QG5/QG6/QG7 依赖）</td>
+</tr>
+<tr class="even">
+<td><code>diff</code>/<code>sha256sum</code>/<code>stat</code> 可用</td>
+<td><code>command -v diff sha256sum stat</code></td>
+<td>同上</td>
+</tr>
+<tr class="odd">
+<td>fixture 6 例齐全</td>
+<td><code>ls -d "$FIX"/react-{mini,async-waterfall,bundle,rerender,guards,clean}</code></td>
+<td>属 T-16 未完成，升级架构师</td>
+</tr>
+<tr class="even">
+<td><code>expected.yaml</code> 与 <code>expected.findings.json</code> 已锁定</td>
+<td><code>ls "$FIX"/*/expected.yaml "$FIX"/*/expected.findings.json</code></td>
+<td>属 T-16 未完成，升级架构师</td>
+</tr>
+<tr class="odd">
+<td>fixture 规格自检通过（T-16 v2.0）</td>
+<td><code>python3 spec/tools/check_fixture_coverage.py</code></td>
+<td>规格与 T-06/facts-v0 脱钩，QG2 判定无效</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><code>expected.findings.json</code>：与 <code>expected.yaml</code> 同时锁定的<strong>断言子集</strong>（只含 <code>rule</code>/<code>location</code>/<code>impact_source</code>/<code>confidence</code>/<code>patch.safe</code>），供 QG2 计算 recall/precision 用，避免门禁依赖 YAML 解析器。生成方式见 §2.2。</p>
+</blockquote>
+<h3 id="02-责任与记录">0.2 责任与记录</h3>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>门禁中的职责</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>测试（QA）</td>
+<td>执行命令、判定 PASS/FAIL、写 <code>gate-report</code>、提出失败动作</td>
+</tr>
+<tr class="even">
+<td>W1 契约与输出</td>
+<td>QG1 失败的修复 owner</td>
+</tr>
+<tr class="odd">
+<td>W2 语料与模型</td>
+<td>QG2 失败的修复 owner</td>
+</tr>
+<tr class="even">
+<td>W3 适配与 CLI</td>
+<td>QG2/QG4 失败的修复 owner（事实抽取、退出码）</td>
+</tr>
+<tr class="odd">
+<td>W4 打包与 CI</td>
+<td>QG3/QG4/QG5 失败的修复 owner</td>
+</tr>
+<tr class="even">
+<td>W6 决策与文档</td>
+<td>QG7 判定与 <code>RELEASE.md</code> 修改 owner；矩阵发布批准</td>
+</tr>
+<tr class="odd">
+<td>架构师</td>
+<td>QG1–QG7 全绿确认，<strong>20:30 G6 唯一 go/no-go 签发人</strong>（Q12）</td>
+</tr>
+</tbody>
+</table>
+<p>每次执行必须产出 <code>artifacts/qg&lt;N&gt;/gate-report-&lt;STAMP&gt;.md</code>，字段固定：</p>
+<pre><code>门: QGx            时刻: &lt;HH:MM GMT+8&gt;     执行人: &lt;W5 值班人&gt;
+命令: &lt;本文件对应小节&gt;
+原始输出: &lt;stdout/stderr 落盘路径&gt;
+判定: PASS | FAIL   失败断言: &lt;ID&gt;
+失败动作: &lt;本文件 §x 规定的动作&gt;
+见证人: &lt;第二人&gt;    证据: &lt;artifacts/... 路径列表&gt;</code></pre>
+<h3 id="03-失败动作词表与-74-逐字对应">0.3 失败动作词表（与 §7.4 逐字对应）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>展开后的动作</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>不发</strong></td>
+<td>停止发布；21:00 前若能在 30 分钟内修复则复跑该门；否则按唯一降级路径发 <code>v0.8.0-alpha.0</code></td>
+<td>20:30 前决定</td>
+</tr>
+<tr class="even">
+<td><strong>降条数；再不行转 alpha</strong></td>
+<td>12 → 8 条（去掉 4 条最难判定的），由架构师 + 模型按 §7.0.5 记入 <code>spec/beta0-rules.md</code> 版本号；QC 只删对应期望条目</td>
+<td>30 分钟内</td>
+</tr>
+<tr class="odd">
+<td><strong>该平台不上架，其余照发</strong></td>
+<td>该平台产物不进 Release；<code>RELEASE.md</code> 显式标注该平台缺失与原因；须 W6 书面批准（矩阵发布）</td>
+<td>立即</td>
+</tr>
+<tr class="even">
+<td><strong>砍模型/规则子集，不砍契约</strong></td>
+<td>只允许缩规则/模型规模；契约（YAML/schema/退出码）不得削</td>
+<td>30 分钟内</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-qg1-契约门">1. QG1 契约门</h2>
+<p><strong>判据（§7.4 原文）</strong>：schema 校验通过；同输入两次运行逐字节相同。 <strong>不通过</strong>：不发。</p>
+<p><strong>执行时点</strong>：18:00 G4（打包冻结前置）+ 20:30 G6 复跑。</p>
+<h3 id="11-命令">1.1 命令</h3>
+<pre class="bash"><code>set -euo pipefail
+CASES=&quot;react-mini react-async-waterfall react-bundle react-rerender react-guards react-clean&quot;
+: &gt; &quot;$ART/qg1/qg1.log&quot;
+
+# A1: schema 校验（YAML 与 JSON 两个出口都必须过）
+for c in $CASES; do
+  &quot;$XFAST&quot; analyze &quot;$FIX/$c/input&quot; --deterministic --format json &gt; &quot;$ART/qg1/$c.json&quot;
+  python3 -m jsonschema -i &quot;$ART/qg1/$c.json&quot; &quot;$REPO/spec/yaml-v1.schema.json&quot; \
+    &gt;&gt; &quot;$ART/qg1/qg1.log&quot; 2&gt;&amp;1 || { echo &quot;QG1 FAIL schema $c&quot;; exit 1; }
+done
+
+# A2: 逐字节确定性（同输入两次）
+for c in $CASES; do
+  &quot;$XFAST&quot; analyze &quot;$FIX/$c/input&quot; --deterministic --format yaml &gt; &quot;$ART/qg1/$c.a.yaml&quot;
+  &quot;$XFAST&quot; analyze &quot;$FIX/$c/input&quot; --deterministic --format yaml &gt; &quot;$ART/qg1/$c.b.yaml&quot;
+  diff -q &quot;$ART/qg1/$c.a.yaml&quot; &quot;$ART/qg1/$c.b.yaml&quot; &gt;/dev/null \
+    || { echo &quot;QG1 FAIL determinism $c&quot;; diff -u &quot;$ART/qg1/$c.a.yaml&quot; &quot;$ART/qg1/$c.b.yaml&quot; | head -40; exit 1; }
+done
+
+# A3: 并行度无关（1 线程 vs 4 线程）
+for c in $CASES; do
+  &quot;$XFAST&quot; analyze &quot;$FIX/$c/input&quot; --deterministic --max-threads 1 --format yaml &gt; &quot;$ART/qg1/$c.t1.yaml&quot;
+  &quot;$XFAST&quot; analyze &quot;$FIX/$c/input&quot; --deterministic --max-threads 4 --format yaml &gt; &quot;$ART/qg1/$c.t4.yaml&quot;
+  diff -q &quot;$ART/qg1/$c.t1.yaml&quot; &quot;$ART/qg1/$c.t4.yaml&quot; &gt;/dev/null \
+    || { echo &quot;QG1 FAIL threads $c&quot;; exit 1; }
+done
+
+# A4: 顶层键序（§4.5 第 2 条）
+WANT=&quot;schema_version,tool,run,environment,capabilities,findings,budgets,metrics,verdict,summary,suppressed&quot;
+for c in $CASES; do
+  GOT=&quot;$(jq -r &#39;keys_unsorted | join(&quot;,&quot;)&#39; &quot;$ART/qg1/$c.json&quot;)&quot;
+  [ &quot;$GOT&quot; = &quot;$WANT&quot; ] || { echo &quot;QG1 FAIL key-order $c: $GOT&quot;; exit 1; }
+done
+
+# A5: stdout 纯净（一个 document，`---` 至多 1 次）
+for c in $CASES; do
+  n=$(grep -c &#39;^---$&#39; &quot;$ART/qg1/$c.a.yaml&quot; || true)
+  [ &quot;$n&quot; -le 1 ] || { echo &quot;QG1 FAIL stdout-purity $c ($n)&quot;; exit 1; }
+done
+
+# A6: 无时间戳/主机名/绝对路径泄漏（§4.5 第 4 条）
+! grep -Eq &quot;$(hostname)|/home/|/Users/|$(date +%Y-%m-%d)&quot; &quot;$ART/qg1&quot;/*.a.yaml \
+  || { echo &quot;QG1 FAIL env-leak&quot;; exit 1; }
+
+# A7: findings 排序 (file, line, rule) 升序
+for c in $CASES; do
+  jq -e &#39;[.findings[] | [.location.file, .location.line, .rule]] as $a | ($a == ($a | sort))&#39; \
+    &quot;$ART/qg1/$c.json&quot; &gt;/dev/null || { echo &quot;QG1 FAIL order $c&quot;; exit 1; }
+done
+
+echo &quot;QG1 PASS&quot;</code></pre>
+<h3 id="12-判定表">1.2 判定表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG1-A1</td>
+<td>6 个 fixture 的 JSON 输出全部通过 <code>spec/yaml-v1.schema.json</code></td>
+<td>契约不完整（W1）</td>
+</tr>
+<tr class="even">
+<td>QG1-A2</td>
+<td>同输入两次 YAML 逐字节相同</td>
+<td>非确定性（哈希序/浮点格式化/并发合并）</td>
+</tr>
+<tr class="odd">
+<td>QG1-A3</td>
+<td><code>--max-threads 1</code> 与 <code>4</code> 输出相同</td>
+<td>并行影响输出（§3.5 硬约束）</td>
+</tr>
+<tr class="even">
+<td>QG1-A4</td>
+<td>顶层键序 = §4.5 列表</td>
+<td>契约键序破坏</td>
+</tr>
+<tr class="odd">
+<td>QG1-A5</td>
+<td>stdout 中 <code>---</code> ≤ 1 次</td>
+<td>多 document（管道消费方会崩）</td>
+</tr>
+<tr class="even">
+<td>QG1-A6</td>
+<td>无主机名/绝对路径/日期</td>
+<td>环境泄漏（破坏可复现）</td>
+</tr>
+<tr class="odd">
+<td>QG1-A7</td>
+<td><code>findings</code> 已按 <code>(file,line,rule)</code> 排序</td>
+<td>排序契约破坏</td>
+</tr>
+<tr class="even">
+<td>QG1-A8</td>
+<td>3 条协议负例（<code>n1</code>/<code>n2</code>/<code>n3</code>）均判 <strong><code>protocol</code></strong></td>
+<td>协议越界被放行：主机无法区分"残缺可用"与"失败"（详见 §1.5）</td>
+</tr>
+<tr class="odd">
+<td>QG1-A9</td>
+<td>3 条协议正控（<code>p1</code>/<code>p2</code>/<code>p3</code>）均判 <strong><code>accept</code></strong></td>
+<td>前向兼容被破坏：合法的 C-4 1.0.0 帧或 X-5 合法用法会被误杀，旧代理直接不可用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-失败动作">1.3 失败动作</h3>
+<ul>
+<li>判 <strong>不发</strong>。</li>
+<li>归 W1 修复；21:00 前 30 分钟窗口内可修复则复跑本小节全量命令。</li>
+<li>复跑仍失败 → 按 §7.4 唯一降级路径转 <code>v0.8.0-alpha.0</code>（同日同仓库；Release 标题 "contract + skeleton preview"）。</li>
+<li><strong>禁止</strong>用"去掉某字段/放宽 schema <code>additionalProperties</code>/调换键序"来让 A1 变绿；schema 变更须 CR（架构师 + Rust 核心联署）。</li>
+<li><strong>A8 失败</strong>（负例被 <code>accept</code>）：禁止改向量、禁止改期望值——向量与期望来自 <code>agent-protocol-cosign.md</code> §2/§4，改它等于改 C-4，须 ARCH + Rust 核心联署。正确处理是修解析器。</li>
+<li><strong>A9 失败</strong>（正控被 <code>protocol</code>）：说明解析器收紧过度（过拟合负例），同样按"不发"处理；<strong>不得</strong>为了绿而删 <code>p1</code>。</li>
+</ul>
+<h3 id="14-已知失败模式">1.4 已知失败模式</h3>
+<table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>根因</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A2 只在 <code>react-bundle</code> 失败</td>
+<td><code>suppressed[]</code> 排序用了 HashMap 迭代序</td>
+<td>W1 修排序键（§4.5 第 3 条）</td>
+</tr>
+<tr class="even">
+<td>A3 在 4 线程下 diff 非空</td>
+<td>事实合并阶段未严格排序</td>
+<td>W3 修 merge 排序</td>
+</tr>
+<tr class="odd">
+<td>A6 命中 <code>/home/</code></td>
+<td><code>location.file</code> 输出绝对路径</td>
+<td>W3 改为相对输入根</td>
+</tr>
+<tr class="even">
+<td>A4 只在 <code>--format json</code> 下失败</td>
+<td>JSON 用字典序 map</td>
+<td>W1 统一键序（同 F6-A6）</td>
+</tr>
+<tr class="odd">
+<td>A8 中 <code>n1</code> 被 <code>accept</code></td>
+<td>主机把 <code>synthetic</code> 当"协议扩展字段"忽略</td>
+<td>W1：<code>synthetic</code> 只允许主机侧<strong>写出</strong>，解析代理帧时出现即 <code>protocol</code></td>
+</tr>
+<tr class="even">
+<td>A8 中 <code>n2</code> 被 <code>accept</code></td>
+<td>失败帧分支先看 <code>data</code> 再看 <code>ok</code>，把 <code>partial</code> 当降级</td>
+<td>W1：<strong><code>ok</code> 优先</strong>；<code>ok=false</code> 帧一律不得带 <code>data</code></td>
+</tr>
+<tr class="odd">
+<td>A8 中 <code>n3</code> 被 <code>accept</code></td>
+<td>JSON 数字/字符串被宽松比较（<code>1 == "1"</code>）</td>
+<td>W1：<code>protocol</code> 按字符串严格比较，不做类型转换</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-c-4--x-5-协议向量负例--正控">1.5 C-4 / X-5 协议向量（负例 + 正控）</h3>
+<p><strong>背景</strong>：Rust 核心联署 C-4 frozen 1.0.0 + X-5 v1.1 时留下 3 条负例（<code>spec/agent-protocol-cosign.md</code> §4 第 1 项）。三者都不是"未知字段"（未知字段按 C-4 忽略），而是<strong>已登记字段出现在非法位置或错类型</strong>，按 cosign §2 一律判 <code>protocol</code> → 终止会话 + 降级 <code>pyagent_unavailable</code>。</p>
+<p><strong>向量集</strong>：<code>tests/fixtures/agent-protocol/</code>（6 个单帧 NDJSON，规格见 <code>tests/fixtures/spec/F7-agent-protocol-negatives.md</code>）。</p>
+<pre class="bash"><code>set -euo pipefail
+mkdir -p &quot;$ART/qg1&quot;
+python3 tools/ci/proto_negative_check.py --dir tests/fixtures/agent-protocol --verbose \
+  | tee &quot;$ART/qg1/proto-negative.log&quot;</code></pre>
+<p>期望末两行：</p>
+<pre><code>proto-negative: n1=protocol n2=protocol n3=protocol p1=accept p2=accept p3=accept
+proto-negative: PASS (3 negatives → protocol, 3 positives → accept)</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>向量</th>
+<th>帧特征</th>
+<th>期望</th>
+<th>依据（cosign §2）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>n1</code></td>
+<td>代理回包顶层带 <code>synthetic:true</code></td>
+<td><code>protocol</code></td>
+<td><code>synthetic</code> 仅主机侧；代理不得发送</td>
+</tr>
+<tr class="even">
+<td><code>n2</code></td>
+<td><code>ok:false</code> 且带 <code>data.partial</code></td>
+<td><code>protocol</code></td>
+<td>失败帧形状无 <code>data</code>；<code>partial</code> 只在 <code>ok=true</code> 内</td>
+</tr>
+<tr class="odd">
+<td><code>n3</code></td>
+<td><code>version.data.protocol = 1</code>（数字）</td>
+<td><code>protocol</code></td>
+<td>必须是<strong>字符串</strong> <code>"1"</code>；类型错 → <code>protocol</code></td>
+</tr>
+<tr class="even">
+<td><code>p1</code></td>
+<td>C-4 1.0.0 最小形状，无任何 v1.1 字段</td>
+<td><code>accept</code></td>
+<td><strong>前向兼容正控</strong>：证明负例没有误伤旧帧</td>
+</tr>
+<tr class="odd">
+<td><code>p2</code></td>
+<td><code>ok:true</code> + <code>partial:true</code> + <code>peak_mem_kb:null</code></td>
+<td><code>accept</code></td>
+<td>X-5 合法降级用法</td>
+</tr>
+<tr class="even">
+<td><code>p3</code></td>
+<td><code>protocol:"1"</code>（字符串）</td>
+<td><code>accept</code></td>
+<td>类型正确</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界说明（防止误读）</strong>：</p>
+<ol type="1">
+<li>本门只验<strong>判定</strong>（<code>protocol</code> / <code>accept</code>）。<code>protocol</code> 之后的<strong>终止与降级</strong>（杀进程、<code>pyagent_unavailable</code>）由 W1 的集成测试断言；本门为进程内判定，不需要起代理。</li>
+<li><code>p1</code> 不可省：没有它，把 <code>any protocol field → protocol</code> 写成过拟合也能让 A8 全绿。</li>
+<li><code>n2</code> 的判定顺序是 <strong><code>ok</code> 优先</strong>：主机不得用 <code>data</code> 的存在性覆盖 <code>ok=false</code>（否则"残缺可用"会被当"成功"报出，与 cosign §2"能给出部分可用数据时用成功响应"的语义相反）。</li>
+<li><code>synthetic</code> 的合法用法（主机合成 timeout 记录）不经本解析器，故不作为向量输入；<code>n1</code> 的说明必须写清"这是代理回包"。</li>
+</ol>
+<hr />
+<h2 id="2-qg2-规则门">2. QG2 规则门</h2>
+<p><strong>判据（§7.4 原文）</strong>：12 条规则在 6 个 fixture 上 recall ≥ 0.90 / precision ≥ 0.95（样本小，允许逐条人工复核）。 <strong>不通过</strong>：降条数；再不行转 alpha。</p>
+<p><strong>执行时点</strong>：18:00 G4 + 20:30 G6 复跑。</p>
+<h3 id="21-命令">2.1 命令</h3>
+<pre class="bash"><code>set -euo pipefail
+CASES=&quot;react-mini react-async-waterfall react-bundle react-rerender react-guards react-clean&quot;
+for c in $CASES; do
+  &quot;$XFAST&quot; analyze &quot;$FIX/$c/input&quot; --deterministic --format json &gt; &quot;$ART/qg2/$c.actual.json&quot;
+  diff -u &quot;$FIX/$c/expected.yaml&quot; \
+          &lt;(&quot;$XFAST&quot; analyze &quot;$FIX/$c/input&quot; --deterministic --format yaml) \
+    &gt; &quot;$ART/qg2/$c.golden.diff&quot; || true
+done</code></pre>
+<p>golden diff 非空并不直接判 FAIL（golden 由 A2 逐字节门负责），QG2 只看指标：</p>
+<pre class="bash"><code>python3 - &quot;$FIX&quot; &quot;$ART/qg2&quot; &lt;&lt;&#39;PY&#39;
+import json, sys, pathlib
+fix, art = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+cases = [&quot;react-mini&quot;,&quot;react-async-waterfall&quot;,&quot;react-bundle&quot;,&quot;react-rerender&quot;,&quot;react-guards&quot;,&quot;react-clean&quot;]
+TOL = 2          # 行容差（锚点对齐），仅此一处允许容差
+TP = FP = FN = 0
+rows = []
+for c in cases:
+    exp = json.loads((fix/c/&quot;expected.findings.json&quot;).read_text())[&quot;findings&quot;]
+    act = json.loads((art/f&quot;{c}.actual.json&quot;).read_text())[&quot;findings&quot;]
+    used, tp = [False]*len(act), 0
+    for e in exp:
+        for i, a in enumerate(act):
+            if used[i]: continue
+            if (a[&quot;rule&quot;] == e[&quot;rule&quot;]
+                and a[&quot;location&quot;][&quot;file&quot;] == e[&quot;location&quot;][&quot;file&quot;]
+                and abs(a[&quot;location&quot;][&quot;line&quot;] - e[&quot;location&quot;][&quot;line&quot;]) &lt;= TOL):
+                used[i] = True; tp += 1; break
+    fp, fn = len(act)-tp, len(exp)-tp
+    TP += tp; FP += fp; FN += fn
+    rows.append(f&quot;{c:22s} exp={len(exp):2d} act={len(act):2d} tp={tp:2d} fp={fp:2d} fn={fn:2d}&quot;
+                + (&quot;  &lt;-- ZERO-FINDING VIOLATION&quot; if c in (&quot;react-guards&quot;,&quot;react-clean&quot;) and len(act) else &quot;&quot;))
+recall = TP/(TP+FN) if TP+FN else 1.0
+precision = TP/(TP+FP) if TP+FP else 1.0
+print(&quot;\n&quot;.join(rows))
+print(f&quot;TOTAL tp={TP} fp={FP} fn={FN} recall={recall:.4f} precision={precision:.4f}&quot;)
+print(&quot;QG2&quot;, &quot;PASS&quot; if (recall &gt;= 0.90 and precision &gt;= 0.95) else &quot;FAIL&quot;)
+sys.exit(0 if (recall &gt;= 0.90 and precision &gt;= 0.95) else 1)
+PY</code></pre>
+<p>逐条人工复核（判据允许，但<strong>复核结果必须留档</strong>）：</p>
+<pre class="bash"><code># 输出逐条对照表（期望 vs 实际），供两个人对账签字
+for c in $CASES; do
+  jq -r &#39;.findings[] | &quot;\(.rule)\t\(.location.file):\(.location.line)\t\(.impact_source)&quot;&#39; \
+    &quot;$ART/qg2/$c.actual.json&quot; | sed &quot;s/^/$c\t/&quot;
+done | sort &gt; &quot;$ART/qg2/qg2-findings.tsv&quot;</code></pre>
+<h3 id="22-期望子集生成t-16-锁定阶段执行一次">2.2 期望子集生成（T-16 锁定阶段执行一次）</h3>
+<pre class="bash"><code>for c in react-mini react-async-waterfall react-bundle react-rerender react-guards react-clean; do
+  &quot;$XFAST&quot; analyze &quot;$FIX/$c/input&quot; --deterministic --format json \
+  | jq &#39;{findings: [.findings[] | {rule, location: {file: .location.file, line: .location.line},
+                                  impact_source, confidence,
+                                  patch_safe: (.patch.safe // null)}],
+         suppressed: [.suppressed[] | {rule, reason, overruled_by, location}]}&#39; \
+    &gt; &quot;$FIX/$c/expected.findings.json&quot;
+done</code></pre>
+<blockquote>
+<p>该文件必须由 QA 对照 <code>tests/fixtures/spec/F*.md</code> 逐条核对后锁定，<strong>不自动接受实现输出</strong>（否则等于让实现自己出题）。</p>
+</blockquote>
+<h3 id="23-判定表">2.3 判定表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG2-A1</td>
+<td><code>recall ≥ 0.90</code>（TP/(TP+FN)，6 例微平均）</td>
+<td>漏报（模型/事实缺失）</td>
+</tr>
+<tr class="even">
+<td>QG2-A2</td>
+<td><code>precision ≥ 0.95</code>（TP/(TP+FP)）</td>
+<td>误报（guard 失效或规则过宽）</td>
+</tr>
+<tr class="odd">
+<td>QG2-A3</td>
+<td><code>react-guards</code>、<code>react-clean</code> 的 <code>findings</code> 必须为 0</td>
+<td>零 findings 反例被破坏 = precision 不可信</td>
+</tr>
+<tr class="even">
+<td>QG2-A4</td>
+<td><code>react-rerender</code> 的 <code>suppressed</code> 必须恰好 1 条（<code>memoization</code> 冲突组：R11 被 R12 抑制），且 reason/overruled_by 匹配；<code>react-bundle</code> 的 <code>suppressed</code> 必须为 0</td>
+<td>§1.3 抑制机制失效，或旧 bundle 冲突用例未随 R10 下线</td>
+</tr>
+<tr class="odd">
+<td>QG2-A5</td>
+<td>12 条规则每条至少被命中 1 次（跨 6 例合计）</td>
+<td>规则未接线（"冻结了但没跑"）</td>
+</tr>
+<tr class="even">
+<td>QG2-A6</td>
+<td>逐条人工复核表已签字（2 人）</td>
+<td>判据要求的复核证据缺失</td>
+</tr>
+</tbody>
+</table>
+<p>配套的一行式覆盖断言：</p>
+<pre class="bash"><code>jq -s &#39;[.[].findings[].rule] | unique&#39; &quot;$ART&quot;/qg2/*.actual.json   # 期望 12 个 rule id</code></pre>
+<h3 id="24-失败动作">2.4 失败动作</h3>
+<ol type="1">
+<li><strong>先降条数</strong>：12 → 8。由架构师 + 模型按 §7.0.5 执行（记 <code>spec/beta0-rules.md</code> 版本号），QA 同步删除对应 fixture 期望条目（<strong>只删不改</strong>），重跑 §2.1。</li>
+<li>8 条仍不达标 → 按 §7.4 唯一降级路径发 <code>v0.8.0-alpha.0</code>。</li>
+<li><strong>禁止</strong>：放大 <code>TOL</code>、把 <code>react-guards</code>/<code>react-clean</code> 从统计里剔除、把门槛从 0.90/0.95 下调、把逐条复核当"自动忽略误报"。</li>
+</ol>
+<h3 id="25-已知失败模式">2.5 已知失败模式</h3>
+<table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>根因</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>recall 0.85，缺的都在 F2</td>
+<td><code>js.await.scope</code> 未抽 <code>api_route</code></td>
+<td>W3 补事实</td>
+</tr>
+<tr class="even">
+<td>precision 0.92，FP 集中在 F5</td>
+<td>guard 只在单文件内判定（<code>suspense_ancestor</code>）</td>
+<td>W3 补项目级事实</td>
+</tr>
+<tr class="odd">
+<td>12 条里有 1 条 0 命中</td>
+<td>规则编进 <code>.xfc</code> 但 Router 未路由到 react 树</td>
+<td>W2 查 route 表</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-qg3-产物门">3. QG3 产物门</h2>
+<p><strong>判据（§7.4 原文）</strong>：三平台各自跑通 <code>analyze fixtures/react-mini</code>。 <strong>不通过</strong>：该平台不上架，其余照发（矩阵发布，须 W6 批准）。</p>
+<p><strong>执行时点</strong>：16:30 G3（构建机冒烟）+ 21:30 发布后复验（<strong>必须用从 Release 下载的产物</strong>，干净机）。</p>
+<h3 id="31-命令每个平台各执行一次">3.1 命令（每个平台各执行一次）</h3>
+<p>Linux x86_64：</p>
+<pre class="bash"><code>BIN=&quot;$ART/qg3/xfast-slim-v0.8.0-beta.0-linux-x86_64&quot;
+&quot;$BIN&quot; --version | tee &quot;$ART/qg3/version-linux.txt&quot;
+grep -q &#39;capacity: contract-preview&#39; &quot;$ART/qg3/version-linux.txt&quot;
+&quot;$BIN&quot; analyze &quot;$FIX/react-mini/input&quot; --deterministic --format yaml &gt; &quot;$ART/qg3/mini-linux.yaml&quot;
+diff -u &quot;$FIX/react-mini/expected.yaml&quot; &quot;$ART/qg3/mini-linux.yaml&quot;</code></pre>
+<p>macOS arm64（ad-hoc 签名 + 去隔离）：</p>
+<pre class="bash"><code>BIN=&quot;$ART/qg3/xfast-slim-v0.8.0-beta.0-macos-arm64&quot;
+xattr -c &quot;$BIN&quot; 2&gt;/dev/null || xattr -d com.apple.quarantine &quot;$BIN&quot;
+codesign --verify --verbose=2 &quot;$BIN&quot; 2&gt;&amp;1 | tee &quot;$ART/qg3/codesign-mac.txt&quot;
+codesign -dv --verbose=4 &quot;$BIN&quot; 2&gt;&amp;1 | grep -q &#39;Signature=adhoc&#39;
+&quot;$BIN&quot; analyze &quot;$FIX/react-mini/input&quot; --deterministic --format yaml &gt; &quot;$ART/qg3/mini-mac.yaml&quot;
+diff -u &quot;$FIX/react-mini/expected.yaml&quot; &quot;$ART/qg3/mini-mac.yaml&quot;</code></pre>
+<p>Windows x86_64（PowerShell）：</p>
+<pre class="powershell"><code>$bin = &quot;$env:ART\qg3\xfast-slim-v0.8.0-beta.0-windows-x86_64.exe&quot;
+&amp; $bin --version | Select-String &#39;capacity: contract-preview&#39;
+&amp; $bin analyze &quot;$env:FIX\react-mini\input&quot; --deterministic --format yaml &gt; &quot;$env:ART\qg3\mini-win.yaml&quot;
+if ($LASTEXITCODE -ne 0) { Write-Error &quot;QG3 FAIL exit=$LASTEXITCODE&quot; }
+&amp; $bin licenses --format text &gt; &quot;$env:ART\qg3\licenses-win.txt&quot;   # QG6 交叉项</code></pre>
+<p>三平台一致性：</p>
+<pre class="bash"><code># Windows 产物产出的 YAML 与 Linux/mac 必须逐字节相同（同一模型、同一确定性契约）
+diff -u &quot;$ART/qg3/mini-linux.yaml&quot; &quot;$ART/qg3/mini-mac.yaml&quot;
+diff -u &quot;$ART/qg3/mini-linux.yaml&quot; &quot;$ART/qg3/mini-win.yaml&quot;</code></pre>
+<p>下载复验（21:30 之后，从 Release 下载而非本地构建产物）：</p>
+<pre class="bash"><code>mkdir -p &quot;$ART/qg3/download&quot; &amp;&amp; cd &quot;$ART/qg3/download&quot;
+gh release download v0.8.0-beta.0 -R xfast-tools/xfast -p &#39;*&#39;
+sha256sum -c SHA256SUMS</code></pre>
+<h3 id="32-判定表">3.2 判定表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG3-A1</td>
+<td>三平台产物均能执行 <code>--version</code> 且含 <code>capacity: contract-preview</code></td>
+<td>诚实标注缺失（同时是 QG7 交叉项）</td>
+</tr>
+<tr class="even">
+<td>QG3-A2</td>
+<td>三平台 <code>analyze react-mini</code> 输出与 <code>expected.yaml</code> 逐字节一致</td>
+<td>平台间行为漂移（浮点/排序/换行）</td>
+</tr>
+<tr class="odd">
+<td>QG3-A3</td>
+<td>mac 产物 <code>codesign --verify</code> 通过且 <code>Signature=adhoc</code></td>
+<td>ad-hoc 签名被破坏（UPX/重打包）→ arm64 直接 <code>killed: 9</code></td>
+</tr>
+<tr class="even">
+<td>QG3-A4</td>
+<td>下载复验 <code>sha256sum -c SHA256SUMS</code> 全绿</td>
+<td>产物与校验和不一致</td>
+</tr>
+<tr class="odd">
+<td>QG3-A5</td>
+<td>干净机（无 Rust/Python/node、无网络）可运行</td>
+<td>隐式依赖泄漏</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-失败动作">3.3 失败动作</h3>
+<ul>
+<li><strong>该平台不上架，其余照发</strong>（§7.4 明文；属唯一允许的"矩阵发布"情形）。</li>
+<li>前置条件：W6 <strong>书面批准</strong> + <code>RELEASE.md</code> 显式标注缺失平台与原因 + <code>SHA256SUMS</code> 只列实发产物。</li>
+<li>失败平台必须给出台阶：<code>RELEASE.md</code> 写明"该平台产物缺失，原因 <X>，跟踪 issue &lt;#N&gt;"。</li>
+<li><strong>禁止</strong>：把 mac 的 <code>codesign --verify</code> 跳过、把三平台一致性 diff 用 <code>--ignore-space-change</code> 掩盖、把"冒烟失败"重跑一次就当过（只允许 1 次重试，且必须记录首次失败日志，§8.1 R7）。</li>
+</ul>
+<hr />
+<h2 id="4-qg4-离线门">4. QG4 离线门</h2>
+<p><strong>判据（§7.4 原文）</strong>：Linux <code>unshare -n</code> 下跑通全流程。 <strong>不通过</strong>：不发（离线是核心承诺）。</p>
+<p><strong>执行时点</strong>：18:00 G4 + 20:30 G6 复跑。</p>
+<h3 id="41-命令">4.1 命令</h3>
+<pre class="bash"><code>set -euo pipefail
+# A0: 先证明&quot;网络确实不可达&quot;（否则后面全是假绿）
+if sudo unshare -n curl -sS -m 3 https://example.com &gt;/dev/null 2&gt;&amp;1; then
+  echo &quot;QG4 FAIL: network reachable inside netns — 门禁环境无效&quot;; exit 1
+fi
+
+sudo unshare -n sh -c &#39;
+set -e
+ip link set lo up || true
+case &quot;$(uname -s)&quot; in Linux) ;; *) exit 1;; esac
+for c in react-mini react-async-waterfall react-bundle react-rerender react-guards react-clean; do
+  &quot;$XFAST&quot; analyze &quot;&#39;&quot;$FIX&quot;&#39;/$c/input&quot; --deterministic --format yaml &gt; /dev/null
+done
+&quot;$XFAST&quot; analyze &quot;&#39;&quot;$FIX&quot;&#39;/react-mini/input&quot; --deterministic --format json &gt; /dev/null
+&quot;$XFAST&quot; licenses --format text &gt; /dev/null
+&quot;$XFAST&quot; --version &gt; /dev/null
+echo &quot;QG4 PASS (netns)&quot;
+&#39;</code></pre>
+<p>容器/无 <code>sudo</code> 场景用用户命名空间：</p>
+<pre class="bash"><code>unshare -rn sh -c &#39;&quot;$XFAST&quot; analyze &quot;&#39;&quot;$FIX&quot;&#39;/react-mini/input&quot; --deterministic &gt; /dev/null &amp;&amp; echo OK&#39;</code></pre>
+<p><code>$HOME</code> 缺失（容器）回退验证（§4.3 Linux 条款）：</p>
+<pre class="bash"><code>env -i PATH=/usr/bin:/bin HOME=/nonexistent &quot;$XFAST&quot; analyze &quot;$FIX/react-mini/input&quot; --deterministic \
+  &gt; &quot;$ART/qg4/home-missing.yaml&quot; 2&gt; &quot;$ART/qg4/home-missing.err&quot;
+jq -e &#39;.findings | length == 3&#39; &quot;$ART/qg4/home-missing.yaml&quot;   # YAML 内容不受影响
+grep -q &#39;xfast-&#39;&quot;$(id -u)&quot; &quot;$ART/qg4/home-missing.err&quot;          # warning 只出现在 stderr</code></pre>
+<p>Windows（CI 的 P4 阶段）：</p>
+<pre class="powershell"><code>New-NetFirewallRule -DisplayName &quot;xfast-offline&quot; -Direction Outbound -Action Block -Profile Any | Out-Null
+try {
+  &amp; $env:XFAST analyze &quot;$env:FIX\react-mini\input&quot; --deterministic | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw &quot;QG4 FAIL win offline rc=$LASTEXITCODE&quot; }
+} finally { Remove-NetFirewallRule -DisplayName &quot;xfast-offline&quot; }</code></pre>
+<h3 id="42-判定表">4.2 判定表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG4-A0</td>
+<td>netns 内网络不可达（命令自检）</td>
+<td>门禁环境无效，判定作废</td>
+</tr>
+<tr class="even">
+<td>QG4-A1</td>
+<td>netns 内 6 例 <code>analyze</code> 全部成功（退出码 0/1）</td>
+<td>存在网络依赖</td>
+</tr>
+<tr class="odd">
+<td>QG4-A2</td>
+<td>netns 内 <code>licenses</code>、<code>--version</code> 成功</td>
+<td>静态资源也被网络化</td>
+</tr>
+<tr class="even">
+<td>QG4-A3</td>
+<td><code>HOME=/nonexistent</code> 下仍成功，且 warning 只在 stderr</td>
+<td>容器场景硬失败 / stdout 被污染</td>
+</tr>
+<tr class="odd">
+<td>QG4-A4</td>
+<td><code>unshare</code> 内 stdout 无 <code>http_proxy</code>/DNS 相关错误</td>
+<td>隐式网络回退</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-失败动作">4.3 失败动作</h3>
+<ul>
+<li>判 <strong>不发</strong>（§7.4：离线是核心承诺，无例外）。</li>
+<li>归 W3/W4：常见根因是 <code>reqwest</code>/<code>ureq</code> 被间接引入、<code>cargo</code> feature 默认开网络、或 <code>licenses</code> 从远端拉取。</li>
+<li>修复后必须<strong>重跑 A0</strong>（自检网络不可达）再判定，防止"网络其实通着"的假绿。</li>
+</ul>
+<hr />
+<h2 id="5-qg5-体积门">5. QG5 体积门</h2>
+<p><strong>判据（§7.4 原文）</strong>：<strong>beta.0 只发 slim：≤ 8 MB</strong>（standard 的 28 MB 门禁从 beta.2 起生效）。 <strong>不通过</strong>：砍模型/规则子集，不砍契约。</p>
+<p><strong>读数口径（ADR-013 D-2 / CR-007，2026-12-27 架构师裁定 + 测试联署）</strong>：</p>
+<ul>
+<li>门禁中 <code>1 MB ≡ 1 MiB = 1,048,576 B</code>；<strong>8 MiB = 8,388,608 B</strong>，此数值一经裁定不得再变。</li>
+<li>日志同时打印 MiB 与十进制 MB（<code>QG5 size gate: &lt;label&gt; &lt;mib&gt; MiB (&lt;mb&gt; MB)</code>），避免读者把 8.38 MiB 误读为超限。</li>
+<li>落在 <strong>(8,000,000, 8,388,608]</strong> 区间的产物属"擦线通过"：<strong>仍判通过（不降级）</strong>，但必须在 <code>size.log</code> 标注 <code>size_band: decafail_margin</code>，并在 20:30 G6 材料中单列一行、由 <strong>W6 表态</strong>（发 / 砍子集 / 转 alpha）；<strong>不得静默发布</strong>。</li>
+<li>这是<strong>口径澄清</strong>而非判据放宽：基线此前从未定义单位（ADR-013 §D-2"为什么这不构成放宽"）。</li>
+</ul>
+<p><strong>执行时点</strong>：18:00 G4（打包冻结）。</p>
+<h3 id="51-命令">5.1 命令</h3>
+<pre class="bash"><code>set -euo pipefail
+LIMIT_MIB=8          # ADR-013 D-2 / CR-007：8 MiB = 8,388,608 B
+LIMIT_BYTES=8388608
+BAND_LO=8000000      # 擦线区间下界：(8,000,000, 8,388,608]
+: &gt; &quot;$ART/qg5/size.log&quot;
+
+for f in &quot;$ART&quot;/qg5/xfast-slim-v0.8.0-beta.0-{linux-x86_64,macos-arm64,windows-x86_64.exe}; do
+  [ -f &quot;$f&quot; ] || { echo &quot;QG5 FAIL missing $f&quot;; exit 1; }
+
+  # 权威入口（与 T-19 v1.0 R-37 同一条命令）：超限退出码 1，读数含 MiB 与十进制 MB
+  python3 tools/release/size_assert.py --file &quot;$f&quot; --limit-mib &quot;$LIMIT_MIB&quot; \
+    --label &quot;$(basename &quot;$f&quot;)&quot; --json | tee -a &quot;$ART/qg5/size.log&quot;
+
+  # 独立复核：不信单一工具，用 stat 再算一次（防脚本与判据漂移）
+  size=$(stat -c %s &quot;$f&quot; 2&gt;/dev/null || stat -f %z &quot;$f&quot;)
+  [ &quot;$size&quot; -le &quot;$LIMIT_BYTES&quot; ] \
+    || { echo &quot;QG5 FAIL size $(basename &quot;$f&quot;) = $size &gt; $LIMIT_BYTES&quot; | tee -a &quot;$ART/qg5/size.log&quot;; exit 1; }
+
+  if [ &quot;$size&quot; -gt &quot;$BAND_LO&quot; ]; then
+    echo &quot;size_band: decafail_margin $(basename &quot;$f&quot;) ${size}B ∈ (8000000, 8388608]&quot; | tee -a &quot;$ART/qg5/size.log&quot;
+  else
+    echo &quot;size_band: ok $(basename &quot;$f&quot;) ${size}B&quot; | tee -a &quot;$ART/qg5/size.log&quot;
+  fi
+done
+
+# 擦线项的处理义务（ADR-013 D-2 补充约束）：G6 必须单列 + W6 表态
+if grep -q &#39;size_band: decafail_margin&#39; &quot;$ART/qg5/size.log&quot;; then
+  echo &quot;ACTION: 存在擦线产物 → 写入 G6 go/no-go 材料单列行，W6 必须表态（发 / 砍子集 / alpha）&quot; | tee -a &quot;$ART/qg5/size.log&quot;
+fi
+
+# Win/Linux 必须真的 UPX 过（防止&quot;忘了 UPX 也算过&quot;）
+for f in &quot;$ART&quot;/qg5/xfast-slim-v0.8.0-beta.0-{linux-x86_64,windows-x86_64.exe}; do
+  upx --test &quot;$f&quot; | tee -a &quot;$ART/qg5/upx-test.log&quot;
+done
+
+# 压缩比 ≤ 0.80（T-18 M1：必须记录 UPX 前/后两个数；原始产物命名 *.raw 或 *.unstripped）
+python3 - &quot;$ART/qg5&quot; &lt;&lt;&#39;PY&#39;
+import sys, pathlib
+pairs = []
+for pat in (&quot;*.raw&quot;, &quot;*.unstripped&quot;):
+    for raw in pathlib.Path(sys.argv[1]).glob(pat):
+        packed = raw.with_name(raw.name.rsplit(&quot;.&quot;, 1)[0])
+        if packed.exists():
+            pairs.append((raw, packed))
+assert len(pairs) &gt;= 2, &quot;缺少 UPX 前原始产物（linux + windows 各一），无法证明 UPX 生效&quot;
+for raw, packed in pairs:
+    r, p = raw.stat().st_size, packed.stat().st_size
+    print(f&quot;{packed.name}: raw={r} packed={p} ratio={p / r:.2f}&quot;)
+    assert p &lt;= int(r * 0.80), f&quot;QG5-A3 不达标（UPX 未生效）: {packed.name} ratio={p / r:.2f}&quot;
+PY
+
+file &quot;$ART&quot;/qg5/xfast-slim-v0.8.0-beta.0-linux-x86_64 | grep -q &#39;statically linked&#39;</code></pre>
+<h3 id="52-判定表">5.2 判定表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG5-A1</td>
+<td>三个 slim 产物均 ≤ <strong>8,388,608 B</strong>，且 <code>size_assert.py --limit-mib 8</code> 逐平台返回 <code>status: pass</code></td>
+<td>超体积预算</td>
+</tr>
+<tr class="even">
+<td>QG5-A2</td>
+<td>Win/Linux 产物 <code>upx --test</code> 通过</td>
+<td>UPX 损坏产物（不可执行）</td>
+</tr>
+<tr class="odd">
+<td>QG5-A3</td>
+<td>UPX 后体积 ≤ 原始 80%（<code>--raw</code> 或 §5.1 的比值断言）</td>
+<td>UPX 未实际生效（门禁假绿）</td>
+</tr>
+<tr class="even">
+<td>QG5-A4</td>
+<td>Linux 产物 <code>statically linked</code></td>
+<td>musl 静态目标漂移</td>
+</tr>
+<tr class="odd">
+<td>QG5-A5</td>
+<td>产物中<strong>不含</strong> pyagent blob（beta.0 只发 slim）</td>
+<td>发了 standard（28 MiB 门禁未生效却已超标）</td>
+</tr>
+<tr class="even">
+<td>QG5-A6</td>
+<td>冷启动测量按 <code>spec/budget-assertions.md</code>（≥5 次取中位）留档</td>
+<td>支撑断言缺失（不单独作为 QG5 判据，但作为 G4 报告附件）</td>
+</tr>
+<tr class="odd">
+<td>QG5-A7</td>
+<td>落在 (8,000,000, 8,388,608] 的产物在 <code>size.log</code> 标 <code>size_band: decafail_margin</code>，且 G6 材料单列 + W6 表态有留痕</td>
+<td>静默发布擦线产物（ADR-013 D-2 补充约束；最坏情形是"没人知道我们差点超限"）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-失败动作">5.3 失败动作</h3>
+<ul>
+<li>超限（&gt; 8,388,608 B）：<strong>砍模型/规则子集，不砍契约</strong>（§7.4）：先降 <code>.xfd</code> 规模与规则条数（同时触发 QG2 重跑），契约字段一个不许少。</li>
+<li>若"砍完仍超"（beta.0 理论不会，slim 预期 4–7 MiB）：按 Q11 关 UPX 换 <code>strip</code> + 出未压缩 <code>.zip</code>，<strong>须 W6 批准</strong>，并在 <code>RELEASE.md</code> 标注"体积未达标"。</li>
+<li>擦线（(8,000,000, 8,388,608]）：<strong>不算失败</strong>，但必须完成 QG5-A7 的三件事——标注、G6 单列、W6 表态（可表态"照发"）。W6 未表态即视为门禁未完成，20:30 不得进 go/no-go。</li>
+<li><strong>禁止</strong>：把 8 MiB 读成 &gt; 8,388,608 B（例如 8.4 MB / 8,500,000 B）；只测一个平台；跳过 <code>upx --test</code>；把"体积"改成"压缩包体积"；把擦线产物当普通通过而不标注。</li>
+</ul>
+<hr />
+<h2 id="6-qg6-合规门">6. QG6 合规门</h2>
+<p><strong>判据（§7.4 原文）</strong>：<code>xfast licenses</code> 输出 5 份 MIT 全文 + NOTICE 内嵌（beta.0 无 CPython，PSF 段注明"standard 变体起生效"）。 <strong>不通过</strong>：不发。</p>
+<p><strong>执行时点</strong>：19:30 G5。</p>
+<h3 id="61-命令">6.1 命令</h3>
+<pre class="bash"><code>set -euo pipefail
+&quot;$XFAST&quot; licenses --format text &gt; &quot;$ART/qg6/licenses.txt&quot;
+
+# A1: 5 份 MIT 全文（以 &quot;Permission is hereby granted&quot; 作为全文特征）
+[ &quot;$(grep -c &#39;Permission is hereby granted&#39; &quot;$ART/qg6/licenses.txt&quot;)&quot; -ge 5 ] || { echo &quot;QG6 FAIL MIT count&quot;; exit 1; }
+
+# A1（文件级增补，BUILD 2026-12-27 / 关闭 QG6-R1、R2）：包内必须有 6 份声明文件
+# 5 MIT（ADDY-2025 / ADDY-2026 / PAUL-HUDSON / SETH-HOBSON / VERCEL）+ PSF 占位
+bash tools/release/check_licenses.sh --dir corpus/licenses --notices THIRD-PARTY-NOTICES.md \
+  || { echo &quot;QG6 FAIL license inventory&quot;; exit 1; }
+
+# A2: 5 个上游项目与 commit 必须可查（Q6/Q8 可追溯性）
+for repo in addyosmani/agent-skills addyosmani/web-quality-skills vercel-labs/agent-skills \
+            twostraws/SwiftUI-Agent-Skill wshobson/agents; do
+  grep -qi &quot;$repo&quot; &quot;$ART/qg6/licenses.txt&quot; || { echo &quot;QG6 FAIL missing $repo&quot;; exit 1; }
+done
+grep -qE &#39;7c180d9044c9ae2b442b567aad4e42a28dd5ed62&#39; &quot;$ART/qg6/licenses.txt&quot;
+grep -qE &#39;7676817c12a1317454ae3898a0c5c1eacf5dd3d5&#39; &quot;$ART/qg6/licenses.txt&quot;
+
+# A3: PSF 占位段（slim 不含 CPython，但必须显式说明自 standard 起生效）
+grep -qi &#39;PSF&#39; &quot;$ART/qg6/licenses.txt&quot;
+grep -qi &#39;standard&#39; &quot;$ART/qg6/licenses.txt&quot;
+
+# A4: NOTICE 内嵌（二进制里能搜到，不依赖外部文件）
+strings &quot;$XFAST&quot; | grep -q &#39;Third-Party Notices&#39;
+strings &quot;$XFAST&quot; | grep -q &#39;Permission is hereby granted&#39;
+
+# A5: Rust 依赖许可白名单
+cargo deny check licenses 2&gt;&amp;1 | tee &quot;$ART/qg6/cargo-deny.log&quot;</code></pre>
+<h3 id="62-判定表">6.2 判定表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG6-A1</td>
+<td>MIT 全文 ≥ 5 份（文件级：<code>corpus/licenses/MIT-*.txt</code> 恰好 5 份且含完整 MIT 正文；声明总数 6 = 5 MIT + PSF 占位）</td>
+<td>再分发义务未履行（D8）；或缺 PSF 占位导致声明数 5</td>
+</tr>
+<tr class="even">
+<td>QG6-A2</td>
+<td>5 个上游仓库 + commit 可查</td>
+<td>无法核对"模型来自这份语料"（§5.8）</td>
+</tr>
+<tr class="odd">
+<td>QG6-A3</td>
+<td>PSF 段存在且注明 standard 变体起生效</td>
+<td>Q3 传导项缺失</td>
+</tr>
+<tr class="even">
+<td>QG6-A4</td>
+<td>NOTICE 与 MIT 全文已内嵌二进制</td>
+<td>只提供外部文件不符合"随二进制分发"</td>
+</tr>
+<tr class="odd">
+<td>QG6-A5</td>
+<td><code>cargo deny check licenses</code> 通过（白名单：Apache-2.0/MIT/BSD/ISC/Unicode-3.0/PSF-2.0）</td>
+<td>引入 GPL 类依赖</td>
+</tr>
+<tr class="even">
+<td>QG6-A6</td>
+<td>与 §6.4 的 7 类发布资产逐项对账（含 <code>THIRD-PARTY-NOTICES.md</code> + <code>licenses/</code>）</td>
+<td>发布物缺件</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-已知缺口评审已发现须在-1800-前关闭">6.3 已知缺口（评审已发现，须在 18:00 前关闭）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>问题</th>
+<th>证据</th>
+<th>影响</th>
+<th>owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG6-R1</td>
+<td>语料 <code>corpus/licenses/</code> 只有 <strong>4</strong> 份 MIT 文本，第 5 个上游（<code>vercel-labs/agent-skills</code>）无独立全文文件</td>
+<td>原 <code>ls corpus/licenses/</code></td>
+<td>QG6-A1 会失败（4 &lt; 5）</td>
+<td>模型 + 构建发布 → <strong>已关闭 2026-12-27（BUILD）</strong>：补 <code>corpus/licenses/MIT-VERCEL.txt</code>，见下 R1 关闭记录</td>
+</tr>
+<tr class="even">
+<td>QG6-R2</td>
+<td>若把第 5 份"补"成从 SKILL.md 抽出的许可声明，其文本可能不含 <code>Permission is hereby granted</code> 完整段</td>
+<td>已核对</td>
+<td>A1 的机械判定会误杀</td>
+<td>构建发布 → <strong>已关闭 2026-12-27</strong>：<code>MIT-VERCEL.txt</code> 采用标准 MIT 正文（含完整授权段与免责段），A1 特征可命中</td>
+</tr>
+</tbody>
+</table>
+<p>处置（已执行）：QG6-R1 已于 2026-12-27 关闭——补齐第 5 份为 <code>corpus/licenses/MIT-VERCEL.txt</code>，判据不变（仍为“≥5 份 MIT 全文”，未放宽为“≥4”）。</p>
+<p><strong>R1 关闭记录（BUILD，2026-12-27）</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>事实</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文件</td>
+<td><code>corpus/licenses/MIT-VERCEL.txt</code>（与 <code>MIT-ADDY-2025/2026</code>、<code>MIT-PAUL-HUDSON</code>、<code>MIT-SETH-HOBSON</code> 同目录、同命名规范）</td>
+</tr>
+<tr class="even">
+<td>文本构成</td>
+<td>标准 MIT 正文（与其余 4 份逐字一致，仅版权行不同）+ 末尾 <code>Provenance</code> 段（非许可条款）</td>
+</tr>
+<tr class="odd">
+<td>上游取证</td>
+<td><code>vercel-labs/agent-skills</code> @ <code>7c180d90</code> 的 git tree 共 475 个路径，<code>licen</code> 匹配 <strong>0</strong>（无 LICENSE/LICENSE.md/LICENSE.txt/COPYING）⇒ 无法"从 LICENSE 取原文"；MIT 声明只在各 <code>SKILL.md</code> frontmatter（<code>license: MIT</code>、<code>metadata.author: vercel</code>）</td>
+</tr>
+<tr class="even">
+<td>版权行依据</td>
+<td>取自上游 metadata <code>author: vercel</code>，未虚构年份与个人；取证过程写在文件内 <code>Provenance</code> 段，可被审计</td>
+</tr>
+<tr class="odd">
+<td>追加声明</td>
+<td>新增 <code>corpus/licenses/PSF-2.0.txt</code> 占位（slim 不含 CPython 但声明位必须在，否则声明数变 5 ⇒ A1 红）</td>
+</tr>
+<tr class="even">
+<td>机械校验</td>
+<td><code>bash tools/release/check_licenses.sh --dir corpus/licenses --notices THIRD-PARTY-NOTICES.md</code> → <code>QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）</code></td>
+</tr>
+<tr class="odd">
+<td>归档</td>
+<td>该脚本已接入 <code>tools/release/check_assets.sh</code>（G5 资产门），发布日 19:30 会随之执行</td>
+</tr>
+<tr class="even">
+<td>待模型侧确认</td>
+<td><code>corpus/THIRD-PARTY-NOTICES.md</code>（上游原件）中 Vercel 段只写 "each included upstream SKILL.md declares MIT"，请在语料清单中登记本文件的补齐来源</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-失败动作">6.4 失败动作</h3>
+<ul>
+<li>判 <strong>不发</strong>。</li>
+<li>缺件即补件：文本类缺口（R1）在 19:30 前可由构建发布直接补齐并复跑；若无法补齐 → 不发 / 转 alpha（alpha 同样需要合规，合规缺失不能靠降级绕过）。</li>
+</ul>
+<hr />
+<h2 id="7-qg7-诚实门">7. QG7 诚实门</h2>
+<p><strong>判据（§7.4 原文）</strong>：<code>RELEASE.md</code> 范围表与 §7.2 逐条一致，缺口显式列出。 <strong>不通过</strong>：不发。</p>
+<p><strong>执行时点</strong>：19:30 G5 起草后判定 + 20:30 G6 复核。</p>
+<h3 id="71-命令">7.1 命令</h3>
+<pre class="bash"><code>set -euo pipefail
+REL=&quot;$REPO/docs/RELEASE.md&quot;        # 或仓库根 RELEASE.md，以 T-15 模板为准
+[ -f &quot;$REL&quot; ] || { echo &quot;QG7 FAIL no RELEASE.md&quot;; exit 1; }
+
+# A1: 八项必交付逐条出现（每项一个特征串，缺一即 FAIL）
+declare -a NEED=(
+  &quot;P0&quot;                          # 1 公开仓库 + 分支保护 + CI 绿
+  &quot;analyze&quot;                     # 2 CLI 子命令与退出码
+  &quot;schema_version&quot;              # 3 YAML v1 契约
+  &quot;12&quot;                          # 4 React 12 条规则
+  &quot;nodes&quot;                       # 5 模型节点数（1.5–2k）
+  &quot;arm64&quot;                       # 6 三平台（含 macOS arm64）
+  &quot;licenses&quot;                    # 7 合规物资
+  &quot;SHA256SUMS&quot;                  # 8 发布物资
+)
+for k in &quot;${NEED[@]}&quot;; do
+  grep -q -- &quot;$k&quot; &quot;$REL&quot; || { echo &quot;QG7 FAIL missing deliverable keyword: $k&quot;; exit 1; }
+done
+
+# A2: 已知缺口必须显式（Q11 三项 + Q7 无 apply + Q4 未签名）
+for k in &quot;未签名&quot; &quot;未公证&quot; &quot;aarch64&quot; &quot;apply&quot; &quot;slim&quot;; do
+  grep -q -- &quot;$k&quot; &quot;$REL&quot; || { echo &quot;QG7 FAIL missing gap note: $k&quot;; exit 1; }
+done
+grep -qi &#39;xattr -d com.apple.quarantine&#39; &quot;$REL&quot;
+grep -qi &#39;contract-preview&#39; &quot;$REL&quot;
+
+# A3: 范围表必须是 8 行（与 §7.2 表格行数一致）
+rows=$(awk &#39;/^## .*Scope/{f=1;next} /^## /{f=0} f &amp;&amp; /^\| *[1-8] *\|/&#39; &quot;$REL&quot; | wc -l)
+[ &quot;$rows&quot; -eq 8 ] || { echo &quot;QG7 FAIL scope rows=$rows (want 8)&quot;; exit 1; }
+
+# A4: 范围表内不得出现能力夸大（只在 Scope 段内检查，避免误伤&quot;缺口说明&quot;）
+awk &#39;/^## .*Scope/{f=1;next} /^## /{f=0} f&#39; &quot;$REL&quot; &gt; &quot;$ART/qg7/scope-section.md&quot;
+! grep -Eqi &#39;自动修复|全能力|production-ready|生产可用|AI (优化|驱动)|supports apply&#39; &quot;$ART/qg7/scope-section.md&quot; \
+  || { echo &quot;QG7 FAIL overclaim in scope table&quot;; exit 1; }
+
+# A5: 二进制的自我陈述与文档一致
+&quot;$XFAST&quot; --version | tee &quot;$ART/qg7/version.txt&quot;
+grep -q &#39;capacity: contract-preview&#39; &quot;$ART/qg7/version.txt&quot;</code></pre>
+<blockquote>
+<p>路径与标题假设：<code>RELEASE.md</code> 的位置与范围段标题以 T-15 <code>RELEASE.template.md</code> 为准；若模板用中文标题（如 <code>## 范围</code>），把上面 <code>awk</code> 的模式改成对应标题即可——<strong>只改匹配写法，不改判据内容</strong>。</p>
+</blockquote>
+<h3 id="72-判定表">7.2 判定表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG7-A1</td>
+<td>§7.2 八项必交付在 <code>RELEASE.md</code> 均可检出</td>
+<td>范围表不完整</td>
+</tr>
+<tr class="even">
+<td>QG7-A2</td>
+<td>已知缺口（未签名/未公证/无 aarch64/无 apply/仅 slim）全部显式</td>
+<td>隐瞒缺口 = 唯一不可接受的结果（§7.1）</td>
+</tr>
+<tr class="odd">
+<td>QG7-A3</td>
+<td>范围表恰好 8 行</td>
+<td>增删交付项未走 CR</td>
+</tr>
+<tr class="even">
+<td>QG7-A4</td>
+<td>Scope 段无能力夸大措辞</td>
+<td>误导性宣称（R12）</td>
+</tr>
+<tr class="odd">
+<td>QG7-A5</td>
+<td><code>--version</code> 含 <code>capacity: contract-preview</code></td>
+<td>运行时自我陈述缺失（RD6）</td>
+</tr>
+<tr class="even">
+<td>QG7-A6</td>
+<td>mac 去隔离指引两条路径（<code>xattr -d</code> 与"右键 → Open"）均在文档中</td>
+<td>Q4 传导项缺失</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-人工逐条对账表必须-2-人签字">7.3 人工逐条对账表（必须 2 人签字）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>§7.2 项</th>
+<th>判据原文（摘要）</th>
+<th><code>RELEASE.md</code> 对应位置</th>
+<th>一致？</th>
+<th>签字</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>公开仓库 + 分支保护 + CI P0–P2 绿</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>CLI：<code>analyze</code>/<code>licenses</code>/<code>--version</code>/<code>--format yaml|json</code>，退出码 0/1/2/3/4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>YAML v1 完整 + 两次运行逐字节相同</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>React 12 条（async 6/bundle 4/rerender 2），每条有 predicates+span+impact+出处</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>模型约 1.5–2k 节点，<code>.xfd</code> v1 可加载，header 含语料 commit</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>三平台 slim 产物（Win UPX / Linux musl+UPX / mac ad-hoc 未 UPX）</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>合规物资：内嵌 NOTICE + <code>xfast licenses</code> 5 份 MIT</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>SHA256SUMS</code>、SBOM、未压缩 <code>.zip</code>、<code>RELEASE.md</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-失败动作">7.4 失败动作</h3>
+<ul>
+<li>判 <strong>不发</strong>（§7.4：QG7 无降级路径）。</li>
+<li>归 W6 改文档；只允许"把已实现的能力写准确"，<strong>不允许</strong>"把没实现的能力写成已实现"，也不允许"把缺口挪到文档末尾小字"。</li>
+<li>alpha 降级时，QG7 判据不变，只是标题与缺口表述改为 "contract + skeleton preview"。</li>
+</ul>
+<hr />
+<h2 id="8-门禁与时刻表映射73">8. 门禁与时刻表映射（§7.3）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>时刻</th>
+<th>环节</th>
+<th>涉及门</th>
+<th>判定产物</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>07:30</td>
+<td>预检</td>
+<td>§0.1 前置项</td>
+<td>预检记录（T-24）</td>
+</tr>
+<tr class="even">
+<td>10:00</td>
+<td>G0 契约冻结</td>
+<td>契约文件就位（QG1 前置，不判定）</td>
+<td>冻结记录（T-11）</td>
+</tr>
+<tr class="odd">
+<td>12:00</td>
+<td>G1 冒烟</td>
+<td>QG1 的 A1/A5/A6 预跑（允许 fail）</td>
+<td>冒烟日志</td>
+</tr>
+<tr class="even">
+<td>14:00</td>
+<td>G2 规则与模型冻结</td>
+<td>QG2 预跑（允许 fail）</td>
+<td>预跑指标</td>
+</tr>
+<tr class="odd">
+<td>16:30</td>
+<td>G3 三平台出包</td>
+<td>QG3-A1/A2/A3</td>
+<td><code>artifacts/qg3/</code></td>
+</tr>
+<tr class="even">
+<td>18:00</td>
+<td><strong>G4 打包冻结</strong></td>
+<td><strong>QG1 + QG2 + QG4 + QG5</strong></td>
+<td>4 份 gate-report</td>
+</tr>
+<tr class="odd">
+<td>19:30</td>
+<td>G5 合规物资</td>
+<td><strong>QG6 + QG7（初判）</strong></td>
+<td><code>artifacts/qg6/</code>、<code>qg7/</code></td>
+</tr>
+<tr class="even">
+<td>20:30</td>
+<td><strong>G6 go/no-go</strong></td>
+<td><strong>QG1–QG7 全绿</strong>（复跑 QG1/QG2/QG4）</td>
+<td>全量 gate-report + 架构师签字</td>
+</tr>
+<tr class="odd">
+<td>21:00</td>
+<td>发布</td>
+<td>—</td>
+<td>Release 链接</td>
+</tr>
+<tr class="even">
+<td>21:30</td>
+<td>发布后复验</td>
+<td><strong>QG3（下载产物）+ 撤稿演练复验</strong>（T-22）</td>
+<td>复验记录；失败则 5 分钟内撤 Release</td>
+</tr>
+</tbody>
+</table>
+<p>规则：<strong>G4 之后任何门禁的判据、命令、fixture 期望都不得修改</strong>；只允许修代码后复跑。20:30 后仍在修复 → 直接走 alpha 路径。</p>
+<hr />
+<h2 id="9-门禁执行清单2030-前逐项勾选">9. 门禁执行清单（20:30 前逐项勾选）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>门</th>
+<th>执行人</th>
+<th>见证人</th>
+<th>时刻</th>
+<th>结果</th>
+<th>证据路径</th>
+<th>失败动作已执行</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG1 契约</td>
+<td></td>
+<td></td>
+<td></td>
+<td>PASS/FAIL</td>
+<td><code>artifacts/qg1/</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>QG2 规则</td>
+<td></td>
+<td></td>
+<td></td>
+<td>PASS/FAIL</td>
+<td><code>artifacts/qg2/</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>QG3 产物</td>
+<td></td>
+<td></td>
+<td></td>
+<td>PASS/FAIL</td>
+<td><code>artifacts/qg3/</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>QG4 离线</td>
+<td></td>
+<td></td>
+<td></td>
+<td>PASS/FAIL</td>
+<td><code>artifacts/qg4/</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>QG5 体积</td>
+<td></td>
+<td></td>
+<td></td>
+<td>PASS/FAIL</td>
+<td><code>artifacts/qg5/</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>QG6 合规</td>
+<td></td>
+<td></td>
+<td></td>
+<td>PASS/FAIL</td>
+<td><code>artifacts/qg6/</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>QG7 诚实</td>
+<td></td>
+<td></td>
+<td></td>
+<td>PASS/FAIL</td>
+<td><code>artifacts/qg7/</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>go/no-go 结论：☐ 全绿发 <code>v0.8.0-beta.0</code> ／ ☐ 转 <code>v0.8.0-alpha.0</code> ／ ☐ 矩阵发布（缺失平台：<strong><strong>） 架构师签字：</strong></strong>________ TPM 副署：____________ 时刻：______</p>
+<hr />
+<h2 id="10-判据冻结与不得放宽的边界">10. 判据冻结与"不得放宽"的边界</h2>
+<p><strong>允许</strong>（不属于放宽）：</p>
+<ul>
+<li>修实现让门禁变绿；</li>
+<li>按 §7.4 的唯一降级路径发 <code>alpha.0</code>；</li>
+<li>QG3 的矩阵发布（失败平台不上架）；</li>
+<li>QG2 的 12 → 8 条（架构师 + 模型，记 <code>spec/beta0-rules.md</code> 版本号，QA 只删对应期望）。</li>
+</ul>
+<p><strong>不允许</strong>（放宽判据，视为发布纪律事故）：</p>
+<table>
+<thead>
+<tr class="header">
+<th>手法</th>
+<th>违反</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>下调 recall/precision 阈值（0.90→0.85、0.95→0.90）</td>
+<td>§7.4 QG2</td>
+</tr>
+<tr class="even">
+<td>放大匹配行容差（2 → 5 行）或改匹配键为"只比 rule"</td>
+<td>§7.4 QG2 的"可逐条人工复核"被滥用</td>
+</tr>
+<tr class="odd">
+<td>把 <code>react-guards</code>/<code>react-clean</code> 从统计中剔除</td>
+<td>§7.4 + T-16 必含项</td>
+</tr>
+<tr class="even">
+<td>把 8 MiB 读成 &gt; 8,388,608 B（如 8.4 MB / 8,500,000 B）、只测一个平台</td>
+<td>§7.4 QG5 + ADR-013 D-2</td>
+</tr>
+<tr class="odd">
+<td>擦线产物（(8,000,000, 8,388,608]）不标 <code>size_band: decafail_margin</code>、不上 G6、W6 不表态</td>
+<td>ADR-013 D-2 补充约束</td>
+</tr>
+<tr class="even">
+<td>关掉 UPX 再测体积</td>
+<td>§4.3 + QG5-A3</td>
+</tr>
+<tr class="odd">
+<td>抬高 <code>--fail-on</code> 让退出码变 0</td>
+<td>§4.6 退出码语义</td>
+</tr>
+<tr class="even">
+<td>schema 放宽 <code>required</code>/加 <code>additionalProperties: true</code></td>
+<td>§4.5 契约</td>
+</tr>
+<tr class="odd">
+<td>跳过 mac <code>codesign --verify</code> 或三平台一致性 diff</td>
+<td>§7.4 QG3 + R2/RD3</td>
+</tr>
+<tr class="even">
+<td>把 QG6 的"5 份 MIT"改成"≥4"</td>
+<td>§7.2 第 7 项 + §6.4 D8</td>
+</tr>
+<tr class="odd">
+<td>在 Scope 段用模糊措辞掩盖缺口</td>
+<td>§7.4 QG7 + R12</td>
+</tr>
+</tbody>
+</table>
+<p>任何一条触碰 = 门禁无效，按"未通过"处理并记入当日复盘（T-23）。</p>
+<hr />
+<h2 id="11-联署确认项架构师">11. 联署确认项（架构师）</h2>
+<p>本规格把 §7.4 的七句话翻译成可执行判据，其中以下解释需要架构师书面确认（确认前本文件状态为"判据已定稿、待联署"）：</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>待确认解释</th>
+<th>本文件取值</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td><code>severity</code> 是否由 <code>impact</code> 固定映射（beta.0 未实装 Policy 层）</td>
+<td>不由 fixture 断言，仅断言 <code>impact_source</code></td>
+<td>§4.5 示例中 <code>async.parallel</code> 的 <code>severity: high</code> 与 <code>impact=CRITICAL</code> 不同源，说明 severity 属 Policy 输出</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td><del>8 MB 的字节解释</del></td>
+<td><strong>已关闭</strong>：8 MiB = 8,388,608 B（ADR-013 D-2 / CR-007，架构师 12-27 裁定，测试同日联署）；擦线区间另见 §5 与 QG5-A7</td>
+<td>ADR-013 D-2</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>QG2 的 recall/precision 聚合方式</td>
+<td>6 例微平均（micro）+ 行容差 2</td>
+<td>§7.4"6 个 fixture 上 recall≥0.90/precision≥0.95"</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>QG3 矩阵发布的批准人</td>
+<td>W6 书面批准，架构师签发</td>
+<td>§7.4/§7.2 第 6 项</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>QG6 第 5 份 MIT 全文的来源（<code>vercel-labs</code>）</td>
+<td>补 <code>licenses/MIT-VERCEL.txt</code>，不放宽为"≥4"</td>
+<td>§7.2 第 7 项、§6.4</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td><code>summary.estimated_total_gain</code> 零 findings 取值</td>
+<td><code>"none"</code></td>
+<td>§4.5 示例为 <code>"medium"</code>，零值未定义</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="附录-a一键串行执行贴在-g4g6-的终端里">附录 A：一键串行执行（贴在 G4/G6 的终端里）</h2>
+<pre class="bash"><code>set -euo pipefail
+export REPO=&quot;$(pwd)&quot;
+export XFAST=&quot;${XFAST:-$REPO/target/release/xfast}&quot;
+export FIX=&quot;$REPO/tests/fixtures&quot;
+export ART=&quot;$REPO/artifacts&quot;
+export STAMP=&quot;$(date +%Y%m%dT%H%M%S)&quot;
+mkdir -p &quot;$ART&quot;/qg{1,2,3,4,5,6,7}
+for g in 1 2 4 5 6 7; do
+  echo &quot;=== QG$g @ $STAMP ===&quot;
+  bash &quot;scripts/gates/qg$g.sh&quot; 2&gt;&amp;1 | tee &quot;$ART/qg$g/gate-$STAMP.log&quot; || { echo &quot;QG$g FAILED&quot;; break; }
+done</code></pre>
+<blockquote>
+<p>QG3 不在本循环内：它需要在三台平台机上执行（§3），本机只能跑当前平台那一份。</p>
+</blockquote>
+<blockquote>
+<p><code>scripts/gates/qg*.sh</code> 是本文件 §1–§7 命令块的<strong>逐字落地</strong>（T-19 runbook 直接调用它）。落地要求：脚本内容与本文件 diff 为空，除变量外不得有额外分支——脚本与规格不一致时以本文件为准。</p>
+</blockquote>
+<h2 id="附录-b失败动作速查">附录 B：失败动作速查</h2>
+<table>
+<thead>
+<tr class="header">
+<th>门</th>
+<th>失败动作（§7.4）</th>
+<th>关键操作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG1</td>
+<td>不发</td>
+<td>修契约 → 复跑；否则 alpha</td>
+</tr>
+<tr class="even">
+<td>QG2</td>
+<td>降条数；再不行转 alpha</td>
+<td>12→8（CR）→ 复跑；否则 alpha</td>
+</tr>
+<tr class="odd">
+<td>QG3</td>
+<td>该平台不上架，其余照发</td>
+<td>W6 批准 + RELEASE 标注 + SHA256SUMS 只列实发</td>
+</tr>
+<tr class="even">
+<td>QG4</td>
+<td>不发</td>
+<td>修网络依赖 → 重跑自检 A0</td>
+</tr>
+<tr class="odd">
+<td>QG5</td>
+<td>砍模型/规则子集，不砍契约</td>
+<td>缩 <code>.xfd</code>/规则 → QG2 重跑；仍超 → 关 UPX（W6 批准）</td>
+</tr>
+<tr class="even">
+<td>QG6</td>
+<td>不发</td>
+<td>补 MIT 全文/NOTICE → 复跑</td>
+</tr>
+<tr class="odd">
+<td>QG7</td>
+<td>不发</td>
+<td>改文档如实描述；缺口必须显式</td>
+</tr>
+</tbody>
+</table>
+<h2 id="附录-c与其它规格的接口">附录 C：与其它规格的接口</h2>
+<table>
+<thead>
+<tr class="header">
+<th>上游/下游</th>
+<th>接口点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-16 <code>tests/fixtures/spec/*.md</code></td>
+<td>QG1/QG2 的 6 例与逐条期望；<code>expected.findings.json</code> 由其 §3 表生成</td>
+</tr>
+<tr class="even">
+<td>T-14 <code>spec/ci-stages.md</code></td>
+<td>P0–P5 的 CI 侧重复执行同一批命令；CI 的负例证明"阶段能被证伪"</td>
+</tr>
+<tr class="odd">
+<td>T-18 <code>spec/budget-assertions.md</code></td>
+<td>冷启动 ≥5 次中位、UPX 前后测量法（QG5 附件）</td>
+</tr>
+<tr class="even">
+<td>T-19 <code>spec/dress-rehearsal.md</code></td>
+<td>每个时刻调用 <code>scripts/gates/qg*.sh</code>，失败分支引用本文件 §0.3</td>
+</tr>
+<tr class="odd">
+<td>T-22 撤稿演练</td>
+<td>21:30 复验失败 → 5 分钟内撤 Release；复验清单见 <code>tests/reviews/T-22-release-rehearsal-qa.md</code></td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="project-contract.schema.html"><span class="pn-label">← 上一篇</span><span class="pn-title">project-contract.schema.json</span></a><a class="pn-item pn-right" href="rattle-rust-handover.html"><span class="pn-label">下一篇 →</span><span class="pn-title">rattle → Rust 交接契约 v1.0.0-draft</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

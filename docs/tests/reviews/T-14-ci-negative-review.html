@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评审记录：T-14 CI 阶段与负例规格（spec/ci-stages.md） · Xfast</title>
+<meta name="description" content="1. T-14 验收标准（任务板）：&quot;6 个阶段各有 1 个负例；负例的期望失败信息写明&quot;。 2. 设计 §6.1（P0–P5 阶段表）与 §6.3（main 保护：P0–P4 绿 + 1 reviewer）。 3. §7.2 第 1 项：PR 必须过 P0/P1/P2。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#tests/reviews">评审 / Reviews</a><span>/</span>
+    <span class="mono">T-14-ci-negative-review.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">reviews</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>评审记录：T-14 CI 阶段与负例规格（spec/ci-stages.md）</h1>
+    <p class="doc-desc">1. T-14 验收标准（任务板）：&quot;6 个阶段各有 1 个负例；负例的期望失败信息写明&quot;。 2. 设计 §6.1（P0–P5 阶段表）与 §6.3（main 保护：P0–P4 绿 + 1 reviewer）。 3. §7.2 第 1 项：PR 必须过 P0/P1/P2。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/tests/reviews/T-14-ci-negative-review.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/tests/reviews/T-14-ci-negative-review.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="tests/reviews/T-14-ci-negative-review.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">tests/reviews/T-14-ci-negative-review.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">8.8 KB <span class="muted">(9049 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">644f42e9aa361096ca735b2230599be161e27270f453d6a80249bbeb845de47b</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>评审对象</td>
+<td>T-14 产出物：<code>spec/ci-stages.md</code>（P0–P5 + 每阶段 1 个故意失败用例）</td>
+</tr>
+<tr class="even">
+<td>共审</td>
+<td>构建发布（owner）+ 测试（QA，<strong>负例是否真的会红</strong>的判定方）</td>
+</tr>
+<tr class="odd">
+<td>评审时点</td>
+<td>计划 2026-12-29 18:00（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>实际执行</td>
+<td>2026-12-27，预评审；<strong>正式评审待输入到场</strong></td>
+</tr>
+<tr class="odd">
+<td>结论</td>
+<td><strong>阻塞（BLOCKED）</strong> — <code>spec/ci-stages.md</code> 未出现在工作区；本记录已给出负例的可复制复现手法与 10 项检查，输入到场后 45 分钟内可出结论</td>
+</tr>
+<tr class="even">
+<td>升级对象</td>
+<td>上级 Agent → 构建发布（T-14 owner）；影响链 T-14 → T-17（QG 命令复用）→ T-20（分支保护演练）→ T-22</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-输入到场状态">1. 输入到场状态</h2>
+<table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th>owner</th>
+<th>期望路径</th>
+<th>到场</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CI 阶段与负例规格</td>
+<td>构建发布（+测试）</td>
+<td><code>spec/ci-stages.md</code></td>
+<td>❌</td>
+</tr>
+<tr class="even">
+<td>契约（P2 前置）</td>
+<td>Rust 核心 / 架构师</td>
+<td><code>spec/yaml-v1.schema.json</code>、<code>spec/rule-ir.schema.json</code></td>
+<td>❌</td>
+</tr>
+<tr class="odd">
+<td>契约冻结记录（P2 触发依据）</td>
+<td>架构师</td>
+<td>T-11 冻结记录</td>
+<td>❌</td>
+</tr>
+<tr class="even">
+<td>门禁规格（复用命令）</td>
+<td>测试</td>
+<td><code>spec/quality-gates.md</code></td>
+<td>✅（本日产出）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-评审依据">2. 评审依据</h2>
+<ol type="1">
+<li><strong>T-14 验收标准</strong>（任务板）："6 个阶段各有 1 个负例；负例的期望失败信息写明"。</li>
+<li><strong>设计 §6.1</strong>（P0–P5 阶段表）与 <strong>§6.3</strong>（main 保护：P0–P4 绿 + 1 reviewer）。</li>
+<li><strong>§7.2 第 1 项</strong>：PR 必须过 P0/P1/P2。</li>
+<li><strong>§6.2</strong>：golden 24 例首日跑 6 例；模型回归"任何指标下降 &gt; 1% 即失败"；体积断言 standard ≤ 28 MB / slim ≤ 8 MB（beta.0 只验 slim）。</li>
+<li><strong>§8.1 R7</strong>：CI 不稳定时"失败重试上限 1 次"——负例不得靠重试变绿。</li>
+</ol>
+<h2 id="3-负例复现手法每个阶段一条可在本地复现">3. 负例复现手法（每个阶段一条，可在本地复现）</h2>
+<p>CI 侧的负例必须<strong>真红一次并留档</strong>，不接受"纸面负例"。以下是 QA 认可的复现手法（在临时分支上做，合并前丢弃）：</p>
+<h3 id="n-p0-静态检查fmt--clippy--d-warnings--cargo-deny">N-P0 静态检查（<code>fmt</code> / <code>clippy -D warnings</code> / <code>cargo-deny</code>）</h3>
+<pre class="bash"><code>git switch -c neg/p0-static
+printf &#39;\nfn neg_unused() { let x = 1; }\n&#39; &gt;&gt; src/lib.rs          # 未使用变量 + 无空格排版
+cargo fmt --check;            echo &quot;P0-fmt rc=$?&quot;        # 期望非 0，输出含 &quot;Diff in&quot;
+cargo clippy --all-targets -- -D warnings; echo &quot;P0-clippy rc=$?&quot;  # 期望非 0，输出含 &quot;error: unused variable&quot;
+# 许可负例：在 deny.toml 的 allow 列表外放一个 GPL 依赖（或用 -A 覆盖配置指向已知 GPL crate）
+cargo deny check licenses;    echo &quot;P0-deny rc=$?&quot;       # 期望非 0，输出含 &quot;license not allowed&quot;</code></pre>
+<p>期望失败信息（三条任一命中即可判定"负例有效"）：<code>Diff in</code> / <code>error: unused variable</code> / <code>license not allowed</code>。</p>
+<h3 id="n-p1-单元集成测试3-os">N-P1 单元/集成测试（3 OS）</h3>
+<pre class="bash"><code>git switch -c neg/p1-unit
+cat &gt;&gt; src/lib.rs &lt;&lt;&#39;RS&#39;
+#[cfg(test)]
+mod neg_tests { #[test] fn always_fails() { assert_eq!(1, 2); } }
+RS
+cargo test --workspace; echo &quot;P1 rc=$?&quot;     # 期望非 0，输出含 &quot;assertion `left == right` failed&quot;</code></pre>
+<h3 id="n-p2-契约golden-逐字节--schema--确定性">N-P2 契约（golden 逐字节 + schema + 确定性）</h3>
+<pre class="bash"><code>git switch -c neg/p2-contract
+# 手法 A：给 golden 期望改 1 字节（模拟&quot;输出漂移&quot;）
+printf &#39; &#39; &gt;&gt; tests/fixtures/react-mini/expected.yaml
+# 手法 B：连跑两次加一行时间戳（模拟非确定性）
+sed -i &#39;s/^schema_version: 1$/schema_version: 1 # $(date)/&#39; /dev/null   # 仅示意，实际由实现侧注入
+diff -u tests/fixtures/react-mini/expected.yaml \
+        &lt;(target/release/xfast analyze tests/fixtures/react-mini/input --deterministic); echo &quot;P2-golden rc=$?&quot;
+python3 -m jsonschema -i /tmp/broken.json spec/yaml-v1.schema.json; echo &quot;P2-schema rc=$?&quot;</code></pre>
+<p>期望失败信息：<code>golden mismatch</code> / <code>1c1</code> 形式的 diff / <code>is not of type</code>。</p>
+<h3 id="n-p3-模型回归precisionrecall误改率">N-P3 模型回归（precision/recall/误改率）</h3>
+<pre class="bash"><code>git switch -c neg/p3-model
+# 从 rule-src 里删掉一条会命中的规则（例如 react.async.parallel），重编译 .xfc/.xfd
+target/release/xfast-modelgen corpus build --rules rule-src/ --out model.xfd
+target/release/xfast-modelgen eval --fixtures tests/fixtures --out /tmp/eval.json
+jq . /tmp/eval.json     # 期望 recall 相对 tests/model-baseline.json 下降 &gt; 1%</code></pre>
+<p>期望失败信息：<code>recall dropped</code> / <code>metric regression &gt; 1%</code>。<strong>注意</strong>：P3 只在改 <code>rule-src/</code> 或 <code>modelgen</code> 时触发（§6.1），负例需在该路径上制造改动。</p>
+<h3 id="n-p4-离线unshare--n">N-P4 离线（<code>unshare -n</code>）</h3>
+<pre class="bash"><code>git switch -c neg/p4-offline
+# 在 analyze 启动路径注入一次真实的网络解析（3 行），证明&quot;有网络依赖就会红&quot;</code></pre>
+<pre class="rust"><code>// 临时补丁示意（不得进入 main）
+let _ = std::net::ToSocketAddrs::to_socket_addrs(&amp;(&quot;example.com&quot;, 80)); // 需要 use std::net::ToSocketAddrs</code></pre>
+<pre class="bash"><code>sudo unshare -n sh -c &#39;target/release/xfast analyze tests/fixtures/react-mini/input &gt; /dev/null&#39;
+echo &quot;P4 rc=$?&quot;    # 期望非 0，stderr 含 &quot;Network is unreachable&quot; 或 &quot;failed to lookup address&quot;</code></pre>
+<p>期望失败信息：<code>Network is unreachable</code> / <code>failed to lookup address information</code>。</p>
+<h3 id="n-p5-打包upx---test--体积预算">N-P5 打包（<code>upx --test</code> + 体积预算）</h3>
+<pre class="bash"><code>git switch -c neg/p5-package
+cp dist/xfast-slim-v0.8.0-beta.0-linux-x86_64 /tmp/big
+dd if=/dev/zero bs=1M count=1 &gt;&gt; /tmp/big            # 制造超限
+size=$(stat -c%s /tmp/big); echo &quot;size=$size&quot;
+[ &quot;$size&quot; -le 8388608 ] || echo &quot;P5 size gate rc=1（期望红）&quot;
+upx --test /tmp/big; echo &quot;P5-upx rc=$?&quot;             # 破坏 UPX 头后期望非 0</code></pre>
+<p>期望失败信息：<code>size gate: ... &gt; 8388608</code> / <code>upx: ... is not packed</code>。</p>
+<h2 id="4-检查项与判据对-specci-stagesmd-本身">4. 检查项与判据（对 <code>spec/ci-stages.md</code> 本身）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>检查项</th>
+<th>判据</th>
+<th>不通过动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1</td>
+<td>阶段完整性</td>
+<td>P0–P5 六段齐全，每段含 <code>触发 / 命令 / 超时 / 失败判据</code></td>
+<td>退回构建发布</td>
+</tr>
+<tr class="even">
+<td>N2</td>
+<td>每阶段恰好 1 个负例</td>
+<td>6 个负例，无"多阶段共用一个负例"</td>
+<td>退回</td>
+</tr>
+<tr class="odd">
+<td>N3</td>
+<td>负例有期望失败信息</td>
+<td>每条给出<strong>可 grep 的失败串</strong>（非"应当失败"这类描述）</td>
+<td>退回</td>
+</tr>
+<tr class="even">
+<td>N4</td>
+<td>负例真红过</td>
+<td>每个负例有 CI run 链接或本地日志（含 exit code）</td>
+<td>视为纸面负例，不通过</td>
+</tr>
+<tr class="odd">
+<td>N5</td>
+<td>负例痕迹可回收</td>
+<td>负例在 <code>neg/*</code> 分支，合并前删除；main 上无负例残留（`git log --all --oneline -- src</td>
+<td>grep neg` 为空）</td>
+</tr>
+<tr class="even">
+<td>N6</td>
+<td>无掩盖手段</td>
+<td>`grep -RnE 'continue-on-error</td>
+<td>|| true</td>
+</tr>
+<tr class="odd">
+<td>N7</td>
+<td>门禁与分支保护对齐</td>
+<td>main 保护要求 P0/P1/P2（§7.2 第 1 项）；§6.3 要求的 P3/P4 亦在保护规则中</td>
+<td>不通过</td>
+</tr>
+<tr class="even">
+<td>N8</td>
+<td>判据与 QG 规格一致</td>
+<td>P2 = QG1（golden/schema/确定性）、P3 阈值 = QG2（下降 &gt;1% 即失败）、P4 = QG4（<code>unshare -n</code>）、P5 = QG5（8 MiB slim）</td>
+<td>不一致即退回（两套标准会让"CI 绿但门禁红"）</td>
+</tr>
+<tr class="odd">
+<td>N9</td>
+<td>耗时预算</td>
+<td>P0–P4 ≤ 12 min、P5 ≤ 10 min、总计 ≤ 22 min（§6.1）</td>
+<td>记风险并给优化项，不阻断</td>
+</tr>
+<tr class="even">
+<td>N10</td>
+<td>重试策略</td>
+<td>失败重试 ≤ 1 次且留首败日志（R7）；负例不得因重试变绿</td>
+<td>不通过</td>
+</tr>
+</tbody>
+</table>
+<pre class="bash"><code># N6 快速核查（在工作区根执行）
+grep -RnE &#39;continue-on-error|\|\| true|if: always\(\)&#39; .github/workflows/ || echo &quot;N6 OK&quot;
+# N5 残留核查
+git log --all --oneline --grep &#39;^neg/&#39; -- . || echo &quot;N5 OK&quot;</code></pre>
+<h2 id="5-阶段--门禁映射评审时逐行对账">5. 阶段 ↔︎ 门禁映射（评审时逐行对账）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>设计 §6.1 内容</th>
+<th>对应当日门禁</th>
+<th>复用命令来源</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0</td>
+<td><code>fmt --check</code>、<code>clippy -D warnings</code>、<code>cargo-deny</code></td>
+<td>无（发布独立性要求）</td>
+<td>T-13 <code>spec/dep-rules.md</code> + 本机</td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>单测（3 OS）</td>
+<td>QG1 的退出码/排序断言前置</td>
+<td>QG 规格 §1</td>
+</tr>
+<tr class="odd">
+<td>P2</td>
+<td>golden 逐字节、schema、确定性</td>
+<td>QG1</td>
+<td>QG 规格 §1.1</td>
+</tr>
+<tr class="even">
+<td>P3</td>
+<td>fixture precision/recall/误改率，下降 &gt;1% 失败</td>
+<td>QG2</td>
+<td>QG 规格 §2.1</td>
+</tr>
+<tr class="odd">
+<td>P4</td>
+<td>Linux <code>unshare -n</code> 全量 analyze</td>
+<td>QG4</td>
+<td>QG 规格 §4.1</td>
+</tr>
+<tr class="even">
+<td>P5</td>
+<td>三平台 build + strip + UPX + <code>upx --test</code> + 体积</td>
+<td>QG3 + QG5</td>
+<td>QG 规格 §3.1 / §5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>风险提示</strong>：若 T-14 的 CI 判据与 <code>spec/quality-gates.md</code> 出现两份标准（例如 CI 用 8,000,000 而门禁用 8,388,608），必须统一到门禁规格——<strong>门禁不放宽，CI 也不得另立更松的标准</strong>。</p>
+<h2 id="6-结论与升级">6. 结论与升级</h2>
+<ul>
+<li><strong>结论：阻塞（BLOCKED）</strong>。<code>spec/ci-stages.md</code> 未到场，N1–N10 无法判定。</li>
+<li><strong>升级</strong>：请上级 Agent 通知构建发布在 <strong>2026-12-29 18:00</strong> 前提交，并在 12-30 T-20 演练中同时验证 N4（负例真红）与 N7（分支保护）。</li>
+<li><strong>复评触发</strong>：<code>spec/ci-stages.md</code> 提交后，QA 45 分钟内完成 N1–N10 并签字；负例真红证据可延到 T-20（12-30 10:00）补齐，但 N1/N3/N6 必须当场过。</li>
+</ul>
+<h2 id="7-签字">7. 签字</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>结论</th>
+<th>时点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>测试（QA）</td>
+<td>阻塞：规格未到场；负例复现手法与 10 项检查已就绪</td>
+<td>2026-12-27</td>
+</tr>
+<tr class="even">
+<td>构建发布（owner）</td>
+<td>待签</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>架构师（放行）</td>
+<td>待签</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-10-c7-12q-blindtest.html"><span class="pn-label">← 上一篇</span><span class="pn-title">C-7 生成记录 · 12 问盲测报告（v4.0 最终复跑）</span></a><a class="pn-item pn-right" href="T-17-qg5-size-unit-cosign.html"><span class="pn-label">下一篇 →</span><span class="pn-title">CR-007 / QG5 体积读数口径 — 测试联署与复核记录</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

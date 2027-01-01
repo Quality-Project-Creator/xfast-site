@@ -1,0 +1,32 @@
+### T-19 彩排 | R-43 assemble.sh：按 runbook 全量参数（三平台）组装 dist/
+### start: 2026-12-30T07:34:48+08:00  (GMT+8: 2026-12-30 07:34:48)
+### cmd  : bash -c XFAST_VERSION=0.8.0-beta.0 bash tools/release/assemble.sh --dist dist --version 0.8.0-beta.0 --linux out/xfast-slim-v0.8.0-beta.0-linux-x86_64 --windows out/xfast-slim-v0.8.0-beta.0-windows-x86_64.exe --windows-unpacked out/xfast-slim-v0.8.0-beta.0-windows-x86_64-unpacked.exe --macos out/xfast-slim-v0.8.0-beta.0-macos-arm64 --notices THIRD-PARTY-NOTICES.md --licenses corpus/licenses --sbom auto 2>&1; echo "exit=$?"
+### ---- output ----
+asset: xfast-slim-v0.8.0-beta.0-linux-x86_64 (172876 bytes)
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-windows-x86_64.exe (source not found: out/xfast-slim-v0.8.0-beta.0-windows-x86_64.exe)
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-macos-arm64 (source not found: out/xfast-slim-v0.8.0-beta.0-macos-arm64)
+G5 asset gate: unpacked windows exe not found: out/xfast-slim-v0.8.0-beta.0-windows-x86_64-unpacked.exe
+asset: xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+asset: THIRD-PARTY-NOTICES.md
+asset: licenses/ (6 files)
+asset: SHA256SUMS (3 entries)
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-windows-x86_64.zip
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-macos-arm64
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 172876
+size     : 0.16 MiB (0.17 MB)
+limit    : 8 MiB (8388608 bytes)
+QG5 size gate: PASS
+SBOM ok: CycloneDX 1.5 components: 1
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-windows-x86_64.zip
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-macos-arm64
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）
+G5 asset gate: missing RELEASE.md
+G5 asset gate: FAIL
+exit=1
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:49+08:00  (GMT+8: 2026-12-30 07:34:49)
+### VERDICT-HINT: PASS

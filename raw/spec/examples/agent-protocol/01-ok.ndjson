@@ -1,0 +1,4 @@
+{"v":1,"id":"h1","cmd":"hello"}
+{"v":1,"id":"h1","ok":true,"data":{"agent_version":"0.1.0","python":"3.11.9","cmds":["hello","profile","version"]}}
+{"v":1,"id":"p1","cmd":"profile","target":"app.py","budget_ms":5000,"collect":["cProfile","tracemalloc"]}
+{"v":1,"id":"p1","ok":true,"data":{"wall_ms":1830,"top":[{"func":"parse_rows","cum_ms":1120,"ncalls":1}],"peak_mem_kb":41230}}

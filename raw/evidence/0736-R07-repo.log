@@ -1,0 +1,38 @@
+### T-19 彩排 | R-07 仓库可见性/默认分支（§5 降级：gh 只读 + 本地 git init）
+### start: 2026-12-30T07:33:06+08:00  (GMT+8: 2026-12-30 07:33:06)
+### cmd  : bash -c 
+set -x
+gh repo view xfast-rehearsal --json visibility,defaultBranchRef 2>&1; echo "gh exit=$?"
+echo "--- §5 降级：本地一次性仓库（不触碰真实账号） ---"
+cd /home/user/xfast-rehearsal
+git init -q -b main . && echo "git init: ok"
+git config user.name  "xfast-build-rehearsal"
+git config user.email "build-rehearsal [at] redacted"
+git add -A && git -c commit.gpgsign=false commit -q -m "chore(T-19): rehearsal baseline snapshot (local-only, §5 degraded)" && echo "commit ok"
+git log --oneline -1
+git remote -v || echo "(no remote: 无凭据，未 push)"
+
+### ---- output ----
++ gh repo view xfast-rehearsal --json visibility,defaultBranchRef
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
++ echo 'gh exit=4'
+gh exit=4
++ echo '--- §5 降级：本地一次性仓库（不触碰真实账号） ---'
+--- §5 降级：本地一次性仓库（不触碰真实账号） ---
++ cd /home/user/xfast-rehearsal
++ git init -q -b main .
++ echo 'git init: ok'
+git init: ok
++ git config user.name xfast-build-rehearsal
++ git config user.email build-rehearsal [at] redacted
++ git add -A
++ git -c commit.gpgsign=false commit -q -m 'chore(T-19): rehearsal baseline snapshot (local-only, §5 degraded)'
++ echo 'commit ok'
+commit ok
++ git log --oneline -1
+7aa33d3 chore(T-19): rehearsal baseline snapshot (local-only, §5 degraded)
++ git remote -v
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:23+08:00  (GMT+8: 2026-12-30 07:33:23)
+### VERDICT-HINT: PASS

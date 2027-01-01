@@ -1,0 +1,11 @@
+### T-19 彩排 | R-30 G2 记录：模型体积构成
+### start: 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### cmd  : bash -c ls -l model.xfd /tmp/t19/model.xfd 2>&1; echo "无 .xfd 产物（modelgen 不可用）"
+### ---- output ----
+ls: cannot access 'model.xfd': 没有那个文件或目录
+ls: cannot access '/tmp/t19/model.xfd': 没有那个文件或目录
+无 .xfd 产物（modelgen 不可用）
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### VERDICT-HINT: PASS

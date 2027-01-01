@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "project": { "id": "demo-py", "root": ".", "language": "python", "scale_hint": "m" },
+  "commands": {
+    "build": { "cmd": "python -m build --wheel", "timeout_s": 300 },
+    "test": { "cmd": "pytest -q", "timeout_s": 600, "expect_exit": [0, 5] },
+    "run": { "cmd": "python -m demo --self-check" },
+    "bench": { "cmd": "pytest -q bench/", "timeout_s": 900 }
+  },
+  "entrypoints": [
+    { "path": "src/demo/__main__.py", "kind": "cli", "hot": true,
+      "probe": { "input": "--self-check", "expect_exit": 0, "timeout_s": 30 } }
+  ],
+  "bench": { "metric": "wall_ms", "samples": 7, "warmup": 1, "regression_budget_pct": 5 },
+  "scope": {
+    "forbidden_paths": ["migrations/**", "vendor/**", ".github/**"],
+    "max_files_changed": 40,
+    "max_diff_lines": 2000,
+    "allow_dependency_change": false,
+    "allow_test_edit": false
+  },
+  "constraints": { "budget_wall_s": 600, "max_tier": "t2", "network": "deny", "workers": 4 }
+}

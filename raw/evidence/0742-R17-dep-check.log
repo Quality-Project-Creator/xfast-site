@@ -1,0 +1,10 @@
+### T-19 彩排 | R-17 依赖方向检查 dep_check.sh
+### start: 2026-12-30T07:33:40+08:00  (GMT+8: 2026-12-30 07:33:40)
+### cmd  : bash tools/ci/dep_check.sh
+### ---- output ----
+dep-check: 无法执行（仓库尚无 Cargo.toml，M0 开工门之前没有 crate）
+dep-check: 按 T-13 退出码约定返回 2（不可视为 PASS）
+### ---- end ----
+### exit: 2
+### end  : 2026-12-30T07:33:40+08:00  (GMT+8: 2026-12-30 07:33:40)
+### VERDICT-HINT: non-zero

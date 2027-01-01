@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-015：最小代码量原则（实现层） · Xfast</title>
+<meta name="description" content="状态：提案（CR-011），待架构师/核心/测试联署 日期：2026-12-31 来源：design/minimal-code-plan.md（已归并，保留为来源件） 约束：只改实现方式；功能、性能值（60 s / 180 MB / 250 ms / 1 µs）、体积 8,388,608 B、…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#design">设计 / Design</a><span>/</span>
+    <span class="mono">adr-015-minimal-code.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">design</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>ADR-015：最小代码量原则（实现层）</h1>
+    <p class="doc-desc">状态：提案（CR-011），待架构师/核心/测试联署 日期：2026-12-31 来源：design/minimal-code-plan.md（已归并，保留为来源件） 约束：只改实现方式；功能、性能值（60 s / 180 MB / 250 ms / 1 µs）、体积 8,388,608 B、…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/design/adr-015-minimal-code.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/design/adr-015-minimal-code.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="design/adr-015-minimal-code.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">design/adr-015-minimal-code.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">4.7 KB <span class="muted">(4766 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-31</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">a89925900564d7fb9bdb8b1aaa5fb180891eac3e2596a51c1b4fa941b5c5c975</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><ul>
+<li><strong>状态</strong>：提案（CR-011），待架构师/核心/测试联署</li>
+<li><strong>日期</strong>：2026-12-31</li>
+<li><strong>来源</strong>：<code>design/minimal-code-plan.md</code>（已归并，保留为来源件）</li>
+<li><strong>约束</strong>：只改实现方式；功能、性能值（60 s / 180 MB / 250 ms / 1 µs）、体积 <strong>8,388,608 B</strong>、退出码 0/2/64/65/66、C-1–C-7 契约、规则集与模型能力<strong>全部不变</strong>；不新增审计或冻结流程；不新增流程编号。</li>
+</ul>
+<h2 id="1-背景">1. 背景</h2>
+<p>v1.0 §3.2 的 crate 划分按职责给出，但未约束「实现密度」。开发前估算为 <strong>23,800 行</strong>（Rust），其中 adapter、patch、modelgen 三处占一半以上。这些代码大多不是被需求驱动的，而是被「通用化」驱动的：五个 adapter 各写一套、patch 自建 AST、训练与编码绑在 Rust 里。</p>
+<h2 id="2-决策三条原则">2. 决策（三条原则）</h2>
+<ol type="1">
+<li><strong>同一事实只实现一次</strong>：<code>xfast-facts</code> 的事实向量既是下游输入，也是补丁等价校验的依据，不建第二套 AST。</li>
+<li><strong>契约已限定的地方不写通用引擎</strong>：C-5 的路径语法、C-1 的 YAML 子集、C-2 的 IR 形状均已封死；通用解析器在此是负资产。</li>
+<li><strong>能移出发行包的环节就移出</strong>：训练/基线生成移至离线脚本；发行包只留解码与推理。</li>
+</ol>
+<h2 id="3-采纳的-12-项净-13600-行--57">3. 采纳的 12 项（净 −13,600 行 / −57%）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>改法</th>
+<th>代码量（Rust/脚本/数据）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>5 个 adapter 合并为表驱动（规则表 + 解释器 + 5 入口）</td>
+<td>9,000→3,000 / 0 / +400</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>patch 等价校验复用 fact 向量</td>
+<td>2,600→1,200</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>训练移出 Rust（离线 Python → 树 JSON，Rust 只留编码）</td>
+<td>2,000→700 / +250</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>手写 YAML emitter（输出侧禁用 YAML 库）</td>
+<td>900→250</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td>C-5 手写校验器（不引 schema 引擎）</td>
+<td>900→400</td>
+</tr>
+<tr class="even">
+<td>A6</td>
+<td>并行用 <code>std::thread::scope</code> + <code>mpsc</code>（不引 rayon）</td>
+<td>1,400→800</td>
+</tr>
+<tr class="odd">
+<td>A7</td>
+<td>facts 用 <code>Vec&lt;u64&gt;</code>/<code>Vec&lt;f32&gt;</code> + <code>static</code> 表</td>
+<td>1,200→500</td>
+</tr>
+<tr class="even">
+<td>A8</td>
+<td>model 单次解压 + 定长遍历，trace 复用遍历器</td>
+<td>1,500→700</td>
+</tr>
+<tr class="odd">
+<td>A9</td>
+<td>corpus 裁决用 <code>match</code> 优先级表</td>
+<td>1,000→450</td>
+</tr>
+<tr class="even">
+<td>A10</td>
+<td>CLI 用 <code>lexopt</code>（待核）或 std 手写</td>
+<td>800→300</td>
+</tr>
+<tr class="odd">
+<td>A11</td>
+<td>contract+planner+budget 合并，整数比较</td>
+<td>900→400</td>
+</tr>
+<tr class="even">
+<td>A12</td>
+<td>verify 直接消费 C-5 字段，中位数+阈值判定</td>
+<td>1,800→900</td>
+</tr>
+</tbody>
+</table>
+<p><strong>合计</strong>：23,800 → 10,200（Rust 9,550 + 脚本 250 + 表 400）。</p>
+<p><strong>局部回退规则</strong>：任一项在现有 fixture 上出现 <strong>1 字节</strong>差异或任一断言越界，<strong>该项整体撤回</strong>，不做局部妥协。</p>
+<h2 id="4-否决的-8-项">4. 否决的 8 项</h2>
+<table>
+<thead>
+<tr class="header">
+<th>提议</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>JS/TS 降级为「统计类事实」</td>
+<td>改事实集 ⇒ 改模型输入与产出，违反零变化；A1 改为按语言粒度回退</td>
+</tr>
+<tr class="even">
+<td>换 <code>.xfd</code> 压缩/格式</td>
+<td>C-3 已冻结，改格式即改契约</td>
+</tr>
+<tr class="odd">
+<td>引 <code>rayon</code></td>
+<td>work-stealing 顺序不定，为逐字节一致需二次排序，净收益≈0</td>
+</tr>
+<tr class="even">
+<td>引通用 JSON Schema 引擎</td>
+<td>&gt;300 KB 且拖 <code>regex</code>/<code>url</code>，相对 150 行手写是负资产</td>
+</tr>
+<tr class="odd">
+<td>用 <code>tree-sitter</code> 统一 5 语言</td>
+<td>每 grammar 200–500 KB，易击穿 8,388,608 B；C 依赖的 musl 静态未验证</td>
+</tr>
+<tr class="even">
+<td>重训模型/调树阈值</td>
+<td>改能力；A3 只搬实现，树与 <code>.xfd</code> 字节不变</td>
+</tr>
+<tr class="odd">
+<td>减少 fixture / 向量数 / 降 coverage 阈值</td>
+<td>放宽门禁，与省代码无关</td>
+</tr>
+<tr class="even">
+<td><code>.xfd</code> 改 mmap 加载</td>
+<td>≤8 MiB 直接读入更简单，对 250 ms 无收益</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-依赖引入三关未过不得-cargo-add">5. 依赖引入三关（未过不得 <code>cargo add</code>）</h2>
+<ol type="1">
+<li>许可允许静态链接与商用；</li>
+<li><code>cargo bloat</code> 后总体积仍 ≤ <strong>8,388,608 B</strong>；</li>
+<li><code>unshare -n</code> 全流程无网络。</li>
+</ol>
+<p><strong>网络现状</strong>：<code>api.github.com</code> 返回 <strong>403</strong>，<code>serde_json</code>/<code>lexopt</code>/<code>clap</code>/<code>sha2</code>/<code>syn</code>/<code>oxc_parser</code>/<code>swc</code>/<code>rustpython-parser</code>/<code>thiserror</code>/<code>globset</code>/<code>similar</code>/<code>criterion</code>/<code>insta</code> 的版本、许可、体积<strong>均未核实</strong>，本 ADR 不作可用性结论。 <strong>确定无依赖实现</strong>：YAML 输出、C-5 校验、并行调度、事实存储、决策树推理、diff 生成。</p>
+<h2 id="6-后果">6. 后果</h2>
+<ul>
+<li><strong>正面</strong>：开发量 −57%；发行包依赖面收窄；关键路径（fact→patch→verify）共用一套数据结构。</li>
+<li><strong>负面</strong>：A1 的规则表成为新的"配置逻辑"风险点（单表 &gt;200 行须拆回代码）；A3 的 Python 脚本成为不可进 CI 的旁路，须由现有 fixture 兜住（树/<code>.xfd</code> 字节不变）。</li>
+<li><strong>门禁</strong>：QG1–QG11 阈值<strong>零改动</strong>；QG5 体积断言仍为 8,388,608 B。</li>
+<li><strong>未覆盖</strong>：v1.0 §4.5 的「输出侧禁用 YAML 库」属实现说明，触及签字页，<strong>按 §7.0.5 CR 单独提交</strong>，本 ADR 不代其生效。</li>
+</ul>
+<h2 id="7-记录去向不新增流程编号">7. 记录去向（不新增流程编号）</h2>
+<ul>
+<li>代码量预算替换表 → <strong>T-11</strong> 既有断言表附注；</li>
+<li>体积/依赖体检 → <strong>T-17</strong> 既有断言表附注。</li>
+</ul>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="adr-014-rattle-handover-a-prime.html"><span class="pn-label">← 上一篇</span><span class="pn-title">ADR-014：rattle 交接形态裁定（A′：仅产物交接）</span></a><a class="pn-item pn-right" href="alt-release-plan-2027-01-01.html"><span class="pn-label">下一篇 →</span><span class="pn-title">Xfast 替代发布路径方案（不依赖 GitHub）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

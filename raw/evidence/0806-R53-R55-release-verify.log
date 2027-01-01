@@ -1,0 +1,37 @@
+### T-19 彩排 | R-53/R-54/R-55 资产数、转公开、下载可用性
+### start: 2026-12-30T07:35:05+08:00  (GMT+8: 2026-12-30 07:35:05)
+### cmd  : bash -c 
+echo "--- R-53 资产数 ---"
+gh release view v0.8.0-beta.0 --repo xfast-tools/xfast-rehearsal --json assets --jq ".assets | length" 2>&1; echo "exit=$?"
+echo "--- R-54 转公开+改可见性 ---"
+gh release edit v0.8.0-beta.0 --repo xfast-tools/xfast-rehearsal --draft=false 2>&1; echo "exit=$?"
+gh repo edit xfast-tools/xfast-rehearsal --visibility public 2>&1; echo "exit=$?"
+echo "--- R-55 下载可用性（A1 ≤600 s） ---"
+curl -sSI --max-time 15 https://github.com/xfast-tools/xfast-rehearsal/releases/download/v0.8.0-beta.0/SHA256SUMS 2>&1 | head -3
+echo "--- 本地 dist/ 资产计数（对照 7 个） ---"
+ls -1 dist/ | wc -l; ls -1 dist/
+
+### ---- output ----
+--- R-53 资产数 ---
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+exit=4
+--- R-54 转公开+改可见性 ---
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+exit=4
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+exit=4
+--- R-55 下载可用性（A1 ≤600 s） ---
+HTTP/1.1 200 OK
+date: Tue, 29 Dec 2026 23:35:05 GMT
+
+--- 本地 dist/ 资产计数（对照 7 个） ---
+5
+licenses
+SHA256SUMS
+THIRD-PARTY-NOTICES.md
+xfast-slim-v0.8.0-beta.0-linux-x86_64
+xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:06+08:00  (GMT+8: 2026-12-30 07:35:06)
+### VERDICT-HINT: PASS

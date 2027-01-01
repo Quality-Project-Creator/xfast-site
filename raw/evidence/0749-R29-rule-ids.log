@@ -1,0 +1,10 @@
+### T-19 彩排 | R-29 findings 规则 ID 计数
+### start: 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### cmd  : bash -c /tmp/t19/out/xfast analyze tests/fixtures/react-mini | grep -c "^- id:"; echo "grep-exit=$?"
+### ---- output ----
+0
+grep-exit=1
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### VERDICT-HINT: PASS

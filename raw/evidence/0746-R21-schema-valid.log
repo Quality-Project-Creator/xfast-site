@@ -1,0 +1,10 @@
+### T-19 彩排 | R-21 G1 输出过契约校验
+### start: 2026-12-30T07:33:58+08:00  (GMT+8: 2026-12-30 07:33:58)
+### cmd  : python3 spec/tools/validate_yaml_contract.py /tmp/t19/g1.yaml
+### ---- output ----
+FAIL  /tmp/t19/g1.yaml
+      SCHEMA summary: 'by_severity' is a required property
+### ---- end ----
+### exit: 1
+### end  : 2026-12-30T07:33:59+08:00  (GMT+8: 2026-12-30 07:33:59)
+### VERDICT-HINT: non-zero

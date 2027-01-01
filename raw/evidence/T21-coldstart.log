@@ -1,0 +1,15 @@
+### T-21/T-18: coldstart (median of 7, artifact = UPX-packed ELF)
+usage: coldstart.py [-h] --bin BIN [--args ARGS] [--cwd CWD] [--runs RUNS]
+                    --limit-ms LIMIT_MS [--drop-caches] [--label LABEL]
+                    [--timeout TIMEOUT]
+coldstart.py: error: argument --args: expected one argument
+
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64 (analyze)
+argv     : ['analyze', 'tests/fixtures/react-mini']
+runs     : 7 (drop_caches ok: 0/0)
+samples  : 11.8 11.4 11.4 11.5 11.5 11.5 13.0
+median   : 11.5 ms
+min/max  : 11.4 / 13.0 ms
+p90      : 13.0 ms
+limit    : 250.0 ms (median)
+QG5 coldstart gate: PASS

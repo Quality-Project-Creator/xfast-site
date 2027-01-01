@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-22 发布与撤稿演练（runbook + 记录） · Xfast</title>
+<meta name="description" content="撤回预算：删 Release（10 s）+ 删 tag（10 s）+ 校验 404（30 s）+ 公告（120 s）≈ 170 s。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">T-22-release-drill.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-22 发布与撤稿演练（runbook + 记录）</h1>
+    <p class="doc-desc">撤回预算：删 Release（10 s）+ 删 tag（10 s）+ 校验 404（30 s）+ 公告（120 s）≈ 170 s。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/spec/drills/T-22-release-drill.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/spec/drills/T-22-release-drill.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/drills/T-22-release-drill.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/drills/T-22-release-drill.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.1 KB <span class="muted">(6252 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">3d5944c51067e0b32cecf28b113d09386f47b8a060e3eff6be501a938f872a69</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-22 发布与撤稿演练（构建发布 + 产品经理 联署）</td>
+</tr>
+<tr class="even">
+<td>计划时点</td>
+<td>2026-12-30 17:00（GMT+8），01-01 21:00 实战复用</td>
+</tr>
+<tr class="odd">
+<td>本次执行</td>
+<td><strong>未执行（BLOCKED）</strong></td>
+</tr>
+<tr class="even">
+<td>阻塞点</td>
+<td>无 GitHub 凭据 ⇒ 无法创建草稿 Release / 转公开 / 撤回；无 T-21 的三平台产物 ⇒ 无法演练“资产齐全”路径</td>
+</tr>
+<tr class="odd">
+<td>升级对象</td>
+<td>架构师 / W6</td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>设计 §6.4、§7.2 必交付第 8 项、§7.3（21:00 发布 / 21:30 复验 / 5 分钟内可撤）、R12</td>
+</tr>
+<tr class="odd">
+<td>联署</td>
+<td>产品经理：撤稿后的对外措辞（T-27 撤稿模板）与是否重发 <code>alpha.0</code></td>
+</tr>
+<tr class="even">
+<td>与 PM 侧文档的关系</td>
+<td>本文是<strong>执行侧</strong>（命令、计时、干净性判定）；PM 侧脚本与记录表见 <code>docs/T-22-release-retraction-drill.md</code>。演练统一用占位版本 <strong><code>v0.0.0-drill</code></strong>（私有仓库，不发任何对外公告），本文命令中的 <code>$VERSION</code> 在演练时取该值</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-验收标准">1. 验收标准</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>判定项</th>
+<th>判定方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>草稿 → 公开 ≤ 10 分钟</td>
+<td>计时表（§4）总时长 ≤ 600 s</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>撤回 ≤ 5 分钟（§7.3 要求）</td>
+<td>从“决定撤”到“页面 404 + tag 删除/保留决策完成” ≤ 300 s</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>撤回后仓库状态干净</td>
+<td><code>gh release list</code> 无该版本；<code>git ls-remote --tags</code> 无残留（按决策）；无 orphan asset</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>撤稿公告同步</td>
+<td>T-27 撤稿模板已填并发出（PM 负责）</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td>撤回过程可复现</td>
+<td>全部动作走脚本/命令，不依赖网页点击</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-时间预算a1--600-s-的拆解">2. 时间预算（A1 ≤ 600 s 的拆解）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>步</th>
+<th>动作</th>
+<th>预算</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>上传 7 个资产到草稿</td>
+<td>90 s</td>
+<td>总体积 &lt; 30 MB，正常 30–60 s</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>QG1–QG7 逐项核对并签字</td>
+<td>180 s</td>
+<td>用 <code>spec/quality-gates.md</code> 的 checklist，禁止“目测”</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>转公开（<code>--draft=false</code>）</td>
+<td>30 s</td>
+<td>API 立即生效</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>页面自检（资产可见、大小与 SHA256SUMS 一致）</td>
+<td>90 s</td>
+<td>打开 7 个链接，抽 2 个下载</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>公告（PM，T-27 模板填空）</td>
+<td>120 s</td>
+<td>与转公开并行，不占串行时间</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>缓冲</td>
+<td>90 s</td>
+<td>用于重试一次失败步骤</td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td>合计</td>
+<td>≤ 510 s（余量 90 s）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>撤回预算：删 Release（10 s）+ 删 tag（10 s）+ 校验 404（30 s）+ 公告（120 s）≈ 170 s。</p>
+<h2 id="3-命令序列演练与实战同一套">3. 命令序列（演练与实战同一套）</h2>
+<h3 id="31-草稿">3.1 草稿</h3>
+<pre class="bash"><code>export GH_TOKEN=&lt;repo-admin&gt;
+VERSION=0.8.0-beta.0
+cd dist
+gh release create &quot;v$VERSION&quot; --draft \
+  --title &quot;Xfast v$VERSION — contract + skeleton preview&quot; \
+  --notes-file RELEASE.md \
+  xfast-slim-v$VERSION-windows-x86_64.exe \
+  xfast-slim-v$VERSION-windows-x86_64.zip \
+  xfast-slim-v$VERSION-linux-x86_64 \
+  xfast-slim-v$VERSION-macos-arm64 \
+  xfast-slim-v$VERSION-sbom.cdx.json \
+  SHA256SUMS THIRD-PARTY-NOTICES.md
+
+gh release view &quot;v$VERSION&quot; --json isDraft,assets \
+  --jq &#39;{draft:.isDraft, n:(.assets|length), names:[.assets[].name]}&#39;
+# 期望: {&quot;draft&quot;:true,&quot;n&quot;:7,...}</code></pre>
+<h3 id="32-转公开">3.2 转公开</h3>
+<pre class="bash"><code>START=$(date +%s)
+gh release edit &quot;v$VERSION&quot; --draft=false
+gh release view &quot;v$VERSION&quot; --json isDraft --jq .isDraft      # false
+END=$(date +%s); echo &quot;publish seconds: $((END-START))&quot;</code></pre>
+<h3 id="33-撤回决策点是否保留-tag">3.3 撤回（决策点：是否保留 tag）</h3>
+<pre class="bash"><code># 默认：保留 tag（便于复现构建与事后取证），只撤 Release 与资产
+gh release delete &quot;v$VERSION&quot; --yes
+
+# 若 W6 决定连 tag 一起撤（例如 tag 指向了错误提交）：
+#   gh release delete &quot;v$VERSION&quot; --yes --cleanup-tag
+#   注意：--cleanup-tag 会删除远端 tag，复现构建能力随之丢失，必须 W6 明确批准。
+
+gh release view &quot;v$VERSION&quot; || echo &quot;release gone (expected)&quot;
+gh api &quot;repos/xfast-tools/xfast/releases/tags/v$VERSION&quot; &gt;/dev/null 2&gt;&amp;1 \
+  &amp;&amp; echo &quot;API still returns release: 撤回未完成&quot; || echo &quot;API 404: ok&quot;</code></pre>
+<h3 id="34-状态干净的判定">3.4 “状态干净”的判定</h3>
+<pre class="bash"><code>gh release list --limit 20 | grep -c &quot;v$VERSION&quot;        # 期望 0
+gh api &quot;repos/xfast-tools/xfast/releases?per_page=100&quot; \
+  --jq &#39;[.[] | select(.tag_name==&quot;v&#39;&quot;$VERSION&quot;&#39;&quot;)] | length&#39;   # 期望 0
+git ls-remote --tags origin &quot;v$VERSION&quot;                 # 保留 tag 时有输出；删除后无输出</code></pre>
+<h2 id="4-记录表演练时填写">4. 记录表（演练时填写）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>步</th>
+<th>时间</th>
+<th>执行人</th>
+<th>结果</th>
+<th>用时(s)</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>建草稿</td>
+<td></td>
+<td>构建发布</td>
+<td>未执行（无凭据）</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>QG 核对</td>
+<td></td>
+<td>构建发布 + 测试</td>
+<td>未执行</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>转公开</td>
+<td></td>
+<td>构建发布</td>
+<td>未执行</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>页面自检</td>
+<td></td>
+<td>产品经理</td>
+<td>未执行</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>撤回</td>
+<td></td>
+<td>构建发布</td>
+<td>未执行</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>干净性校验</td>
+<td></td>
+<td>构建发布</td>
+<td>未执行</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>撤稿公告</td>
+<td></td>
+<td>产品经理</td>
+<td>未执行</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>总计</strong></td>
+<td></td>
+<td></td>
+<td><strong>未达成 A1/A2</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-演练必须覆盖的三种坏情况比顺利路径更有价值">5. 演练必须覆盖的三种“坏情况”（比顺利路径更有价值）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>注入的坏情况</th>
+<th>期望行为</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>草稿里少一个平台产物</td>
+<td><code>gh release create</code> 前被 <code>check_assets.sh</code> 拦住（G5 红），根本进不了草稿</td>
+<td>必须先跑 G5，再建草稿</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>资产上传后才发现 mac 未签名</td>
+<td>撤回决策在 5 分钟内做出；RELEASE 若已公开需同步撤稿公告（T-27）</td>
+<td>计时 ≤ 300 s</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>转公开后 30 分钟下载复验发现坏包</td>
+<td>按 §7.3 21:30 分支：撤 Release + 公告；<strong>不回滚 tag</strong>（便于定位坏包对应提交）</td>
+<td>干净性校验全过</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-风险与对策r12-落地">6. 风险与对策（R12 落地）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>风险</th>
+<th>现象</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CDN/页面缓存</td>
+<td>撤回后 zip 直链仍可下载数分钟</td>
+<td>以 API <code>404</code> 为判定依据，不以页面为准；公告里不承诺“立刻全部失效”</td>
+</tr>
+<tr class="even">
+<td>资产已被人下载</td>
+<td>撤回不等于收回</td>
+<td>公告说明“该版本作废，请勿使用”，并保留 SHA256SUMS 说明</td>
+</tr>
+<tr class="odd">
+<td>tag 误删</td>
+<td>复现构建断链</td>
+<td>默认保留 tag；<code>--cleanup-tag</code> 需 W6 批准</td>
+</tr>
+<tr class="even">
+<td>撤稿后无版本可发</td>
+<td>用户当天拿不到东西</td>
+<td>按 §7.4 改发 <code>v0.8.0-alpha.0</code>（同日同仓库），标题写 contract + skeleton preview</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-复跑指令">7. 复跑指令</h2>
+<pre class="bash"><code>GH_TOKEN=&lt;repo-admin&gt; bash tools/release/publish_drill.sh v0.8.0-beta.0 dist   # 见该脚本头注释</code></pre>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-21-package-drill.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-21 出包链路演练记录</span></a><a class="pn-item pn-right" href="../examples/agent/req-01.html"><span class="pn-label">下一篇 →</span><span class="pn-title">req-01.json</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

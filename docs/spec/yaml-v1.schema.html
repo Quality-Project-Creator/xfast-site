@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yaml-v1.schema.json · Xfast</title>
+<meta name="description" content="{">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">yaml-v1.schema.json</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">JSON</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>yaml-v1.schema.json</h1>
+    <p class="doc-desc">{</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/yaml-v1.schema.json">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/yaml-v1.schema.json" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/yaml-v1.schema.json">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/yaml-v1.schema.json</dd></div>
+      <div><dt>大小</dt><dd class="mono">13.3 KB <span class="muted">(13611 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">b30dbf0f825a0c78b5e13f82f68bcb808c5bffc47cf7ef8eb772f4716d82661c</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;urn:xfast:yaml:v1&quot;,
+  &quot;title&quot;: &quot;Xfast YAML v1 analyze report&quot;,
+  &quot;description&quot;: &quot;Frozen producer contract for `xfast analyze` output. Key order is part of the contract and is declared in x-xfast-key-order annotations; JSON Schema alone cannot enforce ordering, so QG1 also runs the reference contract validator. Readers MUST ignore unknown keys (forward compatibility); this schema is closed for the producer, so adding a producer key requires a schema change.&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-xfast-contract&quot;: {
+    &quot;name&quot;: &quot;yaml-v1&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;status&quot;: &quot;frozen&quot;,
+    &quot;frozen_at&quot;: &quot;2026-12-27&quot;,
+    &quot;design_ref&quot;: &quot;Xfast-v0.8.0-beta-design.md §4.5&quot;,
+    &quot;top_level_key_order&quot;: [
+      &quot;schema_version&quot;,
+      &quot;tool&quot;,
+      &quot;run&quot;,
+      &quot;environment&quot;,
+      &quot;capabilities&quot;,
+      &quot;findings&quot;,
+      &quot;budgets&quot;,
+      &quot;metrics&quot;,
+      &quot;verdict&quot;,
+      &quot;summary&quot;,
+      &quot;suppressed&quot;
+    ],
+    &quot;sort_rules&quot;: [
+      {
+        &quot;path&quot;: &quot;findings&quot;,
+        &quot;keys&quot;: [&quot;location.file&quot;, &quot;location.line&quot;, &quot;rule&quot;]
+      },
+      {
+        &quot;path&quot;: &quot;suppressed&quot;,
+        &quot;keys&quot;: [&quot;location.file&quot;, &quot;location.line&quot;, &quot;rule&quot;]
+      }
+    ],
+    &quot;copy_language&quot;: &quot;en&quot;,
+    &quot;max_message_length&quot;: 200
+  },
+  &quot;x-xfast-key-order&quot;: [
+    &quot;schema_version&quot;,
+    &quot;tool&quot;,
+    &quot;run&quot;,
+    &quot;environment&quot;,
+    &quot;capabilities&quot;,
+    &quot;findings&quot;,
+    &quot;budgets&quot;,
+    &quot;metrics&quot;,
+    &quot;verdict&quot;,
+    &quot;summary&quot;,
+    &quot;suppressed&quot;
+  ],
+  &quot;required&quot;: [
+    &quot;schema_version&quot;,
+    &quot;tool&quot;,
+    &quot;run&quot;,
+    &quot;capabilities&quot;,
+    &quot;findings&quot;,
+    &quot;budgets&quot;,
+    &quot;metrics&quot;,
+    &quot;verdict&quot;,
+    &quot;summary&quot;,
+    &quot;suppressed&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;schema_version&quot;: {
+      &quot;description&quot;: &quot;Bumped only on breaking changes. Additive fields keep version 1.&quot;,
+      &quot;const&quot;: 1
+    },
+    &quot;tool&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [&quot;name&quot;, &quot;version&quot;, &quot;corpus&quot;],
+      &quot;required&quot;: [&quot;name&quot;, &quot;version&quot;, &quot;corpus&quot;],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;name&quot;: { &quot;const&quot;: &quot;xfast&quot; },
+        &quot;version&quot;: {
+          &quot;description&quot;: &quot;Semver of the binary, e.g. 0.8.0-beta.0.&quot;,
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$&quot;
+        },
+        &quot;corpus&quot;: {
+          &quot;description&quot;: &quot;Locked corpus id and version.&quot;,
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[a-z0-9-]+@[0-9]+\\.[0-9]+\\.[0-9]+$&quot;
+        }
+      }
+    },
+    &quot;run&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [&quot;id&quot;, &quot;mode&quot;, &quot;target&quot;, &quot;stacks&quot;, &quot;offline&quot;, &quot;model&quot;],
+      &quot;required&quot;: [&quot;id&quot;, &quot;mode&quot;, &quot;target&quot;, &quot;stacks&quot;, &quot;offline&quot;, &quot;model&quot;],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;Derived from the input hash; never a timestamp or hostname.&quot;,
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^sha256:[0-9a-f]{64}$&quot;
+        },
+        &quot;mode&quot;: {
+          &quot;enum&quot;: [&quot;analyze&quot;, &quot;plan&quot;, &quot;apply&quot;, &quot;verify&quot;]
+        },
+        &quot;target&quot;: {
+          &quot;description&quot;: &quot;Relative scan root. Absolute paths are not emitted by default.&quot;,
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 1,
+          &quot;maxLength&quot;: 1024,
+          &quot;pattern&quot;: &quot;^(?![A-Za-z]:)(?!/).+$&quot;
+        },
+        &quot;stacks&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;uniqueItems&quot;: true,
+          &quot;items&quot;: {
+            &quot;enum&quot;: [&quot;react&quot;, &quot;next&quot;, &quot;web&quot;, &quot;react-native&quot;, &quot;expo&quot;, &quot;swiftui&quot;, &quot;python&quot;]
+          }
+        },
+        &quot;offline&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+        &quot;model&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;x-xfast-key-order&quot;: [&quot;id&quot;, &quot;nodes&quot;, &quot;checksum&quot;],
+          &quot;required&quot;: [&quot;id&quot;, &quot;nodes&quot;, &quot;checksum&quot;],
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;id&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^[a-z0-9][a-z0-9.-]{2,63}$&quot;
+            },
+            &quot;nodes&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+            &quot;checksum&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^sha256:[0-9a-f]{64}$&quot;
+            }
+          }
+        }
+      }
+    },
+    &quot;environment&quot;: {
+      &quot;description&quot;: &quot;Emitted only with --include-env. Free-form host description per the T-11 freeze card; no key order is part of the contract.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;maxProperties&quot;: 32,
+      &quot;additionalProperties&quot;: {
+        &quot;type&quot;: [&quot;string&quot;, &quot;number&quot;, &quot;boolean&quot;]
+      }
+    },
+    &quot;capabilities&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [&quot;analysis&quot;, &quot;measurement&quot;, &quot;degraded_reason&quot;],
+      &quot;required&quot;: [&quot;analysis&quot;, &quot;measurement&quot;],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;analysis&quot;: { &quot;enum&quot;: [&quot;full&quot;, &quot;partial&quot;] },
+        &quot;measurement&quot;: { &quot;enum&quot;: [&quot;full&quot;, &quot;degraded&quot;, &quot;unavailable&quot;] },
+        &quot;degraded_reason&quot;: {
+          &quot;description&quot;: &quot;Closed set registered in T-11 C-1. No new semantic categories without CR.&quot;,
+          &quot;enum&quot;: [
+            &quot;pyagent_unavailable&quot;,
+            &quot;no_runtime_metrics_imported&quot;,
+            &quot;pyagent_timeout&quot;,
+            &quot;arch_mismatch&quot;
+          ]
+        }
+      },
+      &quot;allOf&quot;: [
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: { &quot;analysis&quot;: { &quot;const&quot;: &quot;partial&quot; } },
+            &quot;required&quot;: [&quot;analysis&quot;]
+          },
+          &quot;then&quot;: { &quot;required&quot;: [&quot;degraded_reason&quot;] }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: { &quot;measurement&quot;: { &quot;enum&quot;: [&quot;degraded&quot;, &quot;unavailable&quot;] } },
+            &quot;required&quot;: [&quot;measurement&quot;]
+          },
+          &quot;then&quot;: { &quot;required&quot;: [&quot;degraded_reason&quot;] }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;analysis&quot;: { &quot;const&quot;: &quot;full&quot; },
+              &quot;measurement&quot;: { &quot;const&quot;: &quot;full&quot; }
+            },
+            &quot;required&quot;: [&quot;analysis&quot;, &quot;measurement&quot;]
+          },
+          &quot;then&quot;: { &quot;not&quot;: { &quot;required&quot;: [&quot;degraded_reason&quot;] } }
+        }
+      ]
+    },
+    &quot;findings&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: { &quot;$ref&quot;: &quot;#/$defs/finding&quot; }
+    },
+    &quot;budgets&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: { &quot;$ref&quot;: &quot;#/$defs/budget&quot; }
+    },
+    &quot;metrics&quot;: {
+      &quot;description&quot;: &quot;Imported or measured numeric metrics. Empty object when nothing was imported.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;propertyNames&quot;: { &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$&quot; },
+      &quot;additionalProperties&quot;: { &quot;type&quot;: &quot;number&quot; }
+    },
+    &quot;verdict&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [&quot;keep&quot;, &quot;revert&quot;, &quot;ledger&quot;],
+      &quot;required&quot;: [&quot;keep&quot;, &quot;revert&quot;, &quot;ledger&quot;],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;keep&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;uniqueItems&quot;: true,
+          &quot;items&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^P-[0-9]{3,6}$&quot; }
+        },
+        &quot;revert&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;uniqueItems&quot;: true,
+          &quot;items&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^P-[0-9]{3,6}$&quot; }
+        },
+        &quot;ledger&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^(?![A-Za-z]:)(?!/).+\\.yaml$&quot;
+        }
+      }
+    },
+    &quot;summary&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [&quot;findings&quot;, &quot;by_severity&quot;, &quot;estimated_total_gain&quot;],
+      &quot;required&quot;: [&quot;findings&quot;, &quot;by_severity&quot;, &quot;estimated_total_gain&quot;],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;findings&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 0 },
+        &quot;by_severity&quot;: {
+          &quot;description&quot;: &quot;Zero-valued severities are omitted (T-11 C-1 freeze), e.g. {critical: 1, high: 1}.&quot;,
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;x-xfast-key-order&quot;: [&quot;critical&quot;, &quot;high&quot;, &quot;medium&quot;, &quot;low&quot;],
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;critical&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+            &quot;high&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+            &quot;medium&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+            &quot;low&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 }
+          }
+        },
+        &quot;estimated_total_gain&quot;: { &quot;enum&quot;: [&quot;none&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot;] }
+      }
+    },
+    &quot;suppressed&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: { &quot;$ref&quot;: &quot;#/$defs/suppressed&quot; }
+    }
+  },
+  &quot;$defs&quot;: {
+    &quot;relativePath&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 1024,
+      &quot;pattern&quot;: &quot;^(?![A-Za-z]:)(?!/).+$&quot;
+    },
+    &quot;ruleId&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,4}$&quot;
+    },
+    &quot;asciiCopy&quot;: {
+      &quot;description&quot;: &quot;English-only copy: printable ASCII, no CJK.&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 200,
+      &quot;pattern&quot;: &quot;^[ -~]*$&quot;
+    },
+    &quot;location&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [&quot;file&quot;, &quot;line&quot;, &quot;column&quot;],
+      &quot;required&quot;: [&quot;file&quot;, &quot;line&quot;, &quot;column&quot;],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;file&quot;: { &quot;$ref&quot;: &quot;#/$defs/relativePath&quot; },
+        &quot;line&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;column&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 }
+      }
+    },
+    &quot;finding&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [
+        &quot;id&quot;,
+        &quot;rule&quot;,
+        &quot;severity&quot;,
+        &quot;impact_source&quot;,
+        &quot;confidence&quot;,
+        &quot;location&quot;,
+        &quot;evidence&quot;,
+        &quot;decision_path&quot;,
+        &quot;recommendation&quot;,
+        &quot;patch&quot;,
+        &quot;advisory&quot;
+      ],
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;rule&quot;,
+        &quot;severity&quot;,
+        &quot;impact_source&quot;,
+        &quot;confidence&quot;,
+        &quot;location&quot;,
+        &quot;evidence&quot;,
+        &quot;decision_path&quot;,
+        &quot;recommendation&quot;,
+        &quot;patch&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^F-[0-9]{3,6}$&quot; },
+        &quot;rule&quot;: { &quot;$ref&quot;: &quot;#/$defs/ruleId&quot; },
+        &quot;severity&quot;: { &quot;enum&quot;: [&quot;critical&quot;, &quot;high&quot;, &quot;medium&quot;, &quot;low&quot;] },
+        &quot;impact_source&quot;: {
+          &quot;description&quot;: &quot;Corpus provenance: skill#rule-file#IMPACT.&quot;,
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[a-z0-9-]+#[a-z0-9-]+#[A-Z][A-Z-]*$&quot;
+        },
+        &quot;confidence&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0, &quot;maximum&quot;: 1 },
+        &quot;location&quot;: { &quot;$ref&quot;: &quot;#/$defs/location&quot; },
+        &quot;evidence&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;x-xfast-key-order&quot;: [&quot;fact&quot;, &quot;detail&quot;],
+          &quot;required&quot;: [&quot;fact&quot;, &quot;detail&quot;],
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;fact&quot;: {
+              &quot;description&quot;: &quot;Must be a frozen fact key from spec/facts-v0.md.&quot;,
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,4}$&quot;
+            },
+            &quot;detail&quot;: { &quot;$ref&quot;: &quot;#/$defs/asciiCopy&quot; }
+          }
+        },
+        &quot;decision_path&quot;: {
+          &quot;description&quot;: &quot;Node ids visited in the decision forest, root first.&quot;,
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;maxItems&quot;: 32,
+          &quot;items&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 0 }
+        },
+        &quot;recommendation&quot;: { &quot;$ref&quot;: &quot;#/$defs/asciiCopy&quot; },
+        &quot;patch&quot;: {
+          &quot;description&quot;: &quot;Patch suggestion only. beta.0 never applies patches; null means no template applies.&quot;,
+          &quot;oneOf&quot;: [
+            { &quot;type&quot;: &quot;null&quot; },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;x-xfast-key-order&quot;: [&quot;id&quot;, &quot;kind&quot;, &quot;template&quot;, &quot;safe&quot;],
+              &quot;required&quot;: [&quot;id&quot;, &quot;kind&quot;, &quot;template&quot;, &quot;safe&quot;],
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^P-[0-9]{3,6}$&quot; },
+                &quot;kind&quot;: { &quot;enum&quot;: [&quot;rewrite&quot;] },
+                &quot;template&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){1,4}$&quot;
+                },
+                &quot;safe&quot;: { &quot;type&quot;: &quot;boolean&quot; }
+              }
+            }
+          ]
+        },
+        &quot;advisory&quot;: {
+          &quot;description&quot;: &quot;Additive v1 field: true when the finding is advisory-only (no patch automation). Default false when absent.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      }
+    },
+    &quot;budget&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [&quot;metric&quot;, &quot;limit&quot;, &quot;declared_by&quot;, &quot;observed&quot;, &quot;status&quot;],
+      &quot;required&quot;: [&quot;metric&quot;, &quot;limit&quot;, &quot;declared_by&quot;, &quot;observed&quot;, &quot;status&quot;],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;metric&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$&quot;
+        },
+        &quot;limit&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 },
+        &quot;declared_by&quot;: {
+          &quot;description&quot;: &quot;All conflicting sources, never merged away.&quot;,
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;uniqueItems&quot;: true,
+          &quot;items&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[a-z0-9][a-z0-9-]{1,63}$&quot; }
+        },
+        &quot;observed&quot;: {
+          &quot;oneOf&quot;: [{ &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0 }, { &quot;type&quot;: &quot;null&quot; }]
+        },
+        &quot;status&quot;: { &quot;enum&quot;: [&quot;within&quot;, &quot;exceed&quot;, &quot;unknown&quot;] }
+      }
+    },
+    &quot;suppressed&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-xfast-key-order&quot;: [&quot;rule&quot;, &quot;location&quot;, &quot;reason&quot;, &quot;overruled_by&quot;],
+      &quot;required&quot;: [&quot;rule&quot;, &quot;location&quot;, &quot;reason&quot;, &quot;overruled_by&quot;],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;rule&quot;: { &quot;$ref&quot;: &quot;#/$defs/ruleId&quot; },
+        &quot;location&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;x-xfast-key-order&quot;: [&quot;file&quot;, &quot;line&quot;, &quot;column&quot;],
+          &quot;required&quot;: [&quot;file&quot;, &quot;line&quot;],
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;file&quot;: { &quot;$ref&quot;: &quot;#/$defs/relativePath&quot; },
+            &quot;line&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+            &quot;column&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 }
+          }
+        },
+        &quot;reason&quot;: {
+          &quot;description&quot;: &quot;snake_case conflict code, e.g. conflict_memo_overuse.&quot;,
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]{2,63}$&quot;
+        },
+        &quot;overruled_by&quot;: { &quot;$ref&quot;: &quot;#/$defs/ruleId&quot; }
+      }
+    }
+  }
+}
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="xfd-header.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-09 .xfd 模型头契约（frozen 1.1.0）</span></a><a class="pn-item pn-right" href="../docs/D0-status-summary.html"><span class="pn-label">下一篇 →</span><span class="pn-title">D0 状态汇总（2026-12-27 设计基线日）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

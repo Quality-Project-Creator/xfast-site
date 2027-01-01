@@ -1,0 +1,507 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:e30671c6-78fc-59ff-8b16-e99341f7f026",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2027-01-01T08:20:07+08:00",
+    "tools": [
+      {
+        "vendor": "Xfast",
+        "name": "tools/release/assemble.sh + local SBOM generator",
+        "version": "1.0"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Xfast BUILD（构建发布工程师）"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "app:xfast@0.8.0-alpha.0",
+      "name": "xfast",
+      "version": "0.8.0-alpha.0",
+      "description": "Xfast slim CLI — contract + skeleton preview (Linux x86_64)",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:release_status",
+          "value": "NOT RELEASED / HOLD"
+        },
+        {
+          "name": "xfast:variant",
+          "value": "slim（不含内置 CPython/PSF 运行时）"
+        },
+        {
+          "name": "xfast:platforms",
+          "value": "linux-x86_64（windows/macos 未构建、未上架）"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file:xfast-slim-v0.8.0-alpha.0-linux-x86_64",
+      "name": "xfast-slim-v0.8.0-alpha.0-linux-x86_64",
+      "version": "0.8.0-alpha.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ecb355175f9b64c8fbca0a3ce07b19af111047d50feb18b4aacf1727e888205e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:bytes",
+          "value": "161220"
+        },
+        {
+          "name": "xfast:format",
+          "value": "ELF 64-bit LSB executable, x86_64 (musl static)"
+        },
+        {
+          "name": "xfast:bytes_raw",
+          "value": "2083000"
+        },
+        {
+          "name": "xfast:sha256_raw",
+          "value": "b7b4cd8f467b27d8600c283bcf6577494d706fb4884bfe3e2d076dbacef2b09c"
+        },
+        {
+          "name": "xfast:bytes_stripped",
+          "value": "393528"
+        },
+        {
+          "name": "xfast:sha256_stripped",
+          "value": "1fe3d45ee8f2ac92186ce201be9414848b588549903af2c559d2023a83b3199e"
+        },
+        {
+          "name": "xfast:strip",
+          "value": "strip -s（构建侧 dist-alpha 完成；本包为 strip 后产物）"
+        },
+        {
+          "name": "xfast:upx_version",
+          "value": "5.0.2"
+        },
+        {
+          "name": "xfast:upx_args",
+          "value": "--best --lzma"
+        },
+        {
+          "name": "xfast:upx_test",
+          "value": "PASS（upx --test 5.0.2）"
+        },
+        {
+          "name": "xfast:upx_ratio_vs_raw",
+          "value": "0.0774"
+        },
+        {
+          "name": "xfast:upx_ratio_vs_stripped",
+          "value": "0.4097"
+        },
+        {
+          "name": "xfast:release_status",
+          "value": "NOT RELEASED / HOLD（2027-01-01 裁定）"
+        },
+        {
+          "name": "xfast:version_output",
+          "value": "xfast 0.8.0-alpha.0 (capacity: contract-preview)"
+        },
+        {
+          "name": "xfast:analyze_exit_code",
+          "value": "5（本版刻意不可用，不产出报告）"
+        },
+        {
+          "name": "xfast:scope",
+          "value": "contract + skeleton preview, Linux x86_64 only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "corpus:addyosmani/agent-skills@7676817c/performance-optimization",
+      "name": "performance-optimization",
+      "version": "performance-experts-1.0.3@7676817c",
+      "supplier": {
+        "name": "addyosmani"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT",
+            "url": "https://github.com/addyosmani/agent-skills/blob/7676817c/README.md"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/addyosmani/agent-skills"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/addyosmani/agent-skills/tree/7676817c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:upstream_repo",
+          "value": "addyosmani/agent-skills"
+        },
+        {
+          "name": "xfast:locked_commit",
+          "value": "7676817c"
+        },
+        {
+          "name": "xfast:license_file",
+          "value": "licenses/MIT-ADDY-2025.txt"
+        },
+        {
+          "name": "xfast:license_file_sha256",
+          "value": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        },
+        {
+          "name": "xfast:bundled_in",
+          "value": "xfast-slim-v0.8.0-alpha.0-linux-x86_64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "corpus:addyosmani/web-quality-skills@95d6e255/performance",
+      "name": "performance",
+      "version": "performance-experts-1.0.3@95d6e255",
+      "supplier": {
+        "name": "addyosmani"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT",
+            "url": "https://github.com/addyosmani/web-quality-skills/blob/95d6e255/README.md"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/addyosmani/web-quality-skills"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/addyosmani/web-quality-skills/tree/95d6e255"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:upstream_repo",
+          "value": "addyosmani/web-quality-skills"
+        },
+        {
+          "name": "xfast:locked_commit",
+          "value": "95d6e255"
+        },
+        {
+          "name": "xfast:license_file",
+          "value": "licenses/MIT-ADDY-2026.txt"
+        },
+        {
+          "name": "xfast:license_file_sha256",
+          "value": "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"
+        },
+        {
+          "name": "xfast:bundled_in",
+          "value": "xfast-slim-v0.8.0-alpha.0-linux-x86_64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "corpus:addyosmani/web-quality-skills@95d6e255/core-web-vitals",
+      "name": "core-web-vitals",
+      "version": "performance-experts-1.0.3@95d6e255",
+      "supplier": {
+        "name": "addyosmani"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT",
+            "url": "https://github.com/addyosmani/web-quality-skills/blob/95d6e255/README.md"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/addyosmani/web-quality-skills"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/addyosmani/web-quality-skills/tree/95d6e255"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:upstream_repo",
+          "value": "addyosmani/web-quality-skills"
+        },
+        {
+          "name": "xfast:locked_commit",
+          "value": "95d6e255"
+        },
+        {
+          "name": "xfast:license_file",
+          "value": "licenses/MIT-ADDY-2026.txt"
+        },
+        {
+          "name": "xfast:license_file_sha256",
+          "value": "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"
+        },
+        {
+          "name": "xfast:bundled_in",
+          "value": "xfast-slim-v0.8.0-alpha.0-linux-x86_64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "corpus:vercel-labs/agent-skills@7c180d90/vercel-react-best-practices",
+      "name": "vercel-react-best-practices",
+      "version": "performance-experts-1.0.3@7c180d90",
+      "supplier": {
+        "name": "vercel-labs"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT",
+            "url": "https://github.com/vercel-labs/agent-skills/blob/7c180d90/README.md"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/vercel-labs/agent-skills"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/vercel-labs/agent-skills/tree/7c180d90"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:upstream_repo",
+          "value": "vercel-labs/agent-skills"
+        },
+        {
+          "name": "xfast:locked_commit",
+          "value": "7c180d90"
+        },
+        {
+          "name": "xfast:license_file",
+          "value": "licenses/MIT-VERCEL.txt"
+        },
+        {
+          "name": "xfast:license_file_sha256",
+          "value": "779258e329008bdb9330e6c1daad644ff867f164d11c4cc4404350479f3e92ee"
+        },
+        {
+          "name": "xfast:bundled_in",
+          "value": "xfast-slim-v0.8.0-alpha.0-linux-x86_64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "corpus:vercel-labs/agent-skills@7c180d90/vercel-react-native-skills",
+      "name": "vercel-react-native-skills",
+      "version": "performance-experts-1.0.3@7c180d90",
+      "supplier": {
+        "name": "vercel-labs"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT",
+            "url": "https://github.com/vercel-labs/agent-skills/blob/7c180d90/README.md"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/vercel-labs/agent-skills"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/vercel-labs/agent-skills/tree/7c180d90"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:upstream_repo",
+          "value": "vercel-labs/agent-skills"
+        },
+        {
+          "name": "xfast:locked_commit",
+          "value": "7c180d90"
+        },
+        {
+          "name": "xfast:license_file",
+          "value": "licenses/MIT-VERCEL.txt"
+        },
+        {
+          "name": "xfast:license_file_sha256",
+          "value": "779258e329008bdb9330e6c1daad644ff867f164d11c4cc4404350479f3e92ee"
+        },
+        {
+          "name": "xfast:bundled_in",
+          "value": "xfast-slim-v0.8.0-alpha.0-linux-x86_64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "corpus:twostraws/SwiftUI-Agent-Skill@be297ff8/swiftui-pro",
+      "name": "swiftui-pro",
+      "version": "performance-experts-1.0.3@be297ff8",
+      "supplier": {
+        "name": "twostraws"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT",
+            "url": "https://github.com/twostraws/SwiftUI-Agent-Skill/blob/be297ff8/README.md"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/twostraws/SwiftUI-Agent-Skill"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/twostraws/SwiftUI-Agent-Skill/tree/be297ff8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:upstream_repo",
+          "value": "twostraws/SwiftUI-Agent-Skill"
+        },
+        {
+          "name": "xfast:locked_commit",
+          "value": "be297ff8"
+        },
+        {
+          "name": "xfast:license_file",
+          "value": "licenses/MIT-PAUL-HUDSON.txt"
+        },
+        {
+          "name": "xfast:license_file_sha256",
+          "value": "b9b479e6df9f27cbc8e7abe91f771b396f3f0fa114d070c7c0b02c820c6b74dc"
+        },
+        {
+          "name": "xfast:bundled_in",
+          "value": "xfast-slim-v0.8.0-alpha.0-linux-x86_64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "corpus:wshobson/agents@c4b82b0a/python-performance-optimization",
+      "name": "python-performance-optimization",
+      "version": "performance-experts-1.0.3@c4b82b0a",
+      "supplier": {
+        "name": "wshobson"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT",
+            "url": "https://github.com/wshobson/agents/blob/c4b82b0a/README.md"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/wshobson/agents"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/wshobson/agents/tree/c4b82b0a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xfast:upstream_repo",
+          "value": "wshobson/agents"
+        },
+        {
+          "name": "xfast:locked_commit",
+          "value": "c4b82b0a"
+        },
+        {
+          "name": "xfast:license_file",
+          "value": "licenses/MIT-SETH-HOBSON.txt"
+        },
+        {
+          "name": "xfast:license_file_sha256",
+          "value": "25ee5b10745b5772693ec03702d85b7eadfd2feed5acbd677a267d1a600f6aaa"
+        },
+        {
+          "name": "xfast:bundled_in",
+          "value": "xfast-slim-v0.8.0-alpha.0-linux-x86_64"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app:xfast@0.8.0-alpha.0",
+      "dependsOn": [
+        "file:xfast-slim-v0.8.0-alpha.0-linux-x86_64",
+        "corpus:addyosmani/agent-skills@7676817c/performance-optimization",
+        "corpus:addyosmani/web-quality-skills@95d6e255/performance",
+        "corpus:addyosmani/web-quality-skills@95d6e255/core-web-vitals",
+        "corpus:vercel-labs/agent-skills@7c180d90/vercel-react-best-practices",
+        "corpus:vercel-labs/agent-skills@7c180d90/vercel-react-native-skills",
+        "corpus:twostraws/SwiftUI-Agent-Skill@be297ff8/swiftui-pro",
+        "corpus:wshobson/agents@c4b82b0a/python-performance-optimization"
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "xfast:generated_by",
+      "value": "BUILD G5 组装（2027-01-01，HOLD 包，非发布物）"
+    },
+    {
+      "name": "xfast:release_status",
+      "value": "NOT RELEASED / HOLD"
+    },
+    {
+      "name": "xfast:psf",
+      "value": "PSF-2.0 为占位声明，slim 不含 CPython；standard 变体起替换全文"
+    },
+    {
+      "name": "xfast:sbom_scope",
+      "value": "本次 HOLD 包内随包文件与内置语料；不含构建期 Rust 依赖图"
+    }
+  ]
+}

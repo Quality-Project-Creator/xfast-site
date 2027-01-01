@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-014：rattle 交接形态裁定（A′：仅产物交接） · Xfast</title>
+<meta name="description" content="状态：已接受（2026-12-29） 决策人：架构师｜调研：模型工程师（Q-01 只读，无开发） 关联：CR-010、spec/rattle-rust-handover.md、变更提案 §7 调研凭据：/home/user/rattle-调研报告.md（26,237 B，MD5 f1a1800…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#design">设计 / Design</a><span>/</span>
+    <span class="mono">adr-014-rattle-handover-a-prime.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">design</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>ADR-014：rattle 交接形态裁定（A′：仅产物交接）</h1>
+    <p class="doc-desc">状态：已接受（2026-12-29） 决策人：架构师｜调研：模型工程师（Q-01 只读，无开发） 关联：CR-010、spec/rattle-rust-handover.md、变更提案 §7 调研凭据：/home/user/rattle-调研报告.md（26,237 B，MD5 f1a1800…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/design/adr-014-rattle-handover-a-prime.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/design/adr-014-rattle-handover-a-prime.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="design/adr-014-rattle-handover-a-prime.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">design/adr-014-rattle-handover-a-prime.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.3 KB <span class="muted">(6476 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-29</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">a95401d0da0fe469b14fa3b672005fbb670329fe8f1b37ab271e028dcca4a620</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><ul>
+<li>状态：<strong>已接受</strong>（2026-12-29）</li>
+<li>决策人：架构师｜调研：模型工程师（Q-01 只读，无开发）</li>
+<li>关联：CR-010、<code>spec/rattle-rust-handover.md</code>、变更提案 §7</li>
+<li>调研凭据：<code>/home/user/rattle-调研报告.md</code>（26,237 B，MD5 <code>f1a1800a609f9073a937dc1147aa895e</code>，2026-12-29 已核对；本 ADR 的事实均可在其 §1–§9 复核）</li>
+<li>影响版本：beta.1 起（<strong>不影响 beta.0 / Day-1</strong>）</li>
+</ul>
+<hr />
+<h2 id="1-背景">1. 背景</h2>
+<p>用户要求：决策树模型工程师先用 <code>anthropics/rattle</code> 完整开发，再由 Rust 核心重写；并认为 rattle 与 Rust「语言可直接互通」。Q-01 只读调研给出的事实：</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>事实</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>rattle 是 Anthropic 的 <strong>Rust 风格研究语言</strong>（方言），编译器自举；AnTT 为 Rust；x86 模型为 Lean</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>许可 <strong>Apache-2.0</strong></td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td><strong>无 release、无 CI</strong>，research preview / not maintained</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td><strong>自举</strong>需联网 <strong>4–6 h / 12 核 / 32 GiB</strong>（有编译器后重建 ~45 min；测试需 ~100 GB 盘）；无 vendor、无预编译件、无 release；<strong>已构建二进制可离线运行</strong></td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td>产物<strong>仅 x86-64 Linux</strong>（musl 静态，无 glibc；需 AVX2）</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td><strong>不是 cargo 依赖</strong>（无 <code>rattle/Cargo.toml</code>；AnTT 全 workspace <code>publish = false</code>）；互通边界是 <strong>ABI + 源码方言 + Bazel 图</strong>，四条路径均绑定 x86-64 Linux 与自举工具链</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-决策">2. 决策</h2>
+<p><strong>采纳方案 A′（仅产物交接）</strong>：</p>
+<ul>
+<li>交付物只有三件套：<code>tree.json</code>（树 IR）、<code>vectors.jsonl</code>（≥200 黄金向量）、<code>generation.json</code>（生成记录）；</li>
+<li>Rust 侧重写推理器，<code>cargo xtask parity</code> 必须 <strong>100%</strong> 一致；</li>
+<li>rattle <strong>不进 CI、不进产物、不进 <code>crates/</code></strong>；方言源码留研究目录。</li>
+</ul>
+<p><strong>否决</strong>：D（直接依赖 crate）、B（FFI 嵌入运行时）、C（独立进程）。</p>
+<h2 id="3-理由">3. 理由</h2>
+<ol type="1">
+<li><strong>可行性而非偏好</strong>：F5 单平台直接破坏 §2.3 的三平台矩阵；F4 使构建不可复现，与「离线、可复现」冲突。任一成立即足以否决 B/C/D，无需讨论体积。</li>
+<li><strong>语义对齐由数据承担</strong>：树与向量是纯数据，与构建环境、平台、上游维护状态解耦，因此能同时守住「三平台、离线、≤8 MB、≤250 ms」。</li>
+<li><strong>「像 Rust」不等于「是 Rust」</strong>：F1 决定源码级复用不存在；F6 的互通机制都绑定自举编译器与 x86-64 Linux，只在设计期有意义。</li>
+<li><strong>判据未松动</strong>：parity 仍 100%，ε 仍只能是 0 或 1e-12；A′ 只改变交接物形态，不改变验收强度。</li>
+</ol>
+<h2 id="4-后果">4. 后果</h2>
+<table>
+<thead>
+<tr class="header">
+<th>方面</th>
+<th>后果</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正向</td>
+<td>产品零 rattle 依赖；CI 不受影响；许可风险被限制在设计期</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>负向</td>
+<td>成本分两层：<strong>重建</strong>工具链极贵（4–6 h/32 GiB/联网）；<strong>重跑</strong>生成很便宜（已建二进制自包含、可离线、分钟级）</td>
+<td>归档 <code>rattle</code>/<code>antt</code> 二进制 + 生成程序（.rt）+ sha256，使再生成 = 重跑而非重建；首次生成即冻结；再生成走 CR 并追加 <code>generation.json</code>（H-9 字段见 handover §3.3）；演进优先在 Rust 侧裁剪/排序</td>
+</tr>
+<tr class="odd">
+<td>风险</td>
+<td>AnTT 默认缓存，陈旧缓存可致<strong>错误结论</strong></td>
+<td>生成必须用空隔离 <code>ANTT_CACHE_DIR</code> 或 <code>--no-cache</code>；复用缓存的产物不予验收（handover §3.4）</td>
+</tr>
+<tr class="even">
+<td>风险</td>
+<td>若用 <code>--unproved</code> 跳过证明，生成器本身未验证</td>
+<td><code>generation.json</code> 记 <code>proofs: skipped</code>；任何文档不得称该生成器「已验证」</td>
+</tr>
+<tr class="odd">
+<td>风险</td>
+<td>若一次性环境不可得，T-33 受阻</td>
+<td>兜底序列：自写遍历器导出 → 自研树（手写 H-1 + 自建向量）；均不阻塞 beta.1 的 T0/T1</td>
+</tr>
+<tr class="even">
+<td>风险</td>
+<td>把研究预览的裁量当真值</td>
+<td>向量须覆盖边界与负例；parity 只证「实现=向量」，树的有效性仍受 §2.3 的 recall/precision 约束</td>
+</tr>
+</tbody>
+</table>
+<h2 id="41-h-9-环境记录最小集adr-层摘要">4.1 H-9 环境记录最小集（ADR 层摘要）</h2>
+<p>完整字段表在 <code>spec/rattle-rust-handover.md</code> §3.3，此处只固化「不可省」的判断依据：</p>
+<table>
+<thead>
+<tr class="header">
+<th>组</th>
+<th>不可省的理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>源码标识（repo/commit/worktree_clean）</td>
+<td>单次提交、无 release、无 tag → 只有 commit 能锚定版本</td>
+</tr>
+<tr class="even">
+<td>构建环境（os_arch/AVX2/cpu/ram/disk/gcc/bash/coreutils/rust nightly-2026-08-15+musl target/Bazelisk+MODULE lock/Lean 4.33.1/<code>../x86-model</code> 路径/联网窗口/distdir/镜像 digest）</td>
+<td>报告 §5.4 把这些列为构建前置；缺一项则构建不可复现，事后无法判断差异来自代码还是环境</td>
+</tr>
+<tr class="odd">
+<td>生成与校验（bin sha256+size、program sha256、命令与 <code>--unproved</code>、缓存模式、耗时、三件套 sha256、向量计数与覆盖、操作人、是否二次重跑一致）</td>
+<td>二进制指纹是「重跑替代重建」的钥匙；缓存模式决定结论可信度；覆盖计数是 H-2 的证据</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一条判据</strong>：拿到 <code>generation.json</code> 后，一个不了解背景的工程师应能在<strong>不询问任何人</strong>的情况下判断「这份树是否可信、能否重现、需要什么环境」。达不到即视为记录不合格。</p>
+<h2 id="5-被否方案留存理由便于复评">5. 被否方案（留存理由，便于复评）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>否决理由</th>
+<th>复评条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D 直接依赖</td>
+<td>非 crate；方言非 Rust；无 release/CI；单平台</td>
+<td>上游发布 crate + 三平台产物 + 有 CI</td>
+</tr>
+<tr class="even">
+<td>B FFI 嵌入</td>
+<td>单平台、构建不可复现、供应链不可控、体积/冷启动无解</td>
+<td>上游提供可移植库且体积/启动实测达标</td>
+</tr>
+<tr class="odd">
+<td>C 子进程</td>
+<td>同 B，另有 IPC 抖动与双进程 RSS</td>
+<td>同上，且 250 ms 冷启动可达</td>
+</tr>
+</tbody>
+</table>
+<h2 id="51-许可与合规">5.1 许可与合规</h2>
+<p>Apache-2.0（根 LICENSE；AnTT、x86-model 各文件 SPDX 头一致）；<code>third_party/</code> 180+ 项目与部分 NOTICE 覆盖件保留原许可（MIT / Unlicense / 0BSD / Unicode v3 / Intel XED / Lean 4 等）。<strong>本项目不分发 rattle 或其衍生二进制</strong>（A′ 只取数据），因此不触发再分发的 LICENSE/NOTICE 随附义务；但归档二进制仅供内部复现，<strong>不得对外分发</strong>。</p>
+<h2 id="6-验证">6. 验证</h2>
+<ul>
+<li><code>spec/rattle-rust-handover.md</code> §4.2 给出兜底路径与判据；</li>
+<li>变更提案 §7.1/§7.3、§10（R11/R12）、§11（Q-01 闭环、Q-09）已同步；</li>
+<li>CI 侧验证手段：<code>grep -r rattle crates/ .github/</code> 为空 + parity 100%；</li>
+<li>记录侧验证手段：<code>generation.json</code> 三组字段齐全（handover §3.3），且 <code>tree_sha256</code>/<code>vectors_sha256</code> 与产物一致；</li>
+<li>缓存侧验证手段：<code>antt_cache.mode ∈ {isolated-empty, disabled}</code>。</li>
+</ul>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="adr-013-toolchain-pin-and-size-unit.html"><span class="pn-label">← 上一篇</span><span class="pn-title">ADR-013 彩排工具链 pin 与体积单位口径</span></a><a class="pn-item pn-right" href="adr-015-minimal-code.html"><span class="pn-label">下一篇 →</span><span class="pn-title">ADR-015：最小代码量原则（实现层）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

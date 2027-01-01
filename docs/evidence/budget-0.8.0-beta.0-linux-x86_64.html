@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>budget-0.8.0-beta.0-linux-x86_64.yaml · Xfast</title>
+<meta name="description" content="# T-18 §6 记录格式；T-19 R-42（G4）">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">budget-0.8.0-beta.0-linux-x86_64.yaml</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">YAML</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>budget-0.8.0-beta.0-linux-x86_64.yaml</h1>
+    <p class="doc-desc"># T-18 §6 记录格式；T-19 R-42（G4）</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/budget-0.8.0-beta.0-linux-x86_64.yaml">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/budget-0.8.0-beta.0-linux-x86_64.yaml" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/budget-0.8.0-beta.0-linux-x86_64.yaml">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/budget-0.8.0-beta.0-linux-x86_64.yaml</dd></div>
+      <div><dt>大小</dt><dd class="mono">819 B <span class="muted">(819 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-30</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">b2cd71c014bf0ae0b93520d8ea0799af0ee2ae4c6d65179b273585ada712d978</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code># T-18 §6 记录格式；T-19 R-42（G4）
+# 注意：彩排仅有 Linux 占位产物；Windows/macOS 两份因无 runner/无交叉链接器缺失（见 issue I-05）。
+artifact: xfast-slim-v0.8.0-beta.0-linux-x86_64
+size:
+  bytes_pre_upx: 410712
+  bytes_post_upx: 172876
+  mb: 0.17
+  limit_mib: 8
+  status: pass
+  upx: { version: &quot;5.0.2&quot;, flags: &quot;--best --lzma&quot; }
+  ratio: 0.42
+  size_band: ok
+coldstart:
+  argv: [analyze, tests/fixtures/react-mini]
+  runs: 7
+  drop_caches: 0/0
+  samples_ms: [20.7, 19.2, 18.8, 18.8, 19.1, 19.3, 19.3]
+  median_ms: 19.2
+  p90_ms: 20.7
+  limit_ms: 250
+  status: pass
+measured_at: 2026-12-30T07:34:33+08:00
+measured_by: build（彩排，占位产物）
+note: 占位程序不加载 2 MB 模型，读数不代表真实 slim 产物（spec/budget-assertions.md §7 已知偏差；F-13）
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="artifacts/xfast.html"><span class="pn-label">← 上一篇</span><span class="pn-title">xfast</span></a><a class="pn-item pn-right" href="budget-20261227-151845.html"><span class="pn-label">下一篇 →</span><span class="pn-title">budget-20261227-151845.log</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

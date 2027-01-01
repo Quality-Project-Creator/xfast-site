@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A5 裁决：memoization 冲突组（R11 vs R12） · Xfast</title>
+<meta name="description" content="冲突实质：policy 名（preferhigherimpact）指向 R11（MEDIUM LOW-MEDIUM），而同一行的输出要求指向 R12。两条规则同时指向同一行，按前者会输出&quot;请把原始值表达式 memo 化&quot;，按后者会输出&quot;请删掉这个原始值 useMemo&quot;。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">a5-memoization-conflict-ruling.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>A5 裁决：memoization 冲突组（R11 vs R12）</h1>
+    <p class="doc-desc">冲突实质：policy 名（preferhigherimpact）指向 R11（MEDIUM LOW-MEDIUM），而同一行的输出要求指向 R12。两条规则同时指向同一行，按前者会输出&quot;请把原始值表达式 memo 化&quot;，按后者会输出&quot;请删掉这个原始值 useMemo&quot;。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/a5-memoization-conflict-ruling.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/a5-memoization-conflict-ruling.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/a5-memoization-conflict-ruling.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/a5-memoization-conflict-ruling.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">7.4 KB <span class="muted">(7598 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">39246de879be5b44872b1b5dffbb6e4d38e251099c9cb0bd14f254f21a09bde3</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>裁决编号</td>
+<td><strong>A5</strong>（00-overview 待裁决项；测试复核提出）</td>
+</tr>
+<tr class="even">
+<td>裁决人</td>
+<td>架构师；<strong>须模型书面确认</strong>（T-06 owner）</td>
+</tr>
+<tr class="odd">
+<td>时间</td>
+<td>2026-12-27 19:05</td>
+</tr>
+<tr class="even">
+<td>对象</td>
+<td>T-06 §4 <code>memoization</code> 组；F4 <code>react-rerender</code> fixture §3.1</td>
+</tr>
+<tr class="odd">
+<td>前置约束</td>
+<td><strong>golden 锁定前必须有书面结论</strong>；G4（18:00）判据不变</td>
+</tr>
+<tr class="even">
+<td>结论</td>
+<td><strong>R12 胜出、R11 进 <code>suppressed[]</code></strong> —— F4 现有期望<strong>不需要改</strong>；需改的是 T-06 §4 的 <code>policy</code> 标签</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-问题三方原文避免转述失真">1. 问题（三方原文，避免转述失真）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>来源</th>
+<th>原文</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-06 §4</td>
+<td>R11 / <code>memoization</code> / 对端 R12 / 策略 <strong><code>prefer_higher_impact</code></strong> / 输出要求："…<strong>原始值 memo 由 R12 反向抑制</strong>；双方写入 YAML <code>suppressed[]</code> 并带 <code>reason</code>"</td>
+</tr>
+<tr class="even">
+<td>T-06 §2</td>
+<td>R11 impact = <strong>MEDIUM</strong>（advisory，⚠️）；R12 impact = <strong>LOW-MEDIUM</strong>（auto，✅，confidence 1.0）</td>
+</tr>
+<tr class="odd">
+<td>F4 §3.1</td>
+<td>"按 T-06 §4 末句取 R12 胜出；R11 进 <code>suppressed[]</code>。⚠️ <strong>未决</strong>：<code>prefer_higher_impact</code> 与 impact 排序相反，golden 锁定前必须由模型 + 架构师确认"</td>
+</tr>
+<tr class="even">
+<td>设计 §4.1(3) / 行 412</td>
+<td><code>findings[]</code> 排序键 <code>(file, line, rule_id)</code> 升序；<code>suppressed[]</code> 同理</td>
+</tr>
+</tbody>
+</table>
+<p><strong>冲突实质</strong>：<code>policy</code> 名（<code>prefer_higher_impact</code>）指向 R11（MEDIUM &gt; LOW-MEDIUM），而同一行的输出要求指向 R12。两条规则同时指向同一行，按前者会输出"请把原始值表达式 memo 化"，按后者会输出"请删掉这个原始值 useMemo"。</p>
+<hr />
+<h2 id="2-裁决">2. 裁决</h2>
+<h3 id="a5-1结论r12-胜出r11-suppressed--f4-期望保持不变">A5-1（结论）：R12 胜出，R11 suppressed —— <strong>F4 期望保持不变</strong></h3>
+<p><code>reason</code> / <code>overruled_by</code> 逐字沿用 F4 §3.1： <code>conflict_with_react.rerender.simple_expression_in_memo</code> / <code>react.rerender.simple_expression_in_memo</code>。</p>
+<p>五条理由（第 4、5 条为决定性）：</p>
+<ol type="1">
+<li><strong>语义互斥</strong>：R12 判定该 <code>useMemo</code> 本身应删除（回调返回原始值、依赖全原始值 → 记忆化零收益）。在同一组件里再建议"把工作提取为 memo 化子组件"，等于让用户同时"删 memo"与"加 memo"。</li>
+<li><strong>产物自相矛盾</strong>：R11 无 patch（<code>patch=null</code>），只给建议；R12 有 <code>safe=true</code> 的 patch。若 R11 胜出，用户拿到的是"不可执行的建议"覆盖"可执行修复"，与 12 条冻结语料中 R12 的结论直接冲突。</li>
+<li><strong>置信度倒挂</strong>：R12 = 1.0（纯 AST 事实）；R11 ∈ [0.60, 0.95]（advisory，依赖 F29 <code>render_cost</code>，fixture 校准、非纯 AST）。让低置信度结论覆盖高置信度结论，会污染 <code>confidence</code> 字段的可解释性。</li>
+<li><strong>确定性/可复算（决定性）</strong>：R11 依赖 B 级输入（<code>render_cost</code>，设计 §1.2 的 measurement 通道）。若冲突裁决依赖它，则<strong>降级运行</strong>（<code>capabilities.measurement=false</code>）与不同校准值会翻转 golden —— 违反 §4.4 确定性与 QG1 的可复算要求。<strong>裁决键必须全部来自 A 级 AST 事实</strong>。</li>
+<li><strong>R11 不会永久丢失（决定性）</strong>：R11 suppressed 是<strong>单次裁决</strong>，不是屏蔽。用户按 R12 的 patch 删除原始值 useMemo 后重跑，<code>memoization</code> 冲突不再成立，R11 若条件仍满足会正常出现在 findings。即"先做确定性修复，再暴露 advisory"是<strong>幂等且收敛</strong>的，不需要"双报"来保证召回。</li>
+</ol>
+<h3 id="a5-2policy-标签改为-prefer_removal_over_extraction">A5-2：<code>policy</code> 标签改为 <code>prefer_removal_over_extraction</code></h3>
+<p><code>prefer_higher_impact</code> 与本组的产品意图相反，属<strong>标签错误</strong>，不是 F4 写错。改为：</p>
+<table>
+<thead>
+<tr class="header">
+<th>规则</th>
+<th>冲突组</th>
+<th>对端</th>
+<th>策略（新）</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R11</td>
+<td><code>memoization</code></td>
+<td>R12</td>
+<td><strong><code>prefer_removal_over_extraction</code></strong></td>
+<td>同一抽象单元上，"删除无效抽象"优先于"新增提取/memo 化"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a5-3冲突裁决键与输出排序键分离防复发">A5-3：冲突裁决键与输出排序键<strong>分离</strong>（防复发）</h3>
+<p>QA 的"严格排序相反"来自把输出排序键当裁决键。二者分工冻结如下：</p>
+<table>
+<thead>
+<tr class="header">
+<th>用途</th>
+<th>键</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>findings[]</code> / <code>suppressed[]</code> 的<strong>排列顺序</strong></td>
+<td><code>(file, line, rule_id)</code> 升序</td>
+<td>设计 §4.1(3)/§4.5</td>
+</tr>
+<tr class="even">
+<td><strong>冲突谁胜谁负</strong></td>
+<td>按下述全序（<code>prefer_higher_impact</code> 只是其中一个策略名）</td>
+<td>本裁决 A5-3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>裁决全序（新规则，向后适用，防同类矛盾）</strong>： <code>特定 policy（prefer_stricter / prefer_fact_branch / prefer_removal_over_extraction）&gt;</code> 自动化级别（<strong>auto 胜 advisory</strong>）<code>&gt;</code> impact 高低 <code>&gt;</code> rule_id 字典序</p>
+<ul>
+<li><code>prefer_higher_impact</code> 今后只允许用于<strong>同一自动化级别</strong>的两条规则之间；跨级别冲突一律 auto 胜，不需要再逐对命名 policy。</li>
+<li>若某组确实要 advisory 压 auto，必须单独提 CR 并说明"为什么确定性能保住"，不得在实现里默认。</li>
+</ul>
+<hr />
+<h2 id="3-影响面均不触碰门禁判据">3. 影响面（均不触碰门禁判据）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>动作</th>
+<th>谁</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F4 <code>tests/fixtures/spec/F4-react-rerender.md</code> §3.1 的 ⚠️ 未决段</td>
+<td>改为"已裁决 A5（R12 胜，R11 suppressed）"，保留依据引用；<strong>§3/§3.1 的期望表与 §4 的 jq 断言一字不改</strong></td>
+<td>测试（本文件为准）</td>
+</tr>
+<tr class="even">
+<td>T-06 <code>spec/beta0-rules.md</code> §4 第 1 行 <code>policy</code> 列</td>
+<td><code>prefer_higher_impact</code> → <code>prefer_removal_over_extraction</code>，加注 CR-008</td>
+<td>模型（确认后改；架构师已在本裁决签署）</td>
+</tr>
+<tr class="odd">
+<td>T-06 §1.3 / <code>spec/rule-ir.schema.json</code> 的 policy 枚举</td>
+<td>若枚举含 <code>prefer_higher_impact</code> 且仅此组使用，则新增 <code>prefer_removal_over_extraction</code>（<strong>只增不改</strong>，不改既有值语义）</td>
+<td>模型 + Rust 核心</td>
+</tr>
+<tr class="even">
+<td>golden（F4 <code>expected.yaml</code> / <code>expected.findings.json</code>）</td>
+<td><strong>无需修改</strong></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>QG2/G4 判据</td>
+<td>不变</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键结论：golden 锁不受本裁决影响</strong>。F4 的期望行、suppressed 行、jq 断言全部保持，18:00 G4 不会因此返工。</p>
+<hr />
+<h2 id="4-模型书面确认t-06-owner逐条勾选后回填">4. 模型书面确认（T-06 owner，逐条勾选后回填）</h2>
+<pre><code>A5 确认 / 角色：MODEL / 时间（GMT+8）：2026-12-27
+[A5-1] 同意 R12 胜出、R11 suppressed（F4 期望不变）：同意
+[A5-2] 同意将 T-06 §4 的 policy 标签改为 prefer_removal_over_extraction：同意
+[A5-3] 同意裁决全序（特定 policy &gt; auto 胜 advisory &gt; impact &gt; rule_id），且 prefer_higher_impact 仅限同级：同意
+[补充] 是否需要同步修改 rule-ir 的 policy 枚举：是（新增值 prefer_removal_over_extraction；memoization 组 const 同步改为该值；只增不改，既有枚举语义不动）
+签署：决策树模型工程师</code></pre>
+<p><strong>截止</strong>：2026-12-28 20:00（T-06b 联署同批）。<strong>逾期处理</strong>：F4 仍按本裁决锁定 golden（测试不得自创另一套期望）；模型在 12-29 10:00 契约冻结前必须书面表态，否则按"未联署"记入 T-11/T-26 的联署缺口，<strong>不得</strong>以"等模型回复"为由改 golden。</p>
+<hr />
+<h2 id="5-可复核无需重跑-xfast">5. 可复核（无需重跑 xfast）</h2>
+<pre class="bash"><code># 1) R11/R12 的 impact 与自动化级别（T-06 §2）
+grep -E &#39;^\| R1[12] &#39; spec/beta0-rules.md | cut -c1-120
+# 期望：R11 … MEDIUM … ⚠️ advisory；R12 … LOW-MEDIUM … ✅
+
+# 2) F4 期望：findings 3 条、suppressed 1 条且 overruled_by = R12
+grep -n &#39;overruled_by\|期望 suppressed&#39; tests/fixtures/spec/F4-react-rerender.md | head
+# 3) 本裁决后 T-06 §4 应为新 policy 名（模型改完后）
+grep -n &#39;prefer_removal_over_extraction&#39; spec/beta0-rules.md</code></pre>
+<hr />
+<h2 id="6-联署">6. 联署</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>架构师</td>
+<td>A5-1 / A5-2 / A5-3 全文；"裁决键只用 A 级事实"的约束</td>
+<td><strong>已签（12-27 19:05）</strong></td>
+</tr>
+<tr class="even">
+<td>模型</td>
+<td>§4 的书面确认（T-06 owner）</td>
+<td><strong>已签（12-27）</strong></td>
+</tr>
+<tr class="odd">
+<td>测试</td>
+<td>F4 §3.1 的未决段改为已裁决；golden 按现状锁定</td>
+<td>知会（立即）</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="../design/signature-supplement-2026-12-31.html"><span class="pn-label">← 上一篇</span><span class="pn-title">签字补充单（v1.0 之后新增/变更条目）</span></a><a class="pn-item pn-right" href="agent-protocol-cosign.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-10 / C-4 联署记录（Rust 核心）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

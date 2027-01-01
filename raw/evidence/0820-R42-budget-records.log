@@ -1,0 +1,13 @@
+### T-19 彩排 | R-42 三份 budget yaml 证据
+### start: 2026-12-30T07:36:09+08:00  (GMT+8: 2026-12-30 07:36:09)
+### cmd  : bash -c 
+ls -l evidence/budget-0.8.0-beta.0-*.yaml 2>&1
+echo "--- 应有 3 份（linux/windows/macos），实际: $(ls evidence/budget-0.8.0-beta.0-*.yaml 2>/dev/null | wc -l) 份 ---"
+
+### ---- output ----
+-rw-r--r-- 1 user user 819 12月 30 07:34 evidence/budget-0.8.0-beta.0-linux-x86_64.yaml
+--- 应有 3 份（linux/windows/macos），实际: 1 份 ---
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:36:09+08:00  (GMT+8: 2026-12-30 07:36:09)
+### VERDICT-HINT: PASS

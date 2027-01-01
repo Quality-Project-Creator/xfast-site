@@ -1,0 +1,24 @@
+# T-18 §6 记录格式；T-19 R-42（G4）
+# 注意：彩排仅有 Linux 占位产物；Windows/macOS 两份因无 runner/无交叉链接器缺失（见 issue I-05）。
+artifact: xfast-slim-v0.8.0-beta.0-linux-x86_64
+size:
+  bytes_pre_upx: 410712
+  bytes_post_upx: 172876
+  mb: 0.17
+  limit_mib: 8
+  status: pass
+  upx: { version: "5.0.2", flags: "--best --lzma" }
+  ratio: 0.42
+  size_band: ok
+coldstart:
+  argv: [analyze, tests/fixtures/react-mini]
+  runs: 7
+  drop_caches: 0/0
+  samples_ms: [20.7, 19.2, 18.8, 18.8, 19.1, 19.3, 19.3]
+  median_ms: 19.2
+  p90_ms: 20.7
+  limit_ms: 250
+  status: pass
+measured_at: 2026-12-30T07:34:33+08:00
+measured_by: build（彩排，占位产物）
+note: 占位程序不加载 2 MB 模型，读数不代表真实 slim 产物（spec/budget-assertions.md §7 已知偏差；F-13）

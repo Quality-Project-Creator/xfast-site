@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-5 项目契约（project-contract）v1.0.0-draft · Xfast</title>
+<meta name="description" content="0. locate: ./xfast.project.json → --contract &lt;path → XFASTCONTRACT env 1. parse + JSON Schema 校验 失败 → exit 64，输出 E-C5-xx">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">project-contract.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>C-5 项目契约（project-contract）v1.0.0-draft</h1>
+    <p class="doc-desc">0. locate: ./xfast.project.json → --contract &lt;path → XFASTCONTRACT env 1. parse + JSON Schema 校验 失败 → exit 64，输出 E-C5-xx</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/project-contract.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/project-contract.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/project-contract.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/project-contract.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.3 KB <span class="muted">(6463 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-29</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">e9f99912e4f8bc80678ec51171043801c261d1325eae187dc5a089e6fb7f0a8f</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><blockquote>
+<p><strong>状态</strong>：draft，随 CR-010 评审。签定后才能作为 beta.1 的硬输入。 <strong>机读定义</strong>：<code>spec/project-contract.schema.json</code>（唯一权威）。本文件只解释<strong>语义</strong>与 schema 表达不了的规则。 <strong>一句话</strong>：没有契约，工具不扫描、不推断、不优化——直接拒绝。</p>
+</blockquote>
+<hr />
+<h2 id="1-读取顺序硬约束">1. 读取顺序（硬约束）</h2>
+<pre><code>0. locate: ./xfast.project.json → --contract &lt;path&gt; → XFAST_CONTRACT env
+1. parse + JSON Schema 校验       失败 → exit 64，输出 E-C5-xx
+2. VR1–VR7 语义校验               失败 → exit 64
+3. 契约版本闸：schema_version==&quot;1.0&quot;   否则 exit 65（不做兼容猜测）
+4. 冻结只读快照（指纹 sha256），后续阶段只读快照，不二次读盘
+5. 进入 inventory 扫描</code></pre>
+<p><strong>禁止行为</strong>：契约缺失时用默认值继续；<code>schema_version</code> 不匹配时「尽力解析」；以 <code>scale_hint</code> 替代实际扫描。</p>
+<hr />
+<h2 id="2-各段语义">2. 各段语义</h2>
+<h3 id="21-project">2.1 <code>project</code></h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>语义</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>稳定标识，用于产物命名与基线归档</td>
+<td>变更即视为不同项目，基线不继承</td>
+</tr>
+<tr class="even">
+<td><code>root</code></td>
+<td>项目根</td>
+<td>必须真实存在；<code>..</code> 逃逸直接拒（VR2）</td>
+</tr>
+<tr class="odd">
+<td><code>language</code></td>
+<td>主语言</td>
+<td><code>mixed</code> 时规则集取并集，<code>monorepo</code> 由 Q-06 另行处理</td>
+</tr>
+<tr class="even">
+<td><code>vcs</code></td>
+<td><code>git</code> 时允许用 commit 作为基线锚点；<code>none</code> 时基线只能用时间戳</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>scale_hint</code></td>
+<td>仅调度初值</td>
+<td><strong>不得</strong>据此跳过扫描或直接定档</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-commands">2.2 <code>commands</code></h3>
+<ul>
+<li><code>build</code> / <code>test</code> <strong>必填</strong>：它们是「优化是否可信」的唯一证据来源。</li>
+<li><code>expect_exit</code> 支持整数或数组：<code>pytest</code> 无测试时返回 5，属正常，需 <code>[0,5]</code>。</li>
+<li><code>timeout_s</code> 缺省 600，硬上限 3600；超时记为 <code>E-CMD-TIMEOUT</code>，该阶段结论标 <code>unverified</code>。</li>
+<li><code>env</code> 最多 64 项，仅追加不覆盖父进程（避免把 CI 变量意外改掉）。</li>
+</ul>
+<h3 id="23-entrypoints">2.3 <code>entrypoints</code></h3>
+<ul>
+<li><code>kind</code> 决定探针：<code>cli</code>→执行+退出码；<code>http</code>→起服务+健康检查；<code>lib</code>→仅符号存在性；<code>worker</code>→起停+一次空转；<code>bench</code>→按 bench 口径。</li>
+<li><code>hot=true</code> 只提升优化候选优先级，<strong>不改变任何规则判定</strong>（否则 golden 会漂移）。</li>
+<li><code>probe.timeout_s</code> 缺省 30；探针失败不阻断分析，只使该入口相关 patch 标 <code>unsafe</code>。</li>
+</ul>
+<h3 id="24-bench">2.4 <code>bench</code></h3>
+<ul>
+<li>有 <code>bench</code> 段 → 性能声明必须引用 <code>metric</code>；无 → <strong>禁止声称性能改进</strong>（可报结构性发现与静态估算，须标 <code>estimated=true</code>）。</li>
+<li><code>samples ≥ 3</code>（建议 7）、<code>warmup ≥ 0</code>，统计用中位数 + MAD，禁用均值（抗离群）。</li>
+<li><code>regression_budget_pct</code> 默认 5：改后劣化超过它即判 <code>unsafe</code>，即使功能测试全绿。</li>
+</ul>
+<h3 id="25-scope">2.5 <code>scope</code></h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>默认</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>allowed_paths</code></td>
+<td>空=全仓（受禁区约束）</td>
+<td>glob，<code>**</code> 跨目录</td>
+</tr>
+<tr class="even">
+<td><code>forbidden_paths</code></td>
+<td><strong>必填非空</strong></td>
+<td>优先级高于 <code>allowed_paths</code>；命中即丢弃 patch，记 <code>blocked_by_scope</code></td>
+</tr>
+<tr class="odd">
+<td><code>max_files_changed</code></td>
+<td>不限</td>
+<td>超出则按 impact 降序截断，并标 <code>truncated=true</code></td>
+</tr>
+<tr class="even">
+<td><code>max_diff_lines</code></td>
+<td>不限</td>
+<td>同上</td>
+</tr>
+<tr class="odd">
+<td><code>allow_dependency_change</code></td>
+<td><code>false</code></td>
+<td>为 false 时锁文件变更即 <code>unsafe</code></td>
+</tr>
+<tr class="even">
+<td><code>allow_public_api_change</code></td>
+<td><code>false</code></td>
+<td>为 false 时导出符号变化即 <code>unsafe</code></td>
+</tr>
+<tr class="odd">
+<td><code>allow_test_edit</code></td>
+<td><code>false</code></td>
+<td>为 false 时改动测试文件即 <code>unsafe</code>——<strong>改测试后「通过」不再是证据</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-constraints">2.6 <code>constraints</code></h3>
+<ul>
+<li><code>budget_wall_s</code>：整个 pipeline 的硬墙（默认 600，上限 7200）。触墙 → 立即收敛输出 <code>partial=true</code>。</li>
+<li><code>max_tier</code>：用户降档权，工具只能取 <code>min(自动定档, max_tier)</code>。</li>
+<li><code>network</code>：<code>deny</code> 时任何联网命令记 <code>E-C5-NET</code> 并使相关结论 <code>unverified</code>。</li>
+<li><code>workers</code>：上限，实际取 <code>min(workers, cpu_cores, 4)</code>，被夹紧时输出 <code>clamped=true</code>。</li>
+</ul>
+<h3 id="27-baseline">2.7 <code>baseline</code></h3>
+<p>存在时：改进声明必须相对 <code>baseline.metrics</code>；不存在时：只能报「相对本次测量（不可比）」。<strong>禁止跨项目借用基线。</strong></p>
+<hr />
+<h2 id="3-规则-vr1vr7">3. 规则 VR1–VR7</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>规则</th>
+<th>失败码</th>
+<th>级别</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VR1</td>
+<td><code>allowed_paths</code> 与 <code>forbidden_paths</code> 无字面/前缀重叠</td>
+<td>E-C5-01</td>
+<td>拒绝</td>
+</tr>
+<tr class="even">
+<td>VR2</td>
+<td><code>root</code> 存在、是目录、解析后无 <code>..</code> 逃逸</td>
+<td>E-C5-02</td>
+<td>拒绝</td>
+</tr>
+<tr class="odd">
+<td>VR3</td>
+<td><code>commands.*.cwd</code> 落在 <code>root</code> 内</td>
+<td>E-C5-03</td>
+<td>拒绝</td>
+</tr>
+<tr class="even">
+<td>VR4</td>
+<td><code>entrypoints[].path</code> 存在（<code>kind=lib</code> 时允许缺失，由 probe 决定）</td>
+<td>E-C5-04</td>
+<td>拒绝</td>
+</tr>
+<tr class="odd">
+<td>VR5</td>
+<td>有 <code>bench.metric</code> 则须有 <code>commands.bench</code> 或可复现 <code>bench.dataset</code></td>
+<td>E-C5-05</td>
+<td>拒绝</td>
+</tr>
+<tr class="even">
+<td>VR6</td>
+<td><code>workers &gt; cpu_cores</code> → 夹紧并 <code>clamped=true</code></td>
+<td>W-C5-01</td>
+<td>警告</td>
+</tr>
+<tr class="odd">
+<td>VR7</td>
+<td>合规目录（<code>spec/**</code>、<code>licenses/**</code>、<code>.github/**</code>）命中 <code>forbidden_paths</code> 时不得被删除</td>
+<td>E-C5-06</td>
+<td>拒绝</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-错误码">4. 错误码</h2>
+<table>
+<thead>
+<tr class="header">
+<th>码</th>
+<th>含义</th>
+<th>退出码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E-C5-01…06</td>
+<td>VR 校验失败</td>
+<td>64</td>
+</tr>
+<tr class="even">
+<td>E-C5-07</td>
+<td>JSON 解析失败 / schema 校验失败</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td>E-C5-08</td>
+<td><code>schema_version</code> 不匹配</td>
+<td>65</td>
+</tr>
+<tr class="even">
+<td>E-C5-09</td>
+<td>契约文件找不到</td>
+<td>66</td>
+</tr>
+<tr class="odd">
+<td>E-CMD-TIMEOUT</td>
+<td>命令超时</td>
+<td>非致命（该阶段 <code>unverified</code>）</td>
+</tr>
+<tr class="even">
+<td>E-C5-NET</td>
+<td><code>network=deny</code> 却发生联网</td>
+<td>非致命（该结论 <code>unverified</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>退出码与 v1.0 既有码不冲突（v1.0 用 0/1/2，本文用 64–66，遵循 sysexits 习惯）。</p>
+<hr />
+<h2 id="5-示例">5. 示例</h2>
+<p>见 <code>spec/examples/project-contract/</code>：</p>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>valid/min.json</code></td>
+<td>PASS（仅必填 + scope 禁区）</td>
+</tr>
+<tr class="even">
+<td><code>valid/full.json</code></td>
+<td>PASS（含 bench/baseline/constraints）</td>
+</tr>
+<tr class="odd">
+<td><code>invalid/no-forbidden.json</code></td>
+<td>FAIL：<code>'forbidden_paths' is a required property</code>（已实测）</td>
+</tr>
+</tbody>
+</table>
+<p>复跑：</p>
+<pre class="bash"><code>python3 - &lt;&lt;&#39;PY&#39;
+import json,glob
+from jsonschema import Draft202012Validator
+v=Draft202012Validator(json.load(open(&#39;spec/project-contract.schema.json&#39;)))
+for f in sorted(glob.glob(&#39;spec/examples/project-contract/*/*.json&#39;)):
+    e=list(v.iter_errors(json.load(open(f))))
+    print(f.split(&#39;/&#39;)[-2], f.split(&#39;/&#39;)[-1], &#39;PASS&#39; if not e else &#39;FAIL:&#39;+e[0].message[:60])
+PY</code></pre>
+<p>期望输出：<code>invalid no-forbidden.json FAIL:...</code>、<code>valid full.json PASS</code>、<code>valid min.json PASS</code>。</p>
+<hr />
+<h2 id="6-待签字项">6. 待签字项</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>决策人</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>forbidden_paths</code> 必填非空</td>
+<td>产品</td>
+<td>采纳，不许放宽</td>
+</tr>
+<tr class="even">
+<td><code>allow_test_edit</code> 默认 false</td>
+<td>测试</td>
+<td>采纳</td>
+</tr>
+<tr class="odd">
+<td>退出码 64–66 段位</td>
+<td>Rust 核心</td>
+<td>采纳（不与 0/1/2 冲突）</td>
+</tr>
+<tr class="even">
+<td>是否支持 monorepo 多契约</td>
+<td>架构师</td>
+<td>beta.1 不支持（Q-06）</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="preflight-checklist.html"><span class="pn-label">← 上一篇</span><span class="pn-title">发布预检 checklist（T-24）</span></a><a class="pn-item pn-right" href="project-contract.schema.html"><span class="pn-label">下一篇 →</span><span class="pn-title">project-contract.schema.json</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

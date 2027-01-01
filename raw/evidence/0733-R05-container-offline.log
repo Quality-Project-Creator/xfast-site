@@ -1,0 +1,11 @@
+### T-19 彩排 | R-05 容器/离线载体
+### start: 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### cmd  : bash -c command -v docker || echo 'docker: NOT FOUND'; echo '--- fallback: sudo unshare -n ---'; sudo unshare -n sh -c 'echo ok; timeout 3 bash -c "exec 3<>/dev/tcp/1.1.1.1/443" 2>&1 && echo NET-REACHABLE || echo NET-BLOCKED-OK'
+### ---- output ----
+docker: NOT FOUND
+--- fallback: sudo unshare -n ---
+unshare: unshare failed: 不允许的操作
+### ---- end ----
+### exit: 1
+### end  : 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### VERDICT-HINT: non-zero

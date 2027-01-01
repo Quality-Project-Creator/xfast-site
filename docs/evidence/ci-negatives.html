@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ci-negatives.log · Xfast</title>
+<meta name="description" content="=== p0_static ===">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">ci-negatives.log</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">日志</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>ci-negatives.log</h1>
+    <p class="doc-desc">=== p0_static ===</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/ci-negatives.log">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/ci-negatives.log" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/ci-negatives.log">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/ci-negatives.log</dd></div>
+      <div><dt>大小</dt><dd class="mono">4.4 KB <span class="muted">(4485 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">58ebc202d488351095c197df8efc6bf2e6e88a121c7c898008a3b71936be18aa</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code>=== p0_static ===
+error: unused variable: `unused_var`
+  --&gt; src/main.rs:15:9
+   |
+15 |     let unused_var = 42;
+   |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_unused_var`
+   |
+   = note: `-D unused-variables` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_variables)]`
+
+error: could not compile `xfast-drill` (bin &quot;xfast&quot;) due to 1 previous error
+NEGATIVE CASE P0: OK (stage fails as expected: /error: unused variable: `unused_var`/)
+
+=== p1_unit ===
+
+running 1 test
+drill_tests::injected_negative --- FAILED
+
+failures:
+
+---- drill_tests::injected_negative stdout ----
+
+thread &#x27;drill_tests::injected_negative&#x27; (3394) panicked at src/main.rs:88:9:
+assertion `left == right` failed: injected negative case
+  left: 1
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    drill_tests::injected_negative
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[91merror[0m: test failed, to rerun pass `--bin xfast`
+NEGATIVE CASE P1: OK (stage fails as expected: /test result: FAILED/)
+
+=== p2_contract ===
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 0.07s
+P2 contract gate: PASS (determinism-control)
+P2 contract gate: golden mismatch: label=injected-nondet expected=/tmp/tmp.m1Trkd4GOv/expected.yaml actual=/tmp/tmp.m1Trkd4GOv/nondet.yaml (first diff: line 1)
+--- /tmp/tmp.m1Trkd4GOv/expected.yaml	2026-12-27 15:22:47.067924355 +0800
++++ /tmp/tmp.m1Trkd4GOv/nondet.yaml	2026-12-27 15:22:47.095924216 +0800
+@@ -1,3 +1,4 @@
++# run_serial: 3426
+ schema_version: 1
+ tool:
+   name: xfast
+NEGATIVE CASE P2: OK (stage fails as expected: /P2 contract gate: golden mismatch/)
+
+=== p3_model ===
+stack       metric                baseline  measured     delta  verdict
+react       recall                    0.92     0.925     +0.50  ok
+react       precision                 0.96     0.955     -0.50  ok
+react       false_patch_rate          0.01     0.005     -0.50  ok
+react       suppression_count            3         2            info
+P3 model gate: PASS
+P3 model regression: react.recall dropped 4.00pp (0.8800 vs baseline 0.9200) &gt; 1.00pp tolerance
+stack       metric                baseline  measured     delta  verdict
+react       recall                    0.92      0.88     -4.00  REGRESSED
+react       precision                 0.96      0.96     +0.00  ok
+react       false_patch_rate          0.01      0.01     +0.00  ok
+react       suppression_count            3         3            info
+NEGATIVE CASE P3: OK (stage fails as expected: /P3 model regression: react\.recall dropped/)
+
+=== p4_offline ===
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 0.06s
+P4 control: SKIP — unshare -n not permitted in this environment (run on ubuntu-22.04 runner)
+offline namespace ok: connect failed: Operation timed out (os error 110)
+xfast 0.8.0-beta.0 (capacity: contract-preview)
+NEGATIVE CASE P4: ENV-BLOCKED — no egress in this sandbox, cannot prove the gate is non-vacuous
+  (在 ubuntu-22.04 runner 或任何有出网的环境重跑本脚本即为 OK)
+
+=== p5_package ===
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 0.08s
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2025
+UPX 5.0.2       Markus Oberhumer, Laszlo Molnar &amp; John Reiser   Jul 20th 2025
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+    410712 -&gt;    172876   42.09%   linux/amd64   xfast.packed
+
+Packed 1 file.
+QG5 size gate: injected-oversize 8.97 MiB (9.41 MB) &gt; 8 MiB limit
+artifact : injected-oversize
+bytes    : 9410712
+size     : 8.97 MiB (9.41 MB)
+limit    : 8 MiB (8388608 bytes)
+NEGATIVE CASE P5: OK (stage fails as expected: /QG5 size gate: .* &gt; 8 MiB limit/)
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2025
+UPX 5.0.2       Markus Oberhumer, Laszlo Molnar &amp; John Reiser   Jul 20th 2025
+
+testing /tmp/tmp.di8mmjeWMh/xfast.packed 
+upx: /tmp/tmp.di8mmjeWMh/xfast.packed: Exception: compressed data violation
+
+Tested 1 file: 0 ok, 1 error.
+NEGATIVE CASE P5: OK (stage fails as expected: /compressed data violation/)
+
+=== 负例汇总（每阶段 1 例，共 6 例）===
+p0_static      OK
+p1_unit        OK
+p2_contract    OK
+p3_model       OK
+p4_offline     ENV-BLOCKED
+p5_package     OK
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="budget-20261227-151845.html"><span class="pn-label">← 上一篇</span><span class="pn-title">budget-20261227-151845.log</span></a><a class="pn-item pn-right" href="gates-20261230.html"><span class="pn-label">下一篇 →</span><span class="pn-title">G6 go/no-go 证据表 —— 2026-12-30 彩排（T-19）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

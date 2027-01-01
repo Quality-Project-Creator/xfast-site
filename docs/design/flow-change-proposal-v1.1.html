@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow 变更建议（v1.1）——仅建议，不改 Flow 定义 · Xfast</title>
+<meta name="description" content="不可新增的边（防越权）：N-Eval → N-Optimize（绕过归并会产生不确定性）；N-Parity → N-Optimize（树不得直接产出 patch）。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#design">设计 / Design</a><span>/</span>
+    <span class="mono">flow-change-proposal-v1.1.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">design</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>Flow 变更建议（v1.1）——仅建议，不改 Flow 定义</h1>
+    <p class="doc-desc">不可新增的边（防越权）：N-Eval → N-Optimize（绕过归并会产生不确定性）；N-Parity → N-Optimize（树不得直接产出 patch）。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/design/flow-change-proposal-v1.1.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/design/flow-change-proposal-v1.1.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="design/flow-change-proposal-v1.1.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">design/flow-change-proposal-v1.1.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">4.9 KB <span class="muted">(5054 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-29</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">4bd1554ee932195ab449cff894af207a3382abf2ae7b9ed2729d8adb156955aa</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><blockquote>
+<p>依据：变更提案 CR-010。<strong>本文不修改任何 Flow 定义文件</strong>；如需落地，由 Flow 维护方按本表评审后再改。 现有 Flow 定义不在本仓库（已检索 <code>design/</code>、<code>docs/</code>，无 Flow 定义文件），因此本文只给出<strong>增量节点/边/门禁</strong>，并保证「不加也不影响 beta.0」。</p>
+</blockquote>
+<hr />
+<h2 id="1-建议新增节点">1. 建议新增节点</h2>
+<table>
+<thead>
+<tr class="header">
+<th>节点</th>
+<th>职责</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败语义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>N-Contract</code></td>
+<td>定位 + 校验 C-5，冻结只读快照</td>
+<td>仓库根 / <code>--contract</code></td>
+<td><code>ProjectSpec</code>（指纹）</td>
+<td><strong>硬失败</strong>（exit 64/65/66），下游不执行</td>
+</tr>
+<tr class="even">
+<td><code>N-Plan</code></td>
+<td>规模分档 + 定档 + 分片计划</td>
+<td><code>ProjectSpec</code>、inventory</td>
+<td><code>Plan{scale,tier,workers,shards}</code></td>
+<td>冲突取更保守；不可失败</td>
+</tr>
+<tr class="odd">
+<td><code>N-Sched</code></td>
+<td>分片调度（LPT 装箱）</td>
+<td><code>Plan</code></td>
+<td><code>Shard[]</code></td>
+<td>分片异常 → 该片降级</td>
+</tr>
+<tr class="even">
+<td><code>N-Eval</code>（可多实例）</td>
+<td>纯函数推理：shard → findings</td>
+<td><code>Shard</code>、ruleset</td>
+<td><code>ShardResult</code></td>
+<td>panic → <code>degraded=true</code></td>
+</tr>
+<tr class="odd">
+<td><code>N-Merge</code></td>
+<td>确定性 K 路归并 + 冲突阶梯</td>
+<td><code>ShardResult[]</code></td>
+<td><code>findings[]</code>（全序）</td>
+<td>不可失败（顺序由 D1/D2 决定）</td>
+</tr>
+<tr class="even">
+<td><code>N-Budget</code></td>
+<td>三路守卫（墙钟/RSS/节点）</td>
+<td>运行时指标</td>
+<td>收敛信号</td>
+<td>触顶 → <code>partial=true</code></td>
+</tr>
+<tr class="odd">
+<td><code>N-Optimize</code></td>
+<td>patch 生成 + scope 过滤</td>
+<td><code>findings[]</code>、<code>scope</code></td>
+<td><code>patches[]</code></td>
+<td>越界丢弃，记 <code>blocked_by_scope</code></td>
+</tr>
+<tr class="even">
+<td><code>N-Verify</code></td>
+<td>build/test/bench 复测</td>
+<td><code>patches[]</code>、<code>commands</code></td>
+<td>通过/失败/不可验证</td>
+<td>任一红 → <code>unsafe</code></td>
+</tr>
+<tr class="odd">
+<td><code>N-Parity</code></td>
+<td>树一致性（beta.2）</td>
+<td>树 IR、向量</td>
+<td><code>parity{agree,total}</code></td>
+<td>&lt;100% → 阻塞 QG10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-建议新增边">2. 建议新增边</h2>
+<table>
+<thead>
+<tr class="header">
+<th>边</th>
+<th>从 → 到</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>E-01</code></td>
+<td><code>N-Contract</code> → <code>N-Plan</code></td>
+<td>仅当契约校验通过（否则终止）</td>
+</tr>
+<tr class="even">
+<td><code>E-02</code></td>
+<td><code>N-Plan</code> → <code>N-Sched</code></td>
+<td>总是</td>
+</tr>
+<tr class="odd">
+<td><code>E-03</code></td>
+<td><code>N-Sched</code> → <code>N-Eval×N</code></td>
+<td><code>workers = plan.workers</code>；T0 时为 1（不建池）</td>
+</tr>
+<tr class="even">
+<td><code>E-04</code></td>
+<td><code>N-Eval×N</code> → <code>N-Merge</code></td>
+<td>全部完成或 <code>N-Budget</code> 收敛</td>
+</tr>
+<tr class="odd">
+<td><code>E-05</code></td>
+<td><code>N-Budget</code> → <code>N-Sched</code></td>
+<td>反馈边：降并发/停发新分片</td>
+</tr>
+<tr class="even">
+<td><code>E-06</code></td>
+<td><code>N-Merge</code> → <code>N-Optimize</code></td>
+<td><code>tier ≥ T1</code>；T0 直接 → 输出</td>
+</tr>
+<tr class="odd">
+<td><code>E-07</code></td>
+<td><code>N-Optimize</code> → <code>N-Verify</code></td>
+<td>仅当 <code>patches</code> 非空且 tier ≥ T2（T1 只做 <code>apply --check</code>）</td>
+</tr>
+<tr class="even">
+<td><code>E-08</code></td>
+<td><code>N-Verify</code> → 输出</td>
+<td>总是（失败项标 <code>unsafe</code>）</td>
+</tr>
+<tr class="odd">
+<td><code>E-09</code></td>
+<td><code>N-Parity</code> → <code>N-Merge</code></td>
+<td>beta.2 起：parity 未过则禁止把树建议并入 findings</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不可新增的边</strong>（防越权）：<code>N-Eval</code> → <code>N-Optimize</code>（绕过归并会产生不确定性）；<code>N-Parity</code> → <code>N-Optimize</code>（树不得直接产出 patch）。</p>
+<h2 id="3-建议新增门禁">3. 建议新增门禁</h2>
+<table>
+<thead>
+<tr class="header">
+<th>门</th>
+<th>位置</th>
+<th>判据</th>
+<th>放行条件</th>
+<th>与旧门关系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>G8 Contract</code></td>
+<td><code>E-01</code> 前</td>
+<td>C-5 schema + VR1–VR7；反例 ≥6 全被拒</td>
+<td>全绿</td>
+<td>新增，beta.1 起</td>
+</tr>
+<tr class="even">
+<td><code>G9 Tier</code></td>
+<td>输出前</td>
+<td>各档耗时/节点/产出义务；T0 无 patch；T3 无自动应用</td>
+<td>全绿</td>
+<td>新增，beta.1 起</td>
+</tr>
+<tr class="odd">
+<td><code>G10 Parity</code></td>
+<td>beta.2 输出前</td>
+<td>parity 100%；<code>workers=1 vs 8</code> 逐字节；RSS ≤180 MB</td>
+<td>全绿</td>
+<td>新增，beta.2 起</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三条硬约束</strong>：</p>
+<ol type="1">
+<li>新门<strong>不替代</strong> QG1–QG7；冲突时旧门优先，新门记 <code>BLOCKED</code>（沿用 T-19 §5：<code>BLOCKED ≠ PASS</code>）。</li>
+<li>新门<strong>不得</strong>降低任何阈值；G9 的 T1 数字 = §2.3 现值。</li>
+<li>新门只在 beta.1+ 生效；<strong>beta.0 的 Flow 图必须与现状完全一致</strong>——建议以 feature flag <code>flow.v11=false</code> 保证。</li>
+</ol>
+<h2 id="4-变更影响评估">4. 变更影响评估</h2>
+<table>
+<thead>
+<tr class="header">
+<th>维度</th>
+<th>影响</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>beta.0</td>
+<td>无（flag 关闭，节点不注册）</td>
+<td>默认关闭，Day-1 不动</td>
+</tr>
+<tr class="even">
+<td>失败面</td>
+<td>新增 3 个硬失败点（契约、档位、parity）</td>
+<td>每个都有明确错误码与 owner</td>
+</tr>
+<tr class="odd">
+<td>可观测</td>
+<td>新增 <code>Plan</code>/<code>Budget</code>/<code>Merge</code> 指标</td>
+<td>进 CI 报告，不进产物</td>
+</tr>
+<tr class="even">
+<td>回滚</td>
+<td>关 flag 即回到 v1.0 流程</td>
+<td>无需改 Flow 定义文件</td>
+</tr>
+<tr class="odd">
+<td>责任</td>
+<td>新增 3 个 owner（契约=产品、调度=Rust 核心、parity=测试）</td>
+<td>见提案 §12</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-未落地前的一致性问题提前暴露">5. 未落地前的一致性问题（提前暴露）</h2>
+<ol type="1">
+<li><strong>Flow 定义不在本仓库</strong>：无法给出精确 diff，只能给增量表；落地需 Flow 维护方确认节点 ID 命名空间。</li>
+<li><strong><code>N-Verify</code> 会执行用户命令</strong>（build/test/bench），在 <code>network=deny</code> 下需确认 Flow 侧是否允许子进程；不允许则 <code>N-Verify</code> 只能做 <code>apply --check</code>，T2 的证据链降级为「用户自行复测」——这会使 QG9 的 T2 项改为 <code>NOT-RUN</code>，<strong>属能力缺失而非判据放宽</strong>。</li>
+<li><strong>并行节点的确定性</strong>：Flow 若自行做 fan-out/fan-in，则必须复用 D1/D2 排序键，否则 <code>N-Merge</code> 的确定性保证会被 Flow 层破坏。这是最容易出错的地方，建议在 Flow 侧只做分发、不做聚合。</li>
+</ol>
+<hr />
+<h2 id="6-结论">6. 结论</h2>
+<p>建议采纳：<code>N-Contract/N-Plan/N-Sched/N-Eval/N-Merge/N-Budget/N-Optimize/N-Verify</code>（beta.1），<code>N-Parity</code>（beta.2），配套 <code>E-01…E-09</code> 与 <code>G8/G9/G10</code>；全部以 <code>flow.v11</code> flag 保护，<strong>改动 Flow 定义文件本身仍需其维护方评审</strong>。</p>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="day1-task-board.html"><span class="pn-label">← 上一篇</span><span class="pn-title">Xfast Day-1 任务看板（开工前 D0–D6）</span></a><a class="pn-item pn-right" href="minimal-code-plan.html"><span class="pn-label">下一篇 →</span><span class="pn-title">最小代码量：最终建议（CR-011 / v1.1-draft）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

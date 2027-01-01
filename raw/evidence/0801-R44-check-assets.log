@@ -1,0 +1,23 @@
+### T-19 彩排 | R-44 check_assets.sh（7 项，缺一项即红）
+### start: 2026-12-30T07:34:49+08:00  (GMT+8: 2026-12-30 07:34:49)
+### cmd  : bash tools/release/check_assets.sh --dist dist --version 0.8.0-beta.0
+### ---- output ----
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-windows-x86_64.zip
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-macos-arm64
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 172876
+size     : 0.16 MiB (0.17 MB)
+limit    : 8 MiB (8388608 bytes)
+QG5 size gate: PASS
+SBOM ok: CycloneDX 1.5 components: 1
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-windows-x86_64.zip
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-macos-arm64
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）
+G5 asset gate: missing RELEASE.md
+G5 asset gate: FAIL
+### ---- end ----
+### exit: 1
+### end  : 2026-12-30T07:34:50+08:00  (GMT+8: 2026-12-30 07:34:50)
+### VERDICT-HINT: non-zero

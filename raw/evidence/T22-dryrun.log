@@ -1,0 +1,33 @@
+### T-22 dry-run 2026-12-27T15:20:48+08:00
+
+== T-22 发布演练: v0.8.0-beta.0 @ xfast-tools/xfast（dry-run=1）==
+-- 0) 资产门（G5）先跑，缺项不建草稿
++ check_assets
+    bash [workspace]/xfast/tools/release/check_assets.sh --dist /tmp/dist --version 0.8.0-beta.0 
+-- 1) 建草稿并上传 7 个资产
++ gh release create --draft
+    gh release create v0.8.0-beta.0 --repo xfast-tools/xfast --draft --title Xfast\ v0.8.0-beta.0\ —\ contract\ +\ skeleton\ preview --notes-file /tmp/dist/RELEASE.md /tmp/dist/xfast-slim-v0.8.0-beta.0-windows-x86_64.exe /tmp/dist/xfast-slim-v0.8.0-beta.0-windows-x86_64.zip /tmp/dist/xfast-slim-v0.8.0-beta.0-linux-x86_64 /tmp/dist/xfast-slim-v0.8.0-beta.0-macos-arm64 /tmp/dist/xfast-slim-v0.8.0-beta.0-sbom.cdx.json /tmp/dist/SHA256SUMS /tmp/dist/THIRD-PARTY-NOTICES.md 
++ 确认草稿 7 资产
+    gh release view v0.8.0-beta.0 --repo xfast-tools/xfast --json isDraft\,assets --jq \{draft:.isDraft\,n:\(.assets\|length\)\} 
+-- 2) 转公开（计时 A1）
++ gh release edit --draft=false
+    gh release edit v0.8.0-beta.0 --repo xfast-tools/xfast --draft=false 
+-- 3) 撤回（计时 A2）
++ gh release delete --yes（默认保留 tag）
+    gh release delete v0.8.0-beta.0 --repo xfast-tools/xfast --yes 
+-- 4) 干净性校验
++ release list 无残留
+    bash -c gh\ release\ list\ --repo\ \'xfast-tools/xfast\'\ --limit\ 50\ \|\ grep\ -c\ \'v0.8.0-beta.0\'\ \|\|\ true 
++ API 404
+    bash -c gh\ api\ \'repos/xfast-tools/xfast/releases/tags/v0.8.0-beta.0\'\ \>/dev/null\ 2\>\&1\ \&\&\ echo\ \'still\ there\'\ \|\|\ echo\ \'404\ ok\' 
+
+== 用时 ==
+A1 公开(建草稿后) : 0 s（判据 ≤ 600 s）
+A2 撤回           : 0 s（判据 ≤ 300 s）
+（dry-run：未执行，未计时）
+exit=0
+
+--- 无凭据真实执行（期望 BLOCKED） ---
+== T-22 发布演练: v0.8.0-beta.0 @ xfast-tools/xfast（dry-run=0）==
+T-22 BLOCKED: gh 未登录（需要 repo admin 凭据）
+exit=3

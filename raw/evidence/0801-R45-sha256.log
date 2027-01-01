@@ -1,0 +1,15 @@
+### T-19 彩排 | R-45 SHA256SUMS 校验
+### start: 2026-12-30T07:34:50+08:00  (GMT+8: 2026-12-30 07:34:50)
+### cmd  : bash -c cd dist && sha256sum -c SHA256SUMS; echo "exit=$?"; cat SHA256SUMS
+### ---- output ----
+THIRD-PARTY-NOTICES.md: OK
+xfast-slim-v0.8.0-beta.0-linux-x86_64: OK
+xfast-slim-v0.8.0-beta.0-sbom.cdx.json: OK
+exit=0
+bb8ee9157dd926ec306a3143616cdb29fdaa4fd863332992e084d6fc6361dc3c  THIRD-PARTY-NOTICES.md
+fb601a23c81a73f7130e2e43677ca02c842b90a678aa180ac0bd46022cda8c9c  xfast-slim-v0.8.0-beta.0-linux-x86_64
+e01a0058844a059429bd24962bae187bfed76fe6d656817ce7fb088389d37893  xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:50+08:00  (GMT+8: 2026-12-30 07:34:50)
+### VERDICT-HINT: PASS

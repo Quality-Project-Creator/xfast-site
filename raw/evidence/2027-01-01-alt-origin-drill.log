@@ -1,0 +1,72 @@
+### Xfast 替代发布源演练（静态 origin，本机回环）
+### start: 2027-01-01T10:56:56+08:00
+### source package: /home/user/xfast/dist-hold
+### note: 端口 19099 为演练选定；18081 被沙箱出网 sidecar 占用（返回 407）
+
+## 1. 包内清单基线
+$ sha256sum /home/user/xfast/dist-hold/SHA256SUMS
+0774b934ef8487c37fb2889e0040682ce14c32898de8f332e9ca961f13989e20  /home/user/xfast/dist-hold/SHA256SUMS
+exit=0
+$ bash -c cd '/home/user/xfast/dist-hold' && sha256sum -c SHA256SUMS
+LICENSE: OK
+licenses/MIT-ADDY-2025.txt: OK
+licenses/MIT-ADDY-2026.txt: OK
+licenses/MIT-PAUL-HUDSON.txt: OK
+licenses/MIT-SETH-HOBSON.txt: OK
+licenses/MIT-VERCEL.txt: OK
+licenses/PSF-2.0.txt: OK
+README.md: OK
+RELEASE.md: OK
+THIRD-PARTY-NOTICES.md: OK
+xfast-slim-v0.8.0-alpha.0-linux-x86_64: OK
+xfast-slim-v0.8.0-alpha.0-sbom.cdx.json: OK
+exit=0
+
+## 2. 从 SHA256SUMS 派生 index.json（唯一权威 = SHA256SUMS）
+files: 12 manifest_sha256: 0774b934ef8487c37fb2889e0040682ce14c32898de8f332e9ca961f13989e20
+
+## 3. 启动只读静态 origin（本机 127.0.0.1:19099）
+server_pid=1506
+
+## 4. 模拟发布后下载：从 origin 抓取 SHA256SUMS 与全部 12 个文件
+download SHA256SUMS: HTTP 200 1080B
+download LICENSE: HTTP 200 11358B
+download licenses/MIT-ADDY-2025.txt: HTTP 200 1068B
+download licenses/MIT-ADDY-2026.txt: HTTP 200 1068B
+download licenses/MIT-PAUL-HUDSON.txt: HTTP 200 1068B
+download licenses/MIT-SETH-HOBSON.txt: HTTP 200 1067B
+download licenses/MIT-VERCEL.txt: HTTP 200 1069B
+download licenses/PSF-2.0.txt: HTTP 200 864B
+download README.md: HTTP 200 4151B
+download RELEASE.md: HTTP 200 12839B
+download THIRD-PARTY-NOTICES.md: HTTP 200 3984B
+download xfast-slim-v0.8.0-alpha.0-linux-x86_64: HTTP 200 161220B
+download xfast-slim-v0.8.0-alpha.0-sbom.cdx.json: HTTP 200 14305B
+
+## 5. 下载物完整性校验（sha256sum -c）
+LICENSE: OK
+licenses/MIT-ADDY-2025.txt: OK
+licenses/MIT-ADDY-2026.txt: OK
+licenses/MIT-PAUL-HUDSON.txt: OK
+licenses/MIT-SETH-HOBSON.txt: OK
+licenses/MIT-VERCEL.txt: OK
+licenses/PSF-2.0.txt: OK
+README.md: OK
+RELEASE.md: OK
+THIRD-PARTY-NOTICES.md: OK
+xfast-slim-v0.8.0-alpha.0-linux-x86_64: OK
+xfast-slim-v0.8.0-alpha.0-sbom.cdx.json: OK
+verify_summary: 24 OK / 0 FAILED
+origin_bytes_binary: 161220
+origin_sha_binary: ecb355175f9b64c8fbca0a3ce07b19af111047d50feb18b4aacf1727e888205e
+
+## 6. 撤稿演练：公开文件移出 web 根 + 墓碑页，测 origin 侧用时
+origin_retract_seconds: 0.025
+binary_after_retract: HTTP 404
+tombstone: HTTP 200
+archived_files: 14
+
+## 7. 清理
+server_stopped: 0
+### end: 2027-01-01T10:56:59+08:00
+### VERDICT-HINT: PASS (origin 12/12 校验通过；撤稿 origin 侧 < 1s；墓碑可访问)

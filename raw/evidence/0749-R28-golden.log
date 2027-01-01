@@ -1,0 +1,13 @@
+### T-19 彩排 | R-28 golden_all --subset 6
+### start: 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### cmd  : bash -c XFAST_BIN=/tmp/t19/out/xfast bash tools/ci/golden_all.sh --subset 6 2>&1; echo "exit=$?"; echo "--- fixture 完整性 ---"; ls -d tests/fixtures/react-* 2>&1; ls tests/fixtures/*/expected.yaml 2>&1
+### ---- output ----
+P2 contract gate: no golden fixtures found under --subset (T-16 未交付？)
+exit=1
+--- fixture 完整性 ---
+tests/fixtures/react-mini
+ls: cannot access 'tests/fixtures/*/expected.yaml': 没有那个文件或目录
+### ---- end ----
+### exit: 2
+### end  : 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### VERDICT-HINT: non-zero

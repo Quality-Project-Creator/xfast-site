@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>generation-record.schema.json · Xfast</title>
+<meta name="description" content="{">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">generation-record.schema.json</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">JSON</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>generation-record.schema.json</h1>
+    <p class="doc-desc">{</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/generation-record.schema.json">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/generation-record.schema.json" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/generation-record.schema.json">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/generation-record.schema.json</dd></div>
+      <div><dt>大小</dt><dd class="mono">38.4 KB <span class="muted">(39370 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-29</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">6007439770797facd4535e7a874974145c45a65c10f2094cc4566ee184ff320f</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;https://xfast.dev/contracts/generation-record/v1.0&quot;,
+  &quot;title&quot;: &quot;Xfast Generation Record (H-9)&quot;,
+  &quot;description&quot;: &quot;DRAFT 1.0.0（CR-010）。树/向量的生成记录。三组最小集 A5 + B8 + C10，外加 bindings（绑定）与 chain（日志指纹）。按 record.env_tier 条件强制字段：e1 最小可判定 / e2 可重跑 / e3 可重建。字段为 null 的语义见 spec/generation-record.md §3，本 schema 只表达“是否允许为 null”。&quot;,
+  &quot;x-xfast-contract&quot;: {
+    &quot;contract_id&quot;: &quot;C-7&quot;,
+    &quot;name&quot;: &quot;generation-record&quot;,
+    &quot;version&quot;: &quot;1.0.0-draft&quot;,
+    &quot;status&quot;: &quot;draft&quot;,
+    &quot;frozen_at&quot;: null,
+    &quot;design_ref&quot;: &quot;spec/generation-record.md&quot;,
+    &quot;owner&quot;: &quot;架构师&quot;,
+    &quot;changelog&quot;: [
+      &quot;1.0.0-draft 2026-12-29 初稿：A5+B8+C10；required/conditional/optional 三分；null 语义显式；env_tier 三档条件强制；bindings 规范性绑定；chain 只增哈希链&quot;,
+      &quot;1.0.0-draft.1 2026-12-29 盲测整改：G1 coverage.basis(spec_id/ref/verdict)+candidate/frozen 禁 not_evaluated；G2 generator_program.origin/repo_path/from_commit（按 origin 条件强制）；E2 durations.fetch_s/build_s_includes_fetch&quot;,
+      &quot;1.0.0-draft.2 2026-12-29 评审整改：E3⊃E2；E3 强制 fetch.window、distdir|repository_cache、isolation=container+ref；E2 强制 system_tools；generator_program.archive_uri；quality.eval_corpus；计数 A5+B8+C14&quot;,
+      &quot;1.0.0-draft.3 2026-12-29 复测整改：新增 `status=frozen → basis.verdict=pass`（原 frozen+fail 合法属空洞）；V9 拆分为 V9a（自洽，留 C-7）/ V9b（真实向量重算，移至 QG10/QG11）；canonical JSON 明确 self_sha256 置空字符串（非删键）&quot;,
+      &quot;1.0.0-draft.4 2026-12-29 final 复测整改：source_bundle.bytes 下限 1024 + placeholder 必填（frozen=false）；quality.prereqs{answerability_12q,qg10_parity,v9b_recompute} 必填，frozen 三者均须 pass；计数 A5+B8+C15&quot;
+    ]
+  },
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;required&quot;: [
+    &quot;schema_version&quot;,
+    &quot;record&quot;,
+    &quot;provenance&quot;,
+    &quot;artifacts&quot;,
+    &quot;quality&quot;,
+    &quot;bindings&quot;,
+    &quot;chain&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;schema_version&quot;: {
+      &quot;const&quot;: &quot;1.0&quot;
+    },
+    &quot;record&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [
+        &quot;record_id&quot;,
+        &quot;seq&quot;,
+        &quot;status&quot;,
+        &quot;env_tier&quot;,
+        &quot;generated_at&quot;,
+        &quot;supersedes&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;record_id&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$&quot;,
+          &quot;description&quot;: &quot;UUIDv7。必须同时出现在 tree.json 顶层 record_id 中（见 bindings）。&quot;
+        },
+        &quot;seq&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;minimum&quot;: 1,
+          &quot;description&quot;: &quot;同一条链内的序号，从 1 递增。&quot;
+        },
+        &quot;status&quot;: {
+          &quot;enum&quot;: [
+            &quot;draft&quot;,
+            &quot;candidate&quot;,
+            &quot;frozen&quot;
+          ],
+          &quot;description&quot;: &quot;Q-09 三段式：draft=探索期；candidate=候选冻结；frozen=冻结（CI 只认 frozen）。&quot;
+        },
+        &quot;env_tier&quot;: {
+          &quot;enum&quot;: [
+            &quot;e1&quot;,
+            &quot;e2&quot;,
+            &quot;e3&quot;
+          ],
+          &quot;description&quot;: &quot;本记录声称的环境完备度：e1 最小可判定 / e2 可重跑 / e3 可重建。&quot;
+        },
+        &quot;generated_at&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date-time&quot;
+        },
+        &quot;supersedes&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ],
+          &quot;description&quot;: &quot;被本记录取代的上一条 record_id；首条为 null。&quot;
+        },
+        &quot;notes&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ],
+          &quot;maxLength&quot;: 2000
+        }
+      }
+    },
+    &quot;provenance&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [
+        &quot;source&quot;,
+        &quot;environment&quot;,
+        &quot;execution&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;source&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;repo&quot;,
+            &quot;commit&quot;,
+            &quot;worktree_clean&quot;,
+            &quot;tracked_files&quot;,
+            &quot;source_bundle&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;repo&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;format&quot;: &quot;uri&quot;
+            },
+            &quot;commit&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^[0-9a-f]{40}$&quot;
+            },
+            &quot;worktree_clean&quot;: {
+              &quot;const&quot;: true,
+              &quot;description&quot;: &quot;必须为 true：有本地改动即非原始源码。&quot;
+            },
+            &quot;tracked_files&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1
+            },
+            &quot;source_bundle&quot;: {
+              &quot;oneOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;additionalProperties&quot;: false,
+                  &quot;required&quot;: [
+                    &quot;uri&quot;,
+                    &quot;sha256&quot;,
+                    &quot;bytes&quot;,
+                    &quot;placeholder&quot;
+                  ],
+                  &quot;properties&quot;: {
+                    &quot;uri&quot;: {
+                      &quot;type&quot;: &quot;string&quot;,
+                      &quot;minLength&quot;: 1
+                    },
+                    &quot;sha256&quot;: {
+                      &quot;type&quot;: &quot;string&quot;,
+                      &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+                    },
+                    &quot;bytes&quot;: {
+                      &quot;type&quot;: &quot;integer&quot;,
+                      &quot;minimum&quot;: 1024,
+                      &quot;description&quot;: &quot;归档件字节数。下限 1024：过小即不可能是真实源码快照（G3 整改）&quot;
+                    },
+                    &quot;placeholder&quot;: {
+                      &quot;type&quot;: &quot;boolean&quot;,
+                      &quot;description&quot;: &quot;true=占位/演示件，不代表真实源码快照；frozen 必须为 false（G3/G4 整改）&quot;
+                    }
+                  }
+                }
+              ],
+              &quot;description&quot;: &quot;源码归档件（commit 快照）。e3 必填；e1/e2 可为 null（=未归档，明确表示“不可从零重建”）。&quot;
+            }
+          }
+        },
+        &quot;environment&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;platform&quot;,
+            &quot;host&quot;,
+            &quot;rust&quot;,
+            &quot;bazel&quot;,
+            &quot;lean&quot;,
+            &quot;system_tools&quot;,
+            &quot;paths&quot;,
+            &quot;isolation&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;platform&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;os&quot;,
+                &quot;arch&quot;,
+                &quot;avx2_required&quot;,
+                &quot;libc&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;os&quot;: {
+                  &quot;const&quot;: &quot;linux&quot;
+                },
+                &quot;arch&quot;: {
+                  &quot;const&quot;: &quot;x86_64&quot;
+                },
+                &quot;avx2_required&quot;: {
+                  &quot;const&quot;: true
+                },
+                &quot;libc&quot;: {
+                  &quot;const&quot;: &quot;musl-static&quot;
+                }
+              }
+            },
+            &quot;host&quot;: {
+              &quot;oneOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;additionalProperties&quot;: false,
+                  &quot;required&quot;: [
+                    &quot;cpu_cores&quot;,
+                    &quot;ram_gib&quot;,
+                    &quot;disk_gib&quot;,
+                    &quot;disk_free_gib&quot;
+                  ],
+                  &quot;properties&quot;: {
+                    &quot;cpu_cores&quot;: {
+                      &quot;type&quot;: &quot;integer&quot;,
+                      &quot;minimum&quot;: 1
+                    },
+                    &quot;ram_gib&quot;: {
+                      &quot;type&quot;: &quot;integer&quot;,
+                      &quot;minimum&quot;: 1
+                    },
+                    &quot;disk_gib&quot;: {
+                      &quot;type&quot;: &quot;integer&quot;,
+                      &quot;minimum&quot;: 1
+                    },
+                    &quot;disk_free_gib&quot;: {
+                      &quot;type&quot;: &quot;integer&quot;,
+                      &quot;minimum&quot;: 0
+                    }
+                  }
+                }
+              ],
+              &quot;description&quot;: &quot;e2/e3 必填；e1 可为 null。&quot;
+            },
+            &quot;rust&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;toolchain&quot;,
+                &quot;targets&quot;,
+                &quot;edition&quot;,
+                &quot;overflow_checks&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;toolchain&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;pattern&quot;: &quot;^nightly-\\d{4}-\\d{2}-\\d{2}$&quot;
+                },
+                &quot;targets&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;minItems&quot;: 1,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;contains&quot;: {
+                    &quot;const&quot;: &quot;x86_64-unknown-linux-musl&quot;
+                  }
+                },
+                &quot;edition&quot;: {
+                  &quot;const&quot;: &quot;2024&quot;
+                },
+                &quot;overflow_checks&quot;: {
+                  &quot;const&quot;: true
+                }
+              }
+            },
+            &quot;bazel&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;binary&quot;,
+                &quot;version&quot;,
+                &quot;module_lock_sha256&quot;,
+                &quot;deps&quot;,
+                &quot;fetch&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;binary&quot;: {
+                  &quot;const&quot;: &quot;bazelisk-as-bazel&quot;
+                },
+                &quot;version&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;minLength&quot;: 1
+                },
+                &quot;module_lock_sha256&quot;: {
+                  &quot;type&quot;: [
+                    &quot;string&quot;,
+                    &quot;null&quot;
+                  ],
+                  &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+                },
+                &quot;deps&quot;: {
+                  &quot;oneOf&quot;: [
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;additionalProperties&quot;: false,
+                      &quot;required&quot;: [
+                        &quot;rules_cc&quot;,
+                        &quot;rules_rust&quot;,
+                        &quot;bazel_skylib&quot;,
+                        &quot;platforms&quot;,
+                        &quot;rules_shell&quot;
+                      ],
+                      &quot;properties&quot;: {
+                        &quot;rules_cc&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;rules_rust&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;bazel_skylib&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;platforms&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;rules_shell&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  ]
+                },
+                &quot;fetch&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;additionalProperties&quot;: false,
+                  &quot;required&quot;: [
+                    &quot;network&quot;,
+                    &quot;distdir&quot;,
+                    &quot;repository_cache&quot;,
+                    &quot;window&quot;
+                  ],
+                  &quot;properties&quot;: {
+                    &quot;network&quot;: {
+                      &quot;type&quot;: &quot;boolean&quot;
+                    },
+                    &quot;distdir&quot;: {
+                      &quot;type&quot;: [
+                        &quot;string&quot;,
+                        &quot;null&quot;
+                      ]
+                    },
+                    &quot;repository_cache&quot;: {
+                      &quot;type&quot;: [
+                        &quot;string&quot;,
+                        &quot;null&quot;
+                      ]
+                    },
+                    &quot;window&quot;: {
+                      &quot;oneOf&quot;: [
+                        {
+                          &quot;type&quot;: &quot;null&quot;
+                        },
+                        {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;additionalProperties&quot;: false,
+                          &quot;required&quot;: [
+                            &quot;start&quot;,
+                            &quot;end&quot;
+                          ],
+                          &quot;properties&quot;: {
+                            &quot;start&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;format&quot;: &quot;date-time&quot;
+                            },
+                            &quot;end&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;format&quot;: &quot;date-time&quot;
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  &quot;description&quot;: &quot;fetch.network=true 时必须给出 window（联网窗口）。构建动作本身禁网（.bazelrc），但 fetch 需要网。&quot;
+                }
+              }
+            },
+            &quot;lean&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;toolchain&quot;,
+                &quot;elan&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;toolchain&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;pattern&quot;: &quot;^lean4:v\\d+\\.\\d+\\.\\d+$&quot;
+                },
+                &quot;elan&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;minLength&quot;: 1
+                }
+              }
+            },
+            &quot;system_tools&quot;: {
+              &quot;oneOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;additionalProperties&quot;: false,
+                  &quot;required&quot;: [
+                    &quot;gcc&quot;,
+                    &quot;bash&quot;,
+                    &quot;coreutils&quot;
+                  ],
+                  &quot;properties&quot;: {
+                    &quot;gcc&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;bash&quot;: {
+                      &quot;type&quot;: &quot;string&quot;,
+                      &quot;pattern&quot;: &quot;^[4-9]\\.\\d+&quot;
+                    },
+                    &quot;coreutils&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    }
+                  }
+                }
+              ],
+              &quot;description&quot;: &quot;e3 必填；e1/e2 可为 null。&quot;
+            },
+            &quot;paths&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;x86_model_sibling&quot;,
+                &quot;layout_ok&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;x86_model_sibling&quot;: {
+                  &quot;const&quot;: &quot;../x86-model&quot;
+                },
+                &quot;layout_ok&quot;: {
+                  &quot;type&quot;: &quot;boolean&quot;
+                }
+              }
+            },
+            &quot;isolation&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;kind&quot;,
+                &quot;ref&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;kind&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;container&quot;,
+                    &quot;vm&quot;,
+                    &quot;bare_metal&quot;
+                  ]
+                },
+                &quot;ref&quot;: {
+                  &quot;type&quot;: [
+                    &quot;string&quot;,
+                    &quot;null&quot;
+                  ],
+                  &quot;description&quot;: &quot;container→镜像 digest（sha256:…）；vm→镜像 ID；bare_metal→null（并为 e3 的降级信号）&quot;
+                }
+              }
+            }
+          }
+        },
+        &quot;execution&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;build_cmd&quot;,
+            &quot;generate_cmd&quot;,
+            &quot;proofs&quot;,
+            &quot;cache&quot;,
+            &quot;durations&quot;,
+            &quot;operator&quot;,
+            &quot;reviewer&quot;,
+            &quot;reviewed_at&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;build_cmd&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1
+            },
+            &quot;generate_cmd&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1
+            },
+            &quot;proofs&quot;: {
+              &quot;enum&quot;: [
+                &quot;proved&quot;,
+                &quot;skipped&quot;
+              ],
+              &quot;description&quot;: &quot;skipped 表示用了 --unproved：生成器本身未验证，任何文档不得称其“已验证”。&quot;
+            },
+            &quot;cache&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;mode&quot;,
+                &quot;dir&quot;,
+                &quot;note&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;mode&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;isolated-empty&quot;,
+                    &quot;disabled&quot;
+                  ]
+                },
+                &quot;dir&quot;: {
+                  &quot;type&quot;: [
+                    &quot;string&quot;,
+                    &quot;null&quot;
+                  ]
+                },
+                &quot;note&quot;: {
+                  &quot;type&quot;: [
+                    &quot;string&quot;,
+                    &quot;null&quot;
+                  ]
+                }
+              },
+              &quot;description&quot;: &quot;只接受空隔离缓存或禁用缓存；复用旧的缓存产物不予验收（报告 §6）。&quot;
+            },
+            &quot;durations&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;build_s&quot;,
+                &quot;generate_s&quot;,
+                &quot;fetch_s&quot;,
+                &quot;build_s_includes_fetch&quot;,
+                &quot;peak_rss_mib&quot;
+              ],
+              &quot;properties&quot;: {
+                &quot;build_s&quot;: {
+                  &quot;type&quot;: &quot;integer&quot;,
+                  &quot;minimum&quot;: 0
+                },
+                &quot;generate_s&quot;: {
+                  &quot;type&quot;: &quot;integer&quot;,
+                  &quot;minimum&quot;: 0
+                },
+                &quot;peak_rss_mib&quot;: {
+                  &quot;type&quot;: [
+                    &quot;integer&quot;,
+                    &quot;null&quot;
+                  ],
+                  &quot;minimum&quot;: 0
+                },
+                &quot;fetch_s&quot;: {
+                  &quot;type&quot;: [
+                    &quot;integer&quot;,
+                    &quot;null&quot;
+                  ],
+                  &quot;minimum&quot;: 0,
+                  &quot;description&quot;: &quot;fetch/下载耗时；未单独计时则 null&quot;
+                },
+                &quot;build_s_includes_fetch&quot;: {
+                  &quot;type&quot;: &quot;boolean&quot;,
+                  &quot;description&quot;: &quot;build_s 是否已含 fetch（E2 整改：联网窗口与 build 时长的口径）&quot;
+                }
+              }
+            },
+            &quot;operator&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1
+            },
+            &quot;reviewer&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;reviewed_at&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ],
+              &quot;format&quot;: &quot;date-time&quot;
+            }
+          }
+        }
+      }
+    },
+    &quot;artifacts&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [
+        &quot;tree&quot;,
+        &quot;vectors&quot;,
+        &quot;generator_program&quot;,
+        &quot;binaries&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;tree&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;path&quot;,
+            &quot;sha256&quot;,
+            &quot;tree_id&quot;,
+            &quot;record_id&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;path&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1
+            },
+            &quot;sha256&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+            },
+            &quot;tree_id&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1
+            },
+            &quot;record_id&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;description&quot;: &quot;必须等于 record.record_id：这是绑定机制的第一道锚。&quot;
+            }
+          }
+        },
+        &quot;vectors&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;path&quot;,
+            &quot;sha256&quot;,
+            &quot;count&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;path&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1
+            },
+            &quot;sha256&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+            },
+            &quot;count&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1,
+              &quot;description&quot;: &quot;探索期(draft)允许 &lt;200；candidate/frozen 必须 ≥200（由 allOf 条件强制）。&quot;
+            }
+          }
+        },
+        &quot;generator_program&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;path&quot;,
+            &quot;sha256&quot;,
+            &quot;archive_uri&quot;,
+            &quot;origin&quot;,
+            &quot;repo_path&quot;,
+            &quot;from_commit&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;path&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1,
+              &quot;description&quot;: &quot;归档区路径（非产品树）。&quot;
+            },
+            &quot;sha256&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+            },
+            &quot;origin&quot;: {
+              &quot;enum&quot;: [
+                &quot;repo&quot;,
+                &quot;authored&quot;
+              ],
+              &quot;description&quot;: &quot;repo=取自 rattle 仓库某 commit；authored=我们自写、不在上游仓库&quot;
+            },
+            &quot;repo_path&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ],
+              &quot;description&quot;: &quot;在 rattle 仓库内的路径；origin=authored 时为 null&quot;
+            },
+            &quot;from_commit&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ],
+              &quot;pattern&quot;: &quot;^[0-9a-f]{40}$&quot;,
+              &quot;description&quot;: &quot;该文件所在 commit；origin=authored 时为 null&quot;
+            },
+            &quot;archive_uri&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1,
+              &quot;description&quot;: &quot;制品库坐标：xfast/artifacts/rattle/&lt;commit&gt;/&lt;record_id&gt;/treegen.rt（Q-10 坐标）&quot;
+            }
+          },
+          &quot;allOf&quot;: [
+            {
+              &quot;if&quot;: {
+                &quot;properties&quot;: {
+                  &quot;origin&quot;: {
+                    &quot;const&quot;: &quot;repo&quot;
+                  }
+                }
+              },
+              &quot;then&quot;: {
+                &quot;required&quot;: [
+                  &quot;repo_path&quot;,
+                  &quot;from_commit&quot;
+                ],
+                &quot;properties&quot;: {
+                  &quot;repo_path&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;from_commit&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  }
+                }
+              }
+            },
+            {
+              &quot;if&quot;: {
+                &quot;properties&quot;: {
+                  &quot;origin&quot;: {
+                    &quot;const&quot;: &quot;authored&quot;
+                  }
+                }
+              },
+              &quot;then&quot;: {
+                &quot;required&quot;: [
+                  &quot;repo_path&quot;,
+                  &quot;from_commit&quot;
+                ],
+                &quot;properties&quot;: {
+                  &quot;repo_path&quot;: {
+                    &quot;type&quot;: &quot;null&quot;
+                  },
+                  &quot;from_commit&quot;: {
+                    &quot;type&quot;: &quot;null&quot;
+                  }
+                }
+              }
+            }
+          ]
+        },
+        &quot;binaries&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;rattle&quot;,
+            &quot;antt&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;rattle&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/binary&quot;
+            },
+            &quot;antt&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/binary&quot;
+            }
+          }
+        }
+      }
+    },
+    &quot;quality&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [
+        &quot;coverage&quot;,
+        &quot;reproduction&quot;,
+        &quot;parity&quot;,
+        &quot;correctness_claim&quot;,
+        &quot;eval_corpus&quot;,
+        &quot;prereqs&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;coverage&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;leaves_total&quot;,
+            &quot;per_leaf_min&quot;,
+            &quot;ops_total&quot;,
+            &quot;per_op_min&quot;,
+            &quot;edge&quot;,
+            &quot;missing&quot;,
+            &quot;nan&quot;,
+            &quot;type_mismatch&quot;,
+            &quot;basis&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;leaves_total&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;description&quot;: &quot;计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）&quot;
+            },
+            &quot;per_leaf_min&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;description&quot;: &quot;计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）&quot;
+            },
+            &quot;ops_total&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;description&quot;: &quot;计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）&quot;
+            },
+            &quot;per_op_min&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;description&quot;: &quot;计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）&quot;
+            },
+            &quot;edge&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;description&quot;: &quot;计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）&quot;
+            },
+            &quot;missing&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;description&quot;: &quot;计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）&quot;
+            },
+            &quot;nan&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;description&quot;: &quot;计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）&quot;
+            },
+            &quot;type_mismatch&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;description&quot;: &quot;计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）&quot;
+            },
+            &quot;basis&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;additionalProperties&quot;: false,
+              &quot;required&quot;: [
+                &quot;spec_id&quot;,
+                &quot;ref&quot;,
+                &quot;verdict&quot;
+              ],
+              &quot;description&quot;: &quot;阈值依据与结论（G1 整改）。计数只说“多少”，basis 说“按哪份阈值、够不够”。&quot;,
+              &quot;properties&quot;: {
+                &quot;spec_id&quot;: {
+                  &quot;const&quot;: &quot;H-2&quot;
+                },
+                &quot;ref&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;minLength&quot;: 1,
+                  &quot;description&quot;: &quot;阈值出处，如 spec/rattle-rust-handover.md §3 H-2&quot;
+                },
+                &quot;verdict&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;pass&quot;,
+                    &quot;fail&quot;,
+                    &quot;not_evaluated&quot;
+                  ],
+                  &quot;description&quot;: &quot;pass/fail=已按 H-2 判定；not_evaluated=未判定（仅 draft 允许）&quot;
+                }
+              }
+            }
+          }
+        },
+        &quot;reproduction&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;attempts&quot;,
+            &quot;identical&quot;,
+            &quot;verify_cmd&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;attempts&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1
+            },
+            &quot;identical&quot;: {
+              &quot;type&quot;: [
+                &quot;boolean&quot;,
+                &quot;null&quot;
+              ],
+              &quot;description&quot;: &quot;true=两次输出逐字节相同；null=未做二次重跑（e1 允许，e2/e3 必须有值）。&quot;
+            },
+            &quot;verify_cmd&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1
+            }
+          }
+        },
+        &quot;parity&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;expected&quot;,
+            &quot;observed&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;expected&quot;: {
+              &quot;const&quot;: &quot;pass&quot;
+            },
+            &quot;observed&quot;: {
+              &quot;enum&quot;: [
+                &quot;pass&quot;,
+                &quot;fail&quot;,
+                &quot;not_run&quot;
+              ]
+            }
+          },
+          &quot;description&quot;: &quot;本记录只登记“应当 parity 通过”；实际是否通过由 QG10 判定，不在此自证。&quot;
+        },
+        &quot;correctness_claim&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;claimed&quot;,
+            &quot;basis&quot;
+          ],
+          &quot;properties&quot;: {
+            &quot;claimed&quot;: {
+              &quot;const&quot;: false
+            },
+            &quot;basis&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1,
+              &quot;description&quot;: &quot;必须写明：本记录不主张树的决策质量正确，质量由 QG9/§2.3 的 recall/precision 判定。&quot;
+            }
+          }
+        },
+        &quot;eval_corpus&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;corpus_id&quot;,
+            &quot;sha256&quot;,
+            &quot;cases&quot;
+          ],
+          &quot;description&quot;: &quot;质量评估语料（区别于 H-2 黄金向量）：recall/precision 在哪份语料上算的。&quot;,
+          &quot;properties&quot;: {
+            &quot;corpus_id&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;minLength&quot;: 1
+            },
+            &quot;sha256&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+            },
+            &quot;cases&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 1
+            }
+          }
+        },
+        &quot;prereqs&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;additionalProperties&quot;: false,
+          &quot;required&quot;: [
+            &quot;answerability_12q&quot;,
+            &quot;qg10_parity&quot;,
+            &quot;v9b_recompute&quot;
+          ],
+          &quot;description&quot;: &quot;frozen 的三项前置（原先在 schema 里零字段，属空洞）。candidate 起可记录，draft 可全 not_run。&quot;,
+          &quot;properties&quot;: {
+            &quot;answerability_12q&quot;: {
+              &quot;enum&quot;: [
+                &quot;pass&quot;,
+                &quot;not_run&quot;
+              ],
+              &quot;description&quot;: &quot;12 问盲测（md §10）是否 12/12&quot;
+            },
+            &quot;qg10_parity&quot;: {
+              &quot;enum&quot;: [
+                &quot;pass&quot;,
+                &quot;not_run&quot;
+              ],
+              &quot;description&quot;: &quot;QG10 一致性门是否通过&quot;
+            },
+            &quot;v9b_recompute&quot;: {
+              &quot;enum&quot;: [
+                &quot;pass&quot;,
+                &quot;not_run&quot;
+              ],
+              &quot;description&quot;: &quot;QG11 真实向量重算是否通过&quot;
+            }
+          }
+        }
+      }
+    },
+    &quot;bindings&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [
+        &quot;method&quot;,
+        &quot;manifest_sha256&quot;,
+        &quot;tree_sha256&quot;,
+        &quot;vectors_sha256&quot;,
+        &quot;record_id&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;method&quot;: {
+          &quot;const&quot;: &quot;canonical-json-v1&quot;
+        },
+        &quot;manifest_sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;,
+          &quot;description&quot;: &quot;sha256(\&quot;v1\\n{record_id}\\n{tree_sha256}\\n{vectors_sha256}\\n{rattle_sha}\\n{antt_sha}\\n{program_sha}\&quot;)，具体算法见 md §4。&quot;
+        },
+        &quot;tree_sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+        },
+        &quot;vectors_sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+        },
+        &quot;record_id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      }
+    },
+    &quot;chain&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [
+        &quot;prev_sha256&quot;,
+        &quot;self_sha256&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;prev_sha256&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ],
+          &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+        },
+        &quot;self_sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;,
+          &quot;description&quot;: &quot;对“除 chain.self_sha256 之外的整份记录”做规范化 JSON 后的 sha256。链只增不改。&quot;
+        }
+      }
+    }
+  },
+  &quot;allOf&quot;: [
+    {
+      &quot;if&quot;: {
+        &quot;properties&quot;: {
+          &quot;record&quot;: {
+            &quot;properties&quot;: {
+              &quot;env_tier&quot;: {
+                &quot;const&quot;: &quot;e2&quot;
+              }
+            }
+          }
+        }
+      },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;provenance&quot;: {
+            &quot;properties&quot;: {
+              &quot;environment&quot;: {
+                &quot;properties&quot;: {
+                  &quot;host&quot;: {
+                    &quot;type&quot;: &quot;object&quot;
+                  },
+                  &quot;system_tools&quot;: {
+                    &quot;type&quot;: &quot;object&quot;
+                  }
+                }
+              }
+            }
+          },
+          &quot;quality&quot;: {
+            &quot;properties&quot;: {
+              &quot;reproduction&quot;: {
+                &quot;properties&quot;: {
+                  &quot;identical&quot;: {
+                    &quot;type&quot;: &quot;boolean&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;if&quot;: {
+        &quot;properties&quot;: {
+          &quot;record&quot;: {
+            &quot;properties&quot;: {
+              &quot;env_tier&quot;: {
+                &quot;const&quot;: &quot;e3&quot;
+              }
+            }
+          }
+        }
+      },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;provenance&quot;: {
+            &quot;properties&quot;: {
+              &quot;source&quot;: {
+                &quot;properties&quot;: {
+                  &quot;source_bundle&quot;: {
+                    &quot;type&quot;: &quot;object&quot;
+                  }
+                }
+              },
+              &quot;environment&quot;: {
+                &quot;properties&quot;: {
+                  &quot;host&quot;: {
+                    &quot;type&quot;: &quot;object&quot;
+                  },
+                  &quot;system_tools&quot;: {
+                    &quot;type&quot;: &quot;object&quot;
+                  },
+                  &quot;bazel&quot;: {
+                    &quot;properties&quot;: {
+                      &quot;module_lock_sha256&quot;: {
+                        &quot;type&quot;: &quot;string&quot;
+                      },
+                      &quot;deps&quot;: {
+                        &quot;type&quot;: &quot;object&quot;
+                      },
+                      &quot;fetch&quot;: {
+                        &quot;properties&quot;: {
+                          &quot;window&quot;: {
+                            &quot;type&quot;: &quot;object&quot;
+                          }
+                        },
+                        &quot;anyOf&quot;: [
+                          {
+                            &quot;type&quot;: &quot;object&quot;,
+                            &quot;required&quot;: [
+                              &quot;distdir&quot;
+                            ],
+                            &quot;properties&quot;: {
+                              &quot;distdir&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              }
+                            }
+                          },
+                          {
+                            &quot;type&quot;: &quot;object&quot;,
+                            &quot;required&quot;: [
+                              &quot;repository_cache&quot;
+                            ],
+                            &quot;properties&quot;: {
+                              &quot;repository_cache&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  &quot;isolation&quot;: {
+                    &quot;properties&quot;: {
+                      &quot;kind&quot;: {
+                        &quot;const&quot;: &quot;container&quot;
+                      },
+                      &quot;ref&quot;: {
+                        &quot;type&quot;: &quot;string&quot;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;quality&quot;: {
+            &quot;properties&quot;: {
+              &quot;reproduction&quot;: {
+                &quot;properties&quot;: {
+                  &quot;identical&quot;: {
+                    &quot;type&quot;: &quot;boolean&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;if&quot;: {
+        &quot;properties&quot;: {
+          &quot;record&quot;: {
+            &quot;properties&quot;: {
+              &quot;status&quot;: {
+                &quot;enum&quot;: [
+                  &quot;candidate&quot;,
+                  &quot;frozen&quot;
+                ]
+              }
+            }
+          }
+        }
+      },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;artifacts&quot;: {
+            &quot;properties&quot;: {
+              &quot;vectors&quot;: {
+                &quot;properties&quot;: {
+                  &quot;count&quot;: {
+                    &quot;minimum&quot;: 200
+                  }
+                }
+              }
+            }
+          },
+          &quot;quality&quot;: {
+            &quot;properties&quot;: {
+              &quot;coverage&quot;: {
+                &quot;properties&quot;: {
+                  &quot;basis&quot;: {
+                    &quot;properties&quot;: {
+                      &quot;verdict&quot;: {
+                        &quot;enum&quot;: [
+                          &quot;pass&quot;,
+                          &quot;fail&quot;
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;if&quot;: {
+        &quot;properties&quot;: {
+          &quot;record&quot;: {
+            &quot;properties&quot;: {
+              &quot;status&quot;: {
+                &quot;const&quot;: &quot;frozen&quot;
+              }
+            }
+          }
+        }
+      },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;quality&quot;: {
+            &quot;properties&quot;: {
+              &quot;coverage&quot;: {
+                &quot;properties&quot;: {
+                  &quot;basis&quot;: {
+                    &quot;properties&quot;: {
+                      &quot;verdict&quot;: {
+                        &quot;const&quot;: &quot;pass&quot;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;if&quot;: {
+        &quot;properties&quot;: {
+          &quot;record&quot;: {
+            &quot;properties&quot;: {
+              &quot;status&quot;: {
+                &quot;const&quot;: &quot;frozen&quot;
+              }
+            }
+          }
+        }
+      },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;provenance&quot;: {
+            &quot;properties&quot;: {
+              &quot;source&quot;: {
+                &quot;properties&quot;: {
+                  &quot;source_bundle&quot;: {
+                    &quot;properties&quot;: {
+                      &quot;placeholder&quot;: {
+                        &quot;const&quot;: false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;quality&quot;: {
+            &quot;properties&quot;: {
+              &quot;prereqs&quot;: {
+                &quot;properties&quot;: {
+                  &quot;answerability_12q&quot;: {
+                    &quot;const&quot;: &quot;pass&quot;
+                  },
+                  &quot;qg10_parity&quot;: {
+                    &quot;const&quot;: &quot;pass&quot;
+                  },
+                  &quot;v9b_recompute&quot;: {
+                    &quot;const&quot;: &quot;pass&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  &quot;$defs&quot;: {
+    &quot;binary&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [
+        &quot;sha256&quot;,
+        &quot;bytes&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+        },
+        &quot;bytes&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;minimum&quot;: 1
+        }
+      }
+    }
+  }
+}
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="generation-record.html"><span class="pn-label">← 上一篇</span><span class="pn-title">H-9 生成记录规范（C-7 generation-record）v1.0.0-draft</span></a><a class="pn-item pn-right" href="handoff-1228.html"><span class="pn-label">下一篇 →</span><span class="pn-title">Xfast D1 契约交接单（T-06 / T-06b / T-07 / T-10 / T-13）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

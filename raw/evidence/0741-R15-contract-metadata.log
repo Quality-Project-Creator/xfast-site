@@ -1,0 +1,28 @@
+### T-19 彩排 | R-15 四份契约元数据 x-xfast-contract
+### start: 2026-12-30T07:33:40+08:00  (GMT+8: 2026-12-30 07:33:40)
+### cmd  : bash -c 
+for f in spec/yaml-v1.schema.json spec/rule-ir.schema.json spec/xfd-header.md spec/agent-protocol.md; do
+  echo "--- $f ---"
+  case "$f" in
+    *.json) jq -c "{name: .\"x-xfast-contract\".name, version: .\"x-xfast-contract\".version, status: .\"x-xfast-contract\".status, frozen_at: .\"x-xfast-contract\".frozen_at}" "$f" 2>&1 | head -3 ;;
+    *) grep -nE "x-xfast-contract|frozen|status" "$f" | head -6 ;;
+  esac
+done
+
+### ---- output ----
+--- spec/yaml-v1.schema.json ---
+{"name":"yaml-v1","version":"1.0.0","status":"frozen","frozen_at":"2026-12-27"}
+--- spec/rule-ir.schema.json ---
+{"name":"rule-ir","version":"1.0.1","status":"frozen","frozen_at":"2026-12-27"}
+--- spec/xfd-header.md ---
+1:# T-09 `.xfd` 模型头契约（frozen 1.1.0）
+7:| 冻结版本 | **frozen 1.1.0**（取代 12-27 17:xx 的 1.0.0 草案：头长 256→512、拒载判据 7→18） |
+91:## 4. 拒绝加载判据（frozen：R01–R18；任一命中即拒，退出码 4）
+190:| 联署 | 架构师 **已签（2026-12-27，frozen 1.1.0）**；模型联署 12-28 20:00 前 |
+--- spec/agent-protocol.md ---
+6:| 版本 | **frozen 1.0.0**（原字面 `agent-protocol-v1.0（冻结候选）`，CR-009 统一为机器可读形式） |
+8:| 元数据 | `x-xfast-contract: contract_id=C-4 / name=agent-protocol / version=1.0.0 / status=frozen / frozen_at=2026-12-27` |
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:40+08:00  (GMT+8: 2026-12-30 07:33:40)
+### VERDICT-HINT: PASS

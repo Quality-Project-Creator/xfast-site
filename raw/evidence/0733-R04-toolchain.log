@@ -1,0 +1,13 @@
+### T-19 彩排 | R-04 工具链
+### start: 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### cmd  : bash -c export PATH=$HOME/.cargo/bin:$PATH; rustc -Vv | head -1; cargo -V; echo '--- rust-toolchain.toml ---'; ls rust-toolchain.toml rust-toolchain 2>&1
+### ---- output ----
+rustc 1.96.0 (ac68faa20 2026-05-25)
+cargo 1.96.0 (30a34c682 2026-05-25)
+--- rust-toolchain.toml ---
+ls: cannot access 'rust-toolchain.toml': 没有那个文件或目录
+ls: cannot access 'rust-toolchain': 没有那个文件或目录
+### ---- end ----
+### exit: 2
+### end  : 2026-12-30T07:32:44+08:00  (GMT+8: 2026-12-30 07:32:44)
+### VERDICT-HINT: non-zero

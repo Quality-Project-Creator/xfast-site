@@ -1,0 +1,16 @@
+### xfast-slim-v0.8.0-beta.0-linux-x86_64
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 175036
+size     : 0.18 MB (0.17 MiB)
+limit    : 8.00 MB (8000000 bytes)
+QG5 size gate: PASS
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+argv     : ['analyze', 'tests/fixtures/react-mini']
+runs     : 5 (drop_caches ok: 0/0)
+samples  : 11.6 11.3 11.4 11.3 11.3
+median   : 11.3 ms
+min/max  : 11.3 / 11.6 ms
+p90      : 11.6 ms
+limit    : 250.0 ms (median)
+QG5 coldstart gate: PASS
+

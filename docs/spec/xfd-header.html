@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-09 .xfd 模型头契约（frozen 1.1.0） · Xfast</title>
+<meta name="description" content="节点区：§5.4 的 [repr(C)] Node{op:u8,pad:u8,fact:u16,rhs:f32,yes:u32,no:u32}（16 B），BFS 顺序。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">xfd-header.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-09 .xfd 模型头契约（frozen 1.1.0）</h1>
+    <p class="doc-desc">节点区：§5.4 的 [repr(C)] Node{op:u8,pad:u8,fact:u16,rhs:f32,yes:u32,no:u32}（16 B），BFS 顺序。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/xfd-header.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/xfd-header.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/xfd-header.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/xfd-header.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">10.2 KB <span class="muted">(10425 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">e6b808b0dc855ea9654af505f6baf0615cc24715578466371c6428ca96576aeb</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-09（<code>.xfd</code> 头契约）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>模型 + 架构师（架构师签发；模型联署）</td>
+</tr>
+<tr class="odd">
+<td>冻结版本</td>
+<td><strong>frozen 1.1.0</strong>（取代 12-27 17:xx 的 1.0.0 草案：头长 256→512、拒载判据 7→18）</td>
+</tr>
+<tr class="even">
+<td>变更依据</td>
+<td>CR-005（<code>design/cr-log.md</code>）：模型侧实现稿按 512B/18 条设计，且 512B 预留区可避免早期 format bump；<strong>无任何已生成产物或实现依赖 1.0.0</strong>，故未走 MAJOR</td>
+</tr>
+<tr class="odd">
+<td>不变项</td>
+<td><code>format_version</code> 仍为 <code>1</code>；<code>min_tool_version</code> 语义不变；<code>magic</code> 不变；0–255 的字段偏移与语义<strong>完全不变</strong></td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>设计 §5.9、§4.1、§5.4（16 字节节点）、§4.6（退出码）</td>
+</tr>
+<tr class="odd">
+<td>消费者</td>
+<td><code>xfast-model</code>（加载 + 校验）、<code>xfast-modelgen</code>（产出）、<code>xfast model verify</code></td>
+</tr>
+<tr class="even">
+<td>关联</td>
+<td>YAML v1 <code>run.model{id,nodes,checksum}</code> 必须与本头一致（C-1）；<code>corpus_*</code> 与 <code>spec/corpus-manifest.yaml</code> 同源（C-3↔︎T-03）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-冻结目标设计-59-四项能力">1. 冻结目标（设计 §5.9 四项能力）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>设计判据</th>
+<th>落地</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>能表达 <code>corpus</code></td>
+<td><code>corpus_name</code> / <code>corpus_version</code> / <code>corpus_commit</code>（40 位全哈希）</td>
+</tr>
+<tr class="even">
+<td>能表达 <code>nodes</code></td>
+<td><code>nodes</code>(u32)，且必须 <code>= node_array.len / 16</code></td>
+</tr>
+<tr class="odd">
+<td>能表达 <code>checksum</code></td>
+<td><code>payload_crc32c</code>（快检）+ <code>payload_sha256</code>（强校验），覆盖 <code>[header_size, EOF)</code>；另有 <code>header_crc32c</code></td>
+</tr>
+<tr class="even">
+<td>能表达 <code>min_tool_version</code></td>
+<td>16 字节 ASCII semver，工具版本更低即拒载</td>
+</tr>
+<tr class="odd">
+<td>含拒绝加载判据</td>
+<td><strong>R01–R18 共 18 条</strong> + 8 个错误标识 + 退出码 4（§4）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-字节布局v1固定-512-字节头小端">2. 字节布局（v1，固定 <strong>512</strong> 字节头，小端）</h2>
+<blockquote>
+<p>规则：头内自描述；任何 offset/长度写在头或段表里；<strong>禁止</strong>写死平台常量或依赖编译器结构体布局。</p>
+</blockquote>
+<h3 id="21-used-区0255与-100-完全一致">2.1 used 区（0–255，与 1.0.0 完全一致）</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Offset</th>
+<th>字段</th>
+<th>类型</th>
+<th style="text-align: right;">长度</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td><code>magic</code></td>
+<td>ASCII</td>
+<td style="text-align: right;">4</td>
+<td>必须 <code>XFD1</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td><code>format_version</code></td>
+<td>u16</td>
+<td style="text-align: right;">2</td>
+<td>必须 <code>1</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td><code>flags</code></td>
+<td>u16</td>
+<td style="text-align: right;">2</td>
+<td>bit0=<code>has_dataset_hash</code>；其余位必须 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td><code>header_size</code></td>
+<td>u32</td>
+<td style="text-align: right;">4</td>
+<td><strong>必须 <code>512</code></strong> 且 8 字节对齐</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td><code>endianness</code></td>
+<td>u32</td>
+<td style="text-align: right;">4</td>
+<td>必须 <code>0x01020304</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td><code>schema</code></td>
+<td>ASCII</td>
+<td style="text-align: right;">16</td>
+<td><code>xfd-core-0.8</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">32</td>
+<td><code>model_id</code></td>
+<td>ASCII</td>
+<td style="text-align: right;">32</td>
+<td><code>xfd-core-0.8.0</code>；★ 必须等于 YAML <code>run.model.id</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">64</td>
+<td><code>min_tool_version</code></td>
+<td>ASCII</td>
+<td style="text-align: right;">16</td>
+<td>形如 <code>0.8.0-beta.0</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">80</td>
+<td><code>corpus_name</code></td>
+<td>ASCII</td>
+<td style="text-align: right;">32</td>
+<td><code>performance-experts</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">112</td>
+<td><code>corpus_version</code></td>
+<td>ASCII</td>
+<td style="text-align: right;">16</td>
+<td><code>1.0.3</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">128</td>
+<td><code>corpus_commit</code></td>
+<td>ASCII</td>
+<td style="text-align: right;">40</td>
+<td>40 位十六进制（8 位短哈希不合法）</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">168</td>
+<td><code>nodes</code></td>
+<td>u32</td>
+<td style="text-align: right;">4</td>
+<td>节点总数</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">172</td>
+<td><code>section_count</code></td>
+<td>u16</td>
+<td style="text-align: right;">2</td>
+<td>v1 固定 <code>4</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">174</td>
+<td><code>reserved0</code></td>
+<td>u16</td>
+<td style="text-align: right;">2</td>
+<td>必须 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">176</td>
+<td><code>checksum_algo</code></td>
+<td>u32</td>
+<td style="text-align: right;">4</td>
+<td><code>2</code>=sha256（v1 唯一合法值）</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">180</td>
+<td><code>payload_crc32c</code></td>
+<td>u32</td>
+<td style="text-align: right;">4</td>
+<td>覆盖 <code>[header_size, EOF)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">184</td>
+<td><code>payload_sha256</code></td>
+<td>bytes</td>
+<td style="text-align: right;">32</td>
+<td>覆盖 <code>[header_size, EOF)</code>；= YAML <code>run.model.checksum</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">216</td>
+<td><code>dataset_hash</code></td>
+<td>bytes</td>
+<td style="text-align: right;">32</td>
+<td>fixture 标注集哈希；<code>flags.bit0=0</code> 时全 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">248</td>
+<td><code>header_crc32c</code></td>
+<td>u32</td>
+<td style="text-align: right;">4</td>
+<td>覆盖 <code>[0, 248)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">252</td>
+<td><code>reserved1</code></td>
+<td>u32</td>
+<td style="text-align: right;">4</td>
+<td>必须 0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-reserved-区256511">2.2 reserved 区（256–511）</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Offset</th>
+<th style="text-align: right;">长度</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">256</td>
+<td><strong>必须全 0</strong>；解析方不得依赖其内容，写入方不得使用（v1）。未来新增字段在此区内定义需 CR（MINOR），<code>header_size</code> 不变</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-段表从-header_size--512-开始每条-32-字节section_count-条">2.3 段表（从 <code>header_size</code> = 512 开始，每条 32 字节，<code>section_count</code> 条）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>u16</td>
+<td><code>1</code>=fact_table｜<code>2</code>=node_array（16 B/节点，§5.4）｜<code>3</code>=leaf_payload｜<code>4</code>=string_table</td>
+</tr>
+<tr class="even">
+<td><code>flags</code></td>
+<td>u16</td>
+<td>保留，必须 0</td>
+</tr>
+<tr class="odd">
+<td><code>offset</code></td>
+<td>u64</td>
+<td>相对文件起点，≥ <code>header_size</code> 且 8 字节对齐</td>
+</tr>
+<tr class="even">
+<td><code>len</code></td>
+<td>u64</td>
+<td>段长度，不得越界</td>
+</tr>
+<tr class="odd">
+<td><code>crc32c</code></td>
+<td>u32</td>
+<td>段级校验</td>
+</tr>
+<tr class="even">
+<td><code>pad</code></td>
+<td>u32</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>节点区</strong>：§5.4 的 <code>#[repr(C)] Node{op:u8,_pad:u8,fact:u16,rhs:f32,yes:u32,no:u32}</code>（16 B），BFS 顺序。</p>
+<hr />
+<h2 id="3-与-yaml-v1--语料的绑定">3. 与 YAML v1 / 语料的绑定</h2>
+<table>
+<thead>
+<tr class="header">
+<th>契约点</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>run.model.id</code></td>
+<td>逐字节等于头内 <code>model_id</code>（32 字节零填充截断后的值）</td>
+</tr>
+<tr class="even">
+<td><code>run.model.nodes</code></td>
+<td>等于头内 <code>nodes</code></td>
+</tr>
+<tr class="odd">
+<td><code>run.model.checksum</code></td>
+<td><code>sha256:</code> + 头内 <code>payload_sha256</code> 的 64 位十六进制</td>
+</tr>
+<tr class="even">
+<td><code>tool.corpus</code></td>
+<td><code>&lt;corpus_name&gt;@&lt;corpus_version&gt;</code></td>
+</tr>
+<tr class="odd">
+<td><code>impact_source</code> 溯源</td>
+<td>由 <code>leaf_payload</code> + <code>string_table</code> 解析；头不重复存规则清单</td>
+</tr>
+<tr class="even">
+<td>语料一致性</td>
+<td><code>xfast model verify</code> 复算 <code>spec/corpus-manifest.yaml</code> 规范哈希后与 <code>corpus_commit</code> 比对；不符即 R10</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-拒绝加载判据frozenr01r18任一命中即拒退出码-4">4. 拒绝加载判据（frozen：R01–R18；任一命中即拒，退出码 4）</h2>
+<blockquote>
+<p>失败形态：stderr <strong>一行</strong>（<code>&lt;错误标识&gt;: 一行原因</code>），stdout <strong>不得</strong>输出 YAML（§4.4）。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>判据</th>
+<th>错误标识</th>
+<th>检测点 / 附加要求</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R01</td>
+<td>文件长度 &lt; <code>header_size</code>，或 <code>magic != XFD1</code></td>
+<td><code>model_bad_magic</code></td>
+<td>不读段表</td>
+</tr>
+<tr class="even">
+<td>R02</td>
+<td><code>format_version != 1</code></td>
+<td><code>model_unsupported_format</code></td>
+<td>一行提示支持的版本</td>
+</tr>
+<tr class="odd">
+<td>R03</td>
+<td><code>endianness != 0x01020304</code></td>
+<td><code>model_corrupt_header</code></td>
+<td>明确"字节序/头损坏"</td>
+</tr>
+<tr class="even">
+<td>R04</td>
+<td><code>header_crc32c</code> 不符</td>
+<td><code>model_corrupt_header</code></td>
+<td>重算 <code>[0,248)</code></td>
+</tr>
+<tr class="odd">
+<td>R05</td>
+<td><code>header_size != 512</code> 或未 8 字节对齐，或 <code>header_size &gt; 文件长度</code></td>
+<td><code>model_corrupt_header</code></td>
+<td>不接受"猜测的更大头"</td>
+</tr>
+<tr class="even">
+<td>R06</td>
+<td><code>flags</code> 含未登记位，或 <code>reserved0/reserved1 != 0</code></td>
+<td><code>model_corrupt_header</code></td>
+<td>前向兼容<strong>不</strong>覆盖 flags</td>
+</tr>
+<tr class="odd">
+<td>R07</td>
+<td><code>schema</code> 不在工具支持列表</td>
+<td><code>model_unsupported_format</code></td>
+<td>输出支持列表（一行）</td>
+</tr>
+<tr class="even">
+<td>R08</td>
+<td>工具 semver &lt; <code>min_tool_version</code></td>
+<td><code>model_requires_newer_tool</code></td>
+<td>输出两端版本；不得"尽力加载"</td>
+</tr>
+<tr class="odd">
+<td>R09</td>
+<td><code>corpus_name</code>/<code>corpus_version</code> 与随包语料清单不符</td>
+<td><code>model_corpus_mismatch</code></td>
+<td>与 <code>corpus-manifest.yaml</code> 头字段比对</td>
+</tr>
+<tr class="even">
+<td>R10</td>
+<td><code>corpus_commit</code> ≠ 清单 commit（仅 <code>model verify</code> 场景）</td>
+<td><code>model_corpus_mismatch</code></td>
+<td><code>analyze</code> 不阻断，只 verify 判失败</td>
+</tr>
+<tr class="odd">
+<td>R11</td>
+<td><code>payload_sha256</code> 不符</td>
+<td><code>model_checksum_mismatch</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>R12</td>
+<td><code>payload_crc32c</code> 不符</td>
+<td><code>model_checksum_mismatch</code></td>
+<td>快检失败即拒，不进入全量 sha256</td>
+</tr>
+<tr class="odd">
+<td>R13</td>
+<td>任一段 <code>crc32c</code> 不符</td>
+<td><code>model_checksum_mismatch</code></td>
+<td>指明段 <code>id</code></td>
+</tr>
+<tr class="even">
+<td>R14</td>
+<td><code>section_count != 4</code>（且非已登记扩展）</td>
+<td><code>model_corrupt_section</code></td>
+<td>v1 只认 4</td>
+</tr>
+<tr class="odd">
+<td>R15</td>
+<td>段 <code>id</code> 重复或存在未知 <code>id</code></td>
+<td><code>model_corrupt_section</code></td>
+<td>未知 <code>id</code> 一律拒（不静默跳过）</td>
+</tr>
+<tr class="even">
+<td>R16</td>
+<td>段 <code>offset</code>/<code>len</code> 越界或未 8 字节对齐，或段间重叠</td>
+<td><code>model_corrupt_section</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>R17</td>
+<td><code>node_array.len != nodes × 16</code></td>
+<td><code>model_truncated</code></td>
+<td>防止"声称的节点数"与负载不符</td>
+</tr>
+<tr class="even">
+<td>R18</td>
+<td><code>leaf_payload</code> / <code>string_table</code> 引用越界，或 <code>string_table</code> 非法 UTF-8</td>
+<td><code>model_corrupt_section</code></td>
+<td>规则 ID / 文案键 / 模板 ID 的索引必须落在段内</td>
+</tr>
+</tbody>
+</table>
+<p><strong>错误标识闭合集（8 个）</strong>：<code>model_bad_magic</code>｜<code>model_unsupported_format</code>｜<code>model_corrupt_header</code>｜<code>model_requires_newer_tool</code>｜<code>model_corpus_mismatch</code>｜<code>model_checksum_mismatch</code>｜<code>model_corrupt_section</code>｜<code>model_truncated</code>。新增需 CR。</p>
+<p><strong>禁止的宽容行为</strong>：忽略 <code>flags</code> 未知位；按 <code>header_size</code> 猜测；checksum 失败仍加载；<code>corpus</code> 缺失仍运行；未知段 <code>id</code> 静默跳过。任一发生，"模型确实来自这份 ZIP"即失效。</p>
+<hr />
+<h2 id="5-xfast-model-verify-输出契约">5. <code>xfast model verify</code> 输出契约</h2>
+<pre><code>model ok: xfd-core-0.8.0 corpus performance-experts@1.0.3#7c180d9044c9ae2b442b567aad4e42a28dd5ed62 nodes=1842</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>输出</th>
+<th>退出码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>通过</td>
+<td>上面一行（stdout）</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>头/校验/段失败</td>
+<td><code>model verify: &lt;错误标识&gt;: &lt;一行原因&gt;</code>（stderr）</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>语料不符</td>
+<td><code>model verify: model_corpus_mismatch: corpus commit &lt;a&gt; != manifest &lt;b&gt;</code>（stderr）</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><code>--format json</code>：<code>{"ok":true,"model":{...},"corpus":{...}}</code>（字段同上，便于 CI 断言）。</p>
+<hr />
+<h2 id="6-版本与兼容">6. 版本与兼容</h2>
+<table>
+<thead>
+<tr class="header">
+<th>变更</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>在 256–511 预留区新增字段</td>
+<td>MINOR（CR）；<code>header_size</code> 不变，旧解析方忽略</td>
+</tr>
+<tr class="even">
+<td>扩 <code>section_count</code> 增段</td>
+<td>MINOR（CR）；R14 放宽为"≥4 且含已登记 id"</td>
+</tr>
+<tr class="odd">
+<td>改既有字段偏移/语义、改 <code>magic</code>/<code>header_size</code></td>
+<td>MAJOR：抬 <code>format_version</code> + <code>min_tool_version</code></td>
+</tr>
+<tr class="even">
+<td>模型与规则库版本</td>
+<td>同版本绑死（§5.9）：<code>xfd-core-0.8.0</code> ↔︎ <code>performance-experts@1.0.3</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-校验方法可复制">7. 校验方法（可复制）</h2>
+<pre class="bash"><code># 1) 头字段自查（512B / R01–R06 的最小实现）
+python3 - &lt;&lt;&#39;PY&#39;
+import struct
+b=open(&quot;model.xfd&quot;,&quot;rb&quot;).read()
+assert b[:4]==b&quot;XFD1&quot;, &quot;model_bad_magic&quot;
+ver,flags,hs,endian=struct.unpack_from(&quot;&lt;HHII&quot;,b,4)
+assert ver==1, &quot;model_unsupported_format&quot;
+assert endian==0x01020304 and hs==512 and (hs%8==0) and hs&lt;=len(b), &quot;model_corrupt_header&quot;
+assert flags &amp; ~1==0, &quot;model_corrupt_header(flags)&quot;
+nodes,=struct.unpack_from(&quot;&lt;I&quot;,b,168)
+print(&quot;model_id=&quot;,b[32:64].rstrip(b&quot;\0&quot;).decode(),&quot;nodes=&quot;,nodes,&quot;header_size=&quot;,hs)
+PY
+
+# 2) 与 YAML 输出一致性
+python3 - &lt;&lt;&#39;PY&#39;
+import yaml,struct
+d=yaml.safe_load(open(&quot;/tmp/a.yaml&quot;)); b=open(&quot;model.xfd&quot;,&quot;rb&quot;).read()
+assert d[&quot;run&quot;][&quot;model&quot;][&quot;id&quot;]==b[32:64].rstrip(b&quot;\0&quot;).decode()
+assert d[&quot;run&quot;][&quot;model&quot;][&quot;nodes&quot;]==struct.unpack_from(&quot;&lt;I&quot;,b,168)[0]
+assert d[&quot;run&quot;][&quot;model&quot;][&quot;checksum&quot;]==&quot;sha256:&quot;+b[184:216].hex()
+print(&quot;yaml&lt;-&gt;xfd: ok&quot;)
+PY
+
+# 3) 语料一致性
+./xfast model verify</code></pre>
+<hr />
+<h2 id="8-联署与对齐结论对模型侧-512b18-条的处理">8. 联署与对齐结论（对模型侧 512B/18 条的处理）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>头长 512 vs 256</td>
+<td><strong>采用 512</strong>（模型侧方案）：预留 256 字节使 v1 内的字段补充不必抬 <code>format_version</code>；成本为零（无已发布产物、无实现依赖 1.0.0）</td>
+</tr>
+<tr class="even">
+<td>拒载判据 18 条</td>
+<td><strong>采用 18 条</strong>（R01–R18，见 §4），并<strong>收敛为 8 个错误标识</strong>（模型侧若按判据逐条定义 id，需改映射：判据可以更细，<code>id</code> 必须闭合）</td>
+</tr>
+<tr class="odd">
+<td>0–255 字段</td>
+<td><strong>不变</strong>（偏移与语义与 1.0.0 一致），因此 1.0.0 的解析代码可平移</td>
+</tr>
+<tr class="even">
+<td>需模型确认</td>
+<td>①<code>R01–R18</code> 编号/命名与本表的逐条映射；②<code>leaf_payload</code> 编码（规则 ID 用 string_table 索引还是内联）；③段 <code>id</code> 分配（1–4）</td>
+</tr>
+<tr class="odd">
+<td>模型待办</td>
+<td>若模型侧 18 条与本表存在"多/少/合并"差异 → 提 CR 并附逐条对照，<strong>不得</strong>在实现里各自定义</td>
+</tr>
+<tr class="even">
+<td>联署</td>
+<td>架构师 <strong>已签（2026-12-27，frozen 1.1.0）</strong>；模型联署 12-28 20:00 前</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="tools/validate_yaml_contract.html"><span class="pn-label">← 上一篇</span><span class="pn-title">validate_yaml_contract.py</span></a><a class="pn-item pn-right" href="yaml-v1.schema.html"><span class="pn-label">下一篇 →</span><span class="pn-title">yaml-v1.schema.json</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

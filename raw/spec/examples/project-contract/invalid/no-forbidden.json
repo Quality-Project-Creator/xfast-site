@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "project": { "id": "demo-bad", "root": ".", "language": "python" },
+  "commands": { "build": { "cmd": "make" }, "test": { "cmd": "pytest -q" } },
+  "entrypoints": [{ "path": "src/main.py", "kind": "cli" }],
+  "scope": { "allowed_paths": ["src/**"] }
+}

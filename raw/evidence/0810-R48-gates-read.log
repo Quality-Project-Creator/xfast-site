@@ -1,0 +1,29 @@
+### T-19 彩排 | R-48 读取七门证据表
+### start: 2026-12-30T07:35:35+08:00  (GMT+8: 2026-12-30 07:35:35)
+### cmd  : bash -c ls -l evidence/gates-20261230.md; sed -n "1,20p" evidence/gates-20261230.md
+### ---- output ----
+-rw-r--r-- 1 user user 4964 12月 30 07:35 evidence/gates-20261230.md
+# G6 go/no-go 证据表 —— 2026-12-30 彩排（T-19）
+
+| 项 | 值 |
+|---|---|
+| 用途 | runbook R-48/R-49 的七门证据表（QG 不允许 `N/A`） |
+| 生成时刻 | 2026-12-30 07:35（GMT+8，压缩彩排；计划时刻 20:30，偏差见报告 §4） |
+| 判据来源 | `spec/quality-gates.md` v1.0（判据未改、未放宽） |
+| 产物形态 | 占位产物（`tools/drill`，彩排专用；产品 crate 尚未在 `src/` 出现） |
+| 结论 | **NO-GO**（7 门中 0 门全绿；4 项 BLOCKED 未消除） |
+
+> 判定规则：`PASS` = 该门全部断言均有当日证据且通过；`FAIL` = 有断言不通过或证据不足；`BLOCKED` = 因凭据/runner/主机缺失而**无法判定**。`BLOCKED` 一律不计为 `PASS`，也不写 `N/A`。
+
+| 门 | 判据摘要（T-17） | 判定 | 证据 | 红项 / 阻塞原因 |
+|---|---|---|---|---|
+| QG1 契约 | schema 校验通过 + 同输入两次逐字节相同 + 键序/stdout 纯净/排序 | **FAIL** | `evidence/0745-R19-smoke-analyze.log`、`0745-R20-stdout-purity.log`、`0746-R21-schema-valid.log`、`0746-R22-determinism.log`、`0746-R23-json-output.log` | A1 不通过：`summary.by_severity` 缺失（占位产物未跟上 C-1 1.0.0）；A1/A2/A3/A7 要求的 6 例 fixture 只有 1 例；JSON 出口未实现（R-23）。仅 A2（两次哈希）、A5（purity）通过 |
+| QG2 规则 | 12 条规则 6 例 recall ≥ 0.90 / precision ≥ 0.95 | **FAIL** | `evidence/0748-R25-modelgen.log`、`0748-R26-model-verify.log`、`0749-R28-golden.log`、`0749-R29-rule-ids.log` | 无 `xfast-modelgen`、无 `.xfd`、`model verify` 子命令不存在；`expected.yaml`/`expected.findings.json` 全缺（T-16 fixture 数据未交付）；findings 恒为 0 → recall/precision 不可计算 |
+| QG3 产物 | 三平台各跑通 `analyze fixtures/react-mini` | **FAIL** | `evidence/0753-R32-R38-package-linux.log`、`0753-R32-missing-platforms.log`、`0752-R32b-windows-crossbuild.log`、`0751-R31-ci-workflow.log` | 仅 Linux 有产物（ELF 64-bit PIE x86_64，静态，UPX 后 172,876 B，可运行）；Windows BLOCKED（无 runner、无 mingw 链接器）；macOS BLOCKED（无 mac 主机 → 无 `codesign`/`xattr`） |
+| QG4 离线 | Linux netns 下 6 例全流程 | **FAIL** | `evidence/0758-R39-offline-gate.log`、`0734-R05b-unshare-rn.log` | A0 自检 PASS（netns 内网络不可达）、A1/A2 单例通过；但 `unshare -n` 需 `sudo`（本沙箱被 seccomp 拒），降级 `unshare -rn`；6 例覆盖率 1/6 → 门不能判绿 |
+| QG5 体积 | 三平台 slim ≤ 8,388,608 B + `upx --test` + 压缩比 ≤ 0.80 + 冷启动中位 ≤ 250 ms | **FAIL** | `evidence/0755-R36-R41-g4-measure.log`、`0755-R37-size-assert.log`、`0756-R38-upx-test.log`、`evidence/budget-0.8.0-beta.0-linux-x86_64.yaml` | Linux 全部读数通过（172,876 B / 压缩比 0.42 / 冷启动中位 19.2 ms / `upx --test` OK / `size_band: ok`）；Windows、macOS 两份读数缺失 → A1 不成立。**读数来自占位产物，不代表真实 slim（F-13）** |
+| QG6 合规 | `xfast licenses` 5 份 MIT 全文 + NOTICE 内嵌 + PSF 段 | **FAIL** | `evidence/0802-R47-licenses.log`、`0801-R44-check-assets.log` | 文件级门 PASS（`corpus/licenses` 5 MIT + PSF = 6 份，NOTICE 5 上游可核对）；但 `xfast licenses` 输出 0 个 `## ` 段（占位实现未内嵌全文）→ A1/A4 不通过 |
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:35+08:00  (GMT+8: 2026-12-30 07:35:35)
+### VERDICT-HINT: PASS

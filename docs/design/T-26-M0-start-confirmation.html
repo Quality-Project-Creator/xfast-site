@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-26 M0 开工门确认（ARCH 签发件） · Xfast</title>
+<meta name="description" content="1. 证据优先：C1–C4 每项必须有文件或命令输出；&quot;已经安排好了&quot;不算。 2. 不得美化：🟡（待证据/条件绿）不得写成 🟢。架构师是唯一判定人。 3. 加严点一：C2 的证据必须包含一次&quot;故意红&quot;的 CI 运行（T-14 负例），只有全绿 run 不算证明分支保护真的拦得住。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#design">设计 / Design</a><span>/</span>
+    <span class="mono">T-26-M0-start-confirmation.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">design</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-26 M0 开工门确认（ARCH 签发件）</h1>
+    <p class="doc-desc">1. 证据优先：C1–C4 每项必须有文件或命令输出；&quot;已经安排好了&quot;不算。 2. 不得美化：🟡（待证据/条件绿）不得写成 🟢。架构师是唯一判定人。 3. 加严点一：C2 的证据必须包含一次&quot;故意红&quot;的 CI 运行（T-14 负例），只有全绿 run 不算证明分支保护真的拦得住。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/design/T-26-M0-start-confirmation.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/design/T-26-M0-start-confirmation.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="design/T-26-M0-start-confirmation.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">design/T-26-M0-start-confirmation.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">9.1 KB <span class="muted">(9276 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">5358b71a078d71efc76061532a85ec465373dcee863bea99a371c216ebd8b27b</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-26 开工门确认（任务板 D6，12-31 18:00）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>架构师（主签 / go-no-go 唯一签发人，Q12） + 产品经理（副署并负责升级）</td>
+</tr>
+<tr class="odd">
+<td>版本</td>
+<td>v1.1（2026-12-27 17:55 修订：改为"PM 准备件 + ARCH 签发件"两件式，消除双份清单）</td>
+</tr>
+<tr class="even">
+<td>文件分工</td>
+<td><strong>PM 侧准备件</strong>：<code>docs/T-26-m0-gate-readiness.md</code>（C1–C4 证据位、<code>SCOPE-beta.0-v1</code> 范围表）<br><strong>ARCH 侧签发件</strong>：本文件（判定、裁定、开工前必关清单、签字）</td>
+</tr>
+<tr class="odd">
+<td>验收对照</td>
+<td>C1–C4 全绿清单（§2，证据索引至 PM 件）；§7.2 范围表锁定（§3）；无 Q13+（§4）</td>
+</tr>
+<tr class="even">
+<td>签发效力</td>
+<td>无本文件签字 = 不开工；🟡 不得写成 🟢</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-判定原则与-pm-件一致架构师侧加严两点">1. 判定原则（与 PM 件一致，架构师侧加严两点）</h2>
+<ol type="1">
+<li><strong>证据优先</strong>：C1–C4 每项必须有文件或命令输出；"已经安排好了"不算。</li>
+<li><strong>不得美化</strong>：🟡（待证据/条件绿）不得写成 🟢。架构师是唯一判定人。</li>
+<li><strong>加严点一</strong>：C2 的证据必须包含<strong>一次"故意红"的 CI 运行</strong>（T-14 负例），只有全绿 run 不算证明分支保护真的拦得住。</li>
+<li><strong>加严点二</strong>：C3 的"条件绿"必须落到<strong>姓名与联系方式</strong>，不接受"角色占位"（重叠班次双 owner 已由 T-23 F-09 列为风险）。</li>
+</ol>
+<hr />
+<h2 id="2-c1c4-判定证据索引至-pm-准备件">2. C1–C4 判定（证据索引至 PM 准备件）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>判据（设计 §7.5）</th>
+<th>证据位置</th>
+<th>当前判定</th>
+<th>架构师附注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td>设计 v1.0 六方签字；D0–D6 完成</td>
+<td>设计文档 §7.0.1 / §8.2；<code>design/T-01-freeze-declaration.md</code>（含副本指纹复算）</td>
+<td>🟢 <strong>绿</strong></td>
+<td>三项验收已实测通过（`grep -c '^</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td>12-31 前完成非 <code>src/</code> 环境准备（Q10）</td>
+<td>T-24 预检四项 + CI 空跑/负例</td>
+<td>🟡 <strong>待证据</strong></td>
+<td>见 §2.1 的 6 项细分；缺"故意红"run 即维持 🟡</td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td>≥5 人当天并行；ARCH + TPM 专职协调</td>
+<td><code>docs/T-25-roster-and-handover.md</code></td>
+<td>🟡 <strong>条件绿</strong></td>
+<td>5+5 位排班已出；姓名/联系方式待 12-31 15:00 补录；交接单须含"当前门禁状态"字段</td>
+</tr>
+<tr class="even">
+<td>C4</td>
+<td>20:30 唯一 go/no-go 决策人</td>
+<td>Q12 + T-25 §2 全程岗</td>
+<td>🟢 <strong>绿</strong></td>
+<td>一人拍板，不投票；降级路径唯一（<code>alpha.0</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-c2-的-6-项细分比-pm-件的-4-项多两项属加严而非放宽">2.1 C2 的 6 项细分（比 PM 件的 4 项多两项，属加严而非放宽）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>项</th>
+<th>判定命令/证据</th>
+<th>绿的标准</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C2-1</td>
+<td>组织与仓库权限</td>
+<td><code>gh api orgs/xfast-tools --jq .login</code> + 仓库 <code>private:true</code></td>
+<td>均成功；首发前私有</td>
+</tr>
+<tr class="even">
+<td>C2-2</td>
+<td>分支保护生效</td>
+<td><code>gh api repos/xfast-tools/xfast/branches/main/protection --jq '.required_status_checks.contexts'</code> + <strong>一次直推 main 被拒</strong>的输出</td>
+<td>含 P0/P1/P2 三个 context；直推被拒（GH006）</td>
+</tr>
+<tr class="odd">
+<td>C2-3</td>
+<td>CI 空跑 + 故意红</td>
+<td>两个 run URL</td>
+<td>全绿 run 可访问；红 run 的失败信息与 T-14 负例规格逐字一致</td>
+</tr>
+<tr class="even">
+<td>C2-4</td>
+<td>runner 配额</td>
+<td><code>gh api /orgs/xfast-tools/settings/billing/actions --jq .included_minutes</code></td>
+<td>≥ 2000；<code>macos-14</code> 可用</td>
+</tr>
+<tr class="odd">
+<td>C2-5</td>
+<td>UPX pin</td>
+<td><code>upx --version</code> + tarball sha256</td>
+<td>版本 = <strong>5.0.2</strong> 且两个 sha256 匹配（ADR-013 D-1；F-02 已关闭）。彩排当天由 <code>preflight.sh</code> 断言</td>
+</tr>
+<tr class="even">
+<td>C2-6</td>
+<td>离线门载体</td>
+<td><code>sudo unshare -n true</code> + <code>docker run --rm --network none alpine:3.19 echo ok</code></td>
+<td>二者至少一个可用；QG4 的 A0 自检（T-17）必须能跑</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-72-范围表锁定">3. §7.2 范围表锁定</h2>
+<p>以 PM 件的 <strong><code>SCOPE-beta.0-v1</code></strong> 为唯一引用版本（八项 + 七门逐条已列，本文件不重复）。架构师附加三条锁定语义：</p>
+<ol type="1">
+<li><strong>八项之外不新增交付</strong>；10:00 后新增需求一律进 beta.1 清单（R11）。</li>
+<li><strong>第 6 项的唯一例外</strong>只有 QG3 的"矩阵发布"（失败平台不上架 + RELEASE 显式标注 + W6 批准），其余七项无例外。</li>
+<li><strong>对外口径锁定</strong>：只发 slim / 无 <code>apply</code>·<code>verify</code>（仅 <code>patch.safe</code> 建议）/ mac 未签名未公证 / 无 Linux aarch64 / 语料锁 <code>performance-experts@1.0.3</code>。</li>
+</ol>
+<hr />
+<h2 id="4-q13-与开工前必关清单">4. Q13+ 与开工前必关清单</h2>
+<table>
+<thead>
+<tr class="header">
+<th>检查</th>
+<th>方法</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>§8.2 待确认区为空</td>
+<td><code>sed -n '1124,1126p'</code> 设计文档</td>
+<td>✅ "无。Q1–Q12 全部关闭"</td>
+</tr>
+<tr class="even">
+<td>新登记 Q13+</td>
+<td><code>grep -rnE 'Q1[3-9]|Q[2-9][0-9]' design/ spec/ docs/</code></td>
+<td>✅ 0 处</td>
+</tr>
+<tr class="odd">
+<td>TBD 进入交付物</td>
+<td><code>grep -rnE 'TBD|TODO|待定' design/ spec/ docs/</code></td>
+<td>⚠️ 仅"验收要求文字"与"12-30 现场待填表"，<strong>12-30 19:00 后不得留空</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>开工前必关清单（任一未关 → 12-31 18:00 不签发）</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>内容</th>
+<th>owner</th>
+<th>最晚</th>
+<th>未关的后果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K-1</td>
+<td><del>CR-002（<code>xfast-api</code> 接口箱）Rust 核心联署</del> → <strong>已关闭</strong>（12-27 15:22 有条件同意，条件见 <code>spec/dep-rules.md</code> §9）</td>
+<td>Rust 核心</td>
+<td>✅ 12-27 15:22</td>
+<td>剩余动作：W1 于 08:05 落骨架（§5 首 90 分钟）</td>
+</tr>
+<tr class="even">
+<td>K-2</td>
+<td><del>契约修正 X-1、X-3</del> → <strong>已关闭</strong>：X-1（<code>xfd-core-0.8.0</code>，15/15）由 Rust 核心修完；X-3（<code>x-xfast-contract</code> 元数据）由模型 12-27 补入，C-2 指纹 <code>47d8c1d8…</code>，G0 可机器读版本号</td>
+<td>Rust 核心 / 模型</td>
+<td>✅ 已关闭</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>K-2b</td>
+<td><del>C-3 段表偏移口径：模型条 3（表在 <code>[256,384)</code>）须改为 1.1.0 的 <code>[512,640)</code></del> → <strong>已关闭</strong>（模型 2026-12-27 于 T-02 §3.1.1 条 3 确认：段表 <code>[512,640)</code>、首段 <code>offset ≥ 640</code>、<code>256–511</code> 为 reserved 全 0）</td>
+<td>模型</td>
+<td>✅ 12-27</td>
+<td><del><code>modelgen</code> 与 <code>model</code> 对同一字节判定不同</del> 已消除</td>
+</tr>
+<tr class="even">
+<td>K-3</td>
+<td><del>T-18 <code>spec/budget-assertions.md</code></del> → <strong>已交付</strong>（12-27，含 M1 无网络 / M2 UPX pin / 阈值唯一表 / D1–D3 降级路径 / 证据 YAML 模板）</td>
+<td>构建发布</td>
+<td>✅ 已交付</td>
+<td>待架构师联署（ADR-013 已裁定 UPX 5.0.2 与 8,388,608 B 两个口径）</td>
+</tr>
+<tr class="odd">
+<td>K-4</td>
+<td><del>T-14 <code>spec/ci-stages.md</code></del> → <strong>已交付</strong>（12-27，6 阶段 + 12 条负例 + P4 <code>ENV-BLOCKED</code> 规则）</td>
+<td>构建发布 + 测试</td>
+<td>✅ 已交付</td>
+<td>P4 负例 <code>P4-egress-reachable</code> 需真实 runner 复跑（本机 <code>ENV-BLOCKED</code>）</td>
+</tr>
+<tr class="even">
+<td>K-5</td>
+<td><del>T-15 <code>spec/release-assets.md</code></del> → <strong>已交付</strong>（12-27，7 类资产 + 命名唯一定义 + mac 去隔离段 + 撤稿 5 min）</td>
+<td>构建发布</td>
+<td>✅ 已交付</td>
+<td>待构建发布与 T-22 对齐撤稿细则</td>
+</tr>
+<tr class="odd">
+<td>K-6</td>
+<td>T-23 的 F-03（离线载体）、F-04（撤稿权限）</td>
+<td>测试 / 构建发布</td>
+<td>12-31 12:00</td>
+<td>彩排结论无法升级为"可执行"</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>状态更新（2026-12-27 18:50，架构师复核）</strong>：</p>
+<ul>
+<li><strong>K-1 已关闭</strong>：CR-002 的 Rust 核心联署（15:22，有条件同意，条件见 <code>spec/dep-rules.md</code> §9）已在 <code>design/cr-log.md</code> 记为<strong>已生效</strong>；剩余仅是 W1 于 08:05 落 <code>xfast-api</code> 骨架（§5）。</li>
+<li><strong>K-2 已关闭（X-1）</strong>：Rust 核心已将 <code>spec/examples/{valid,invalid}/*.yaml</code> 的 <code>run.model.id</code> 全量改为 <code>xfd-core-0.8.0</code>，YAML 契约自检 <strong>15/15</strong>（架构师 18:50 复跑确认）。X-3（rule-ir 元数据）仍由模型处理。</li>
+<li><strong>新增 K-2b</strong>：C-3 段表偏移口径 —— 模型条 3 写的 <code>[256,384)</code> 须改为 1.1.0 的 <code>[512,640)</code>（PATCH 级，模型 12-28 20:00 确认）。</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>说明：K-3…K-5 属他人任务，架构师只登记与催办，<strong>不代做</strong>（避免双写冲突）。</p>
+</blockquote>
+<hr />
+<h2 id="5-开工后首-90-分钟08000930">5. 开工后首 90 分钟（08:00–09:30）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>时刻</th>
+<th>动作</th>
+<th>owner</th>
+<th>与门的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>08:00</td>
+<td>复核仓库/保护/范围表（读 T-24 证据，不重跑）</td>
+<td>W6</td>
+<td>M0 开工门</td>
+</tr>
+<tr class="even">
+<td>08:05</td>
+<td><code>xfast-api</code> 骨架落库（CR-002 方案 A），DR-2/DR-3 启用</td>
+<td>W1 + 核心</td>
+<td>依赖规则第一天生效（<code>spec/dep-rules.md</code>）</td>
+</tr>
+<tr class="odd">
+<td>08:10</td>
+<td>四份 schema 落库（G0 前置）</td>
+<td>W1/W2</td>
+<td>G0 10:00</td>
+</tr>
+<tr class="even">
+<td>08:20</td>
+<td><code>cargo xtask dep-check</code> 跑通 + M-1…M-5 变异自检</td>
+<td>核心</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>08:30</td>
+<td>预检遗留项（F-01/F-03/F-04）关闭宣布</td>
+<td>W6</td>
+<td>不影响门禁时刻</td>
+</tr>
+<tr class="even">
+<td>09:00</td>
+<td>CLI 骨架 + <code>--version</code> 退出码 0</td>
+<td>W3</td>
+<td>G1 12:00 前置</td>
+</tr>
+<tr class="odd">
+<td>09:30</td>
+<td>12 条规则与事实键对照表张贴（<code>beta0-rules.md</code> + <code>facts-v0.md</code>）</td>
+<td>模型</td>
+<td>G2 14:00 前置</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-门禁不变式签字即承诺">6. 门禁不变式（签字即承诺）</h2>
+<blockquote>
+<p>QG1 契约（schema + 逐字节确定）｜QG2 规则（recall ≥ 0.90 / precision ≥ 0.95）｜QG3 产物（三平台冒烟，失败平台不上架）｜QG4 离线（断网跑通）｜QG5 体积（slim ≤ 8 MB）｜QG6 合规（5 MIT + NOTICE 内嵌）｜QG7 诚实（RELEASE 与 §7.2 逐条一致）。 <strong>七条判据自签字起不再调整</strong>；唯一降级路径 = 同日改发 <code>v0.8.0-alpha.0</code>（<code>contract + skeleton preview</code>，明示"12 条规则、无 apply/verify"）。允许不达标能力，不允许不诚实标注。</p>
+</blockquote>
+<hr />
+<h2 id="7-签字">7. 签字</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>签字内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>架构师</td>
+<td>C1/C4 已判绿；C2 按 6 项细分核对；C3 条件绿的条件已写明；§7.2 以 <code>SCOPE-beta.0-v1</code> 锁定；§4 必关清单登记完毕</td>
+<td><strong>预签（条件：C2 六项 + C3 实名 + K-1…K-6 全关）</strong></td>
+</tr>
+<tr class="even">
+<td>产品经理</td>
+<td>范围表与对外口径；值班与三套公告预案（T-27）就位</td>
+<td>待签（12-31 18:00）</td>
+</tr>
+<tr class="odd">
+<td>TPM</td>
+<td>副署并负责升级</td>
+<td>待签</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不开工处置</strong>：若 12-31 18:00 未能签发，架构师书面宣布"M0 顺延至 2027-01-02 08:00"，同日发布改发 <code>alpha.0</code> 的计划不变；<strong>不允许</strong>"先开工、门禁后补"（R10/R11）。</p>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-12-adr-review.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-12 ADR 校对（ADR-001…012）与附录 A 修订稿</span></a><a class="pn-item pn-right" href="Xfast-v0.8.0-beta-design-v1.1-CHANGE-PROPOSAL.html"><span class="pn-label">下一篇 →</span><span class="pn-title">Xfast 设计变更提案 v1.1-draft（CR-010）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

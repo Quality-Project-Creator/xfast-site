@@ -1,0 +1,71 @@
+### T-19 彩排 | R-32/R-33/R-38 Linux 产物：命名、UPX 5.0.2、upx --test、架构判定（file(1) 缺失→magic 字节判定）
+### start: 2026-12-30T07:34:25+08:00  (GMT+8: 2026-12-30 07:34:25)
+### cmd  : bash -c 
+set -x
+V=0.8.0-beta.0
+cp /tmp/t19/out/xfast out/xfast-slim-v$V-linux-x86_64.raw
+cp /tmp/t19/out/xfast out/xfast-slim-v$V-linux-x86_64
+UPX=/home/user/tools/upx-5.0.2-amd64_linux/upx
+$UPX --version | head -1
+$UPX --best --lzma out/xfast-slim-v$V-linux-x86_64
+$UPX --test out/xfast-slim-v$V-linux-x86_64
+stat -c '%n %s' out/xfast-slim-v$V-linux-x86_64.raw out/xfast-slim-v$V-linux-x86_64
+echo '--- 架构/格式判定（file(1) 不在镜像内，用 ELF 头解析） ---'
+python3 - <<'PY'
+import struct
+p='out/xfast-slim-v0.8.0-beta.0-linux-x86_64'
+b=open(p,'rb').read(64)
+assert b[:4]==b'\x7fELF', 'not ELF'
+cls={1:'32-bit',2:'64-bit'}[b[4]]; end='little' if b[5]==1 else 'big'
+e_type=struct.unpack('<H',b[16:18])[0]
+machine={0x3e:'x86_64',0xb7:'aarch64'}.get(struct.unpack('<H',b[18:20])[0],'?')
+print(f'ELF {cls} LSB, e_type={e_type} (3=DYN/PIE), machine={machine}')
+PY
+ldd out/xfast-slim-v$V-linux-x86_64 2>&1 | head -2
+chmod +x out/xfast-slim-v$V-linux-x86_64
+./out/xfast-slim-v$V-linux-x86_64 analyze tests/fixtures/react-mini >/dev/null; echo "post-strip/upx run exit=$?"
+
+### ---- output ----
++ V=0.8.0-beta.0
++ cp /tmp/t19/out/xfast out/xfast-slim-v0.8.0-beta.0-linux-x86_64.raw
++ cp /tmp/t19/out/xfast out/xfast-slim-v0.8.0-beta.0-linux-x86_64
++ UPX=/home/user/tools/upx-5.0.2-amd64_linux/upx
++ head -1
++ /home/user/tools/upx-5.0.2-amd64_linux/upx --version
+upx 5.0.2
++ /home/user/tools/upx-5.0.2-amd64_linux/upx --best --lzma out/xfast-slim-v0.8.0-beta.0-linux-x86_64
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2025
+UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+    410712 ->    172876   42.09%   linux/amd64   xfast-slim-v0.8.0-beta.0-linux-x86_64
+
+Packed 1 file.
++ /home/user/tools/upx-5.0.2-amd64_linux/upx --test out/xfast-slim-v0.8.0-beta.0-linux-x86_64
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2025
+UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+
+testing out/xfast-slim-v0.8.0-beta.0-linux-x86_64 [OK]
+
+Tested 1 file.
++ stat -c '%n %s' out/xfast-slim-v0.8.0-beta.0-linux-x86_64.raw out/xfast-slim-v0.8.0-beta.0-linux-x86_64
+out/xfast-slim-v0.8.0-beta.0-linux-x86_64.raw 410712
+out/xfast-slim-v0.8.0-beta.0-linux-x86_64 172876
++ echo '--- 架构/格式判定（file(1) 不在镜像内，用 ELF 头解析） ---'
+--- 架构/格式判定（file(1) 不在镜像内，用 ELF 头解析） ---
++ python3 -
+ELF 64-bit LSB, e_type=3 (3=DYN/PIE), machine=x86_64
++ head -2
++ ldd out/xfast-slim-v0.8.0-beta.0-linux-x86_64
+	不是动态可执行文件
++ chmod +x out/xfast-slim-v0.8.0-beta.0-linux-x86_64
++ ./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 analyze tests/fixtures/react-mini
++ echo 'post-strip/upx run exit=0'
+post-strip/upx run exit=0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:25+08:00  (GMT+8: 2026-12-30 07:34:25)
+### VERDICT-HINT: PASS

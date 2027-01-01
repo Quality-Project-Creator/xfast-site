@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1-CORE 证据：v0.8.0-alpha.0「contract + skeleton preview」核心引擎交付 · Xfast</title>
+<meta name="description" content="v1 曾输出一份 spec/yaml-v1.schema.json 合法的骨架，其中 findings: []、summary.findings: 0。 按 ARCH 的「占位骨架」口径，schema 合法 ≠ 内容诚实：下游/用户会把空 findings 读成&quot;扫过了、没问题&quot;，">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">2027-01-01-G1-core.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 8 处</span></div>
+    <h1>G1-CORE 证据：v0.8.0-alpha.0「contract + skeleton preview」核心引擎交付</h1>
+    <p class="doc-desc">v1 曾输出一份 spec/yaml-v1.schema.json 合法的骨架，其中 findings: []、summary.findings: 0。 按 ARCH 的「占位骨架」口径，schema 合法 ≠ 内容诚实：下游/用户会把空 findings 读成&quot;扫过了、没问题&quot;，</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/2027-01-01-G1-core.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/2027-01-01-G1-core.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/2027-01-01-G1-core.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/2027-01-01-G1-core.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">14.4 KB <span class="muted">(14756 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2027-01-01</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">a55ab7b257f2d2cfc31f8f751c20f43b0eb1c2d431498d1d9691a6be97f75158</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><blockquote>
+<p><strong>v2（2027-01-01 08:17，覆盖 v1）</strong>：按 <strong>PM 公告稿 B-2(a)</strong> 与 <strong>ARCH「占位骨架」口径</strong>， <code>analyze</code> <strong>不再产出任何 YAML 报告</strong>——空 <code>findings</code> 会被读成「没问题」，那是伪报告。 现行为：stdout 空、stderr 打明确诊断、<strong>退出码 5</strong>。<code>--version</code> 与 <code>licenses</code> 输出与 v1 逐字节相同。 本文件的自测项与 SHA-256 已按 v2 产物更新；v1 的 YAML 报告行为<strong>作废，勿引用</strong>。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>证据编号</td>
+<td><code>2027-01-01-G1-core</code>（v2）</td>
+</tr>
+<tr class="even">
+<td>日期 / 时刻</td>
+<td>2027-01-01 08:17 (+08:00)</td>
+</tr>
+<tr class="odd">
+<td>owner</td>
+<td>Rust 核心（核心引擎）</td>
+</tr>
+<tr class="even">
+<td>版本</td>
+<td><code>0.8.0-alpha.0</code>（<code>capacity: contract-preview</code>）</td>
+</tr>
+<tr class="odd">
+<td>前提</td>
+<td><strong>M0 未开工</strong>：<code>design/T-26-M0-start-confirmation.md</code> 仍为「预签（条件：C2 六项 + C3 实名 + K-1…K-6 全关）」→ T-26 未签发 → 产品 crate 不进 <code>src/</code>，当日只出<strong>占位骨架</strong></td>
+</tr>
+<tr class="even">
+<td>本次交付</td>
+<td><code>tools/drill</code> → alpha.0 占位骨架：<code>--version</code> / <code>licenses</code> 可用；<code>analyze</code> 显式拒绝（退出码 5）；musl 自包含产物 + 本机自测证据</td>
+</tr>
+<tr class="odd">
+<td>明确未做</td>
+<td>不实现 12 条规则、不做事实抽取/决策森林/模型、不做 pyagent 度量、<strong>不改 schema/契约</strong>、不签名、不发布</td>
+</tr>
+<tr class="even">
+<td>结论</td>
+<td>自测 12 项 PASS、1 项 ENV-BLOCKED（<code>unshare -n</code> 容器不允许）；<strong>没有任何伪报告</strong>：<code>analyze</code> 一行 YAML 都不输出</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-为什么-analyze-必须拒绝而不是输出空报告">1. 为什么 <code>analyze</code> 必须拒绝（而不是输出空报告）</h2>
+<p>v1 曾输出一份 <code>spec/yaml-v1.schema.json</code> 合法的骨架，其中 <code>findings: []</code>、<code>summary.findings: 0</code>。 按 ARCH 的「占位骨架」口径，<strong>schema 合法 ≠ 内容诚实</strong>：下游/用户会把空 findings 读成"扫过了、没问题"， 而真实语义是"根本没扫"。因此 v2 采用<strong>唯一诚实动作：不出报告</strong>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>事实</th>
+<th>v2 在产物里的体现</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>没有任何规则实现（0/12）、没有模型</td>
+<td><code>analyze</code> stderr 明写 "no rule engine and no decision model"；不产出 YAML</td>
+</tr>
+<tr class="even">
+<td>空 findings 会被误读</td>
+<td>stderr 明写 "an empty findings list would NOT mean "no problems found"... would only mean "nothing was inspected""</td>
+</tr>
+<tr class="odd">
+<td>不能冒充正常分析</td>
+<td>退出码 <strong>5</strong>（≠0 成功、≠2 用法、≠设计里的 64/65/66 契约类错误），与"分析失败"区分</td>
+</tr>
+<tr class="even">
+<td>分析/度量能力缺失</td>
+<td>stderr 明写 <code>analysis: partial</code>、<code>measurement: unavailable</code>（pyagent 不在 slim 变体）</td>
+</tr>
+<tr class="odd">
+<td>未读用户目录</td>
+<td>stderr 明写 "the target directory was not read and no files were inspected"</td>
+</tr>
+<tr class="even">
+<td>只是契约预览</td>
+<td><code>--version</code> 打印 <code>capacity: contract-preview</code></td>
+</tr>
+</tbody>
+</table>
+<p>诊断文本（stderr 全文，920 B，ASCII，无主机名/路径/时间戳）：</p>
+<pre class="text"><code>xfast analyze: unavailable in this build - no report was produced.
+
+version  : 0.8.0-alpha.0 (capacity: contract-preview)
+reason   : this artifact has no rule engine and no decision model, so it
+           cannot analyze anything. It is a contract + skeleton preview.
+
+what this means:
+  - stdout is empty on purpose: no YAML v1 report is emitted, because a report
+    with `findings: []` / `summary.findings: 0` would be a false report;
+  - an empty findings list would NOT mean &quot;no problems found&quot;; it would only
+    mean &quot;nothing was inspected&quot;;
+  - capabilities are analysis: partial, measurement: unavailable
+    (pyagent metrics are not part of the slim variant);
+  - the target directory was not read and no files were inspected.
+
+still available:
+  xfast --version          version and capability tag
+  xfast licenses           bundled third-party license texts
+
+exit code: 5 (analyze unavailable in this build)</code></pre>
+<hr />
+<h2 id="2-改动清单2-个文件无新增产品-crate未碰-schema契约">2. 改动清单（2 个文件；无新增产品 crate，未碰 schema/契约）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>改动</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="file:///home/user/xfast/tools/drill/src/main.rs">tools/drill/src/main.rs</a></td>
+<td>删除 YAML v1 emitter、<code>run.id</code> 派生、<code>sanitize_target</code>/<code>yaml_quote</code>（不再需要的死代码）；<code>analyze</code> 改为 stderr 诊断 + 退出码 5；usage 注明 analyze 不可用；<code>licenses</code> 与 <code>--version</code> 一行未动（现 329 行）</td>
+<td>不出报告即不需要序列化器/路径归一；代码量随之下降（ADR-015「不给用不到的能力写实现」）</td>
+</tr>
+<tr class="even">
+<td><a href="file:///home/user/xfast/tools/drill/Cargo.toml">tools/drill/Cargo.toml</a></td>
+<td>仅头部注释同步为「两件事：<code>--version</code> / <code>licenses</code>；<code>analyze</code> 不可用」；版本号保持 <code>0.8.0-alpha.0</code></td>
+<td>版本不变（B-2(a) 口径），注释不得与实现相反</td>
+</tr>
+<tr class="odd">
+<td><code>spec/yaml-v1.schema.json</code></td>
+<td><strong>未改</strong>（mtime 仍为 2026-12-27 15:18；sha256 <code>b30dbf0f825a0c78b5e13f82f68bcb808c5bffc47cf7ef8eb772f4716d82661c</code>）</td>
+<td>用户明确要求不改 schema/契约</td>
+</tr>
+<tr class="even">
+<td><code>spec/rule-ir.schema.json</code></td>
+<td><strong>未改</strong>（mtime 2026-12-27 15:35）</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p><code>--version</code>、<code>licenses</code> 的<strong>输出字节</strong>与 v1 完全一致（见 T6：输出 sha256 <code>2e2c0022…</code> 与 v1 基线相同）。</p>
+<hr />
+<h2 id="3-产物与指纹v2已覆盖-dist-alpha">3. 产物与指纹（v2，已覆盖 dist-alpha）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>产物</th>
+<th>字节</th>
+<th>sha256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/home/user/xfast/dist-alpha/xfast-slim-v0.8.0-alpha.0-linux-x86_64</code></td>
+<td>393,528</td>
+<td><code>1fe3d45ee8f2ac92186ce201be9414848b588549903af2c559d2023a83b3199e</code></td>
+</tr>
+<tr class="even">
+<td><code>/home/user/xfast/dist-alpha/xfast-slim-v0.8.0-alpha.0-linux-x86_64.raw</code></td>
+<td>2,083,000</td>
+<td><code>b7b4cd8f467b27d8600c283bcf6577494d706fb4884bfe3e2d076dbacef2b09c</code></td>
+</tr>
+</tbody>
+</table>
+<p>口径：<code>.raw</code> = 同一份源码的未 strip 构建（<code>CARGO_PROFILE_RELEASE_STRIP=none</code>），用于体积对照与杀软误报兜底； 无后缀件 = <code>profile.release.strip = true</code> 的发布候选。<strong>未做 UPX</strong>（见 §7 G-4）。 （v1 的 <code>2015addf…</code> / <code>9f60325e…</code> 两块产物作废，已被上表覆盖。）</p>
+<hr />
+<h2 id="4-构建本机无-gccrust-lld-自包含-musl">4. 构建（本机无 gcc：rust-lld 自包含 musl）</h2>
+<pre class="bash"><code>export PATH=/home/user/.cargo/bin:$PATH
+export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=/home/user/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld
+export RUSTFLAGS=&#39;-C link-self-contained=yes&#39;
+cd /home/user/xfast/tools/drill
+CARGO_PROFILE_RELEASE_STRIP=none cargo build --release --offline --target x86_64-unknown-linux-musl   # .raw
+unset CARGO_PROFILE_RELEASE_STRIP &amp;&amp; cargo build --release --offline --target x86_64-unknown-linux-musl  # 发布候选</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>rustc / cargo</td>
+<td><code>1.96.0 (ac68faa20 2026-05-25)</code> / <code>1.96.0 (30a34c682 2026-05-25)</code></td>
+</tr>
+<tr class="even">
+<td>target</td>
+<td><code>x86_64-unknown-linux-musl</code>（已装）</td>
+</tr>
+<tr class="odd">
+<td>链接器</td>
+<td><code>rust-lld</code> + <code>-C link-self-contained=yes</code>（全程不调用 gcc/cc）</td>
+</tr>
+<tr class="even">
+<td>profile</td>
+<td><code>opt-level=z</code> / <code>lto=true</code> / <code>panic=abort</code> / <code>codegen-units=1</code> / <code>strip=true</code></td>
+</tr>
+<tr class="odd">
+<td>依赖</td>
+<td>0 个（<code>--offline</code> 构建成功）</td>
+</tr>
+<tr class="even">
+<td>编译告警</td>
+<td>0（重写后重跑 <code>cargo check --release</code> 无 warning，无死代码告警）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-自测v2-逐项命令--实测输出">5. 自测（v2 逐项命令 + 实测输出）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>项</th>
+<th>命令（摘要）</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td><code>--version</code> 不变</td>
+<td><code>$B --version</code></td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td><code>analyze</code> 不产出报告</td>
+<td>stdout 字节数、退出码</td>
+<td><strong>PASS</strong>（stdout <strong>0 B</strong>、exit <strong>5</strong>）</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>诊断确定性</td>
+<td>两次运行 <code>cmp</code> stderr</td>
+<td><strong>PASS</strong>（逐字节一致）</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td>与目标无关（不假装"换个目录就能分析"）</td>
+<td><code>.</code> / <code>/etc</code> / <code>/nope</code> / <code>spec</code></td>
+<td><strong>PASS</strong>（同一条诊断、同一 exit 5、stdout 0 B）</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td><code>analyze</code> 无参同样拒绝</td>
+<td><code>$B analyze</code></td>
+<td><strong>PASS</strong>（exit 5）</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td><code>licenses</code> 输出<strong>逐字节未变</strong></td>
+<td>输出 sha256 对比 v1 基线</td>
+<td><strong>PASS</strong>（<code>2e2c0022…</code> 两侧相同）</td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td><code>licenses</code> 内容仍达标</td>
+<td>5 MIT / 6 声明段</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td>内嵌而非外挂；二进制无主机路径</td>
+<td>直读二进制 <code>grep -ac</code></td>
+<td><strong>PASS</strong>（MIT 5 / Third-Party Notices 1 / <code>/home/</code> 0）</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td>用法错误仍是 2（不与"不可用 5"混淆）</td>
+<td>未知子命令 / 未知选项 / <code>licenses --format json</code></td>
+<td><strong>PASS</strong>（均 exit 2）</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td>静态 ELF + x86_64</td>
+<td>解析 ELF 头/程序头</td>
+<td><strong>PASS</strong>（<code>PT_INTERP</code> 不存在）</td>
+</tr>
+<tr class="odd">
+<td>T11</td>
+<td>体积 ≤ 8,388,608 B</td>
+<td>393,528 B</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>T12</td>
+<td>schema/契约未被改动</td>
+<td>sha256 + mtime</td>
+<td><strong>PASS</strong>（见 §2）</td>
+</tr>
+<tr class="odd">
+<td>T13</td>
+<td>离线（<code>unshare -n</code>）</td>
+<td><code>unshare -n $B --version</code></td>
+<td><strong>ENV-BLOCKED</strong>（容器 <code>unshare failed: 不允许的操作</code>，<strong>未声称离线门通过</strong>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="t1t2">T1–T2</h3>
+<pre class="text"><code>$ dist-alpha/xfast-slim-v0.8.0-alpha.0-linux-x86_64 --version
+xfast 0.8.0-alpha.0 (capacity: contract-preview)
+exit=0
+
+$ $B analyze tests/fixtures/react-mini &gt; out.txt 2&gt; err.txt
+exit=5   stdout_bytes=0   stderr_bytes=920</code></pre>
+<p><code>out.txt</code> 为 <strong>0 字节</strong>：没有 <code>schema_version:</code>、没有 <code>findings: []</code>、没有任何 YAML 文档。</p>
+<h3 id="t3t5-确定性与目标无关">T3–T5 确定性与目标无关</h3>
+<pre class="text"><code>stderr byte-identical across 2 runs: PASS
+stderr 非 ASCII 行 = 0   ；命中 hostname / /home/ / 2027-01-01 的行 = 0
+target=.       exit=5 stdout=0B stderr_same=yes
+target=/etc    exit=5 stdout=0B stderr_same=yes
+target=/nope   exit=5 stdout=0B stderr_same=yes
+target=spec    exit=5 stdout=0B stderr_same=yes
+$B analyze     exit=5</code></pre>
+<p>刻意<strong>不再</strong>区分"目标不存在"（旧版 exit 2）：本构建没有读目录的能力，若对 <code>/nope</code> 单独报错， 会暗示"换成存在的目录就能分析"——那是不成立的承诺。</p>
+<h3 id="t6-licenses-未变逐字节">T6 <code>licenses</code> 未变（逐字节）</h3>
+<pre class="text"><code>v1 基线: 2e2c00227d1a503d7384bd48f4a7ee922ab7d6f17c66560ad446295f077b190c
+v2 现值: 2e2c00227d1a503d7384bd48f4a7ee922ab7d6f17c66560ad446295f077b190c   ← 相同</code></pre>
+<h3 id="t7t8-licenses-内容与内嵌性">T7–T8 licenses 内容与内嵌性</h3>
+<pre class="text"><code>&#39;Permission is hereby granted&#39; 出现次数: 5      （5 份 MIT 全文）
+&#39;^## &#39; 声明段: 6                                （5 MIT + PSF 占位）
+二进制内: &#39;Permission is hereby granted&#39; = 5    &#39;Third-Party Notices&#39; = 1    &#39;/home/&#39; = 0</code></pre>
+<p>配套文件级许可门（确认语料物资未被动过）：</p>
+<pre class="text"><code>$ bash tools/release/check_licenses.sh --dir corpus/licenses --notices THIRD-PARTY-NOTICES.md
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）</code></pre>
+<h3 id="t9-退出码分层">T9 退出码分层</h3>
+<pre class="text"><code>$B frobnicate                 -&gt; unknown subcommand          exit=2
+$B analyze . --format json    -&gt; unsupported option          exit=2
+$B licenses --format json     -&gt; only `--format text` exists exit=2
+$B analyze .                  -&gt; analyze unavailable         exit=5
+$B --version                  -&gt; 正常输出                     exit=0</code></pre>
+<h3 id="t10t11-形态与体积">T10–T11 形态与体积</h3>
+<pre class="text"><code>ELF 64-bit, e_type=3 (DYN/PIE), machine=0x3e (x86_64), PT_INTERP present=False, phnum=10
+slim 393528 &lt;= 8388608: True</code></pre>
+<hr />
+<h2 id="6-与门禁的对应关系只写本证据能支持的部分">6. 与门禁的对应关系（只写本证据能支持的部分）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>门</th>
+<th>本证据能支持</th>
+<th>不能支持</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG1 契约</td>
+<td><strong>不可执行</strong>——本构建不产出报告，QG1-A1…A7 无对象可跑</td>
+<td>任何 schema 合规性声明；schema 本身未改，留待有规则的构建再验</td>
+</tr>
+<tr class="even">
+<td>QG3 产物</td>
+<td>linux-x86_64 单产物冒烟（<code>--version</code> 0 / <code>analyze</code> 5 / <code>licenses</code> 0）</td>
+<td>win/mac 产物、三平台矩阵</td>
+</tr>
+<tr class="odd">
+<td>QG5 体积</td>
+<td>393,528 B ≤ 8,388,608 B</td>
+<td>UPX 后复测</td>
+</tr>
+<tr class="even">
+<td>QG6 合规</td>
+<td>A1/A2/A3/A4 口径成立（5 MIT 全文 + 5 上游 commit + PSF 占位 + 内嵌）</td>
+<td>A5（<code>cargo deny</code>，本机无该子命令）、A6 物资对账</td>
+</tr>
+<tr class="odd">
+<td>QG4 离线</td>
+<td>源码无任何网络调用（无 <code>std::net</code>、无 TLS/HTTP 依赖）</td>
+<td><code>unshare -n</code> 实跑（ENV-BLOCKED）</td>
+</tr>
+<tr class="even">
+<td>QG7 诚实</td>
+<td><code>capacity: contract-preview</code> + <code>analyze</code> 显式拒绝，源码/诊断/公告口径一致</td>
+<td>当日 <code>RELEASE.md</code>（不在本任务范围）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>对外表述必须跟着改</strong>：不得再写"<code>./xfast analyze .</code> 可跑通"。B-2(a) 份公告里 <code>analyze</code> 行应写成 "alpha.0 不支持 <code>analyze</code>（无规则引擎/模型，退出码 5）"。</p>
+<hr />
+<h2 id="7-已知缺口与口径登记不得静默绕过">7. 已知缺口与口径登记（不得静默绕过）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>缺口</th>
+<th>影响</th>
+<th>处置建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G-1</td>
+<td><strong><code>analyze</code> 不可用（退出码 5）</strong></td>
+<td>用户无法获得任何报告；QG1 当日无对象可验</td>
+<td>这是 v2 的<strong>有意行为</strong>（B-2(a)）。规则引擎与模型在 M0 开工门（T-26）签发后落地</td>
+</tr>
+<tr class="even">
+<td>G-2</td>
+<td><strong>退出码 5 不在设计既有表（0/2/64/65/66）内</strong></td>
+<td>消费方若按旧表解析会当成未知码</td>
+<td>已在本证据登记；建议 ARCH/PM 在公告与 <code>xfast --help</code> 口径里显式列入 5 = "analyze unavailable in this build"。未擅自改设计文档</td>
+</tr>
+<tr class="odd">
+<td>G-3</td>
+<td>无 <code>--format json</code>、无 <code>--include-env</code></td>
+<td>与 QG1/QG3 的 CLI 面不齐</td>
+<td>随规则实现一起进 beta；alpha.0 不需要</td>
+</tr>
+<tr class="even">
+<td>G-4</td>
+<td>未做 UPX 5.0.2 压缩</td>
+<td>体积未走压缩口径（393,528 B 已远低于 8 MB）</td>
+<td>发布链路启用 UPX 时再补 <code>upx --test</code> 证据</td>
+</tr>
+<tr class="odd">
+<td>G-5</td>
+<td><code>PSF-2.0.txt</code> 正文写的是 <code>v0.8.0-beta.0</code></td>
+<td>文本与 alpha.0 版本号不一致</td>
+<td>该文件是语料清单钉住的物资（sha256 <code>a1852981…</code>），改文本会破清单；<code>licenses</code> 已就地声明"beta.0 钉版、alpha.0 原样复用"</td>
+</tr>
+<tr class="even">
+<td>G-6</td>
+<td>产物未签名、未发布</td>
+<td>不可对外分发</td>
+<td>按指令<strong>不发布</strong>；sha256 已由上表钉住，供父任务核对</td>
+</tr>
+<tr class="odd">
+<td>G-7</td>
+<td>仅 <code>x86_64-unknown-linux-musl</code></td>
+<td>无 win/mac、无 aarch64</td>
+<td>与 §7.2 范围一致，alpha.0 明示仅此一个平台</td>
+</tr>
+<tr class="even">
+<td>G-8</td>
+<td><del><code>run.model</code> 必填 vs 无模型的契约张力</del></td>
+<td><del>需要空模型哨兵</del></td>
+<td><strong>已由 v2 消解</strong>：不再产报告，也就不需要给 <code>run.model</code> 造假。schema 未改，该张力留给有模型的版本按 CR 处理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-复现">8. 复现</h2>
+<pre class="bash"><code>cd /home/user/xfast
+B=dist-alpha/xfast-slim-v0.8.0-alpha.0-linux-x86_64
+$B --version; echo &quot;exit=$?&quot;                       # 0
+$B analyze tests/fixtures/react-mini &gt; /tmp/o.txt 2&gt;/tmp/e.txt; echo &quot;exit=$?&quot;   # 5
+stat -c %s /tmp/o.txt                              # 0（一行 YAML 都没有）
+cat /tmp/e.txt                                     # 诊断全文（见 §1）
+$B licenses --format text | grep -c &#39;Permission is hereby granted&#39;   # 5
+sha256sum $B $B.raw                                # 对应 §3</code></pre>
+<hr />
+<h2 id="9-自检结论">9. 自检结论</h2>
+<ul>
+<li><strong>PASS 12 项</strong>：<code>--version</code> 不变、<code>analyze</code> 零输出 + 退出码 5、stderr 确定性、与目标无关、无参也拒绝、 <code>licenses</code> 逐字节未变、licenses 5 MIT / 6 段、内嵌性、退出码分层（0/2/5）、静态 ELF、体积、schema 未改。</li>
+<li><strong>ENV-BLOCKED 1 项</strong>：<code>unshare -n</code>（容器禁止），<strong>不据此声称离线门通过</strong>。</li>
+<li><strong>没有伪报告</strong>：stdout 0 字节；<code>findings: []</code> 这条会被误读的输出已经从产物里彻底移除。</li>
+<li><strong>未做（且刻意不做）</strong>：12 条规则、事实抽取、决策森林与模型、pyagent 度量、<code>apply/verify</code>、JSON 出口、 UPX、签名、发布；schema/契约一字未改。</li>
+<li>对外立即可用的三句话：<code>0.8.0-alpha.0</code>；<code>capacity: contract-preview</code>；<strong><code>analyze</code> 不可用（退出码 5）， 不是"扫过没问题"</strong>。</li>
+</ul>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="0820-R42-budget-records.html"><span class="pn-label">← 上一篇</span><span class="pn-title">0820-R42-budget-records.log</span></a><a class="pn-item pn-right" href="2027-01-01-G2-model-status.html"><span class="pn-label">下一篇 →</span><span class="pn-title">2027-01-01 G2 规则与模型冻结 · 模型侧真实状态证据</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

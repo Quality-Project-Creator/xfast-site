@@ -1,0 +1,6 @@
+{"case_id": "e1-001", "features": {"loc": 107, "cyclomatic": 4, "unsafe_blocks": 1}, "expect": {"leaf_id": "n3", "rule_id": "R07", "score": 0.91}, "ensure_ascii": false}
+{"case_id": "e1-002", "features": {"loc": 114, "cyclomatic": 7, "unsafe_blocks": 2}, "expect": {"leaf_id": "n4", "rule_id": "R11", "score": 0.55}, "ensure_ascii": false}
+{"case_id": "e1-003", "features": {"loc": 121, "cyclomatic": 10, "unsafe_blocks": 3}, "expect": {"leaf_id": "n2", "rule_id": "R03", "score": 0.62}, "ensure_ascii": false}
+{"case_id": "e1-004", "features": {"loc": 128, "cyclomatic": 13, "unsafe_blocks": 0}, "expect": {"leaf_id": "n3", "rule_id": "R07", "score": 0.91}, "ensure_ascii": false}
+{"case_id": "e1-005", "features": {"loc": 135, "cyclomatic": 16, "unsafe_blocks": 1}, "expect": {"leaf_id": "n4", "rule_id": "R11", "score": 0.55}, "ensure_ascii": false}
+{"case_id": "e1-006", "features": {"loc": 142, "cyclomatic": 19, "unsafe_blocks": 2}, "expect": {"leaf_id": "n2", "rule_id": "R03", "score": 0.62}, "ensure_ascii": false}

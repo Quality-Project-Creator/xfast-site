@@ -1,0 +1,23 @@
+### T-19 彩排 | R-58 撤稿演练（终版，G6 之后执行）
+### start: 2026-12-30T07:35:56+08:00  (GMT+8: 2026-12-30 07:35:56)
+### cmd  : bash /tmp/t19/r58.sh
+### ---- output ----
+=== A) 本地 tag 往返（等价 tag 清理动作） ===
+v0.8.0-beta.0-drill
+tag 往返：269 ms（撤稿红线 ≤ 300000 ms，仅此项不构成撤稿能力证明）
+
+=== B) 撤稿命令序列预演（只打印，不执行） ===
+  [预演] gh release delete v0.8.0-beta.0 --yes --cleanup-tag
+  [预演] gh repo edit xfast-tools/xfast-rehearsal --visibility private
+
+=== C) 权限探针（真实撤稿需要 repo admin） ===
+You are not logged into any GitHub hosts. To log in, run: gh auth login
+gh-auth-exit=0
+
+=== 判定 ===
+BLOCKED（凭据）：未创建真实 release，无法演练 delete --cleanup-tag / 改可见性；
+本地 tag 动作可执行，但不等价于撤稿（撤稿还包括 release 删除、资产下架、页面状态）。
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:56+08:00  (GMT+8: 2026-12-30 07:35:56)
+### VERDICT-HINT: PASS

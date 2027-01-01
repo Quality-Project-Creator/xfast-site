@@ -1,0 +1,24 @@
+### T-19 彩排 | R-09 Actions 权限
+### start: 2026-12-30T07:33:29+08:00  (GMT+8: 2026-12-30 07:33:29)
+### cmd  : bash -c 
+gh api repos/xfast-tools/xfast-rehearsal/actions/permissions 2>&1; echo "gh exit=$?"
+echo "--- 本地 workflow 清单（P0/P1/P2 阶段名对齐分支保护） ---"
+ls .github/workflows
+grep -nE "name: (P0 static|P1 unit|P2 contract)" .github/workflows/*.yml
+
+### ---- output ----
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+gh exit=4
+--- 本地 workflow 清单（P0/P1/P2 阶段名对齐分支保护） ---
+ci.yml
+drill-pr.yml
+.github/workflows/ci.yml:45:    name: P0 static
+.github/workflows/ci.yml:65:    name: P1 unit
+.github/workflows/ci.yml:80:    name: P2 contract
+.github/workflows/drill-pr.yml:21:    name: P0 static
+.github/workflows/drill-pr.yml:37:    name: P1 unit
+.github/workflows/drill-pr.yml:53:    name: P2 contract
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:29+08:00  (GMT+8: 2026-12-30 07:33:29)
+### VERDICT-HINT: PASS

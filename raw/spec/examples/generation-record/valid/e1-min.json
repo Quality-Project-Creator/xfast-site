@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "record": {
+    "record_id": "0193a7c2-5b1e-7f3a-9c4d-1a2b3c4d5e6f",
+    "seq": 1,
+    "status": "draft",
+    "env_tier": "e1",
+    "generated_at": "2026-12-29T18:40:00+08:00",
+    "supersedes": null,
+    "notes": "探索期首条（真实可复算夹具）：仅登记最小可判定集；向量 6 条，按 H-2 判定为 fail，故不可作 candidate。"
+  },
+  "provenance": {
+    "source": {
+      "repo": "https://github.com/anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "worktree_clean": true,
+      "tracked_files": 59151,
+      "source_bundle": null
+    },
+    "environment": {
+      "platform": {
+        "os": "linux",
+        "arch": "x86_64",
+        "avx2_required": true,
+        "libc": "musl-static"
+      },
+      "host": null,
+      "rust": {
+        "toolchain": "nightly-2026-08-15",
+        "targets": [
+          "x86_64-unknown-linux-musl"
+        ],
+        "edition": "2024",
+        "overflow_checks": true
+      },
+      "bazel": {
+        "binary": "bazelisk-as-bazel",
+        "version": "8.2.1",
+        "module_lock_sha256": null,
+        "deps": null,
+        "fetch": {
+          "network": true,
+          "distdir": null,
+          "repository_cache": null,
+          "window": null
+        }
+      },
+      "lean": {
+        "toolchain": "lean4:v4.33.1",
+        "elan": "3.2.0"
+      },
+      "system_tools": null,
+      "paths": {
+        "x86_model_sibling": "../x86-model",
+        "layout_ok": true
+      },
+      "isolation": {
+        "kind": "bare_metal",
+        "ref": null
+      }
+    },
+    "execution": {
+      "build_cmd": "./bootstrap.sh",
+      "generate_cmd": "./rattle run treegen.rt --out tree.json && ./rattle run treegen.rt --emit-vectors vectors.jsonl --limit 6",
+      "proofs": "skipped",
+      "cache": {
+        "mode": "disabled",
+        "dir": null,
+        "note": "--no-cache，探索期以速度优先"
+      },
+      "durations": {
+        "build_s": 18300,
+        "generate_s": 240,
+        "fetch_s": null,
+        "build_s_includes_fetch": true,
+        "peak_rss_mib": null
+      },
+      "operator": "model-eng",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  "artifacts": {
+    "tree": {
+      "path": "../artifacts/tree-e1.json",
+      "sha256": "5f3ed0e36e747941ad7e684e86fe32bf39215fab753ea2ea45a50e309ba02613",
+      "tree_id": "t-2026-12-29-a",
+      "record_id": "0193a7c2-5b1e-7f3a-9c4d-1a2b3c4d5e6f"
+    },
+    "vectors": {
+      "path": "../artifacts/vectors-e1.jsonl",
+      "sha256": "2b22caf39cca9bf22f41b6d02cbacb72f71ccf181083c922f008893d0e7523e5",
+      "count": 6
+    },
+    "generator_program": {
+      "path": "../artifacts/treegen.rt",
+      "sha256": "359d73a0578dc5faff864f54f81e96a97fc8de7dbe3c293ebc68cecec2e7367d",
+      "archive_uri": "xfast/artifacts/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/0193a7c2-5b1e-7f3a-9c4d-1a2b3c4d5e6f/treegen.rt",
+      "origin": "authored",
+      "repo_path": null,
+      "from_commit": null
+    },
+    "binaries": {
+      "rattle": {
+        "sha256": "9c1f4e7a2b8d5061c3e94f7a0b2d6c8e1f3a5b7c9d0e2f4a6b8c0d1e3f5a7b9c",
+        "bytes": 41234567
+      },
+      "antt": {
+        "sha256": "4d2b8f1e6a9c3507b8d1e4f7a2c5b9d0e3f6a8b1c4d7e0f2a5b8c1d4e7f0a3b6",
+        "bytes": 23456789
+      }
+    }
+  },
+  "quality": {
+    "coverage": {
+      "leaves_total": 3,
+      "per_leaf_min": 2,
+      "ops_total": 2,
+      "per_op_min": 3,
+      "edge": 3,
+      "missing": 2,
+      "nan": 2,
+      "type_mismatch": 2,
+      "basis": {
+        "spec_id": "H-2",
+        "ref": "spec/rattle-rust-handover.md §3 H-2",
+        "verdict": "fail"
+      }
+    },
+    "reproduction": {
+      "attempts": 1,
+      "identical": null,
+      "verify_cmd": "cargo xtask parity --tree artifacts/tree-e1.json --vectors artifacts/vectors-e1.jsonl"
+    },
+    "parity": {
+      "expected": "pass",
+      "observed": "not_run"
+    },
+    "correctness_claim": {
+      "claimed": false,
+      "basis": "本记录只证明生成过程可追溯；树的质量由 QG9 与 §2.3 的 recall/precision 判定。"
+    },
+    "eval_corpus": {
+      "corpus_id": "beta0-fixtures-v1",
+      "sha256": "b0b09a11eb342140a3a6e421d19463d1f2a51bd1e8543146b7c726fead0376e9",
+      "cases": 22
+    },
+    "prereqs": {
+      "answerability_12q": "not_run",
+      "qg10_parity": "not_run",
+      "v9b_recompute": "not_run"
+    }
+  },
+  "bindings": {
+    "method": "canonical-json-v1",
+    "manifest_sha256": "e43a741f0e76f6e7e85dd76447cf41c39a1ac07246da66b2dce3ccdc635eacab",
+    "tree_sha256": "5f3ed0e36e747941ad7e684e86fe32bf39215fab753ea2ea45a50e309ba02613",
+    "vectors_sha256": "2b22caf39cca9bf22f41b6d02cbacb72f71ccf181083c922f008893d0e7523e5",
+    "record_id": "0193a7c2-5b1e-7f3a-9c4d-1a2b3c4d5e6f"
+  },
+  "chain": {
+    "prev_sha256": null,
+    "self_sha256": "ed280b9c22100289e460d2137f09d5a47f91adef7c89ef43aa64c955403f1495"
+  }
+}

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-22 发布/撤稿演练 — QA 复验清单 · Xfast</title>
+<meta name="description" content="1. 发得出：草稿 → 公开 → 三平台产物可下载、校验和正确、干净机可跑（复用 QG3）。 2. 撤得回：从决定撤稿到&quot;下载链接不可用 + 公告已发 + 仓库无残留&quot;≤ 10 分钟；且撤稿后能重新发。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#tests/reviews">评审 / Reviews</a><span>/</span>
+    <span class="mono">T-22-release-rehearsal-qa.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">reviews</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-22 发布/撤稿演练 — QA 复验清单</h1>
+    <p class="doc-desc">1. 发得出：草稿 → 公开 → 三平台产物可下载、校验和正确、干净机可跑（复用 QG3）。 2. 撤得回：从决定撤稿到&quot;下载链接不可用 + 公告已发 + 仓库无残留&quot;≤ 10 分钟；且撤稿后能重新发。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/tests/reviews/T-22-release-rehearsal-qa.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/tests/reviews/T-22-release-rehearsal-qa.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="tests/reviews/T-22-release-rehearsal-qa.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">tests/reviews/T-22-release-rehearsal-qa.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.1 KB <span class="muted">(6218 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">83be3eefa69230c76417aa59b505f2fa4be8afe8baa33079cfb41e785658600e</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-22 发布与撤稿演练（owner：构建发布 + 产品经理；<strong>测试参与复验</strong>）</td>
+</tr>
+<tr class="even">
+<td>复验时点</td>
+<td>演练 2026-12-30 17:00；正式发布后复验 2027-01-01 21:30</td>
+</tr>
+<tr class="odd">
+<td>依据</td>
+<td><code>design/Xfast-v0.8.0-beta-design.md</code> §7.3（21:00 发布 / 21:30 复验 / 撤稿 5 分钟内）、§6.4（发布物 7 类 + slim 命名）、§7.2（八项必交付）、§8.1 R12</td>
+</tr>
+<tr class="even">
+<td>判据来源</td>
+<td>任务板 T-22 验收标准："草稿 → 公开 → 撤回全流程 ≤ 10 分钟；撤回后仓库状态干净" + <code>spec/quality-gates.md</code> §3（QG3 下载复验）</td>
+</tr>
+<tr class="odd">
+<td>结论</td>
+<td>待填（12-30 演练后）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-演练要证明的两件事">1. 演练要证明的两件事</h2>
+<ol type="1">
+<li><strong>发得出</strong>：草稿 → 公开 → 三平台产物可下载、校验和正确、干净机可跑（复用 QG3）。</li>
+<li><strong>撤得回</strong>：从决定撤稿到"下载链接不可用 + 公告已发 + 仓库无残留"≤ 10 分钟；且撤稿后<strong>能重新发</strong>。</li>
+</ol>
+<p>QA 的复验立场：不看屏幕截图，只看<strong>可复现命令的输出</strong>与<strong>时间戳证据</strong>。</p>
+<h2 id="2-复验项与判据">2. 复验项与判据</h2>
+<h3 id="21-发布物完整性与命名r1r3">2.1 发布物完整性与命名（R1–R3）</h3>
+<pre class="bash"><code>REL=v0.8.0-beta.0
+gh release view &quot;$REL&quot; -R xfast-tools/xfast --json tagName,isDraft,publishedAt,assets \
+  | tee artifacts/t22/release.json
+jq -r &#39;.assets[].name&#39; artifacts/t22/release.json | sort</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>资产集合 = <code>xfast-slim-v0.8.0-beta.0-{windows-x86_64.exe,windows-x86_64.zip,linux-x86_64,macos-arm64}</code> + <code>xfast-v0.8.0-beta.0-sbom.cdx.json</code> + <code>SHA256SUMS</code> + <code>THIRD-PARTY-NOTICES.md</code> + <code>licenses/</code>（若为单文件则 <code>.zip</code>）</td>
+<td>发布物资缺件（§6.4 七类）</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>不出现</strong> standard 变体资产（beta.0 只发 slim）</td>
+<td>发了不该发的变体（与 QG5-A5 冲突）</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><code>isDraft == false</code> 且 <code>publishedAt</code> 非空；tag 与设计一致（<code>v0.8.0-beta.0</code>）</td>
+<td>发布状态/命名错</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-校验和与下载冒烟r4r7">2.2 校验和与下载冒烟（R4–R7）</h3>
+<pre class="bash"><code>mkdir -p artifacts/t22/dl &amp;&amp; cd artifacts/t22/dl
+gh release download &quot;$REL&quot; -R xfast-tools/xfast -p &#39;*&#39;
+sha256sum -c SHA256SUMS | tee ../sha256.log</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R4</td>
+<td><code>sha256sum -c SHA256SUMS</code> 全 OK，且 <code>SHA256SUMS</code> 只列实际存在的资产</td>
+<td>校验和与实际不符（R12）</td>
+</tr>
+<tr class="even">
+<td>R5</td>
+<td>在<strong>干净机</strong>（无 Rust/Python/node、断网）运行下载产物：<code>xfast analyze tests/fixtures/react-mini/input --deterministic</code> 输出与 <code>expected.yaml</code> 逐字节一致</td>
+<td>下载物不可用 / 行为漂移</td>
+</tr>
+<tr class="odd">
+<td>R6</td>
+<td>mac 产物：<code>xattr -c</code> 后 <code>codesign --verify --verbose=2</code> 通过且 <code>Signature=adhoc</code></td>
+<td>ad-hoc 签名损坏（arm64 直接 <code>killed: 9</code>）</td>
+</tr>
+<tr class="even">
+<td>R7</td>
+<td><code>.zip</code> 备用包解压后二进制 sha256 与 <code>SHA256SUMS</code> 中同名条目一致</td>
+<td>备用包与主产物不同源（AV 误报退路失效）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-撤回动作r8r11">2.3 撤回动作（R8–R11）</h3>
+<p>演练时按下表记录<strong>秒级时间戳</strong>（<code>date -Is</code>），并在撤稿决定点开始计时：</p>
+<pre class="bash"><code># 记时三要素
+date -Is                                        # t0 决定撤稿
+gh release delete &quot;$REL&quot; -R xfast-tools/xfast --yes --cleanup-tag   # 或按预案改为 draft
+date -Is                                        # t1 撤回完成
+gh release view &quot;$REL&quot; -R xfast-tools/xfast; echo &quot;rc=$?&quot;            # 期望非 0（已不存在）
+curl -sSI &quot;https://github.com/xfast-tools/xfast/releases/download/$REL/SHA256SUMS&quot; | head -1 | tee -a ../withdraw.log</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+<th>失败含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R8</td>
+<td><code>t1 - t0 ≤ 10 分钟</code>（含公告发布）</td>
+<td>撤回超时（R12 的应急能力不达标）</td>
+</tr>
+<tr class="even">
+<td>R9</td>
+<td>撤回后 <code>gh release view</code> 返回非 0；下载 URL 返回 <code>404</code>/<code>410</code>（<strong>记录 HTTP 状态码</strong>）</td>
+<td>CDN/缓存导致"名义撤回但还能下"</td>
+</tr>
+<tr class="odd">
+<td>R10</td>
+<td>仓库状态干净：<code>git tag -l "$REL"</code> 为空（若采用删 tag 策略）或 tag 保留但无 Release；<code>gh release list --json tagName,isDraft</code> 无 <code>$REL</code> 残留草稿</td>
+<td>残留导致"撤了又像没撤"</td>
+</tr>
+<tr class="even">
+<td>R11</td>
+<td>撤稿公告已按 T-27 模板发出，且与 <code>RELEASE.md</code> 的缺口表述一致</td>
+<td>对外口径矛盾（比技术故障更伤）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-撤后再发r12">2.4 撤后再发（R12）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>判据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R12</td>
+<td>撤回后能重新上传资产并公开（用同一 tag 或 <code>-r1</code> 后缀），步骤时长记录在案；同一 Release 下不出现重复/孤儿资产</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-判定与失败动作">3. 判定与失败动作</h2>
+<table>
+<thead>
+<tr class="header">
+<th>情形</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1–R7 任一失败（演练期）</td>
+<td>记入 <code>spec/dress-rehearsal-findings.md</code>（T-23）问题单：问题 / owner / 截止 / 影响门禁；<strong>12-31 前必须关闭</strong>，否则 G6 前升级架构师</td>
+</tr>
+<tr class="even">
+<td>R1–R7 任一失败（正式发布后 21:30）</td>
+<td><strong>5 分钟内撤 Release</strong>（§7.3），按 T-27 撤稿公告发布，回归 G6 重新判定</td>
+</tr>
+<tr class="odd">
+<td>R8 &gt; 10 分钟</td>
+<td>演练不通过；给出"预热步骤/权限预授权"改进项，12-31 前复演一次（时间盒 15 分钟）</td>
+</tr>
+<tr class="even">
+<td>R9 仍可下载</td>
+<td>视为<strong>未完成撤回</strong>；补做 CDN 刷新/删除 asset 再验证，记录实际生效延迟</td>
+</tr>
+<tr class="odd">
+<td>R10/R11 有残留</td>
+<td>不通过；写明清理命令与责任人</td>
+</tr>
+<tr class="even">
+<td>R12 不可重发</td>
+<td>不通过（"撤得回但发不回去"会在正式日造成二次事故）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-记录表演练与正演各一份">4. 记录表（演练与正演各一份）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>时刻</th>
+<th>动作</th>
+<th>执行人</th>
+<th>证据（命令输出/链接）</th>
+<th>用时</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td>草稿创建</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>资产上传完成</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>转公开</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><code>sha256sum -c</code> 通过</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>干净机冒烟通过</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>t0 决定撤稿</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>t1 撤回完成</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>下载 404 验证</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>公告发布</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>撤后再发完成</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>QA 结论：☐ 通过 ／ ☐ 有条件通过（问题单：<strong><strong>）／ ☐ 不通过 QA 签字：</strong></strong>______ 构建发布签字：__________ 产品经理签字：__________</p>
+<h2 id="5-复验前必须就位的东西">5. 复验前必须就位的东西</h2>
+<ol type="1">
+<li><code>spec/release-assets.md</code> + <code>RELEASE.template.md</code>（T-15）——缺则无法判定"发布物是否齐"（§7.0.4 依赖风险原文）。</li>
+<li>T-27 的撤稿公告模板——缺则 R11 无法判。</li>
+<li><code>xfast-tools/xfast</code> 组织权限与 <code>gh</code> 登录态（<code>gh auth status</code>）——演练前 10 分钟确认。</li>
+<li><code>tests/fixtures/react-mini/expected.yaml</code> 已锁定——否则 R5 的冒烟没有比对基准。</li>
+</ol>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-17-qg5-size-unit-cosign.html"><span class="pn-label">← 上一篇</span><span class="pn-title">CR-007 / QG5 体积读数口径 — 测试联署与复核记录</span></a><a class="pn-item pn-right" href="../../evidence/0733-R02-preflight-grep.html"><span class="pn-label">下一篇 →</span><span class="pn-title">0733-R02-preflight-grep.log</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

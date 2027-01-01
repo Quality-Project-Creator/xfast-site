@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-23 彩排复盘（12-30 19:00） · Xfast</title>
+<meta name="description" content="1. 以 dress-rehearsal.md 的 58 步为骨架，逐步问三件事：这条命令在本环境能否执行？期望输出是否可判定？失败分支是否指向一个可执行动作（而不是&quot;再研究&quot;）？ 2. 对每步标注：可执行（绿）/ 有前提条件（黄）/ 结构性不可执行（红）。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">dress-rehearsal-findings.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-23 彩排复盘（12-30 19:00）</h1>
+    <p class="doc-desc">1. 以 dress-rehearsal.md 的 58 步为骨架，逐步问三件事：这条命令在本环境能否执行？期望输出是否可判定？失败分支是否指向一个可执行动作（而不是&quot;再研究&quot;）？ 2. 对每步标注：可执行（绿）/ 有前提条件（黄）/ 结构性不可执行（红）。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/dress-rehearsal-findings.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/dress-rehearsal-findings.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/dress-rehearsal-findings.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/dress-rehearsal-findings.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">12.4 KB <span class="muted">(12705 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">0fb1285b9450aa07b2a0d1879c8c3d911f89a4215d6c7d6f9c572acd469b5086</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-23 彩排复盘（任务板 D5 收口）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>架构师</td>
+</tr>
+<tr class="odd">
+<td>截止</td>
+<td>2026-12-30 19:00（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>版本</td>
+<td><strong>v0.1 走查版（2026-12-27 17:05 预置）→ v1.0 于 12-30 19:00 用现场记录替换 §5</strong></td>
+</tr>
+<tr class="odd">
+<td>验收对照</td>
+<td>每个问题有 owner 与截止；对 §7.3 时刻表的修改建议逐条列出 —— 见 §2、§3</td>
+</tr>
+<tr class="even">
+<td>输入</td>
+<td><code>spec/dress-rehearsal.md</code>（R-01…R-58）、设计文档 §7.3/§7.4/§7.5（RD1–RD7）、§4.2/§4.3 平台约束</td>
+</tr>
+<tr class="odd">
+<td>证据等级</td>
+<td><strong>E0</strong> 桌面推演（读规格/约束）｜<strong>E1</strong> 本机命令实测｜<strong>E2</strong> 12-30 现场彩排实测</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>本轮为 <strong>E0 走查</strong>：彩排尚未发生，下列问题由 runbook 逐步对照平台约束与既有规格推出。<strong>E0 结论只能用于提前排雷，不能替代 E2 现场结论</strong>；12-30 19:00 必须用现场记录覆盖 §5，并对每条 E0 项标注"复现/未复现"。</p>
+</blockquote>
+<hr />
+<h2 id="1-走查方法">1. 走查方法</h2>
+<ol type="1">
+<li>以 <code>dress-rehearsal.md</code> 的 58 步为骨架，逐步问三件事：这条命令在本环境能否执行？期望输出是否可判定？失败分支是否指向一个<strong>可执行动作</strong>（而不是"再研究"）？</li>
+<li>对每步标注：可执行（绿）/ 有前提条件（黄）/ 结构性不可执行（红）。</li>
+<li>只保留"会导致某个门在 30 分钟内无法收敛"的问题；纯文字瑕疵不进本表。</li>
+<li>时刻表建议单独成表（§3），因为 §7.3 是签字基线的一部分，改动必须走 CR-003。</li>
+</ol>
+<hr />
+<h2 id="2-问题清单e0-走查">2. 问题清单（E0 走查）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>问题</th>
+<th>证据</th>
+<th>影响门禁/时刻</th>
+<th>owner</th>
+<th>截止</th>
+<th>处置</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>F-01</strong></td>
+<td>macOS runner（<code>macos-14</code>）排队常态 10–40 min，而 G3 到 G4 之间只有 90 min，且 mac 产物还要 <code>codesign --verify</code></td>
+<td>E0：runbook R-33/R-35 预算 30 min；RD1 已列"macOS 排队"</td>
+<td>G3 16:30→G4 18:00（QG3）</td>
+<td>构建发布</td>
+<td>12-31 12:00（并入 T-24）</td>
+<td>①08:30 先触发一次 mac 空跑占队列；②<code>concurrency</code> 只允许 1 个 release job；③mac job 在 16:00 前启动、其余平台并行</td>
+<td>待验证</td>
+</tr>
+<tr class="even">
+<td><strong>F-02</strong></td>
+<td>UPX 只写"pinned release"，未落到<strong>具体版本号 + sha256</strong>，体积与冷启动断言不可复现</td>
+<td>E0：R-07/R-08 依赖 pin；T-18 未交付（T-17 §5 已引用 <code>spec/budget-assertions.md</code>）</td>
+<td>G4 体积门（QG5）、启动断言</td>
+<td>构建发布</td>
+<td>已关闭</td>
+<td><strong>已关闭（12-27 19:15）</strong>：①ADR-013 D-1 定 pin <strong>UPX 5.0.2</strong> + 双平台 sha256，4.2.4 作废（CR-006）；②T-18 §1 M2 要求版本进断言日志、换版本须走 CR；③T-14 <code>preflight.sh</code> 断言 <code>upx-pin-sha256 PASS</code>，runbook R-02 反查版本号；④T-19 v1.0 §4 口径表已写死 5.0.2</td>
+<td><strong>已关闭</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>F-03</strong></td>
+<td>QG4 的 <code>unshare -n</code> 在 GitHub hosted runner 上通常不可用（无 <code>CAP_SYS_ADMIN</code>）；若照抄，离线门会<strong>每次都红</strong>，容易被"临时跳过"</td>
+<td>E1（已核对 T-17 §4.1）：权威命令为 <code>sudo unshare -n</code> + <strong>QG4-A0 netns 自检</strong>（netns 内 curl 必须失败）+ <code>unshare -rn</code>/docker 备选</td>
+<td>QG4（离线）</td>
+<td>测试 + 构建发布</td>
+<td>12-29 18:00（T-14）</td>
+<td><strong>已缓解</strong>：A0 自检把"门禁环境无效"与"产品联网"分开判定，避免假红/假绿；T-14 负例需引用同一条自检</td>
+<td>已缓解（待 runner 实测）</td>
+</tr>
+<tr class="even">
+<td><strong>F-04</strong></td>
+<td>撤稿需要 repo admin（<code>gh release delete</code> + 改 visibility 是两类权限），若 bot 仅 <code>write</code> 角色，5 分钟撤回红线守不住</td>
+<td>E1（已核对 T-22）：<code>docs/T-22-release-retraction-drill.md</code> 已列演练前置与计时位，但<strong>未记录权限前提</strong></td>
+<td>21:30 复验失败后的撤稿</td>
+<td>构建发布 + 产品经理</td>
+<td>12-31 12:00</td>
+<td>彩排前确认 bot 为 org owner 或仓库 admin；用无害 draft 预演一次 delete + 回 private；把"权限前提"补进 T-22 §1 前置项</td>
+<td>未关闭（缺权限证据）</td>
+</tr>
+<tr class="odd">
+<td><strong>F-05</strong></td>
+<td><code>SHA256SUMS</code> 若先生成再追加文件，会把 UPX 产物/zip 漏出校验范围，导致 21:30 复验"校验通过但产物未覆盖"</td>
+<td>E0：R-46/R-55 顺序依赖</td>
+<td>G5（合规物资）、21:30 复验</td>
+<td>构建发布</td>
+<td>12-30 G5 前</td>
+<td>runbook 已固化"最后生成"；T-15 模板把顺序写成步骤 5；复验用 <code>sha256sum -c</code> 全量比对文件数</td>
+<td>已缓解</td>
+</tr>
+<tr class="even">
+<td><strong>F-06</strong></td>
+<td>macOS <code>strip</code> 之后再签名会失效；若顺序错（先签名后 strip），<code>codesign --verify</code> 红且 arm64 直接 <code>killed: 9</code></td>
+<td>E0：§4.3 与 R-35</td>
+<td>QG3 / G3</td>
+<td>构建发布</td>
+<td>12-29 18:00</td>
+<td>固定顺序 <code>build → strip → codesign -s - --force --deep → codesign --verify --strict</code>；写入 T-21 出包脚本与 T-15 模板</td>
+<td>待修</td>
+</tr>
+<tr class="odd">
+<td><strong>F-07</strong></td>
+<td>"零 findings 反例"（T-16）与 G1"能输出合法 YAML"易被误读为"必须有 findings"，现场可能为凑输出而伪造命中</td>
+<td>E0：T-16 验收 + §7.3 G1 判据</td>
+<td>G1 12:00（QG1 前置）</td>
+<td>测试 + 架构师</td>
+<td>12-29 18:00（T-16）</td>
+<td>T-16 明确：反例用于防误报，不是 G1 判据；runbook D 段已注明"允许 <code>findings: []</code>，不得伪造"</td>
+<td>已缓解</td>
+</tr>
+<tr class="even">
+<td><strong>F-08</strong></td>
+<td>21:30 复验要求"干净机跑通"，彩排只有容器，无法证明兼容性与 AV 误报</td>
+<td>E0：§7.3 21:30 行；R-56</td>
+<td>21:30 复验（QG3 延伸）</td>
+<td>测试</td>
+<td>12-30 19:00</td>
+<td>彩排记录"容器复验"并标注局限；正式日 21:30 用一台真机（W5 自带）+ 一台 VM 并行</td>
+<td>接受限制</td>
+</tr>
+<tr class="odd">
+<td><strong>F-09</strong></td>
+<td>两班重叠（14:00–15:00）导致同一 W 角色双人在岗，go/no-go 前出现"谁签字/谁执行"歧义</td>
+<td>E0：§7.3 分班 + Q12 唯一签发</td>
+<td>G6 20:30（决策权）</td>
+<td>产品经理</td>
+<td>12-31 15:00（T-25）</td>
+<td>交接单写死"14:00 起以接班人为准，交班人仅旁听"；go/no-go 只认架构师一人</td>
+<td>待修</td>
+</tr>
+<tr class="even">
+<td><strong>F-10</strong></td>
+<td>07:30–08:00 仅 30 min，且预检 12 项多为外部状态（配额/权限/镜像），<strong>没有修复余量</strong></td>
+<td>E0：R-01…R-12 与 §7.3 07:30 行</td>
+<td>M0 08:00（不启动风险）</td>
+<td>架构师（W6）</td>
+<td>12-31 12:00（T-24）</td>
+<td>12-31 完成全部可提前项；07:30 只做"读状态 + 判定"，禁止现场修；缺项直接进降级分支</td>
+<td>待修</td>
+</tr>
+<tr class="odd">
+<td><strong>F-11</strong></td>
+<td>G5 19:30 之后 60 min 内要完成：licenses 校验 → SBOM → SHA256SUMS → RELEASE 逐条比对 → 七门汇总，四件串行、每件都可能返工</td>
+<td>E0：R-43…R-49</td>
+<td>G5/G6（合规+签发）</td>
+<td>构建发布 + 架构师</td>
+<td>12-30 19:00</td>
+<td>见 §3 S-01（G5 前移至 19:00）</td>
+<td>待决策</td>
+</tr>
+<tr class="even">
+<td><strong>F-12</strong></td>
+<td>契约"只增字段不改语义"仅靠 CODEOWNERS 打标签，<strong>不阻止合并</strong>；当天有人改键序就会在 G4 才暴露（golden 红）</td>
+<td>E0：<code>contract-freeze-record.md</code> §5 执行细则 1</td>
+<td>G0/G4（QG1）</td>
+<td>Rust 核心</td>
+<td>12-29 18:00（T-14）</td>
+<td>P2 阶段增加 schema diff 判定：仅"新增可选字段"自动绿，其余必须人工 approve</td>
+<td>待修</td>
+</tr>
+<tr class="odd">
+<td><strong>F-13</strong></td>
+<td>彩排用占位二进制，<code>upx --test</code>/体积/启动三项在彩排中"必然绿"，容易产生虚假信心</td>
+<td>E0：runbook §6 差异表</td>
+<td>QG5 的真实性</td>
+<td>架构师</td>
+<td>12-30 19:00</td>
+<td>复盘结论必须显式写"QG5 未在彩排中被真正验证"；正式日 18:00 前不得引用彩排数据</td>
+<td>已记录</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分布</strong>：结构性风险 5 项（F-01/F-03/F-04/F-10/F-11）；规格缺口 <strong>3 项</strong>（F-06/F-09/F-12）；认知/限制 3 项（F-07 误读风险、F-08 干净机缺失、F-13 占位产物虚假信心）；已缓解 2 项（F-05 顺序固化、<strong>F-02 已于 12-27 关闭</strong>）。合计 13 项，<strong>无一项需要放宽门禁</strong>。</p>
+<p><strong>关闭登记</strong>：F-02（UPX pin 与可复现性）—— 12-27 19:15 由架构师关闭，证据链 = ADR-013 D-1（CR-006）+ T-18 M2 + T-14 <code>preflight.sh</code> + T-19 §4 口径表；测试在 CR-007 联署时复核发现状态滞后，以本条为准。</p>
+<hr />
+<h2 id="3-对-73-时刻表的修改建议逐条">3. 对 §7.3 时刻表的修改建议（逐条）</h2>
+<blockquote>
+<p>原则：<strong>只允许把工作前移，不允许把门后移；不允许改任何判据。</strong> 每条对应 CR（<code>design/cr-log.md</code>）。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>建议</th>
+<th>依据</th>
+<th>影响</th>
+<th>是否改判据</th>
+<th>CR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>S-01</strong></td>
+<td>G5 合规物资 <strong>19:30 → 19:00</strong></td>
+<td>F-11（四件串行 + 返工风险）；QG6 是"缺一项即不发"的硬门</td>
+<td>G6 前余量从 60 min 增至 90 min</td>
+<td>否</td>
+<td>CR-003</td>
+</tr>
+<tr class="even">
+<td><strong>S-02</strong></td>
+<td>macOS job 触发 <strong>16:30 → 16:00</strong>（预留排队），并在 08:30 做一次空跑占队列</td>
+<td>F-01</td>
+<td>G3 判定时刻不变（仍 16:30 开始核验）</td>
+<td>否</td>
+<td>CR-003（同批）</td>
+</tr>
+<tr class="odd">
+<td><strong>S-03</strong></td>
+<td>21:30 复验拆为两段：<strong>21:30 下载+SHA256 校验</strong>、<strong>21:45 执行冒烟</strong></td>
+<td>F-08（容器复验耗时不可控）；R12 的"5 分钟撤稿"不放宽</td>
+<td>撤稿窗口从"发现即撤"细化为"21:55 前完成 delete"</td>
+<td>否（撤回时限未变）</td>
+<td>CR-003（同批）</td>
+</tr>
+<tr class="even">
+<td><strong>S-04</strong></td>
+<td>预检 12 项在 <strong>12-31 18:00（T-26 后）先跑一遍</strong>，07:30 只复核"变化项"</td>
+<td>F-10（30 min 无修复余量）</td>
+<td>07:30 段从"检查"变为"确认"</td>
+<td>否</td>
+<td>不需 CR（D6 执行细节）</td>
+</tr>
+<tr class="odd">
+<td><strong>S-05</strong></td>
+<td>G4 的 UPX 压缩步骤 <strong>18:00 → 17:30</strong>（产物一出来就压，与 G3 尾部并行）</td>
+<td>F-02/F-06（压缩+签名+测试合计 ~20 min，18:00 才开始会把 G4 挤到 18:30）</td>
+<td>G4 判定时刻不变（18:00），但 18:00 时已有 <code>upx --test</code> 结果</td>
+<td>否</td>
+<td>CR-003（同批）</td>
+</tr>
+<tr class="even">
+<td><strong>S-06</strong></td>
+<td><strong>不建议</strong>把 20:30 G6 后移或把发布从 21:00 后移</td>
+<td>后移会把"21:30 复验 + 撤稿"压到 22:00 之后，失去舆情窗口</td>
+<td>—</td>
+<td><strong>若有人提出，直接驳回</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>建议的净效果</strong>：不动任何门的<strong>判定时刻与判据</strong>，只把 3 处"串行工作"前移，为 G6 与复验各争取 30–45 min 余量。</p>
+<hr />
+<h2 id="4-升级与预备若-12-31-1200-前未关闭">4. 升级与预备（若 12-31 12:00 前未关闭）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>动作</th>
+<th>责任</th>
+<th>时点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F-01（mac 排队）未验证</td>
+<td>20:30 G6 前准备"矩阵发布"稿件（mac 不上架的 RELEASE 表述）</td>
+<td>构建发布 + 产品经理</td>
+<td>12-31 18:00（T-26 一并确认）</td>
+</tr>
+<tr class="even">
+<td>F-04（撤稿权限）未验证</td>
+<td>视为"撤稿能力不可用"，G6 前必须解决或明确接受风险（由架构师书面记录）</td>
+<td>构建发布</td>
+<td>12-31 12:00</td>
+</tr>
+<tr class="odd">
+<td>F-03（离线门载体）未定</td>
+<td>T-14 无法交付 → T-19 的 G4 段无权威命令 → 彩排覆盖不到离线门</td>
+<td>测试</td>
+<td>12-29 18:00</td>
+</tr>
+<tr class="even">
+<td>F-11/S-01 未批准</td>
+<td>G5 压缩到 60 min，按 runbook H 段"缺一项即不发"执行</td>
+<td>架构师</td>
+<td>12-30 19:00</td>
+</tr>
+<tr class="odd">
+<td>任一"结构性问题"在 12-30 19:00 仍为红</td>
+<td>20:30 G6 前完成 <code>alpha.0</code> 降级预备（标题、范围表述、公告模板就位），<strong>不提前降级</strong></td>
+<td>架构师</td>
+<td>12-31 18:00</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-现场记录12-30-1900-填写覆盖本节即-v10">5. 现场记录（12-30 19:00 填写，覆盖本节即 v1.0）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>彩排是否走完 11 段</td>
+<td>待填</td>
+</tr>
+<tr class="even">
+<td>总时长（07:30→末步）</td>
+<td>待填</td>
+</tr>
+<tr class="odd">
+<td>红项数量 / 其中需 CR 的</td>
+<td>待填</td>
+</tr>
+<tr class="even">
+<td>E0 项复现情况（F-01…F-13 逐条：复现/未复现/部分）</td>
+<td>待填</td>
+</tr>
+<tr class="odd">
+<td>新增 finding（现场发现，ID 从 F-14 起）</td>
+<td>待填</td>
+</tr>
+<tr class="even">
+<td>与 §7.3 实际偏差最大的三段</td>
+<td>待填</td>
+</tr>
+<tr class="odd">
+<td>架构师结论（按原时刻表可执行 / 需 S-01…S-05 / 需额外 CR）</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-复盘结论走查版-v02已按并行交付修正">6. 复盘结论（走查版 v0.2，已按并行交付修正）</h2>
+<ol type="1">
+<li>runbook 的 58 步全部有"可执行命令 + 可判定期望 + 明确失败去向"，未发现"再研究"式分支。</li>
+<li>真正的风险集中在<strong>外部环境</strong>（runner 排队、权限、离线载体），不在流程设计；与 §7.5 判断一致：C1–C4 已关闭后，剩余是执行风险。</li>
+<li><strong>并行交付带来的状态变化（本轮 E0→E1 复核）</strong>：T-03/T-04/T-05/T-06/T-06b/T-09/T-10 已落、T-07/T-08 已冻结（<code>15/15</code> 与 <code>12/12</code> 校验通过）、T-17 已交付、T-16 规格与 T-22 演练脚本已成文 → <strong>F-03 缓解</strong>（QG4 的 A0 自检），F-06 可写进 T-21 脚本口径。仍未闭环的是 <strong>F-01（mac 排队）、F-02/T-18、F-04（撤稿权限）、F-11（G5 余量）</strong>。</li>
+<li><strong>12-31 12:00 前必须关闭的三项</strong>：F-04（撤稿权限）、F-01（mac 排队）、以及 T-18（<code>budget-assertions.md</code>，QG5 的测法依据）—— 任一未闭环，都会在 01-01 当天把"可修复问题"变成"不可修复问题"。</li>
+<li>13 个问题里没有一项需要放宽 QG 判据；时刻建议全部是"前移"。若有人以"时间不够"要求后移门或降判据，直接引用本文件与 §7.4 拒绝。</li>
+<li>仍然成立的一条纪律：<strong>彩排绿 ≠ 门禁绿</strong>。占位产物让 QG5（体积/启动）在彩排中必然通过，正式日 18:00 前不得引用彩排数据。</li>
+</ol>
+<hr />
+<h2 id="7-分发">7. 分发</h2>
+<table>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>内容</th>
+<th>时点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>全员</td>
+<td>本文件 v1.0（含现场记录）</td>
+<td>12-30 19:00（§7.0.4 跨角色交接项）</td>
+</tr>
+<tr class="even">
+<td>构建发布</td>
+<td>F-01/F-04/F-05/F-06/S-01/S-02/S-05（<strong>F-02 已关闭</strong>）</td>
+<td>即时</td>
+</tr>
+<tr class="odd">
+<td>测试</td>
+<td>F-03/F-07/F-08/F-12</td>
+<td>即时</td>
+</tr>
+<tr class="even">
+<td>产品经理</td>
+<td>F-04/F-09/S-01（对外口径与值班）</td>
+<td>即时</td>
+</tr>
+<tr class="odd">
+<td>架构师</td>
+<td>CR-003 提交（S-01）</td>
+<td>12-30 19:30</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="dep-rules.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-13 依赖方向检查表（3 条硬规则的机检方法）</span></a><a class="pn-item pn-right" href="dress-rehearsal-w4.html"><span class="pn-label">下一篇 →</span><span class="pn-title">彩排 runbook —— 构建发布（W4）分册（支持 T-19）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

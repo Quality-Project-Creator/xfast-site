@@ -1,0 +1,43 @@
+### T-19 彩排 | R-16 契约指纹复核（对照 T-11 contract-freeze-record §1）
+### start: 2026-12-30T07:33:40+08:00  (GMT+8: 2026-12-30 07:33:40)
+### cmd  : bash -c 
+sha256sum spec/yaml-v1.schema.json spec/rule-ir.schema.json spec/xfd-header.md spec/agent-protocol.md spec/facts-v0.md
+echo "--- 冻结快照（T-11） ---"
+cat <<EOF
+b30dbf0f825a0c78b5e13f82f68bcb808c5bffc47cf7ef8eb772f4716d82661c  spec/yaml-v1.schema.json
+47d8c1d8773a3561887bf25e99194d916c7c7190e2dbdac3fcb6460eecd5a245  spec/rule-ir.schema.json
+e6b808b0dc855ea9654af505f6baf0615cc24715578466371c6428ca96576aeb  spec/xfd-header.md
+838e2f5cfdb1c6089ac55a9142db03ede5c28bf67745f61b9c84235877bd5e37  spec/agent-protocol.md
+5872c73633c95608422011d03324591f44ade7d82b892a5b5bee1d8904f80047  spec/facts-v0.md
+EOF
+sha256sum -c <(cat <<EOF
+b30dbf0f825a0c78b5e13f82f68bcb808c5bffc47cf7ef8eb772f4716d82661c  spec/yaml-v1.schema.json
+47d8c1d8773a3561887bf25e99194d916c7c7190e2dbdac3fcb6460eecd5a245  spec/rule-ir.schema.json
+e6b808b0dc855ea9654af505f6baf0615cc24715578466371c6428ca96576aeb  spec/xfd-header.md
+838e2f5cfdb1c6089ac55a9142db03ede5c28bf67745f61b9c84235877bd5e37  spec/agent-protocol.md
+5872c73633c95608422011d03324591f44ade7d82b892a5b5bee1d8904f80047  spec/facts-v0.md
+EOF
+); echo "check exit=$?"
+
+### ---- output ----
+b30dbf0f825a0c78b5e13f82f68bcb808c5bffc47cf7ef8eb772f4716d82661c  spec/yaml-v1.schema.json
+47d8c1d8773a3561887bf25e99194d916c7c7190e2dbdac3fcb6460eecd5a245  spec/rule-ir.schema.json
+e6b808b0dc855ea9654af505f6baf0615cc24715578466371c6428ca96576aeb  spec/xfd-header.md
+838e2f5cfdb1c6089ac55a9142db03ede5c28bf67745f61b9c84235877bd5e37  spec/agent-protocol.md
+5872c73633c95608422011d03324591f44ade7d82b892a5b5bee1d8904f80047  spec/facts-v0.md
+--- 冻结快照（T-11） ---
+b30dbf0f825a0c78b5e13f82f68bcb808c5bffc47cf7ef8eb772f4716d82661c  spec/yaml-v1.schema.json
+47d8c1d8773a3561887bf25e99194d916c7c7190e2dbdac3fcb6460eecd5a245  spec/rule-ir.schema.json
+e6b808b0dc855ea9654af505f6baf0615cc24715578466371c6428ca96576aeb  spec/xfd-header.md
+838e2f5cfdb1c6089ac55a9142db03ede5c28bf67745f61b9c84235877bd5e37  spec/agent-protocol.md
+5872c73633c95608422011d03324591f44ade7d82b892a5b5bee1d8904f80047  spec/facts-v0.md
+spec/yaml-v1.schema.json: OK
+spec/rule-ir.schema.json: OK
+spec/xfd-header.md: OK
+spec/agent-protocol.md: OK
+spec/facts-v0.md: OK
+check exit=0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:40+08:00  (GMT+8: 2026-12-30 07:33:40)
+### VERDICT-HINT: PASS

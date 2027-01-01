@@ -1,0 +1,26 @@
+### T-19 v1.0 + CR-006 联署（BUILD） 2026-12-27T15:34:58+08:00
+
+1) T-19 runbook 脚本入口存在性核对：
+  OK    tools/ci/preflight.sh
+  OK    tools/ci/setup_protection.sh
+  OK    tools/ci/dep_check.sh
+  OK    tools/ci/golden_all.sh
+  OK    tools/ci/stdout_purity.py
+  OK    tools/release/measure_all.sh
+  OK    tools/release/size_assert.py
+  OK    tools/release/coldstart.py
+  OK    tools/release/assemble.sh
+  OK    tools/release/check_assets.sh
+
+2) 两处非 W4 缺口（转 owner，不阻断联署）：
+  MISS  tools/validate_yaml_contract.py（已转 W1/W5，见 T-19 §9.1）
+  MISS  tools/ci/rule_count.py（已转 W1/W5，见 T-19 §9.1）
+
+3) dep_check.sh 退出码语义（T-13 冻结）：
+  无工作区 -> exit=2（期望 2，视为失败）
+
+4) T-19 §9 联署行：
+265:| 构建发布 | R-31–R-58 的可执行性、`tools/*` 脚本入口、§5 的凭据处置 | **已签（2026-12-27 21:20）**，附注与两处路径缺口见下 |
+
+5) cr-log CR-006 行：
+23:| CR-006 | 12-27 | S | 工具链 pin（QG5 相关） | UPX `4.2.4` → **`5.0.2`**（`--best --lzma`，仅 Win/Linux） | 4.2.4 无实测证据且与 `prefli

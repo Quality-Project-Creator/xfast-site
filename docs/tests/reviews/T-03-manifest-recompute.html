@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-03 跨机器复算回执（spec/corpus-manifest.sha256） · Xfast</title>
+<meta name="description" content="复算在独立沙箱内、从 ZIP 重新解包得到的工作副本上执行（不是复用生成者目录），符合&quot;第二台机器&quot;的意图。 ZIP：/data/user/resources/performance-experts-1.0.3.zip（只读挂载）。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#tests/reviews">评审 / Reviews</a><span>/</span>
+    <span class="mono">T-03-manifest-recompute.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">reviews</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 2 处</span></div>
+    <h1>T-03 跨机器复算回执（spec/corpus-manifest.sha256）</h1>
+    <p class="doc-desc">复算在独立沙箱内、从 ZIP 重新解包得到的工作副本上执行（不是复用生成者目录），符合&quot;第二台机器&quot;的意图。 ZIP：/data/user/resources/performance-experts-1.0.3.zip（只读挂载）。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/tests/reviews/T-03-manifest-recompute.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/tests/reviews/T-03-manifest-recompute.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="tests/reviews/T-03-manifest-recompute.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">tests/reviews/T-03-manifest-recompute.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">4.7 KB <span class="muted">(4843 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">3e0f7c71c36bedb050dd85fbf84d83557bf428b013137923add0f5c99a58f9f2</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>复算对象</td>
+<td><code>spec/corpus-manifest.sha256</code>（137 行）+ <code>spec/corpus-manifest.yaml</code> 的 <code>corpus.file_count / total_bytes / lock_id / counts</code></td>
+</tr>
+<tr class="even">
+<td>执行人</td>
+<td>测试（QA，独立沙箱，非 manifest 生成者）</td>
+</tr>
+<tr class="odd">
+<td>执行时点</td>
+<td>2026-12-27（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>任务板 T-03 验收标准："计数与 §1.1 一致（70/36/110/22/59/20）；<strong>第二台机器复算一致</strong>"；<code>corpus-manifest.yaml → verification.second_machine</code> 的 5 步</td>
+</tr>
+<tr class="odd">
+<td>结论</td>
+<td><strong>通过（PASS）</strong>：137/137 <code>OK</code>，零失败；六类计数全等；<code>zip_sha256</code>、<code>lock_id</code>、<code>total_bytes</code> 全部自洽</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-执行环境与方法">1. 执行环境与方法</h2>
+<ul>
+<li>复算在<strong>独立沙箱</strong>内、<strong>从 ZIP 重新解包</strong>得到的工作副本上执行（不是复用生成者目录），符合"第二台机器"的意图。</li>
+<li>ZIP：<code>/data/user/resources/performance-experts-1.0.3.zip</code>（只读挂载）。</li>
+<li>校验器：GNU coreutils <code>sha256sum -c</code>（与 manifest 生成时使用的格式一致）。</li>
+</ul>
+<pre class="bash"><code># 1) ZIP 指纹
+sha256sum /data/user/resources/performance-experts-1.0.3.zip
+#   6a6cd5046e94c2725d5664f83b0d7686e1ad7248b7f057b6fb4f721ebf15f87f
+#   ← manifest.corpus.zip_sha256 同值
+
+# 2) 全新解包到独立目录
+rm -rf /tmp/corpus-recheck &amp;&amp; mkdir -p /tmp/corpus-recheck
+unzip -q /data/user/resources/performance-experts-1.0.3.zip -d /tmp/corpus-recheck
+
+# 3) 逐文件校验
+cd /tmp/corpus-recheck
+sha256sum -c /home/user/xfast/spec/corpus-manifest.sha256 &gt; /tmp/sha_recheck.log 2&gt;&amp;1; echo &quot;rc=$?&quot;
+grep -c &#39;: OK$&#39; /tmp/sha_recheck.log      # 137
+grep -vc &#39;: OK$&#39; /tmp/sha_recheck.log     # 0
+
+# 4) 六类计数（按 manifest.counting_rules 的定义）
+ls skills/vercel-react-best-practices/rules/*.md | grep -v &#39;/_&#39; | wc -l                 # 70
+ls skills/vercel-react-native-skills/rules/*.md  | grep -v &#39;/_&#39; | wc -l                 # 36
+grep -h &#39;^- &#39; skills/swiftui-pro/references/*.md | wc -l                                # 122（−12 rejected = 110）
+grep -c &#39;^- \[ \]&#39; skills/core-web-vitals/SKILL.md                                      # 22
+grep -c &#39;^- \[ \]&#39; skills/performance-optimization/references/performance-checklist.md  # 59
+grep -h &#39;^### Pattern [0-9]&#39; skills/python-performance-optimization/references/*.md | wc -l  # 20
+find . -type f | wc -l                                                                  # 137
+
+# 5) lock_id 复算（定义见 manifest.corpus.lock_id_definition）
+python3 - &lt;&lt;&#39;PY&#39;
+import hashlib, yaml
+m = yaml.safe_load(open(&#39;/home/user/xfast/spec/corpus-manifest.yaml&#39;))
+sc = m[&#39;corpus&#39;][&#39;source_commits&#39;]
+print(hashlib.sha256((&quot;\n&quot;.join(sorted(f&quot;{k}\t{v}&quot; for k,v in sc.items()))+&quot;\n&quot;).encode()).hexdigest()[:40])
+PY</code></pre>
+<h2 id="2-结果">2. 结果</h2>
+<table>
+<thead>
+<tr class="header">
+<th>检查</th>
+<th>期望</th>
+<th>实测</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ZIP <code>sha256</code></td>
+<td><code>6a6cd504…f87f</code></td>
+<td><code>6a6cd5046e94c2725d5664f83b0d7686e1ad7248b7f057b6fb4f721ebf15f87f</code></td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>sha256sum -c</code> 退出码</td>
+<td>0</td>
+<td>0</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>逐文件 <code>OK</code> 行</td>
+<td>137</td>
+<td><strong>137</strong></td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>失败行（<code>FAILED</code>/<code>WARNING</code>）</td>
+<td>0</td>
+<td><strong>0</strong></td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>文件总数</td>
+<td>137</td>
+<td>137</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>total_bytes</code></td>
+<td>530475</td>
+<td>530475</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>React 规则</td>
+<td>70</td>
+<td>70</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>React Native 规则</td>
+<td>36</td>
+<td>36</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>SwiftUI（122 raw − 12 excluded）</td>
+<td>110</td>
+<td>110</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Core Web Vitals checklist</td>
+<td>22</td>
+<td>22</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>performance-optimization checklist</td>
+<td>59</td>
+<td>59</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Python Pattern 小节</td>
+<td>20</td>
+<td>20</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td><code>lock_id</code></td>
+<td><code>a4ee09983071e475af2ef0937acf7c1fe704b5e9</code></td>
+<td>同值（按定义独立复算）</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-复算中发现的口径说明不影响结论">3. 复算中发现的口径说明（不影响结论）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>现象</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1</td>
+<td>SwiftUI 原始 bullet 为 <strong>122</strong> 而非 110</td>
+<td>manifest 已在 <code>swiftui_exclusions</code> 列明 12 条非规则/重复项，<code>110 = 122 − 12</code> 与设计 §1.1 一致；不是"大概对"</td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td><code>corpus/licenses/</code> 只有 4 份 MIT 文本</td>
+<td>与 T-03 计数无关（许可文本不计入 317 条），但影响 QG6-A1"5 份 MIT 全文"；已在 T-05 评审 P1 与 <code>spec/quality-gates.md</code> QG6-R1 登记，<strong>不阻断 T-03</strong></td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td>复算使用了 <code>bc</code> 时缺失的替代写法</td>
+<td>原 <code>coverage-summary.md</code> 4.2 节最后一行用 <code>paste -sd+ | bc</code>，本环境无 <code>bc</code>；改用 <code>wc -l</code> 直出计数（结果同为 20）。建议 T-05 把该行改为 <code>grep -h ... | wc -l</code>，避免现场卡壳</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-结论与签字">4. 结论与签字</h2>
+<p><strong>T-03 复算通过</strong>：<code>spec/corpus-manifest.sha256</code> 可作为语料基线引用；137 个文件的哈希在独立机器/独立解包上逐字节一致，六类计数与设计 §1.1 完全闭合，<code>lock_id</code> 可按定义独立复现。</p>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>结论</th>
+<th>签名 / 时间（GMT+8）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>测试（QA）</td>
+<td>通过：137/137 OK；70/36/110/22/59/20 全等；<code>zip_sha256</code> + <code>lock_id</code> 自洽</td>
+<td>已签 · 2026-12-27</td>
+</tr>
+<tr class="even">
+<td>模型（T-03 owner）</td>
+<td>待追签（确认 M3 的计数命令替换）</td>
+<td>待签</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="../../docs/announcements/release-retraction.html"><span class="pn-label">← 上一篇</span><span class="pn-title">公告模板 C：撤稿（Release 撤回公告）</span></a><a class="pn-item pn-right" href="T-05-coverage-review.html"><span class="pn-label">下一篇 →</span><span class="pn-title">评审记录：T-05 覆盖登记表（spec/coverage.csv）— 复评通过</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

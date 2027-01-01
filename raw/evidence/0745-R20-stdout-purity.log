@@ -1,0 +1,9 @@
+### T-19 彩排 | R-20 stdout 纯净性
+### start: 2026-12-30T07:33:58+08:00  (GMT+8: 2026-12-30 07:33:58)
+### cmd  : python3 tools/ci/stdout_purity.py /tmp/t19/g1.yaml
+### ---- output ----
+P4 stdout purity: PASS
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:58+08:00  (GMT+8: 2026-12-30 07:33:58)
+### VERDICT-HINT: PASS

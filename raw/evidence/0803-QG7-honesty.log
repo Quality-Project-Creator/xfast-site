@@ -1,0 +1,34 @@
+### T-19 彩排 | QG7 诚实门（T-17 §7；G5 起草后判定）
+### start: 2026-12-30T07:34:57+08:00  (GMT+8: 2026-12-30 07:34:57)
+### cmd  : bash -c 
+echo "--- A0: RELEASE.md 是否存在 ---"
+ls -l RELEASE.md docs/RELEASE.md dist/RELEASE.md 2>&1
+echo "--- 仓库仅有模板 ---"
+ls -l RELEASE.template.md
+echo "--- A5: 二进制自述 ---"
+./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 --version
+echo "--- A2 缺口关键词（对模板） ---"
+for k in 未签名 未公证 aarch64 apply slim contract-preview; do printf "%-18s %s\n" "$k" "$(grep -c -- "$k" RELEASE.template.md)"; done
+grep -ci "xattr -d com.apple.quarantine" RELEASE.template.md
+
+### ---- output ----
+--- A0: RELEASE.md 是否存在 ---
+ls: cannot access 'RELEASE.md': 没有那个文件或目录
+ls: cannot access 'docs/RELEASE.md': 没有那个文件或目录
+ls: cannot access 'dist/RELEASE.md': 没有那个文件或目录
+--- 仓库仅有模板 ---
+-rw-r--r-- 1 user user 5335 12月 27 15:17 RELEASE.template.md
+--- A5: 二进制自述 ---
+xfast 0.8.0-beta.0 (capacity: contract-preview)
+--- A2 缺口关键词（对模板） ---
+未签名          1
+未公证          3
+aarch64            2
+apply              2
+slim               12
+contract-preview   2
+1
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:57+08:00  (GMT+8: 2026-12-30 07:34:57)
+### VERDICT-HINT: PASS

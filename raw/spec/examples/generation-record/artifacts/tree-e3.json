@@ -1,0 +1,70 @@
+{
+  "format_version": 1,
+  "tree_id": "t-2026-12-29-c",
+  "record_id": "0193a7f4-9d3b-7c52-8e61-3c4d5e6f7081",
+  "features": [
+    {
+      "name": "loc",
+      "dtype": "u32",
+      "missing_policy": "left"
+    },
+    {
+      "name": "cyclomatic",
+      "dtype": "u32",
+      "missing_policy": "left"
+    },
+    {
+      "name": "unsafe_blocks",
+      "dtype": "u32",
+      "missing_policy": "reject"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n0",
+      "kind": "split",
+      "feature": "loc",
+      "op": "ge",
+      "threshold": 400.0,
+      "children": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "id": "n1",
+      "kind": "split",
+      "feature": "cyclomatic",
+      "op": "ge",
+      "threshold": 15.0,
+      "children": [
+        "n3",
+        "n4"
+      ]
+    },
+    {
+      "id": "n2",
+      "kind": "leaf",
+      "leaf": {
+        "rule_id": "R03",
+        "score": 0.62
+      }
+    },
+    {
+      "id": "n3",
+      "kind": "leaf",
+      "leaf": {
+        "rule_id": "R07",
+        "score": 0.91
+      }
+    },
+    {
+      "id": "n4",
+      "kind": "leaf",
+      "leaf": {
+        "rule_id": "R11",
+        "score": 0.55
+      }
+    }
+  ]
+}

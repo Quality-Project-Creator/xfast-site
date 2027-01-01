@@ -1,0 +1,18 @@
+== Xfast 发布预检（T-24）==
+ITEM                       STATUS      DETAIL
+org-access                 FAIL        无法访问组织 xfast-tools（会员权限被拒）
+runner-quota               PASS        runners api ok
+upx-pin-download           PASS        v5.0.2 linux amd64 下载 + sha256 匹配
+upx-installed              PASS        upx 5.0.2
+mirror:github.com          PASS        可达（HTTP 200）
+mirror:static.rust-lang.org PASS        可达（HTTP 200）
+mirror:ghcr.io             PASS        可达（HTTP 401）
+mirror:api.github.com      PASS        可达（HTTP 200）
+tool:git                   PASS        /usr/bin/git
+tool:python3               PASS        /usr/local/bin/python3
+tool:sha256sum             PASS        /usr/bin/sha256sum
+tool:rustc                 PASS        rustc 1.96.0 (ac68faa20 2026-05-25)
+unshare-net                UNVERIFIED  unshare -n 被禁止（需在 ubuntu-22.04 runner 上判定 P4 正例）
+assert-scripts             PASS        size_assert 正例通过 + 超限必红（非空转）
+
+PREFLIGHT: FAIL

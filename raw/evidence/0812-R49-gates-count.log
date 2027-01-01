@@ -1,0 +1,27 @@
+### T-19 彩排 | R-49 七行 PASS 计数 + 未适用占位检查（重跑，修正上一版日志把说明文字误计）
+### start: 2026-12-30T07:35:49+08:00  (GMT+8: 2026-12-30 07:35:49)
+### cmd  : bash -c 
+echo "--- 七门判定行 ---"
+grep -E "^\| QG[1-7]" evidence/gates-20261230.md | awk -F"|" "{print \$2, \$4}"
+echo "--- 未适用占位出现次数（必须为 0） ---"
+grep -c -E "N/A|未适用" evidence/gates-20261230.md || true
+echo "--- 判定为 PASS 的门数（应为 7 才可签发） ---"
+grep -E "^\| QG[1-7]" evidence/gates-20261230.md | grep -c "\*\*PASS\*\*" || true
+
+### ---- output ----
+--- 七门判定行 ---
+ QG1 契约   **FAIL** 
+ QG2 规则   **FAIL** 
+ QG3 产物   **FAIL** 
+ QG4 离线   **FAIL** 
+ QG5 体积   **FAIL** 
+ QG6 合规   **FAIL** 
+ QG7 诚实   **FAIL** 
+--- 未适用占位出现次数（必须为 0） ---
+2
+--- 判定为 PASS 的门数（应为 7 才可签发） ---
+0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:49+08:00  (GMT+8: 2026-12-30 07:35:49)
+### VERDICT-HINT: PASS

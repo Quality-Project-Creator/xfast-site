@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G6 go/no-go 证据表 —— 2026-12-30 彩排（T-19） · Xfast</title>
+<meta name="description" content="R-37 实测 Linux sizeband: ok（172,876 B，距擦线区间下界 8,000,000 B 尚有 7,827,124 B），无需在 G6 单列擦线行；但仅 1/3 平台有读数，其余两平台无法排除擦线风险。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">gates-20261230.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>G6 go/no-go 证据表 —— 2026-12-30 彩排（T-19）</h1>
+    <p class="doc-desc">R-37 实测 Linux sizeband: ok（172,876 B，距擦线区间下界 8,000,000 B 尚有 7,827,124 B），无需在 G6 单列擦线行；但仅 1/3 平台有读数，其余两平台无法排除擦线风险。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/gates-20261230.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/gates-20261230.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/gates-20261230.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/gates-20261230.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">4.9 KB <span class="muted">(4996 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-30</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">62c6dda748372549ed18fb1c5680c54d4757ee0d27493e0c8c63456cc7d4c6cb</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>用途</td>
+<td>runbook R-48/R-49 的七门证据表（QG 门只允许 PASS / FAIL / BLOCKED 三态）</td>
+</tr>
+<tr class="even">
+<td>生成时刻</td>
+<td>2026-12-30 07:35（GMT+8，压缩彩排；计划时刻 20:30，偏差见报告 §4）</td>
+</tr>
+<tr class="odd">
+<td>判据来源</td>
+<td><code>spec/quality-gates.md</code> v1.0（判据未改、未放宽）</td>
+</tr>
+<tr class="even">
+<td>产物形态</td>
+<td>占位产物（<code>tools/drill</code>，彩排专用；产品 crate 尚未在 <code>src/</code> 出现）</td>
+</tr>
+<tr class="odd">
+<td>结论</td>
+<td><strong>NO-GO</strong>（7 门中 0 门全绿；4 项 BLOCKED 未消除）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>判定规则：<code>PASS</code> = 该门全部断言均有当日证据且通过；<code>FAIL</code> = 有断言不通过或证据不足；<code>BLOCKED</code> = 因凭据/runner/主机缺失而<strong>无法判定</strong>。<code>BLOCKED</code> 一律不计为 <code>PASS</code>，也不以空值蒙混。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>门</th>
+<th>判据摘要（T-17）</th>
+<th>判定</th>
+<th>证据</th>
+<th>红项 / 阻塞原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QG1 契约</td>
+<td>schema 校验通过 + 同输入两次逐字节相同 + 键序/stdout 纯净/排序</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0745-R19-smoke-analyze.log</code>、<code>0745-R20-stdout-purity.log</code>、<code>0746-R21-schema-valid.log</code>、<code>0746-R22-determinism.log</code>、<code>0746-R23-json-output.log</code></td>
+<td>A1 不通过：<code>summary.by_severity</code> 缺失（占位产物未跟上 C-1 1.0.0）；A1/A2/A3/A7 要求的 6 例 fixture 只有 1 例；JSON 出口未实现（R-23）。仅 A2（两次哈希）、A5（purity）通过</td>
+</tr>
+<tr class="even">
+<td>QG2 规则</td>
+<td>12 条规则 6 例 recall ≥ 0.90 / precision ≥ 0.95</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0748-R25-modelgen.log</code>、<code>0748-R26-model-verify.log</code>、<code>0749-R28-golden.log</code>、<code>0749-R29-rule-ids.log</code></td>
+<td>无 <code>xfast-modelgen</code>、无 <code>.xfd</code>、<code>model verify</code> 子命令不存在；<code>expected.yaml</code>/<code>expected.findings.json</code> 全缺（T-16 fixture 数据未交付）；findings 恒为 0 → recall/precision 不可计算</td>
+</tr>
+<tr class="odd">
+<td>QG3 产物</td>
+<td>三平台各跑通 <code>analyze fixtures/react-mini</code></td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0753-R32-R38-package-linux.log</code>、<code>0753-R32-missing-platforms.log</code>、<code>0752-R32b-windows-crossbuild.log</code>、<code>0751-R31-ci-workflow.log</code></td>
+<td>仅 Linux 有产物（ELF 64-bit PIE x86_64，静态，UPX 后 172,876 B，可运行）；Windows BLOCKED（无 runner、无 mingw 链接器）；macOS BLOCKED（无 mac 主机 → 无 <code>codesign</code>/<code>xattr</code>）</td>
+</tr>
+<tr class="even">
+<td>QG4 离线</td>
+<td>Linux netns 下 6 例全流程</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0758-R39-offline-gate.log</code>、<code>0734-R05b-unshare-rn.log</code></td>
+<td>A0 自检 PASS（netns 内网络不可达）、A1/A2 单例通过；但 <code>unshare -n</code> 需 <code>sudo</code>（本沙箱被 seccomp 拒），降级 <code>unshare -rn</code>；6 例覆盖率 1/6 → 门不能判绿</td>
+</tr>
+<tr class="odd">
+<td>QG5 体积</td>
+<td>三平台 slim ≤ 8,388,608 B + <code>upx --test</code> + 压缩比 ≤ 0.80 + 冷启动中位 ≤ 250 ms</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0755-R36-R41-g4-measure.log</code>、<code>0755-R37-size-assert.log</code>、<code>0756-R38-upx-test.log</code>、<code>evidence/budget-0.8.0-beta.0-linux-x86_64.yaml</code></td>
+<td>Linux 全部读数通过（172,876 B / 压缩比 0.42 / 冷启动中位 19.2 ms / <code>upx --test</code> OK / <code>size_band: ok</code>）；Windows、macOS 两份读数缺失 → A1 不成立。<strong>读数来自占位产物，不代表真实 slim（F-13）</strong></td>
+</tr>
+<tr class="even">
+<td>QG6 合规</td>
+<td><code>xfast licenses</code> 5 份 MIT 全文 + NOTICE 内嵌 + PSF 段</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0802-R47-licenses.log</code>、<code>0801-R44-check-assets.log</code></td>
+<td>文件级门 PASS（<code>corpus/licenses</code> 5 MIT + PSF = 6 份，NOTICE 5 上游可核对）；但 <code>xfast licenses</code> 输出 0 个 <code>## </code> 段（占位实现未内嵌全文）→ A1/A4 不通过</td>
+</tr>
+<tr class="odd">
+<td>QG7 诚实</td>
+<td><code>RELEASE.md</code> 八项必交付 + 缺口显式 + 8 行范围表</td>
+<td><strong>FAIL</strong></td>
+<td><code>evidence/0803-QG7-honesty.log</code></td>
+<td>仓库只有 <code>RELEASE.template.md</code>，无当日 <code>RELEASE.md</code> → A0/A1/A3 无法判定；模板本身缺口关键词齐全（未签名/未公证/aarch64/apply/slim/xattr/contract-preview）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="未消除的-blocked不计入-pass">未消除的 BLOCKED（不计入 PASS）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>步骤</th>
+<th>阻塞原因</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B-1</td>
+<td>R-07/R-08/R-09（建仓 / 分支保护 / Actions 权限）</td>
+<td><code>gh</code> 未登录（无 <code>GH_TOKEN</code>）；<code>api.github.com/repos/xfast-tools/xfast-rehearsal</code> = <strong>404</strong>，org <code>xfast-tools</code> = 404</td>
+<td>runbook §5</td>
+</tr>
+<tr class="even">
+<td>B-2</td>
+<td>R-31（三平台 CI 实跑）</td>
+<td>同上，无法触发 workflow；本机仅能单平台本地构建</td>
+<td>runbook §5；T-24</td>
+</tr>
+<tr class="odd">
+<td>B-3</td>
+<td>R-34/R-35（mac codesign / xattr）</td>
+<td>无 macOS 主机或 runner → 无 <code>codesign</code>、<code>xattr</code>、Mach-O 产物</td>
+<td>QG3-A3</td>
+</tr>
+<tr class="even">
+<td>B-4</td>
+<td>R-52–R-55、R-58（发布 / 公开 / 撤稿）</td>
+<td>无凭据，且未创建任何 release（禁止改用真实账号）</td>
+<td>runbook §5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="擦线size_band核对">擦线（size_band）核对</h2>
+<p>R-37 实测 Linux <code>size_band: ok</code>（172,876 B，距擦线区间下界 8,000,000 B 尚有 7,827,124 B），<strong>无需</strong>在 G6 单列擦线行；但仅 1/3 平台有读数，其余两平台无法排除擦线风险。</p>
+<h2 id="签字">签字</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>W6 决策与文档</td>
+<td>go/no-go 唯一签发（Q12）</td>
+<td><strong>未签发</strong>（W6 未在岗）→ 按 runbook §3.9「20:30 未签发 → 默认 NO-GO」</td>
+</tr>
+<tr class="even">
+<td>构建发布（执行人）</td>
+<td>证据表与红项归因</td>
+<td>已记录（本文件 + <code>evidence/T19-rehearsal-report-20261230.md</code>）</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="ci-negatives.html"><span class="pn-label">← 上一篇</span><span class="pn-title">ci-negatives.log</span></a><a class="pn-item pn-right" href="last-measure.html"><span class="pn-label">下一篇 →</span><span class="pn-title">last-measure.meta</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

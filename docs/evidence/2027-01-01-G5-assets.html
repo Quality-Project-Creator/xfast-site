@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027-01-01 G5 资产门证据 — Xfast v0.8.0-alpha.0（NOT RELEASED / HOLD） · Xfast</title>
+<meta name="description" content="stripped 态的独立核对（沙箱无 binutils strip）：本沙箱 strip 不存在（strip: command not found， Rust 工具链内也无 llvm-strip/objcopy），因此未在本机重跑 strip，改为 ELF 段表核对：">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">2027-01-01-G5-assets.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 11 处</span></div>
+    <h1>2027-01-01 G5 资产门证据 — Xfast v0.8.0-alpha.0（NOT RELEASED / HOLD）</h1>
+    <p class="doc-desc">stripped 态的独立核对（沙箱无 binutils strip）：本沙箱 strip 不存在（strip: command not found， Rust 工具链内也无 llvm-strip/objcopy），因此未在本机重跑 strip，改为 ELF 段表核对：</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/2027-01-01-G5-assets.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/2027-01-01-G5-assets.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/2027-01-01-G5-assets.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/2027-01-01-G5-assets.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">21.4 KB <span class="muted">(21865 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2027-01-01</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">63dcc6ce7e4d5a5fdc6904efff3abc64369aa2eaf62103d35800e82cf6ddacff</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>日期</td>
+<td>2027-01-01（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>执行人</td>
+<td>BUILD（构建发布工程师）</td>
+</tr>
+<tr class="odd">
+<td>前置裁定</td>
+<td>发布日最终裁定 <strong><code>NOT RELEASED</code></strong>；<code>v0.8.0-alpha.0</code> <strong>HOLD</strong></td>
+</tr>
+<tr class="even">
+<td>本任务边界</td>
+<td><strong>只组装发布物资</strong>：不建仓、不发布、不创建 tag、不推送 GitHub、不创建 Release、不上传资产</td>
+</tr>
+<tr class="odd">
+<td>组装目标</td>
+<td><code>/home/user/xfast/dist-hold</code>（版本 <code>0.8.0-alpha.0</code>，仅 Linux；<code>--allow-partial</code>）</td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>ADR-013（UPX pin 5.0.2、8 MiB = 8,388,608 B）、<code>spec/release-assets.md</code> N1–N6/§8、<code>spec/quality-gates.md</code> §5（QG5）、<code>docs/announcements/2027-01-01-alpha.0-draft.md</code> §1</td>
+</tr>
+<tr class="odd">
+<td>结论</td>
+<td>资产、体积、合规、SBOM、校验和、文档<strong>全部就位并通过机械断言</strong>；G5 仍按平台口径判“仅 Linux 可交”，<strong>包保持 HOLD，未发布</strong></td>
+</tr>
+<tr class="even">
+<td>修订</td>
+<td><strong>R2（QA QG7 FAIL 后修正）</strong>：F-01 <code>licenses</code> 内嵌全文事实漂移、F-02 QG4 未判定表述、F-03 文件计数 → 已改正并重算 <code>SHA256SUMS</code>；未改任何判据、未发布</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-输入核对">1. 输入核对</h2>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>字节</th>
+<th>SHA-256</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dist-alpha/xfast-slim-v0.8.0-alpha.0-linux-x86_64</code>（输入，stripped 态）</td>
+<td>393,528</td>
+<td><code>1fe3d45ee8f2ac92186ce201be9414848b588549903af2c559d2023a83b3199e</code></td>
+<td>与任务给定值<strong>逐字一致</strong></td>
+</tr>
+<tr class="even">
+<td><code>dist-alpha/xfast-slim-v0.8.0-alpha.0-linux-x86_64.raw</code>（raw 态）</td>
+<td>2,083,000</td>
+<td><code>b7b4cd8f467b27d8600c283bcf6577494d706fb4884bfe3e2d076dbacef2b09c</code></td>
+<td>构建侧原始产物</td>
+</tr>
+</tbody>
+</table>
+<p><strong>stripped 态的独立核对（沙箱无 binutils <code>strip</code>）</strong>：本沙箱 <code>strip</code> 不存在（<code>strip: command not found</code>， Rust 工具链内也无 <code>llvm-strip</code>/<code>objcopy</code>），因此<strong>未在本机重跑 <code>strip</code></strong>，改为 ELF 段表核对：</p>
+<pre><code>xfast.raw   : sections=34  .symtab=True  .debug_info=True
+输入二进制  : sections=25  .symtab=False .debug_info=False</code></pre>
+<p>→ 输入二进制确为 raw 经 <code>strip -s</code> 后的产物（符号表与调试段均已移除），与 393,528 B、<code>1fe3d45e…</code> 自洽。 <strong>该核对不能替代构建侧 <code>strip</code> 的重放</strong>；若需可复现性证据，需在有 binutils 的 runner 上重跑（记入 §10 遗留项）。</p>
+<hr />
+<h2 id="2-三态读数adr-013--upx-502">2. 三态读数（ADR-013 / UPX 5.0.2）</h2>
+<p>UPX 版本：<code>upx 5.0.2</code>（<code>/home/user/tools/upx-5.0.2-amd64_linux/upx</code>，<code>upx --version</code> 首行 <code>upx 5.0.2</code>）； 参数：<code>--best --lzma</code>（ADR-013 D-1 唯一 pin，未换版本）。</p>
+<table>
+<thead>
+<tr class="header">
+<th>态</th>
+<th>字节</th>
+<th>SHA-256</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raw</td>
+<td><strong>2,083,000</strong></td>
+<td><code>b7b4cd8f467b27d8600c283bcf6577494d706fb4884bfe3e2d076dbacef2b09c</code></td>
+<td>未 strip，含 <code>.symtab</code>/<code>.debug_info</code>，不随包分发</td>
+</tr>
+<tr class="even">
+<td>stripped</td>
+<td><strong>393,528</strong></td>
+<td><code>1fe3d45ee8f2ac92186ce201be9414848b588549903af2c559d2023a83b3199e</code></td>
+<td><code>strip -s</code> 后（构建侧产出，本机核对见 §1）</td>
+</tr>
+<tr class="odd">
+<td><strong>upx（随包）</strong></td>
+<td><strong>161,220</strong></td>
+<td><code>ecb355175f9b64c8fbca0a3ce07b19af111047d50feb18b4aacf1727e888205e</code></td>
+<td><code>--best --lzma</code> 后；装进 <code>dist-hold</code></td>
+</tr>
+</tbody>
+</table>
+<p>压缩比：<code>upx/stripped = 0.4097</code>（UPX 自报 40.97%），<code>upx/raw = 0.0774</code>。 两者均远低于 QG5-A3 的 <code>≤ 0.80</code>（脚本以 <code>--raw</code> 断言，见 §3）。</p>
+<h3 id="21-upx---test压缩完整性">2.1 <code>upx --test</code>（压缩完整性）</h3>
+<pre><code>upx 5.0.2   ...   testing dist-hold/xfast-slim-v0.8.0-alpha.0-linux-x86_64 [OK]
+Tested 1 file.        → exit=0</code></pre>
+<p>（对组装目录内<strong>实际随包文件</strong>复跑一次，仍 <code>[OK]</code>；<code>upx --test</code> 连跑两次结果一致。）</p>
+<h3 id="22-upx-后运行验证upx-失败判定条件">2.2 UPX 后运行验证（UPX 失败判定条件）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>命令</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--version</code></td>
+<td><code>xfast 0.8.0-alpha.0 (capacity: contract-preview)</code>，exit=0</td>
+</tr>
+<tr class="even">
+<td><code>analyze .</code></td>
+<td>stdout <strong>0 B</strong>，exit=<strong>5</strong>（本版刻意不可用，不产出伪报告）</td>
+</tr>
+<tr class="odd">
+<td><code>licenses</code></td>
+<td>exit=0，stdout 8,420 B（摘要）</td>
+</tr>
+</tbody>
+</table>
+<p>→ <strong>UPX 压缩后可运行且 <code>upx --test</code> 通过，故“降级为 strip + 未压缩包（需 W6 批准）”的路径未触发</strong>； 体积门也未做任何放宽。</p>
+<hr />
+<h2 id="3-体积门qg5-8-mib">3. 体积门（QG5，≤ 8 MiB）</h2>
+<p>判定对象 = 组装目录里<strong>将要上传的那个文件</strong>（已 strip、已 UPX）。</p>
+<pre><code>$ python3 tools/release/size_assert.py --file dist-hold/xfast-slim-v0.8.0-alpha.0-linux-x86_64 \
+      --limit-mib 8 --label dist-hold/xfast-slim-v0.8.0-alpha.0-linux-x86_64 --raw /tmp/alpha0-states/xfast.raw
+artifact : dist-hold/xfast-slim-v0.8.0-alpha.0-linux-x86_64
+bytes    : 161220
+size     : 0.15 MiB (0.16 MB)
+limit    : 8 MiB (8388608 bytes)
+upx ratio: 0.08 (raw 2083000 B, 判据 ≤ 0.80)
+QG5 size gate: PASS          → exit=0</code></pre>
+<ul>
+<li>口径：<code>1 MB ≡ 1 MiB = 1,048,576 B</code>；门限 <strong>8,388,608 B</strong>（ADR-013 D-2，未改动）。</li>
+<li><code>size_band</code>: <strong><code>ok</code></strong>（0.15 MiB，≤ 75% 限值），不属 <code>decafail_margin</code> 擦线区间，无需 G6 单列表态。</li>
+<li>M4 复跑：<code>--json</code> 第二次读数 <code>{"bytes":161220,"mib":0.15,"mb":0.16,"size_band":"ok","status":"pass"}</code> 与首跑一致（确定性）。</li>
+</ul>
+<hr />
+<h2 id="4-组装assemblesh---allow-partial">4. 组装（<code>assemble.sh --allow-partial</code>）</h2>
+<pre><code>$ bash tools/release/assemble.sh --dist /home/user/xfast/dist-hold --version 0.8.0-alpha.0 \
+      --linux /tmp/alpha0-states/xfast.upx --notices THIRD-PARTY-NOTICES.md \
+      --licenses corpus/licenses --allow-partial
+asset: xfast-slim-v0.8.0-alpha.0-linux-x86_64 (161220 bytes)
+skip (not provided): xfast-slim-v0.8.0-alpha.0-windows-x86_64.exe
+skip (not provided): xfast-slim-v0.8.0-alpha.0-macos-arm64
+asset: THIRD-PARTY-NOTICES.md
+asset: licenses/ (6 files)
+asset: SHA256SUMS (2 entries)   → 组装后由本任务重写为全量清单（§5）</code></pre>
+<ul>
+<li>脚本职责边界被遵守：<strong>只做改名/复制/校验和</strong>；UPX 在 <code>/tmp/alpha0-states</code> 的工作副本上完成， 组装阶段未再触碰二进制内容（复制后 SHA 与压缩产物一致，见 §5）。</li>
+<li>Windows <code>.zip</code> 备用包未生成（无 Windows 产物，N6 在仅有 Linux 时不适用）。</li>
+</ul>
+<hr />
+<h2 id="5-物资清单homeuserxfastdist-hold">5. 物资清单（<code>/home/user/xfast/dist-hold</code>）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>字节</th>
+<th>SHA-256</th>
+<th>上传候选</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>xfast-slim-v0.8.0-alpha.0-linux-x86_64</code></td>
+<td>161,220</td>
+<td><code>ecb355175f9b64c8fbca0a3ce07b19af111047d50feb18b4aacf1727e888205e</code></td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td><code>xfast-slim-v0.8.0-alpha.0-sbom.cdx.json</code></td>
+<td>14,305</td>
+<td><code>c41bb03721a2ad6b4d8443c3691a29f72611c2488d8f65112e1deafb0fcdae8e</code></td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td><code>THIRD-PARTY-NOTICES.md</code></td>
+<td>3,984</td>
+<td><code>6f72153b4b8e25bae44cdf98bf5898afc8a8d96ceae49792abba8ab4671ed4e1</code></td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td><code>LICENSE</code>（Apache-2.0）</td>
+<td>11,358</td>
+<td><code>cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30</code></td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td><code>licenses/MIT-ADDY-2025.txt</code></td>
+<td>1,068</td>
+<td><code>6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7</code></td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td><code>licenses/MIT-ADDY-2026.txt</code></td>
+<td>1,068</td>
+<td><code>c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3</code></td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td><code>licenses/MIT-PAUL-HUDSON.txt</code></td>
+<td>1,068</td>
+<td><code>b9b479e6df9f27cbc8e7abe91f771b396f3f0fa114d070c7c0b02c820c6b74dc</code></td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td><code>licenses/MIT-SETH-HOBSON.txt</code></td>
+<td>1,067</td>
+<td><code>25ee5b10745b5772693ec03702d85b7eadfd2feed5acbd677a267d1a600f6aaa</code></td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td><code>licenses/MIT-VERCEL.txt</code></td>
+<td>1,069</td>
+<td><code>779258e329008bdb9330e6c1daad644ff867f164d11c4cc4404350479f3e92ee</code></td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td><code>licenses/PSF-2.0.txt</code>（占位）</td>
+<td>865</td>
+<td><code>a18529817bf398e0b151f69efb3d078d3fa56178fadf1800dc9a1f436074f567</code></td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td><code>README.md</code>（首屏）</td>
+<td>4,151</td>
+<td><code>405e81526a74c9951121f6d0ceb10287dc6d19722819f647b393b0b1bd254b8c</code></td>
+<td>是（包内自述）</td>
+</tr>
+<tr class="even">
+<td><code>RELEASE.md</code>（HOLD 正文）</td>
+<td>12,839</td>
+<td><code>cdd72b9c21a6224f24ae1cbe7998c8e0bb40d6a86ae4188afd8b84cf88379bf7</code></td>
+<td>是（正文）</td>
+</tr>
+<tr class="odd">
+<td><code>SHA256SUMS</code></td>
+<td>1,080</td>
+<td>不含自身（N5）</td>
+<td>权威清单</td>
+</tr>
+</tbody>
+</table>
+<p><strong>文件计数（F-03 更正）</strong>：<code>dist-hold</code> 共 <strong>13 个文件</strong> = 12 个被清单覆盖的文件 + <code>SHA256SUMS</code> 自身。</p>
+<p><code>SHA256SUMS</code>：<strong>12 条</strong>，覆盖包内除自身外的<strong>全部文件</strong>（<code>find . -type f ! -name SHA256SUMS</code> 生成）， <code>sha256sum -c SHA256SUMS</code> → <strong>12/12 OK</strong>（QA 修正后重算）。</p>
+<pre><code>cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7  licenses/MIT-ADDY-2025.txt
+c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3  licenses/MIT-ADDY-2026.txt
+b9b479e6df9f27cbc8e7abe91f771b396f3f0fa114d070c7c0b02c820c6b74dc  licenses/MIT-PAUL-HUDSON.txt
+25ee5b10745b5772693ec03702d85b7eadfd2feed5acbd677a267d1a600f6aaa  licenses/MIT-SETH-HOBSON.txt
+779258e329008bdb9330e6c1daad644ff867f164d11c4cc4404350479f3e92ee  licenses/MIT-VERCEL.txt
+a18529817bf398e0b151f69efb3d078d3fa56178fadf1800dc9a1f436074f567  licenses/PSF-2.0.txt
+405e81526a74c9951121f6d0ceb10287dc6d19722819f647b393b0b1bd254b8c  README.md
+cdd72b9c21a6224f24ae1cbe7998c8e0bb40d6a86ae4188afd8b84cf88379bf7  RELEASE.md
+6f72153b4b8e25bae44cdf98bf5898afc8a8d96ceae49792abba8ab4671ed4e1  THIRD-PARTY-NOTICES.md
+ecb355175f9b64c8fbca0a3ce07b19af111047d50feb18b4aacf1727e888205e  xfast-slim-v0.8.0-alpha.0-linux-x86_64
+c41bb03721a2ad6b4d8443c3691a29f72611c2488d8f65112e1deafb0fcdae8e  xfast-slim-v0.8.0-alpha.0-sbom.cdx.json</code></pre>
+<blockquote>
+<p>说明：<code>assemble.sh</code> 内置清单口径（N5）只收录 <code>xfast-slim-*</code> 与 <code>THIRD-PARTY-NOTICES.md</code>（本次 2 条）， 本任务按“覆盖全部上传候选、不含自身”的要求扩到包内全部文件；两者不冲突，只是覆盖更全， <code>sha256sum -c</code> 与 <code>check_assets.sh</code> 均通过。</p>
+</blockquote>
+<hr />
+<h2 id="6-sbomcyclonedx-15">6. SBOM（CycloneDX 1.5）</h2>
+<ul>
+<li>文件：<code>xfast-slim-v0.8.0-alpha.0-sbom.cdx.json</code>（14,305 B）。</li>
+<li><code>bomFormat: CycloneDX</code>、<code>specVersion: 1.5</code>、<code>version: 1</code>、<code>serialNumber: urn:uuid:…</code>（按二进制 SHA 派生，可复算）。</li>
+<li><code>metadata.component</code>：<code>application</code> <code>xfast@0.8.0-alpha.0</code>，<code>license: Apache-2.0</code>， 属性含 <code>xfast:release_status = NOT RELEASED / HOLD</code>、<code>xfast:variant = slim</code>、平台口径。</li>
+<li><code>components</code>：8 个 —— 1 个 <code>file</code>（二进制，含 SHA-256 与 <code>bytes / sha256_raw / bytes_stripped / sha256_stripped / upx_version / upx_args / upx_test / upx_ratio_*</code> 属性）
+<ul>
+<li>7 个 <code>library</code>（7 个 Skill，5 个上游仓库/commit，<code>licenses: MIT</code>，附 <code>license_file</code> 与其 SHA-256）。</li>
+</ul></li>
+<li>顶层 <code>properties</code> 记录 <code>xfast:psf</code>（PSF 为占位、slim 不含 CPython）与 <code>xfast:sbom_scope</code> （本包随包文件与内置语料；<strong>不含构建期 Rust 依赖图</strong>——该图属 <code>cargo cyclonedx</code>/CI 范畴，HOLD 包未展开）。</li>
+<li>结构断言：<code>python3 -c</code> 读取通过；<code>check_assets.sh</code> 的 SBOM 段输出 <code>SBOM ok: CycloneDX 1.5 components: 8</code>。</li>
+<li><strong>未做</strong>官方 JSON-Schema 在线校验（沙箱离线、无 <code>bom-1.5.schema.json</code> 本地副本），已在 §10 记为遗留项。</li>
+</ul>
+<hr />
+<h2 id="7-合规物资qg6-判定-pass">7. 合规物资（QG6）—— 判定 <strong>PASS</strong></h2>
+<ul>
+<li><code>THIRD-PARTY-NOTICES.md</code> <strong>定稿</strong>：删除“草案”字样与“需从语料 ZIP 抽取后补齐”的过期说明； 5 份 MIT + PSF 占位；保留 5 个上游仓库、7 个 Skill 与锁定 commit（<code>7676817c</code> / <code>95d6e255</code> / <code>7c180d90</code> / <code>be297ff8</code> / <code>c4b82b0a</code>）与 <code>MIT-VERCEL.txt</code> 取证段。</li>
+<li><code>licenses/</code> 6 份（5 MIT 全文 + PSF 占位），与 <code>corpus/licenses</code> <strong>逐字节一致</strong>。</li>
+<li><code>LICENSE</code>：Apache-2.0 全文（11,358 B，取自系统标准文本 <code>/usr/share/common-licenses/Apache-2.0</code>，逐字未改）。</li>
+</ul>
+<h3 id="71-f-01-更正xfast-licenses-内嵌并打印-5-份-mit-全文非仅摘要">7.1 F-01 更正：<code>xfast licenses</code> <strong>内嵌并打印 5 份 MIT 全文</strong>（非“仅摘要”）</h3>
+<p>QA 指出 R1 的 <code>RELEASE.md</code> / <code>README.md</code> 把 <code>xfast licenses</code> 写成“仅摘要/未内嵌全文”。实测否定该表述：</p>
+<pre><code>$ dist-hold/xfast-slim-v0.8.0-alpha.0-linux-x86_64 licenses | head -6
+xfast 0.8.0-alpha.0 (capacity: contract-preview) — bundled third-party licenses
+corpus: performance-experts@1.0.3
+corpus lock_id: a4ee09983071e475af2ef0937acf7c1fe704b5e9
+declarations: 6 (5 MIT full texts + 1 PSF placeholder), embedded at build time
+notice: Third-Party Notices are also shipped as THIRD-PARTY-NOTICES.md;
+        the texts below come from corpus/licenses/ and are the ones this binary ships.
+
+$ … licenses | grep -c &#39;Permission is hereby granted&#39;      → 5
+$ … licenses | grep -c &#39;THE SOFTWARE IS PROVIDED&#39;          → 5
+$ … licenses | grep -n &#39;^## &#39; 
+8:## 1/6 MIT — addyosmani/agent-skills
+36:## 2/6 MIT — addyosmani/web-quality-skills
+64:## 3/6 MIT — vercel-labs/agent-skills
+92:## 4/6 twostraws/SwiftUI-Agent-Skill …
+120:## 5/6 wshobson/agents
+148:## 6/6 PSF-2.0 — placeholder (standard variant only)</code></pre>
+<p><strong>逐字核对（机械）</strong>：把 6 段正文与 <code>licenses/*.txt</code> 逐段比对 → <code>normalized_equal=True</code>（6/6）， 且每段头部打印的 <code>sha256:</code> 与对应 <code>licenses/*.txt</code> 的 sha256 <strong>6/6 相同</strong>：</p>
+<table>
+<thead>
+<tr class="header">
+<th>内嵌段</th>
+<th>对应文件</th>
+<th>段头 sha256 == 文件 sha256</th>
+<th>正文</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1/6 <code>addyosmani/agent-skills</code></td>
+<td><code>licenses/MIT-ADDY-2025.txt</code></td>
+<td>✅</td>
+<td>逐字一致</td>
+</tr>
+<tr class="even">
+<td>2/6 <code>addyosmani/web-quality-skills</code></td>
+<td><code>licenses/MIT-ADDY-2026.txt</code></td>
+<td>✅</td>
+<td>逐字一致</td>
+</tr>
+<tr class="odd">
+<td>3/6 <code>vercel-labs/agent-skills</code></td>
+<td><code>licenses/MIT-VERCEL.txt</code></td>
+<td>✅</td>
+<td>逐字一致</td>
+</tr>
+<tr class="even">
+<td>4/6 <code>twostraws/SwiftUI-Agent-Skill</code></td>
+<td><code>licenses/MIT-PAUL-HUDSON.txt</code></td>
+<td>✅</td>
+<td>逐字一致</td>
+</tr>
+<tr class="odd">
+<td>5/6 <code>wshobson/agents</code></td>
+<td><code>licenses/MIT-SETH-HOBSON.txt</code></td>
+<td>✅</td>
+<td>逐字一致</td>
+</tr>
+<tr class="even">
+<td>6/6 PSF 占位</td>
+<td><code>licenses/PSF-2.0.txt</code></td>
+<td>✅</td>
+<td>逐字一致</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>差异仅出现在<strong>段间分隔空行</strong>（内嵌正文后多一个空行；<code>MIT-PAUL-HUDSON.txt</code> / <code>MIT-SETH-HOBSON.txt</code> 本身无文件末尾换行），属排版分隔，不含任何条款差异；<code>sha256</code> 一一相同即为强证据。</p>
+</blockquote>
+<p><strong>PSF 占位文本的处置（连带修正）</strong>：R1 曾把 <code>PSF-2.0.txt</code> 里的版本串手改为 <code>v0.8.0-alpha.0</code>， 导致随包文件与二进制内嵌声明<strong>不再逐字一致</strong>（sha 由 <code>a1852981…</code> 变 <code>67e33d1b…</code>）。R2 <strong>已回退</strong>为 构建时 pin 的原文（<code>v0.8.0-beta.0</code>，与 <code>licenses</code> 头部“reused unchanged for v0.8.0-alpha.0 (same sha256, no edits)”自洽）， 现 <code>licenses/PSF-2.0.txt</code> = <code>a1852981…</code> = 二进制内嵌声明；<code>corpus/licenses/PSF-2.0.txt</code> 同步一致（无两处漂移）。 该文本的版本串陈旧一事<strong>如实记入 <code>RELEASE.md</code> 已知缺口第 7 条</strong>，不做手改。</p>
+<h3 id="72-qg6-机械断言正例--负例">7.2 QG6 机械断言（正例 + 负例）</h3>
+<pre><code>$ bash tools/release/check_licenses.sh --dir dist-hold/licenses --notices dist-hold/THIRD-PARTY-NOTICES.md
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）   → exit=0
+$ bash tools/release/check_licenses.sh          # 默认 corpus + 默认 NOTICES
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）   → exit=0</code></pre>
+<p><strong>负例（上门不是死代码）</strong>：把 <code>licenses/</code> 复制到 <code>/tmp/lic-neg</code> 后删掉 <code>PSF-2.0.txt</code>：</p>
+<pre><code>QG6 license gate: missing PSF-2.0.txt（slim 为占位声明，QG6-A3 要求存在并注明 standard 起生效）
+QG6 license gate: 声明数 5 ≠ 6（5 MIT + PSF）
+QG6 license gate: FAIL        → exit=1</code></pre>
+<p>→ <strong>QG6 = PASS</strong>（文件级 6 份齐全 + 内嵌 5 份全文与文件一致 + 正例 exit 0 / 负例 exit 1）。</p>
+<hr />
+<h2 id="8-g5-资产门check_assetssh">8. G5 资产门（<code>check_assets.sh</code>）</h2>
+<h3 id="81-按任务指令原样执行">8.1 按任务指令原样执行</h3>
+<pre><code>$ bash tools/release/check_assets.sh --dist dist-hold --version 0.8.0-alpha.0 --allow-missing windows,macos
+G5 asset gate: missing xfast-slim-v0.8.0-alpha.0-windows-x86_64.exe
+G5 asset gate: missing xfast-slim-v0.8.0-alpha.0-windows-x86_64.zip
+artifact : xfast-slim-v0.8.0-alpha.0-linux-x86_64
+bytes    : 161220
+size     : 0.15 MiB (0.16 MB)
+limit    : 8 MiB (8388608 bytes)
+QG5 size gate: PASS
+SBOM ok: CycloneDX 1.5 components: 8
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-alpha.0-windows-x86_64.exe
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-alpha.0-windows-x86_64.zip
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）
+G5 asset gate: FAIL        → exit=1</code></pre>
+<p><strong><code>exit=1</code> 的归因（不是资产缺失，也不是判据放宽）</strong>：<code>check_assets.sh</code> 的 <code>--allow-missing</code> 匹配的是 <strong>资产键名</strong>（<code>windows_exe</code> / <code>windows_zip</code> / <code>macos</code> / <code>sbom</code> / <code>notices</code> / <code>licenses</code> / <code>release</code>）， 不识别平台名 <code>windows</code>。传 <code>windows,macos</code> 时 <code>windows_exe</code>/<code>windows_zip</code> 两个键未被豁免， 故照实报“缺 Windows <code>.exe</code>/<code>.zip</code>”——这与事实一致（本版确实没有 Windows 产物）。</p>
+<h3 id="82-用脚本实际键名复跑未改任何判据未改脚本">8.2 用脚本实际键名复跑（未改任何判据、未改脚本）</h3>
+<pre><code>$ bash tools/release/check_assets.sh --dist dist-hold --version 0.8.0-alpha.0 \
+      --allow-missing windows_exe,windows_zip,macos
+artifact : xfast-slim-v0.8.0-alpha.0-linux-x86_64 … QG5 size gate: PASS
+SBOM ok: CycloneDX 1.5 components: 8
+QG6 license gate: PASS（5 MIT 全文 + PSF 占位 = 6 份声明；NOTICE 5 上游可核对）
+G5 asset gate: PASS        → exit=0</code></pre>
+<p>即：<strong>除 Windows 两项（平台矩阵缺失、由 <code>--allow-missing</code> 显式豁免）外，G5 全部断言通过</strong>。 「仅 Linux」属 QG3 矩阵发布例外，须 W6 书面批准——本次<strong>没有</strong>走任何“跳过平台也算全绿”的口径， <code>RELEASE.md</code> 与 <code>README.md</code> 均已逐条写明 Windows/macOS 未构建、未上架。</p>
+<h3 id="83-releasemd-机械关键词qg7-最小机械检查">8.3 RELEASE.md 机械关键词（QG7 最小机械检查）</h3>
+<p><code>check_assets.sh</code> 对 <code>RELEASE.md</code> 要求 <code>xattr -d</code> / <code>已知缺口</code> / <code>范围</code> 三者可检出的断言在上述 B 运行中通过； 人工另核对 <code>RELEASE.md</code> 顶部含 <code>NOT RELEASED / HOLD</code>，且全文无“已发布/已上架/已交付”的肯定表述。</p>
+<hr />
+<h2 id="9-qg4-离线hold-包实测f-02-更正">9. QG4 离线（HOLD 包实测，F-02 更正）</h2>
+<p>R1 的 <code>RELEASE.md</code> 曾写“QG4 未判定：当前环境无法执行 <code>unshare -n</code>”。QA 指出该表述过宽——本沙箱确实不能 建<strong>普通</strong> netns（<code>unshare -n</code> 需 <code>CAP_SYS_ADMIN</code>），但可建<strong>用户+网络</strong> netns（<code>unshare -rn</code>），并已实测通过：</p>
+<pre><code>$ cd dist-hold
+$ unshare -rn ./xfast-slim-v0.8.0-alpha.0-linux-x86_64 --version
+xfast 0.8.0-alpha.0 (capacity: contract-preview)          → exit=0
+$ unshare -rn ./xfast-slim-v0.8.0-alpha.0-linux-x86_64 analyze .
+→ exit=5（stdout 空，与既有判定一致）
+$ unshare -rn ./xfast-slim-v0.8.0-alpha.0-linux-x86_64 licenses
+→ exit=0
+
+# netns 内网络确为断开
+1: lo: &lt;LOOPBACK&gt; mtu 65536 qdisc noop state DOWN        # 仅 lo，且 DOWN
+routes=[0]                                               # 无路由
+curl: (6) Could not resolve host: example.com            # 去代理后 DNS 失败 → exit=6
+curl: (7) Failed to connect to 127.0.0.1 port 18080      # 保留代理变量时连代理也失败 → exit=7
+getent hosts pypi.org                                    → exit=2（无解析）
+
+# 对照：预检口径的 unshare -n 仍然不可用
+$ unshare -n true
+unshare: unshare failed: 不允许的操作                       → exit=1</code></pre>
+<p>→ <strong>QG4 在本 HOLD 包上 = PASS</strong>（三条命令在无网 netns 内行为与声明一致）； <strong>预检脚本用的 <code>unshare -n</code>（需 CAP_SYS_ADMIN）仍 <code>UNVERIFIED</code></strong>，故 CI/三平台口径的 QG4 仍需在具备 该权限的 runner 上补证。<code>RELEASE.md</code> 的 QG4 行已按此改写（不再写“未判定”）。</p>
+<hr />
+<h2 id="10-未触发项遗留项与需批准项">10. 未触发项、遗留项与需批准项</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>项</th>
+<th>状态</th>
+<th>归属</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>UPX 失败降级（strip + 未压缩包）</td>
+<td><strong>未触发</strong>：<code>upx --test</code> PASS 且压缩后 <code>--version</code>/<code>analyze</code>(exit 5)/<code>licenses</code> 均正常</td>
+<td>BUILD</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>体积门放宽</td>
+<td><strong>未发生</strong>：门限仍 8,388,608 B，读数 0.15 MiB；未改 <code>size_assert.py</code>、未改 <code>check_assets.sh</code></td>
+<td>BUILD</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>check_assets.sh --allow-missing</code> 不认平台名</td>
+<td><strong>遗留（工具可诊断性问题）</strong>：建议由工具 owner 增加 <code>windows</code>→<code>windows_exe,windows_zip</code> 的别名映射；本次不改脚本、如实记录 exit=1</td>
+<td>工具 owner / QA</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>本机无 <code>strip</code>/binutils</td>
+<td><strong>遗留</strong>：stripped 态仅以 ELF 段表核对，未重放 <code>strip -s</code>；可复现构建需在含 binutils 的 runner 上重跑</td>
+<td>BUILD</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>SBOM 未做官方 schema 在线校验</td>
+<td><strong>遗留</strong>：离线环境无 <code>bom-1.5.schema.json</code>；CI 恢复后补 <code>cyclonedx</code> 校验器</td>
+<td>BUILD</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>SBOM 不含构建期 Rust 依赖图</td>
+<td><strong>范围声明</strong>：本次只覆盖随包文件与内置语料；完整依赖 SBOM 属 CI 出包阶段</td>
+<td>BUILD</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>仅 Linux（Windows/macOS 缺）</td>
+<td><strong>平台矩阵缺失</strong>：须 <strong>W6 书面批准</strong>矩阵例外后才能对外；未获批准前一律不得发布</td>
+<td>W6</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>PSF 占位文本的版本串</td>
+<td><strong>回退为构建 pin 原文</strong>（<code>v0.8.0-beta.0</code>），与二进制内嵌声明逐字一致；陈旧版本串作为已知缺口第 7 条披露</td>
+<td>BUILD</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>HOLD 解除后的动作</td>
+<td>建仓 → 三处披露 → 上传 → <code>sha256sum -c</code> 二次复算（字节/SHA 必须与本文件一致）→ 30 分钟下载复验 → 发布</td>
+<td>BUILD + PM + W6</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>QA 修正项 F-01/F-02/F-03</td>
+<td><strong>已关闭</strong>：内嵌全文表述、QG4 表述、文件计数均已改正；<code>SHA256SUMS</code> 已重算且 12/12 OK；<code>RELEASE.md</code> / <code>README.md</code> / <code>THIRD-PARTY-NOTICES.md</code> 已同步重打包</td>
+<td>BUILD</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-本次明确没有做的事">11. 本次明确<strong>没有</strong>做的事</h2>
+<ul>
+<li>未 <code>git init</code>/建仓（工作区本就不是 git 仓库，本次也未创建）；</li>
+<li>未创建 tag（<code>v0.8.0-alpha.0</code> 不存在）；</li>
+<li>未 <code>git push</code>、未调用 <code>gh release create/edit</code>、未上传任何资产；</li>
+<li>未修改任何门禁判据、阈值或 <code>size_assert.py</code> / <code>check_assets.sh</code> / <code>check_licenses.sh</code> 的判定逻辑；</li>
+<li>未声称“已发布”“已上架”“QG7 已通过”。</li>
+</ul>
+<hr />
+<h2 id="12-证据与产物位置">12. 证据与产物位置</h2>
+<table>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HOLD 发布物资</td>
+<td><code>/home/user/xfast/dist-hold/</code>（<strong>13 个文件</strong> = 12 条清单覆盖 + <code>SHA256SUMS</code> 自身）</td>
+</tr>
+<tr class="even">
+<td>本证据</td>
+<td><code>/home/user/xfast/evidence/2027-01-01-G5-assets.md</code></td>
+</tr>
+<tr class="odd">
+<td>三态工作副本</td>
+<td><code>/tmp/alpha0-states/</code>（<code>xfast.raw</code> / <code>xfast.stripped</code> / <code>xfast.upx</code>，临时）</td>
+</tr>
+<tr class="even">
+<td>文档</td>
+<td><code>/home/user/xfast/RELEASE.md</code>、<code>/home/user/xfast/README.md</code>、<code>/home/user/xfast/THIRD-PARTY-NOTICES.md</code>、<code>/home/user/xfast/LICENSE</code></td>
+</tr>
+<tr class="odd">
+<td>门禁脚本</td>
+<td><code>tools/release/{assemble,check_assets,check_licenses}.sh</code>、<code>tools/release/size_assert.py</code>（未改动）</td>
+</tr>
+<tr class="even">
+<td>UPX</td>
+<td><code>/home/user/tools/upx-5.0.2-amd64_linux/upx</code>（5.0.2 pin）</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="2027-01-01-G2-model-status.html"><span class="pn-label">← 上一篇</span><span class="pn-title">2027-01-01 G2 规则与模型冻结 · 模型侧真实状态证据</span></a><a class="pn-item pn-right" href="2027-01-01-QA-gate-report.html"><span class="pn-label">下一篇 →</span><span class="pn-title">2027-01-01 QA 独立核验门报告 — Xfast v0.8.0-alpha.0（NOT RELEASED / HOLD）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

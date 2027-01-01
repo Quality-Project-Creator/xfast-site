@@ -1,0 +1,2 @@
+{"v":1,"id":"p3","cmd":"profile","target":"api/server.py","budget_ms":5000,"collect":["cProfile","tracemalloc"]}
+{"v":1,"id":"p3","ok":true,"data":{"wall_ms":840,"top":[],"peak_mem_kb":null,"partial":true}}

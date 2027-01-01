@@ -1,0 +1,28 @@
+### T-19 彩排 | R-38 upx --test（Win/Linux）
+### start: 2026-12-30T07:34:34+08:00  (GMT+8: 2026-12-30 07:34:34)
+### cmd  : bash -c 
+U=/home/user/tools/upx-5.0.2-amd64_linux/upx
+$U --test out/xfast-slim-v0.8.0-beta.0-linux-x86_64; echo "linux exit=$?"
+$U --test out/xfast-slim-v0.8.0-beta.0-windows-x86_64.exe; echo "win exit=$?（文件不存在）"
+
+### ---- output ----
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2025
+UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+
+testing out/xfast-slim-v0.8.0-beta.0-linux-x86_64 [OK]
+
+Tested 1 file.
+linux exit=0
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2025
+UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+
+upx: out/xfast-slim-v0.8.0-beta.0-windows-x86_64.exe: FileNotFoundException: out/xfast-slim-v0.8.0-beta.0-windows-x86_64.exe: No such file or directory
+
+Tested 0 files.
+win exit=1（文件不存在）
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:34+08:00  (GMT+8: 2026-12-30 07:34:34)
+### VERDICT-HINT: PASS

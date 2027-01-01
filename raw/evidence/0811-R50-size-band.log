@@ -1,0 +1,13 @@
+### T-19 彩排 | R-50 复核 size_band 标注
+### start: 2026-12-30T07:35:35+08:00  (GMT+8: 2026-12-30 07:35:35)
+### cmd  : bash -c grep -n "size_band" evidence/0755-R37-size-assert.log evidence/gates-20261230.md
+### ---- output ----
+evidence/0755-R37-size-assert.log:16:s=$(stat -c %s out/xfast-slim-v$V-linux-x86_64); echo "linux bytes=$s"; if [ "$s" -gt 8000000 ]; then echo "size_band: decafail_margin"; else echo "size_band: ok（距擦线区间下界 $((8000000-s)) B）"; fi
+evidence/0755-R37-size-assert.log:36:size_band: ok（距擦线区间下界 7827124 B）
+evidence/gates-20261230.md:19:| QG5 体积 | 三平台 slim ≤ 8,388,608 B + `upx --test` + 压缩比 ≤ 0.80 + 冷启动中位 ≤ 250 ms | **FAIL** | `evidence/0755-R36-R41-g4-measure.log`、`0755-R37-size-assert.log`、`0756-R38-upx-test.log`、`evidence/budget-0.8.0-beta.0-linux-x86_64.yaml` | Linux 全部读数通过（172,876 B / 压缩比 0.42 / 冷启动中位 19.2 ms / `upx --test` OK / `size_band: ok`）；Windows、macOS 两份读数缺失 → A1 不成立。**读数来自占位产物，不代表真实 slim（F-13）** |
+evidence/gates-20261230.md:32:## 擦线（size_band）核对
+evidence/gates-20261230.md:34:R-37 实测 Linux `size_band: ok`（172,876 B，距擦线区间下界 8,000,000 B 尚有 7,827,124 B），**无需**在 G6 单列擦线行；但仅 1/3 平台有读数，其余两平台无法排除擦线风险。
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:35+08:00  (GMT+8: 2026-12-30 07:35:35)
+### VERDICT-HINT: PASS

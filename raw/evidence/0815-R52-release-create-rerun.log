@@ -1,0 +1,26 @@
+### T-19 彩排 | R-52（G6 后重跑）建草稿 Release：凭据阻塞 + dry-run 预演
+### start: 2026-12-30T07:35:49+08:00  (GMT+8: 2026-12-30 07:35:49)
+### cmd  : bash -c 
+gh release create v0.8.0-beta.0 --draft --title "Xfast v0.8.0-beta.0 — contract + skeleton preview" --notes-file RELEASE.md dist/* 2>&1; echo "gh exit=$?"
+bash tools/release/publish_drill.sh v0.8.0-beta.0 dist --dry-run 2>&1 | tail -12; echo "dry-run exit=$?"
+
+### ---- output ----
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+gh exit=4
++ gh release delete --yes（默认保留 tag）
+    gh release delete v0.8.0-beta.0 --repo xfast-tools/xfast --yes 
+-- 4) 干净性校验
++ release list 无残留
+    bash -c gh\ release\ list\ --repo\ \'xfast-tools/xfast\'\ --limit\ 50\ \|\ grep\ -c\ \'v0.8.0-beta.0\'\ \|\|\ true 
++ API 404
+    bash -c gh\ api\ \'repos/xfast-tools/xfast/releases/tags/v0.8.0-beta.0\'\ \>/dev/null\ 2\>\&1\ \&\&\ echo\ \'still\ there\'\ \|\|\ echo\ \'404\ ok\' 
+
+== 用时 ==
+A1 公开(建草稿后) : 0 s（判据 ≤ 600 s）
+A2 撤回           : 0 s（判据 ≤ 300 s）
+（dry-run：未执行，未计时）
+dry-run exit=0
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:49+08:00  (GMT+8: 2026-12-30 07:35:49)
+### VERDICT-HINT: PASS

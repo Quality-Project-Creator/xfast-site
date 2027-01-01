@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project": { "id": "xfast", "root": ".", "language": "rust", "vcs": "git", "scale_hint": "l" },
+  "commands": {
+    "build": { "cmd": "cargo build --release --locked", "timeout_s": 900, "env": { "RUSTFLAGS": "-D warnings" } },
+    "test": { "cmd": "cargo test --locked --all", "timeout_s": 900 },
+    "run": { "cmd": "./target/release/xfast analyze . --format yaml" },
+    "bench": { "cmd": "cargo bench --locked", "timeout_s": 1800 },
+    "lint": { "cmd": "cargo clippy --locked -- -D warnings" }
+  },
+  "entrypoints": [
+    { "path": "src/main.rs", "kind": "cli", "hot": true, "probe": { "input": "--version", "expect_exit": 0, "timeout_s": 10 } },
+    { "path": "crates/xfast-core/src/lib.rs", "kind": "lib" }
+  ],
+  "bench": { "metric": "wall_ms", "dataset": "bench/10k-corpus", "samples": 7, "warmup": 1, "regression_budget_pct": 5, "improve_target_pct": 20 },
+  "scope": {
+    "allowed_paths": ["crates/**/src/**", "rule-src/**"],
+    "forbidden_paths": ["crates/xfast-protocol/**", "spec/**", "tests/fixtures/**", ".github/**", "licenses/**"],
+    "max_files_changed": 60,
+    "max_diff_lines": 3000,
+    "allow_dependency_change": false,
+    "allow_public_api_change": false,
+    "allow_test_edit": false
+  },
+  "constraints": { "budget_wall_s": 1800, "max_tier": "t3", "network": "deny", "cpu_cores": 4, "memory_mb": 4096, "workers": 4 },
+  "baseline": { "recorded_at": "2026-12-27T17:45:00+08:00", "commit": "7c180d90", "metrics": { "analyze_10k_wall_s": 60, "peak_rss_mb": 180, "cold_start_ms": 250 } }
+}

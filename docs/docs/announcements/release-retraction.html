@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公告模板 C：撤稿（Release 撤回公告） · Xfast</title>
+<meta name="description" content="gh release edit v0.8.0-beta.0 --draft">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#docs">项目文档 / Docs</a><span>/</span>
+    <span class="mono">release-retraction.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">docs</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>公告模板 C：撤稿（Release 撤回公告）</h1>
+    <p class="doc-desc">gh release edit v0.8.0-beta.0 --draft</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/docs/announcements/release-retraction.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/docs/announcements/release-retraction.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="docs/announcements/release-retraction.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">docs/announcements/release-retraction.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">7.1 KB <span class="muted">(7256 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">19a08922bd5303fb1141640c9ff111e7e645f34026b7f0274a9a13aea54bd031</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>模板 ID</td>
+<td><code>ANN-RETRACT</code> v1.0</td>
+</tr>
+<tr class="even">
+<td>使用时机</td>
+<td>已发布后 21:30 复验失败，或发布后发现坏包 / 崩溃 / 误导性宣称 / 合规缺失 / 严重 AV 误报</td>
+</tr>
+<tr class="odd">
+<td>时间要求</td>
+<td><strong>撤回 Release ≤ 5 分钟</strong>（自决定起）；<strong>对外公告 ≤ 30 分钟</strong>；复验结论 22:00 前写进交接单</td>
+</tr>
+<tr class="even">
+<td>决定 / 执行</td>
+<td>ARCH 决定（唯一签发）；BUILD 执行撤回；PM 出公告；QA 出复验证据</td>
+</tr>
+<tr class="odd">
+<td>依据</td>
+<td>§7.3「21:30 复验 → 撤 Release（5 分钟内可撤）」、R12、QG7、§6.4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-原因分级先定级再选措辞不得含糊其辞">1. 原因分级（先定级，再选措辞；不得含糊其辞）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>级别</th>
+<th>触发条件</th>
+<th>公告强度</th>
+<th>是否保留 tag</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-A 包不可用</td>
+<td>下载后无法运行 / 校验和不符 / 附件缺失</td>
+<td>明确「撤回，请勿使用」</td>
+<td>保留（可修后复用）</td>
+</tr>
+<tr class="even">
+<td>R-B 崩溃或数据风险</td>
+<td>运行崩溃、疑似破坏用户文件</td>
+<td>最强：立即撤 + 要求删除本地副本</td>
+<td>由 ARCH 定</td>
+</tr>
+<tr class="odd">
+<td>R-C 宣称不实</td>
+<td>RELEASE/README 与 §7.2 不一致、夸大能力（QG7 失败）</td>
+<td>撤回 + 更正说明</td>
+<td>保留，修文档后重发</td>
+</tr>
+<tr class="even">
+<td>R-D 合规缺失</td>
+<td>NOTICE / MIT 全文 / SHA256SUMS 缺失</td>
+<td>撤回 + 补齐后重发</td>
+<td>保留</td>
+</tr>
+<tr class="odd">
+<td>R-E 安全软件误报致不可安装</td>
+<td>多引擎大面积误报（首发以报告为准，不作撤回理由的单点）</td>
+<td>先公告说明 + 提供未压缩包；仅当不可用面扩大才撤回</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>首发日只处理「已确认事实」。<strong>推测性撤回</strong>须 ARCH 明确说明依据；「担心被骂」不是撤回理由，「坏包/不实/违规」才是。</p>
+</blockquote>
+<hr />
+<h2 id="2-撤回执行build目标--5-分钟">2. 撤回执行（BUILD，目标 ≤ 5 分钟）</h2>
+<pre class="bash"><code># T+0  立刻止血：把 Release 转回 draft（公开下载链接立即失效，资产保留）
+gh release edit v0.8.0-beta.0 --draft
+
+# T+1  核验公开页已不可下载（应 404 / 显示 draft）
+gh release view v0.8.0-beta.0            # 预期：报错或标注 draft
+
+# T+2  仅在 ARCH 明确要求彻底移除时执行（不可逆，先记录）
+# gh release delete v0.8.0-beta.0 --yes
+# git push origin :refs/tags/v0.8.0-beta.0
+
+# T+3  仓库状态收尾：README 顶部加撤回横幅（§5），置顶 issue（§6）</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>检查项</th>
+<th>期望</th>
+<th>实际（填）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>决定时刻 → Release 转 draft 完成</td>
+<td>≤ 5 分钟</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>公开下载链接是否已失效</td>
+<td>是（404 或 draft）</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>tag 状态</td>
+<td>保留 / 已删（写明依据）</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>README 撤回横幅</td>
+<td>已加</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>置顶 issue</td>
+<td>已建</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>交接单 5.4 已登记</td>
+<td>是</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-对外措辞--撤回公告可直接粘贴替换原-release-正文或置顶-issue">3. 对外措辞 · 撤回公告（可直接粘贴：替换原 Release 正文或置顶 issue）</h2>
+<pre class="markdown"><code># 【已撤回】Xfast v0.8.0-beta.0 暂停下载
+
+我们已于 `&lt;HH:MM&gt;`（GMT+8）撤回 `v0.8.0-beta.0` 的公开下载。
+
+## 原因
+
+`&lt;按级别写一句事实，例如：Windows 产物在干净机上启动即退出，与发布前冒烟结论不一致。&gt;`
+证据：`&lt;复现命令 / 日志 / 校验和差异&gt;`
+
+## 现在请你做什么
+
+- 若已下载：**请勿继续使用**，删除本地文件（`rm -f xfast*`）。
+- 已运行过的用户：`&lt;仅在 R-B 数据风险时写具体影响与自查方法；否则写「本版仅只读分析，不写入任何文件，无数据风险」&gt;`。
+- 想继续试用：等待修复版；我们不会用「快速补一个包」替代复验。
+
+## 时间线（GMT+8）
+
+| 时刻 | 事件 |
+|---|---|
+| `&lt;21:00&gt;` | 发布 `v0.8.0-beta.0` |
+| `&lt;21:xx&gt;` | 复验发现 `&lt;问题&gt;` |
+| `&lt;21:xx&gt;` | Release 转 draft，公开下载停止（用时 `&lt;N&gt;` 分钟） |
+| `&lt;HH:MM&gt;` | 本公告发布 |
+
+## 后续
+
+- 修复负责人：`&lt;角色&gt;`；跟踪 issue：`&lt;链接&gt;`
+- 下一次发布前会补齐的验证项：`&lt;QGx 具体项&gt;`
+- 本版不含 `apply`/`verify`（只读分析），撤回不影响历史 YAML 报告的可读性。
+
+对由此造成的时间损失我们负责：撤回是因为我们接受「宁可当日不发，也不发不可用的包」。</code></pre>
+<h3 id="31-技术说明对内核对逐项填实">3.1 技术说明（对内核对，逐项填实）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>内容（填实）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>撤回技术动作</td>
+<td>☐ Release 转 draft　☐ 删除 Release　☐ 删除 tag；执行时刻：<code>&lt;HH:MM&gt;</code></td>
+</tr>
+<tr class="even">
+<td>公开面影响</td>
+<td>下载链接：<code>&lt;404 / draft&gt;</code>；已下载用户的本地副本：无法远端失效，只能公告告知</td>
+</tr>
+<tr class="odd">
+<td>数据风险判定</td>
+<td>beta.0 仅只读 <code>analyze</code>（无 <code>apply</code>/<code>--write</code>），<strong>不写入用户文件</strong>；除 R-B 级外一律按「无数据风险」表述，不夸大也不隐瞒</td>
+</tr>
+<tr class="even">
+<td>资产与校验和</td>
+<td>撤回后 <code>SHA256SUMS</code> 是否仍可获取：<code>&lt;是/否&gt;</code>；坏包 sha256：<code>&lt;值&gt;</code>（留档用于比对）</td>
+</tr>
+<tr class="odd">
+<td>版本号占用</td>
+<td>tag 保留则同号不再复用；删除则明确「<code>v0.8.0-beta.0</code> 作废，修复版另起版本号」</td>
+</tr>
+<tr class="even">
+<td>复验证据留存</td>
+<td><code>&lt;命令 / 日志 / 链接&gt;</code>（QA 出，随交接单 5.2「复验 21:30」行归档）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-对外措辞--一句话版">4. 对外措辞 · 一句话版</h2>
+<blockquote>
+<p>Xfast <code>v0.8.0-beta.0</code> 已撤回（原因：<code>&lt;一句事实&gt;</code>）。请勿使用已下载文件；修复版与复验记录见置顶 issue <code>&lt;链接&gt;</code>。</p>
+</blockquote>
+<hr />
+<h2 id="5-readme-顶部撤回横幅发布后-10-分钟内加上">5. README 顶部撤回横幅（发布后 10 分钟内加上）</h2>
+<pre class="markdown"><code>&gt; ⚠️ **v0.8.0-beta.0 已于 `&lt;YYYY-MM-DD HH:MM&gt;` (GMT+8) 撤回。请勿下载或使用。**
+&gt; 原因与时间线：`&lt;issue 链接&gt;`　修复版本：待定（不放宽质量门）</code></pre>
+<hr />
+<h2 id="6-置顶-issue-模板build-建pm-维护内容">6. 置顶 issue 模板（BUILD 建，PM 维护内容）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>标题</td>
+<td><code>[RETRACTED] v0.8.0-beta.0 retracted at &lt;HH:MM&gt; GMT+8 — &lt;一级原因&gt;</code></td>
+</tr>
+<tr class="even">
+<td>正文</td>
+<td>同 §3（全文）</td>
+</tr>
+<tr class="odd">
+<td>标签</td>
+<td><code>release</code>, <code>retracted</code>, <code>priority/critical</code></td>
+</tr>
+<tr class="even">
+<td>责任人</td>
+<td>修复 owner + 截止</td>
+</tr>
+<tr class="odd">
+<td>关闭条件</td>
+<td>修复版通过 QG1–QG7 并复验通过</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-事后-30-分钟动作">7. 事后 30 分钟动作</h2>
+<ol type="1">
+<li>QA 保存复验证据（命令、输出、下载包 sha256）。</li>
+<li>BUILD 在交接单 5.4 填「Release 状态=已撤回、撤回用时=N 分钟、仓库状态是否干净」。</li>
+<li>PM 写「撤回复盘」三行：触发点、为什么没在发布前拦住、加什么检查（进 <code>spec/dress-rehearsal-findings.md</code> 或独立 issue）。</li>
+<li>ARCH 决定当日是否还有第二个发布窗口；<strong>若无，当日结论为「不发」</strong>，并明确下一版时间口径。</li>
+</ol>
+<hr />
+<h2 id="8-禁用表述自查">8. 禁用表述自查</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />未写「临时技术问题」「小问题」等淡化词，原因具体到事实</label></li>
+<li><label><input type="checkbox" />未承诺未经复验的修复时间</label></li>
+<li><label><input type="checkbox" />未把「撤回」说成「升级」或「灰度调整」</label></li>
+<li><label><input type="checkbox" />未删除原 Release 的范围表（保留可追溯）</label></li>
+</ul>
+<hr />
+<h2 id="9-owner-与签字撤回必须双人确认避免单人误撤">9. owner 与签字（撤回必须双人确认，避免单人误撤）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>动作</th>
+<th>owner</th>
+<th>时限</th>
+<th>签字 / 时间</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>定级（R-A…R-E）与撤回决定</td>
+<td>ARCH（唯一签发）</td>
+<td>决定时刻 T0</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>执行撤回（draft / delete / tag 处理）</td>
+<td>BUILD</td>
+<td>T0 + 5 分钟</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>复验证据整理（命令、输出、坏包 sha256）</td>
+<td>QA</td>
+<td>T0 + 15 分钟</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>公告发稿（GitHub + 置顶 issue + README 横幅）</td>
+<td>PM</td>
+<td>T0 + 30 分钟</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>交接单 5.4 登记（状态 / 用时 / 干净度）</td>
+<td>BUILD + PM</td>
+<td>T0 + 30 分钟</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>复盘三行（触发点 / 为何未拦住 / 加什么检查）</td>
+<td>PM</td>
+<td>T0 + 60 分钟</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>下一版口径与是否重发</td>
+<td>ARCH</td>
+<td>当日 22:00 前</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="release-normal.html"><span class="pn-label">← 上一篇</span><span class="pn-title">公告模板 A：正常发布（v0.8.0-beta.0 · slim）</span></a><a class="pn-item pn-right" href="../../tests/reviews/T-03-manifest-recompute.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-03 跨机器复算回执（spec/corpus-manifest.sha256）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

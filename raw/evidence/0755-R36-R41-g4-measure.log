@@ -1,0 +1,24 @@
+### T-19 彩排 | R-36/R-41 measure_all.sh --dist out --runs 7（体积 + 冷启动）
+### start: 2026-12-30T07:34:33+08:00  (GMT+8: 2026-12-30 07:34:33)
+### cmd  : bash tools/release/measure_all.sh --dist out --runs 7 --out /tmp/t19/g4
+### ---- output ----
+### xfast-slim-v0.8.0-beta.0-linux-x86_64
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 172876
+size     : 0.16 MiB (0.17 MB)
+limit    : 8 MiB (8388608 bytes)
+QG5 size gate: PASS
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+argv     : ['analyze', 'tests/fixtures/react-mini']
+runs     : 7 (drop_caches ok: 0/0)
+samples  : 20.7 19.2 18.8 18.8 19.1 19.3 19.3
+median   : 19.2 ms
+min/max  : 18.8 / 20.7 ms
+p90      : 20.7 ms
+limit    : 250.0 ms (median)
+QG5 coldstart gate: PASS
+
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:33+08:00  (GMT+8: 2026-12-30 07:34:33)
+### VERDICT-HINT: PASS

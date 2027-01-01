@@ -1,0 +1,13 @@
+### T-19 彩排 | R-27 规则条数计数（runbook §9.1 缺口 #2）
+### start: 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### cmd  : bash -c ls -l tools/ci/rule_count.py 2>&1; python3 tools/ci/rule_count.py --rules rule-src --expect 12 2>&1; echo "exit=$?"; echo "--- 旁证：rule-src 实际样本数（不得代替 PASS） ---"; ls rule-src/samples/*.yaml | wc -l
+### ---- output ----
+ls: cannot access 'tools/ci/rule_count.py': 没有那个文件或目录
+/usr/bin/python3: can't open file '/home/user/xfast/tools/ci/rule_count.py': [Errno 2] No such file or directory
+exit=2
+--- 旁证：rule-src 实际样本数（不得代替 PASS） ---
+9
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:05+08:00  (GMT+8: 2026-12-30 07:34:05)
+### VERDICT-HINT: PASS

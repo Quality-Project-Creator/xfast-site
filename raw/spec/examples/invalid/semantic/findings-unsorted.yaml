@@ -1,0 +1,51 @@
+schema_version: 1
+tool:
+  name: xfast
+  version: 0.8.0-beta.0
+  corpus: performance-experts@1.0.3
+run:
+  id: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  mode: analyze
+  target: .
+  stacks: [react]
+  offline: true
+  model:
+    id: xfd-core-0.8.0
+    nodes: 1842
+    checksum: sha256:1111111111111111111111111111111111111111111111111111111111111111
+capabilities:
+  analysis: full
+  measurement: degraded
+  degraded_reason: no_runtime_metrics_imported
+findings:
+  - id: F-001
+    rule: react.async.parallel
+    severity: high
+    impact_source: vercel-react-best-practices#async-parallel#CRITICAL
+    confidence: 0.9
+    location: { file: src/app/page.tsx, line: 42, column: 5 }
+    evidence: { fact: js.await.independent_seq_count, detail: "3 independent awaits" }
+    decision_path: [0, 12, 441]
+    recommendation: "Replace with Promise.all()."
+    patch: null
+  - id: F-002
+    rule: react.bundle.barrel_imports
+    severity: high
+    impact_source: vercel-react-best-practices#bundle-barrel-imports#CRITICAL
+    confidence: 0.95
+    location: { file: src/app/layout.tsx, line: 10, column: 1 }
+    evidence: { fact: react.import.named_from_barrel_count, detail: "3 named imports from a barrel entry" }
+    decision_path: [0, 4, 88]
+    recommendation: "Import icons from their direct subpaths."
+    patch: null
+budgets: []
+metrics: {}
+verdict:
+  keep: []
+  revert: []
+  ledger: .xfast/ledger.yaml
+summary:
+  findings: 2
+  by_severity: { high: 2 }
+  estimated_total_gain: medium
+suppressed: []

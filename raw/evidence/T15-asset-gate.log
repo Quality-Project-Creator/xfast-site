@@ -1,0 +1,49 @@
+### T-15/T-21: assemble + G5 asset gate (partial: linux only, drill)
+
+$ assemble.sh (allow-partial, sbom auto)
+asset: xfast-slim-v0.8.0-beta.0-linux-x86_64 (175036 bytes)
+skip (not provided): xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+skip (not provided): xfast-slim-v0.8.0-beta.0-macos-arm64
+asset: xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+asset: THIRD-PARTY-NOTICES.md
+asset: SHA256SUMS (3 entries)
+
+$ check_assets.sh (期望：缺 windows/macos 判红)
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-windows-x86_64.zip
+G5 asset gate: missing xfast-slim-v0.8.0-beta.0-macos-arm64
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 175036
+size     : 0.18 MB (0.17 MiB)
+limit    : 8.00 MB (8000000 bytes)
+QG5 size gate: PASS
+SBOM ok: CycloneDX 1.5 components: 1
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-windows-x86_64.zip
+G5 asset gate: SHA256SUMS does not cover xfast-slim-v0.8.0-beta.0-macos-arm64
+G5 asset gate: missing licenses/
+G5 asset gate: missing RELEASE.md
+G5 asset gate: FAIL
+exit=1
+
+$ check_assets.sh --allow-missing windows_exe,windows_zip,macos,licenses,release
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 175036
+size     : 0.18 MB (0.17 MiB)
+limit    : 8.00 MB (8000000 bytes)
+QG5 size gate: PASS
+SBOM ok: CycloneDX 1.5 components: 1
+G5 asset gate: PASS
+exit=0
+
+total 192
+drwxr-xr-x 2 user user   4096 12月 27 15:18 .
+drwxrwxrwt 1 root root   4096 12月 27 15:18 ..
+-rw-r--r-- 1 user user    298 12月 27 15:18 SHA256SUMS
+-rw-r--r-- 1 user user   1934 12月 27 15:18 THIRD-PARTY-NOTICES.md
+-rwxr-xr-x 1 user user 175036 12月 27 15:18 xfast-slim-v0.8.0-beta.0-linux-x86_64
+-rw-r--r-- 1 user user    609 12月 27 15:18 xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+
+04e2fd56ba084aa437633256ffdb60f03874443b66fb8708544207cccf5cce6a  THIRD-PARTY-NOTICES.md
+c2841c29a279230178e8ace8a165ab873e7a8376df6c7b0764b20b5c8441e9ab  xfast-slim-v0.8.0-beta.0-linux-x86_64
+fbfb3de50eb53f6908bb0221fa4a4a0849624c47d91202eba3e974b7512332c7  xfast-slim-v0.8.0-beta.0-sbom.cdx.json

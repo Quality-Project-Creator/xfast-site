@@ -1,0 +1,49 @@
+### T-20 静态校验（无凭据可执行部分） 2026-12-27T15:19:42+08:00
+
+$ jq . .github/branch-protection.json
+{
+  "required_status_checks": {
+    "strict": true,
+    "contexts": [
+      "P0 static",
+      "P1 unit",
+      "P2 contract"
+    ]
+  },
+  "enforce_admins": true,
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 1,
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false,
+    "require_last_push_approval": false
+  },
+  "restrictions": null,
+  "required_linear_history": true,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+
+$ bash -n 各脚本
+syntax ok: tools/release/apply_branch_protection.sh
+syntax ok: tools/release/assemble.sh
+syntax ok: tools/release/build_drill.sh
+syntax ok: tools/release/check_assets.sh
+syntax ok: tools/release/measure_all.sh
+syntax ok: tools/release/verify_branch_protection.sh
+syntax ok: tools/ci/determinism.sh
+syntax ok: tools/ci/golden_all.sh
+syntax ok: tools/ci/golden_check.sh
+syntax ok: tools/ci/run_negatives.sh
+syntax ok: tools/ci/negative/_lib.sh
+syntax ok: tools/ci/negative/p0_static.sh
+syntax ok: tools/ci/negative/p1_unit.sh
+syntax ok: tools/ci/negative/p2_contract.sh
+syntax ok: tools/ci/negative/p3_model.sh
+syntax ok: tools/ci/negative/p4_offline.sh
+syntax ok: tools/ci/negative/p5_package.sh
+syntax ok: tools/preflight/preflight.sh
+
+$ python3 -m py_compile 各脚本
+py_compile ok
+
+$ gh auth status
+You are not logged into any GitHub hosts. To log in, run: gh auth login

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-26 开工门确认（M0）· C1–C4 全绿清单 + 范围锁定 · Xfast</title>
+<meta name="description" content="判定规则：C1–C4 全部 🟢 方可开 M0；出现 🟡 时由 ARCH 在 12-31 18:00 前判定「补齐后放行」或「升级用户」。不得把 🟡 写成 🟢。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#docs">项目文档 / Docs</a><span>/</span>
+    <span class="mono">T-26-m0-gate-readiness.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">docs</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-26 开工门确认（M0）· C1–C4 全绿清单 + 范围锁定</h1>
+    <p class="doc-desc">判定规则：C1–C4 全部 🟢 方可开 M0；出现 🟡 时由 ARCH 在 12-31 18:00 前判定「补齐后放行」或「升级用户」。不得把 🟡 写成 🟢。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/docs/T-26-m0-gate-readiness.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/docs/T-26-m0-gate-readiness.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="docs/T-26-m0-gate-readiness.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">docs/T-26-m0-gate-readiness.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.9 KB <span class="muted">(7055 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">901aa72f11f63bb996a0ef6c152b9e773cb24ac25701f4636119c70bd92e901b</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务 ID</td>
+<td>T-26（D6，12-31 18:00）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>架构师 + 产品经理（ARCH 主签，PM 副署并负责升级；Q12）</td>
+</tr>
+<tr class="odd">
+<td>产出物</td>
+<td>M0 开工确认（签字）+ C1–C4 全绿清单</td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>设计文档 §7.5（C1–C4）、§7.2（范围表）、§7.0.1（签字）、§7.0.5（CR）、Q10 / Q12</td>
+</tr>
+<tr class="odd">
+<td>本文件定位</td>
+<td><strong>PM 侧准备件</strong>：把证据位、判据、签字栏摆好；「全绿」判定与签发权在 ARCH</td>
+</tr>
+<tr class="even">
+<td>版本</td>
+<td>v1.0（2026-12-27 预制；12-31 18:00 前按 T-24 / T-25 实际结果更新）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-c1c4-全绿清单每项必须有证据不接受应该没问题">1. C1–C4 全绿清单（每项必须有证据，不接受「应该没问题」）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>前置条件（判据原文要点）</th>
+<th>责任人</th>
+<th>证据要求</th>
+<th>当前状态</th>
+<th>证据位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td>设计 v1.0 在 12-31 前签字，D0–D6 完成</td>
+<td>ARCH</td>
+<td>文档头部 <code>v1.0 / Signed</code>；§8.2 待确认区为空；ADR-001…012 齐全；T-01 冻结声明</td>
+<td>🟢 <strong>绿</strong>（2026-12-27 已签）</td>
+<td>设计文档头部 + §7.0.1 + §8.2</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td>允许 12-31 前完成<strong>非 <code>src/</code></strong> 环境准备（建私有仓库、CI 空跑、runner 配额、组织权限）</td>
+<td>BUILD</td>
+<td>T-24 预检四项（runner 配额 / UPX pin / 组织权限 / 镜像可达）<strong>每项有截图或命令输出，无「待确认」</strong></td>
+<td>🟡 <strong>待证据</strong>（Q10 已批准，实际就绪由 T-24 12-31 12:00 出具）</td>
+<td><code>T-24</code> 预检 checklist</td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td>≥5 人当天并行（W1–W5），ARCH + TPM 专职协调</td>
+<td>PM</td>
+<td>T-25 值班表：每班 ≥5 人到岗；W1–W6 owner 明确</td>
+<td>🟡 <strong>条件绿</strong>（排班已出 5+5 位；真实姓名/联系方式待 12-31 15:00 补录）</td>
+<td><code>docs/T-25-roster-and-handover.md</code> §2、§3</td>
+</tr>
+<tr class="even">
+<td>C4</td>
+<td>20:30 有唯一 go/no-go 决策人</td>
+<td>ARCH + PM</td>
+<td>值班表标注 <code>ARCH-0</code> 唯一签发、<code>PM-0</code> 副署并负责升级；20:30 门禁在岗</td>
+<td>🟢 <strong>机制已定</strong>（Q12 结论 + T-25 排班）</td>
+<td><code>T-25</code> §2 全程岗、§3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定规则</strong>：C1–C4 <strong>全部 🟢</strong> 方可开 M0；出现 🟡 时由 ARCH 在 12-31 18:00 前判定「补齐后放行」或「升级用户」。<strong>不得把 🟡 写成 🟢</strong>。</p>
+<hr />
+<h2 id="2-72-范围表锁定scope-beta0-v1">2. §7.2 范围表锁定（<code>SCOPE-beta.0-v1</code>）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>交付项</th>
+<th>本版口径（锁定，不再讨论）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>公开仓库 + 分支保护 + CI P0–P2 绿</td>
+<td><code>github.com/xfast-tools/xfast</code>；PR 必过 P0/P1/P2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>CLI：<code>analyze</code> / <code>licenses</code> / <code>--version</code> / <code>--format {yaml,json}</code></td>
+<td>退出码 0–4 有测试</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>YAML v1 契约</td>
+<td>schema 通过 + 两次运行逐字节相同</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>React 12 条 A 级规则（async 6 / bundle 4 / rerender 2）</td>
+<td>每条 predicates + span + impact + 出处</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>模型 Router + React Discriminator ≈ 1.5–2k 节点</td>
+<td><code>.xfd</code> v1 可加载，<code>decision_path</code> 可输出</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>三平台 slim 产物</td>
+<td>win-x64（UPX）/ linux-x64（musl+UPX）/ mac-arm64（ad-hoc，未 UPX）；QG3 允许矩阵发布</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>合规物资</td>
+<td>5 份 MIT 全文 + NOTICE 内嵌；PSF 段占位说明</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>发布物资</td>
+<td>SHA256SUMS / SBOM / 未压缩 zip / RELEASE.md（标注 Q11 三项）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>锁定声明</strong>：</p>
+<ul>
+<li>08:00 M0 全员确认时，以 <code>SCOPE-beta.0-v1</code> 为唯一引用版本；口头确认逐项过一遍八项 + 七门。</li>
+<li><strong>10:00 后任何新增需求一律进 beta.1 清单</strong>（R11），不在当日讨论。</li>
+<li>八项之外不新增交付；七门判据不放宽（唯一降级路径 = 发 <code>v0.8.0-alpha.0</code>）。</li>
+</ul>
+<hr />
+<h2 id="3-开工门前置校验12-31-1800-当场逐项打勾">3. 开工门前置校验（12-31 18:00 当场逐项打勾）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>校验项</th>
+<th>判据</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>T-24 预检全绿</td>
+<td>四项均有证据，无「待确认」</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>T-25 值班表定稿</td>
+<td>≥5 人/班；姓名与联系方式已补录</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>T-02 六方回执</td>
+<td>6/6 已签（<code>docs/T-02-six-party-signoff.md</code>）</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>T-27 三套公告模板就绪</td>
+<td>正常 / 降级 alpha / 撤稿 三套可 5 分钟内出稿</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>CR 台账</td>
+<td>§7.0.5 无未决 CR；若有，列明并说明是否影响判据</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>无 <code>src/</code> 代码</td>
+<td>12-31 前仓库无业务实现代码（Q10 边界）</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Q13+ 登记</td>
+<td>无新增待确认问题（§8.2「待确认」为空）</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-q13-待确认问题登记开工门前必须为空">4. Q13+ 待确认问题登记（开工门前必须为空）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>提出方</th>
+<th>问题</th>
+<th>是否影响开工</th>
+<th>owner</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>—</td>
+<td>—</td>
+<td>无</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>若出现新问题：从 <strong>Q13</strong> 起编号写入设计文档 §8.2（ARCH 维护）；影响 §7.2/§7.4 的，按 §7.0.5 CR 处理，<strong>不得在开工门现场口头改判据</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="5-m0-开工确认可直接粘贴到公告交接单的文本">5. M0 开工确认（可直接粘贴到公告/交接单的文本）</h2>
+<pre class="text"><code>M0 开工门确认（2027-01-01 08:00 GMT+8）
+
+依据：Xfast v0.8.0-beta 总体设计 v1.0（Signed，2026-12-27）
+范围表版本：SCOPE-beta.0-v1（§7.2 八项必交付，判据未修改）
+质量门：QG1–QG7 按 §7.4 执行；唯一降级路径为发 v0.8.0-alpha.0
+
+C1 设计签字：通过（2026-12-27 六方签字，C1 关闭）
+C2 非 src 环境准备（Q10）：&lt;通过 / 附条件通过：…&gt;
+C3 人力与并行（≥5 人 / W1–W5 + W6）：&lt;通过 / 附条件通过：…&gt;
+C4 唯一 go/no-go 签发人（20:30，ARCH）：通过（PM 副署并负责升级）
+
+范围锁定：08:00 全员确认 SCOPE-beta.0-v1；10:00 后新增需求进 beta.1 清单。
+开工门结论：&lt;GO / NO-GO / 附条件 GO（条件：…，解除时点：…）&gt;
+
+签发（唯一）：架构师 ______________  时间 __:__
+副署（升级责任）：产品经理 ______________  时间 __:__</code></pre>
+<hr />
+<h2 id="6-pm-侧签字与升级职责">6. PM 侧签字与升级职责</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PM 副署范围</td>
+<td>范围表 <code>SCOPE-beta.0-v1</code> 与 §2.2 Out 边界；对外口径（只发 slim / 无 apply / mac 未签名）</td>
+</tr>
+<tr class="even">
+<td>PM 升级责任</td>
+<td>C2 未全绿 → 12-31 12:00 后立即升级 ARCH；C3 人到岗不足 → 触发 T-25 §6 降级排班并报 ARCH；T-02 回执缺失 → 升级 ARCH + 用户</td>
+</tr>
+<tr class="odd">
+<td>PM 不做的</td>
+<td>不签 go/no-go（Q12）；不改判据；不宣布 C2/C3 绿（须有证据）</td>
+</tr>
+<tr class="even">
+<td>副署栏</td>
+<td>产品经理：______________　时间：______________　备注：______________</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-验收自检对照任务板-t-26">7. 验收自检（对照任务板 T-26）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>任务板验收标准</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>产出物：M0 开工确认（签字）</td>
+<td>模板就绪，<strong>待 12-31 18:00 签</strong></td>
+<td>§5 文本 + §6 签字栏</td>
+</tr>
+<tr class="even">
+<td>产出物：C1–C4 全绿清单</td>
+<td>已出（C1 🟢 / C2 🟡 待 T-24 / C3 🟡 待补录 / C4 🟢）</td>
+<td>§1</td>
+</tr>
+<tr class="odd">
+<td>C1 / C2（Q10）/ C3、C4（Q12）全绿</td>
+<td><strong>未满足</strong>：C2、C3 依赖 T-24 与 T-25 实际结果</td>
+<td>§1、§3</td>
+</tr>
+<tr class="even">
+<td>§7.2 范围表锁定</td>
+<td>满足（<code>SCOPE-beta.0-v1</code>，内容 = §7.2 原文）</td>
+<td>§2</td>
+</tr>
+<tr class="odd">
+<td>无 Q13+</td>
+<td>满足（当前为空）</td>
+<td>§4</td>
+</tr>
+<tr class="even">
+<td>依赖 T-24、T-25</td>
+<td>T-25 已出（待补录）；T-24 待 12-31 12:00</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>阻塞上报</strong>：C2 与 C3 的绿灯分别卡在 T-24（BUILD）与 T-25 姓名/到岗补录（PM + 各角色）。若 12-31 12:00 T-24 未全绿，PM 立即升级 ARCH（按 §7.0.4 依赖风险表），由 ARCH 在 18:00 前决定「补齐放行 / 附条件 GO / NO-GO」。</p>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-25-roster-and-handover.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-25 两班值班表 + 交接单</span></a><a class="pn-item pn-right" href="announcements/00-selection-guide.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-27 公告模板 · 选用指南与通用规则</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-013 彩排工具链 pin 与体积单位口径 · Xfast</title>
+<meta name="description" content="上下文：T-19 runbook v0.2 的 R-05/R-06 取 4.2.4（我按&quot;稳定版&quot;假设写的）；T-14 的 preflight.sh 与 ci.yml 已 pin 5.0.2，并给出两个平台的 sha256（ddc26540… linux、1cff6d6e… win），且当日实…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#design">设计 / Design</a><span>/</span>
+    <span class="mono">adr-013-toolchain-pin-and-size-unit.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">design</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>ADR-013 彩排工具链 pin 与体积单位口径</h1>
+    <p class="doc-desc">上下文：T-19 runbook v0.2 的 R-05/R-06 取 4.2.4（我按&quot;稳定版&quot;假设写的）；T-14 的 preflight.sh 与 ci.yml 已 pin 5.0.2，并给出两个平台的 sha256（ddc26540… linux、1cff6d6e… win），且当日实…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/design/adr-013-toolchain-pin-and-size-unit.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/design/adr-013-toolchain-pin-and-size-unit.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="design/adr-013-toolchain-pin-and-size-unit.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">design/adr-013-toolchain-pin-and-size-unit.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">4.1 KB <span class="muted">(4221 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">11e0765b37c57af788da2a069ec8a0433bd238c505106953bc89e8ece8888d20</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>状态</td>
+<td><strong>已接受（2026-12-27 18:30，架构师签发）</strong></td>
+</tr>
+<tr class="even">
+<td>决策人</td>
+<td>架构师；联署：构建发布（D-1、D-2 均为其实现侧）、测试（D-2 涉 QG5 读数）</td>
+</tr>
+<tr class="odd">
+<td>依据</td>
+<td>设计 §7.4 QG5、§6.2 体积预算；T-14 <code>spec/ci-stages.md</code> §3.6/§6/§7；T-17 <code>spec/quality-gates.md</code> §5；T-18 <code>spec/budget-assertions.md</code> §1</td>
+</tr>
+<tr class="even">
+<td>CR</td>
+<td>CR-006（UPX pin 5.0.2）、CR-007（8 MiB 字节口径）</td>
+</tr>
+<tr class="odd">
+<td>性质</td>
+<td>均为<strong>口径澄清</strong>，不是判据放宽；阈值的数值含义一经裁定不得再变</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="d-1upx-pin-取-502放弃-424">D-1：UPX pin 取 <strong>5.0.2</strong>（放弃 4.2.4）</h2>
+<p><strong>上下文</strong>：T-19 runbook v0.2 的 R-05/R-06 取 4.2.4（我按"稳定版"假设写的）；T-14 的 <code>preflight.sh</code> 与 <code>ci.yml</code> 已 pin 5.0.2，并给出两个平台的 sha256（<code>ddc26540…</code> linux、<code>1cff6d6e…</code> win），且当日实测可下载、<code>run_negatives.sh</code> 在 5.0.2 下跑通全部负例。</p>
+<table>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>优点</th>
+<th>缺点</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A：统一 5.0.2（构建实测值）</td>
+<td>与 <code>ci.yml</code>/<code>preflight.sh</code>/负例日志同源；有 sha256 与实测证据；压缩比读数已用 5.0.2 取得</td>
+<td>5.x 的 <code>--lzma</code> 输出与 4.x 不同，历史体积数据不可直接比较</td>
+<td>✅ 采用</td>
+</tr>
+<tr class="even">
+<td>B：统一 4.2.4（我的假设）</td>
+<td>更"保守"</td>
+<td><strong>无任何实测证据</strong>；与 <code>preflight.sh</code> 冲突；改它要重跑三平台出包与负例</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>决策</strong>：全链路（CI、preflight、runbook、T-21/T-24）唯一 pin = <strong>UPX 5.0.2</strong>，参数 <code>--best --lzma</code>，版本号必须进断言日志（T-18 M2）。</p>
+<p><strong>后果与约束</strong></p>
+<ol type="1">
+<li>体积基线只能与同版本读数比较；<code>budget-assertions.md</code> §7 的演练读数即 5.0.2，可直接作为方法验证。</li>
+<li><strong>换版本 = 换压缩比 = 可能改变 QG5 结论</strong>，属 S 级变更，须提 CR 并由构建发布重跑 §7.2 体积门后生效；彩排与正式发布之间<strong>禁止</strong>换 pin。</li>
+<li>sha256 以 <code>preflight.sh</code> 内 pin 表为唯一来源，架构师不另存副本（避免两处漂移）；M0 当天 07:30 由 preflight 复核一次。</li>
+</ol>
+<hr />
+<h2 id="d-28-mib-按-2²⁰--8388608-字节-解释">D-2：8 MiB 按 <strong>2²⁰ = 8,388,608 字节</strong> 解释</h2>
+<p><strong>上下文</strong>：设计 §2.3/§7.4 只写"≤ 8 MB"，未规定 10⁶ 还是 2²⁰；差 388,608 B（4.85%）。</p>
+<table>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>语义</th>
+<th>影响</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A：8 MiB = <strong>8,388,608 B</strong></td>
+<td>二进制单位</td>
+<td>与已落地的 <code>size_assert.py --limit-mib 8</code>、T-17 §5.1、T-14 §3.6、T-15 §8 一致</td>
+<td>✅ 采用</td>
+</tr>
+<tr class="even">
+<td>B：8 MB = 8,000,000 B</td>
+<td>十进制单位</td>
+<td>更紧 4.85%；但与三份已交付规格的工具/日志不一致，需改工具与全部读数</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>决策</strong>：门禁 8 MiB ≡ <strong>8,388,608 字节</strong>；冷启动 250 ms（Win/Linux）/150 ms（macOS）不变。日志同时打印 MiB 与 MB 两个换算（<code>QG5 size gate: &lt;label&gt; &lt;mib&gt; MiB (&lt;mb&gt; MB)</code>），避免读者误读。</p>
+<p><strong>为什么这不构成"放宽"</strong></p>
+<ol type="1">
+<li>基线从未定义单位，<strong>不存在被放宽的既有判据</strong>；这是首次澄清，且第一次落纸即冻结。</li>
+<li>澄清方向被三份已交付规格（T-14/T-15/T-17）与工具实现共同锁定；反向选择会临时改工具并作废当日全部读数，在 3 天内属引入新风险而非提高严谨性。</li>
+<li>若将来要收紧到 8,000,000 B，按 §7.0.5 走 CR（MINOR），不得由任意一方在发布前口头更改。</li>
+</ol>
+<p><strong>补充约束（防"擦边过门"）</strong></p>
+<ul>
+<li>产物落在 <strong>(8,000,000, 8,388,608]</strong> 区间时，视为"擦线通过"：G4 记录表必须显式标注 <code>size_band: decafail_margin</code>，并在 20:30 go/no-go 材料中单列一行。</li>
+<li>该情形<strong>仍算通过</strong>（不降级），但必须触发 D1 降级路径的<strong>评估</strong>（是否砍子集），由 W6 在 go/no-go 时表态；不得静默发布。</li>
+</ul>
+<hr />
+<h2 id="3-一致性检查裁定后必须为真">3. 一致性检查（裁定后必须为真）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>检查</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>grep -rn '4\.2\.4' spec/ docs/</code></td>
+<td>仅在"修订史"出现（记录被取代），实现与 runbook 中为 0 处</td>
+</tr>
+<tr class="even">
+<td><code>grep -rn '8,000,000' spec/</code></td>
+<td>仅出现在本 ADR 的方案 B 与"擦线区间"定义中</td>
+</tr>
+<tr class="odd">
+<td><code>size_assert.py --limit-mib 8</code> 的判定值</td>
+<td>8,388,608 B</td>
+</tr>
+<tr class="even">
+<td><code>preflight.sh</code> 的 UPX pin</td>
+<td>5.0.2 + 两平台 sha256</td>
+</tr>
+<tr class="odd">
+<td>QG5 判据本身</td>
+<td>未改动（≤ 8 MiB / 250 ms / 150 ms）</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="Xfast-v0.8.0-beta-design.html"><span class="pn-label">← 上一篇</span><span class="pn-title">Xfast v0.8.0-beta 总体设计</span></a><a class="pn-item pn-right" href="adr-014-rattle-handover-a-prime.html"><span class="pn-label">下一篇 →</span><span class="pn-title">ADR-014：rattle 交接形态裁定（A′：仅产物交接）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# 依赖与缓存（本仓库为纯静态站点，正常不会出现）
+node_modules/
+.cache/
+.parcel-cache/
+__pycache__/
+*.pyc
+
+# 本地预览与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+serve.log
+preview.log
+
+# 凭据类文件：不应出现在仓库中，防御性忽略
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+.netrc
+.npmrc
+.pypirc
+
+# 注意：raw/evidence/*.log 是 222 份公开文档快照的一部分（manifest.json 已收录），不要忽略。

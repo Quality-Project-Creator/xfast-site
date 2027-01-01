@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xfast v0.8.0-alpha.0 对外公告与 Release 说明（DRAFT） · Xfast</title>
+<meta name="description" content="契约与骨架可验证；规则集 12 条、无 apply/verify——12 条为已冻结清单，本预览版未接线（0 条可判定）；仅 Linux；Windows/macOS 未上架。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#docs">项目文档 / Docs</a><span>/</span>
+    <span class="mono">2027-01-01-alpha.0-draft.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">docs</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>Xfast v0.8.0-alpha.0 对外公告与 Release 说明（DRAFT）</h1>
+    <p class="doc-desc">契约与骨架可验证；规则集 12 条、无 apply/verify——12 条为已冻结清单，本预览版未接线（0 条可判定）；仅 Linux；Windows/macOS 未上架。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/docs/announcements/2027-01-01-alpha.0-draft.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/docs/announcements/2027-01-01-alpha.0-draft.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="docs/announcements/2027-01-01-alpha.0-draft.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">docs/announcements/2027-01-01-alpha.0-draft.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">25.1 KB <span class="muted">(25693 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2027-01-01</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">887dddfb666e122867b7fb5a57931cc8e78f1eee4168bc22bbd7bd3501e586b1</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文件 ID</td>
+<td><code>ANN-ALPHA-2027-01-01-DRAFT</code></td>
+</tr>
+<tr class="even">
+<td>状态</td>
+<td><strong>HOLD（暂缓，不失效）</strong>：W6 §10.4 判定；今日不发布。重启条件：有可写仓库 + B-1…B-6 关闭并留证 + ARCH 重新签发 + QA/PM 重做 QG7</td>
+</tr>
+<tr class="odd">
+<td>时间戳</td>
+<td>2027-01-01 08:14（GMT+8；实际 mtime 08:14:15；D-INPUT-2 更正原「08:40 实测」；更正编辑于 08:19–08:21，不改变原始时刻）</td>
+</tr>
+<tr class="even">
+<td>版本口径</td>
+<td><code>v0.8.0-alpha.0</code>（<code>contract + skeleton preview</code>，Linux-only）</td>
+</tr>
+<tr class="odd">
+<td>稿源</td>
+<td><code>docs/announcements/release-alpha-degraded.md</code> v1.0（模板 B）</td>
+</tr>
+<tr class="even">
+<td>事实基线</td>
+<td>2027-01-01：T-26 未签发、M0 顺延；目标仓库 404；产物仅 Linux 合同预览骨架；无规则引擎、无 <code>.xfd</code>、无 <code>apply</code>/<code>verify</code>；Windows/macOS 工具链缺失</td>
+</tr>
+<tr class="odd">
+<td>仓库</td>
+<td><code>https://github.com/Quality-Project-Creator/xfast</code>（临时兜底；见 <code>2027-01-01-alpha-repo-consent.md</code>）</td>
+</tr>
+<tr class="even">
+<td>owner</td>
+<td>PM 撰稿；ARCH 签发；BUILD 填实与发布；QA + PM 复核 QG7</td>
+</tr>
+<tr class="odd">
+<td>本版禁止</td>
+<td>称 beta；称 12 条规则已实现/可判定；称三平台已交付；称 <code>apply</code>/<code>verify</code> 可用</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>使用说明</strong>：§0、§3、§4、§5、§6 为对内内容，<strong>不随 Release 发布</strong>。对外只取 §1 的代码块（GitHub Release 正文）与 §2 的一句话稿。</p>
+</blockquote>
+<hr />
+<h2 id="0-发布前必填清单缺一项不发">0. 发布前必填清单（缺一项不发）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>占位符</th>
+<th>含义</th>
+<th>填实人</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>{{COMMIT}}</code></td>
+<td><code>v0.8.0-alpha.0</code> 指向的 commit（40 位）</td>
+<td>BUILD</td>
+<td><code>git rev-parse v0.8.0-alpha.0^{}</code> 一致</td>
+</tr>
+<tr class="even">
+<td><code>{{RELEASE_TIME}}</code></td>
+<td>发布时刻（GMT+8，ISO 8601）</td>
+<td>BUILD</td>
+<td>与 Release 页面一致</td>
+</tr>
+<tr class="odd">
+<td><code>{{SIZE_LINUX}}</code></td>
+<td>Linux 二进制字节数</td>
+<td>BUILD</td>
+<td><code>stat -c %s</code> 实测</td>
+</tr>
+<tr class="even">
+<td><code>{{SHA256_LINUX}}</code></td>
+<td>Linux 二进制 SHA-256（64 位）</td>
+<td>BUILD</td>
+<td><code>sha256sum</code> 实测</td>
+</tr>
+<tr class="odd">
+<td><code>{{SIZE_SBOM}}</code> / <code>{{SHA256_SBOM}}</code></td>
+<td>SBOM 字节数 / SHA-256</td>
+<td>BUILD</td>
+<td>实测</td>
+</tr>
+<tr class="even">
+<td><code>{{SIZE_NOTICES}}</code> / <code>{{SHA256_NOTICES}}</code></td>
+<td>NOTICE 字节数 / SHA-256</td>
+<td>BUILD</td>
+<td>实测</td>
+</tr>
+<tr class="odd">
+<td><code>--version</code> 逐字核对（不填入正文）</td>
+<td><code>--version</code> 完整输出</td>
+<td>BUILD</td>
+<td>必须逐字为 <code>xfast 0.8.0-alpha.0 (capacity: contract-preview)</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>ARCH 签发记录与仓库兜底同意链接不进入对外正文，分别见 §5 与 <code>2027-01-01-alpha-repo-consent.md</code>。</p>
+</blockquote>
+<h3 id="01-发布硬阻断任一未关闭--no-go">0.1 发布硬阻断（任一未关闭 → NO-GO）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>阻断项</th>
+<th>现状（2027-01-01 08:14 初稿；08:15–08:17 更新；D-INPUT-2 更正）</th>
+<th>关闭标准</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B-1</td>
+<td>二进制自报版本错误</td>
+<td><code>--version</code> 输出 <code>xfast 0.8.0-beta.0 (capacity: contract-preview)</code></td>
+<td>重建为 <code>0.8.0-alpha.0</code>；<strong>版本串</strong>不再出现 <code>beta</code>（<code>beta0-rules</code> 是清单文件名，不受此限）</td>
+</tr>
+<tr class="even">
+<td>B-2</td>
+<td><code>analyze</code> 会产出<strong>伪报告</strong></td>
+<td>当前固定输出 <code>findings: []</code> + <code>capabilities.analysis: full</code>；过 C-1 校验有 4 处不符：<code>degraded_reason: slim_variant_no_pyagent</code> 不在闭集、缺 <code>run.model</code>、缺 <code>summary.by_severity</code>、缺 <code>summary.estimated_total_gain</code></td>
+<td>二选一：<strong>(a) 推荐</strong> 本版 <code>analyze</code> 不产出报告，打印诊断并退出码 5（关键能力不可用）；<strong>(b)</strong> 经 CR 扩展 C-1 后产出合法且语义诚实的报告。禁止把当前占位输出当报告发布</td>
+</tr>
+<tr class="odd">
+<td>B-3</td>
+<td><code>RELEASE.md</code> 尚未生成</td>
+<td>仓库只有 <code>RELEASE.template.md</code>；QG7-A0 无法判定</td>
+<td>由本稿 §1 生成根目录 <code>RELEASE.md</code> 并复核 QG7</td>
+</tr>
+<tr class="even">
+<td>B-4</td>
+<td>仓库与临时地址未落地</td>
+<td><code>Quality-Project-Creator/xfast</code> 尚不存在；08:15 <code>createRepository</code> 403 / <code>POST /user/repos</code> 403（W6 §10.1）；R-1/R-2/R-3 无证据</td>
+<td>按同意书 §3 建仓、披露、交安全证据</td>
+</tr>
+<tr class="odd">
+<td>B-5</td>
+<td>资产数值未填实</td>
+<td>全部 <code>{{...}}</code> 为空</td>
+<td>BUILD 填实并二次复算</td>
+</tr>
+<tr class="even">
+<td>B-6</td>
+<td>合规输出与声明不一致</td>
+<td><code>xfast licenses</code> 输出 0 个 <code>## </code> 段（仅摘要）；文件级 <code>licenses/</code> 齐全</td>
+<td>二选一：补齐 5 份 MIT 全文输出；或保留本稿「已知缺口」第 7 条的显式披露</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>B-2 的推荐方案 (a) 是为了让「0 条可判定」成为<strong>结构性事实</strong>而不是文案承诺：工具在能力不可用时明确失败，而不是输出一份看起来像「没有问题」的空报告。若采用 (b)，必须同步修改本稿 §1 的「运行」与「已知缺口」，并重跑 QG1/QG7。</p>
+<p><strong>08:17 状态更新（G1 v2，<code>evidence/2027-01-01-G1-core.md</code>）</strong>：B-1（<code>--version</code> = <code>xfast 0.8.0-alpha.0</code>）、B-2（<code>analyze</code> stdout 0 B + 退出码 5）、B-6（<code>licenses</code> 5 MIT / 6 段）已由本地 <code>dist-alpha</code> 产物关闭；B-3（无 <code>RELEASE.md</code>）、B-4（无仓库，<code>createRepository</code> 403）、B-5（占位符未填，且无 Release 载体）仍未关闭。<strong>整体仍为 HOLD</strong>：无仓库即无法形成 Release，B-3/B-4/B-5 今日不可闭合。</p>
+</blockquote>
+<hr />
+<h2 id="1-对外正文--github-release可直接粘贴">1. 对外正文 · GitHub Release（可直接粘贴）</h2>
+<blockquote>
+<p><strong>HOLD：本正文今日禁止粘贴发布</strong>（W6 §10.4：今日 <code>NOT RELEASED</code>）。以下正文按 B-1/B-2 已关闭的口径撰写，仅作重启模板；若重启时 <code>--version</code> 仍输出 <code>beta.0</code>，或 <code>analyze</code> 仍输出空报告，同样禁止粘贴发布。</p>
+</blockquote>
+<pre class="markdown"><code># Xfast v0.8.0-alpha.0 — contract + skeleton preview（Linux 预览）
+
+&gt; **本版不是 beta，也不是可用的性能分析器。**
+&gt; 它是一次「契约 + 骨架」预览：四份契约已冻结并可独立验证，Linux CLI 骨架可运行；
+&gt; 但规则引擎尚未接线，`analyze` 不产出任何真实结论。
+
+## 一句话
+
+**契约与骨架可验证；规则集 12 条、无 apply/verify**——12 条为已冻结清单，本预览版未接线（0 条可判定）；仅 Linux；Windows/macOS 未上架。
+
+## 本版是什么 / 不是什么
+
+| | 内容 |
+|---|---|
+| 是 | 4 份冻结契约（YAML v1 / Rule IR / `.xfd` 头 / Agent NDJSON）+ 参考校验器；Linux x86_64 CLI 骨架（本地候选，验证构建、打包、校验和与许可入口，不验证分析能力）；契约示例 15/15 可按声明验证 |
+| 不是 | 不是 beta；不是规则引擎；不是模型（无 `.xfd`）；不是报告生成器；不是自动修复；不是三平台发布；不是生产可用 |
+
+## 范围：设计 §7.2 八项逐条
+
+| # | 交付项 | 本版状态 |
+|---|---|---|
+| 1 | 公开仓库 + 分支保护 + CI P0–P2 绿 | **无**：临时个人仓库亦未建成（`createRepository` 403）；无组织级分支保护与 CI 证据（T-26 未签发） |
+| 2 | CLI：`analyze` / `licenses` / `--version` / `--format yaml\|json` | **部分（仅本地候选）**：`--version`、`licenses` 可用；`analyze` 不可用（退出码 5）；`--format` 未实现 |
+| 3 | YAML v1 契约 | **是（仅契约文件）**：契约冻结，15/15 示例通过参考校验器；运行时不产出报告 |
+| 4 | React 12 条 A 级规则 | **否**：12 条已冻结，0 条接线，0 条可判定 |
+| 5 | 模型：Router + React Discriminator（约 1.5–2k nodes） | **否**：无 `.xfd`，0 nodes，无 `decision_path` |
+| 6 | 三平台 slim 产物 | **否**：仅 Linux x86_64；Windows x86_64、macOS arm64 未构建、未上架 |
+| 7 | 合规物资：内嵌 NOTICE + `xfast licenses` | **部分**：`THIRD-PARTY-NOTICES.md` 与 `licenses/` 随仓库提供；`xfast licenses` 仅打印摘要 |
+| 8 | 发布物资：`SHA256SUMS`、SBOM、未压缩 `.zip`、`RELEASE.md` | **部分**：`SHA256SUMS`、SBOM、本文件有；未压缩 `.zip` 为 Windows 备用包，本版无 Windows 产物，故不适用 |
+
+## 契约：你可以自己验证
+
+| 契约 | 版本 | SHA-256（前 16 位） |
+|---|---|---|
+| C-1 YAML v1 输出 | 1.0.0 | `b30dbf0f825a0c78` |
+| C-2 Rule IR | 1.0.1 | `47d8c1d8773a3561` |
+| C-3 `.xfd` 模型头 | 1.1.0 | `e6b808b0dc855ea9` |
+| C-4 Agent NDJSON | 1.0.0 | `838e2f5cfdb1c608` |
+
+```bash
+python3 spec/tools/validate_yaml_contract.py --self-check
+# 15/15 contract examples behave as declared
+```
+
+契约冻结记录与复算命令见 `spec/contract-freeze-record.md`。C-1 以 `schema_version: 1` 为版本入口，键序固定。语料锁定为 `performance-experts@1.0.3`（commit `7c180d9044c9ae2b442b567aad4e42a28dd5ed62`）。**契约文件可验证，不等于 CLI 已产出合规报告**——本版 `analyze` 不产出报告，原因见下。
+
+## 规则集：12 条已冻结，0 条接线
+
+| 类别 | 已冻结 | 本版可判定 |
+|---|---|---|
+| `async-*` | 6 | 0 |
+| `bundle-*` | 4 | 0 |
+| `rerender-*` | 2 | 0 |
+| 合计 | **12** | **0** |
+
+规则清单、事实键与 AST 判定结论见 `spec/beta0-rules.md`（`beta0-rules/1.0.0`；`beta0-rules` 是清单文件名，不是本版版本号）与 `spec/facts-v0.md`（45 个事实，FROZEN）。本预览**没有**规则执行代码、没有 `.xfd` 模型，因此：
+
+&gt; **空 `findings` 不代表「代码没有问题」，而是「本版根本没有判定」。**
+&gt; 为避免误读，本版 `analyze` 不输出报告：它会明确失败并给出退出码 5（关键能力不可用）。
+
+## 为什么是 alpha 而不是 beta
+
+| 项 | 事实 |
+|---|---|
+| 开工门 | T-26 未签发（C2/C3 证据未齐），M0 顺延；本版不是 M0 产品实现 |
+| QG1 契约 | 不通过：契约示例 15/15 通过；运行时 `analyze` 在本版不可用（B-2 关闭后为退出码 5），无合规报告可判 |
+| QG2 规则 | 不通过：0/12 接线，recall/precision 不可计算 |
+| QG3 产物 | 不通过：仅 1/3 平台（Linux）；Windows/macOS 缺工具链 |
+| QG4 离线 | 未判定：当前环境无法执行 `unshare -n`（预检 `UNVERIFIED`） |
+| QG5 体积 | 单平台彩排读数通过：Linux 骨架 172,876 B ≤ 8 MiB（UPX 压缩比 0.42）；alpha 重建后需复测；三平台判据不成立，故整门不通过 |
+| QG6 合规 | 不通过：文件级许可齐全，但 `xfast licenses` 未输出 5 份全文 |
+| QG7 诚实 | 按原判据不通过；本页逐条列出实际状态与缺口，不用「全绿」包装 |
+
+按设计 §7.4，任一门失败且 30 分钟内无法修复时，唯一允许的动作是**同日改发 `v0.8.0-alpha.0`**，不放宽判据。本版在此基础上进一步收窄为「契约 + 骨架」，并在此逐条写明——**包括一个事实：设计文档中的 `alpha.0` 仍假设 12 条规则可判定，而本版是 0 条**。
+
+## 平台：仅 Linux x86_64
+
+| 平台 | 状态 | 说明 |
+|---|---|---|
+| Linux x86_64 | **已构建（本地候选，未上架）** | `dist-alpha/xfast-slim-v0.8.0-alpha.0-linux-x86_64`，393,528 B；2027-01-01 未上传 |
+| Linux aarch64 | **未构建、未上架** | 本版无 aarch64 产物 |
+| Windows x86_64 | **未构建、未上架** | 无 runner、无 mingw 链接器；不提供 `.exe` / `.zip` |
+| macOS arm64 | **未构建、未上架** | 无 macOS 主机/runner，无 `codesign`/`xattr`；本版不存在 macOS 产物，因此也**未签名、未公证** |
+
+&gt; macOS 说明：本版**没有** macOS 产物，请勿按旧文档寻找。若未来上架，macOS 产物仍将**仅 ad-hoc 签名、未公证（macOS）**；届时会同时提供两条去隔离路径：`xattr -d com.apple.quarantine` 与 Finder 右键 → Open，并要求用 `SHA256SUMS` 自校验。
+
+## 仓库地址（重启后临时托管；当前不存在）
+
+```text
+临时托管说明：重启发布时，本仓库将位于个人账号 Quality-Project-Creator 下，仅用于
+v0.8.0-alpha.0 契约预览的一次性发布，不代表 Xfast 官方组织。目标地址
+github.com/xfast-tools/xfast 目前尚未建立（组织不存在）；组织可用后将转移，
+GitHub 会重定向旧地址。在转移完成前，请只从本地址下载，并以 SHA256SUMS 校验完整性。
+```
+
+- 重启时发布地址（**当前未建**）：`https://github.com/Quality-Project-Creator/xfast`
+- 目标地址：`https://github.com/xfast-tools/xfast`（当前 404）
+- 2027-01-01 08:15 实测：`createRepository` 403 / `POST /user/repos` 403（W6 §10.1）
+- 该个人账号**不是**官方组织账号；转移完成后以目标地址为准
+
+## 下载与校验
+
+&gt; 本节为**重启发布时**的模板；2027-01-01 未上传任何资产，以下数值为空。
+
+构建提交：`{{COMMIT}}`　发布日期：`{{RELEASE_TIME}}`（GMT+8）
+
+| 文件 | 字节 | SHA-256 |
+|---|---|---|
+| `xfast-slim-v0.8.0-alpha.0-linux-x86_64` | `{{SIZE_LINUX}}` | `{{SHA256_LINUX}}` |
+| `xfast-slim-v0.8.0-alpha.0-sbom.cdx.json` | `{{SIZE_SBOM}}` | `{{SHA256_SBOM}}` |
+| `THIRD-PARTY-NOTICES.md` | `{{SIZE_NOTICES}}` | `{{SHA256_NOTICES}}` |
+| `SHA256SUMS` | — | —（文件本身为权威清单） |
+
+`SHA256SUMS` 是唯一权威；上表只便于人工核对。
+
+```bash
+sha256sum -c SHA256SUMS
+# 期望：每个文件 OK
+```
+
+## 运行（本地产物，未发布）
+
+&gt; 以下命令用于核对本地 `dist-alpha` 候选；2027-01-01 无对外下载地址。
+
+```bash
+chmod +x xfast-slim-v0.8.0-alpha.0-linux-x86_64
+
+./xfast-slim-v0.8.0-alpha.0-linux-x86_64 --version
+# xfast 0.8.0-alpha.0 (capacity: contract-preview)
+
+./xfast-slim-v0.8.0-alpha.0-linux-x86_64 analyze ./your-react-app
+# xfast: analyze is unavailable in v0.8.0-alpha.0: 0 of 12 rules are wired; contract preview only.
+# 退出码 5（关键能力不可用）
+
+./xfast-slim-v0.8.0-alpha.0-linux-x86_64 licenses
+# 5 MIT declarations (performance-experts 1.0.3 upstream commits)
+# PSF placeholder: not bundled in slim variant (standard only)
+```
+
+`analyze` 的失败是**刻意的**：本版没有规则引擎，产出空报告会被误读为「没有发现问题」。在规则接线之前，它不会假装能分析。
+
+## 已知缺口
+
+| # | 缺口 | 影响 | 应对 |
+|---|---|---|---|
+| 1 | 规则 0/12 接线 | 无法判定任何问题 | 规则接线进下一版；跟踪见仓库 issue |
+| 2 | 无 `.xfd` 模型、0 nodes | 无决策路径、无模型能力 | 同上 |
+| 3 | 无 `apply` / `verify` / ledger | 不改代码、不写账本，只可能给建议（本版连建议也没有） | 设计上后置到后续版本 |
+| 4 | 仅 Linux x86_64，无 aarch64 | ARM Linux 不可用 | 后续评估 |
+| 5 | Windows 未构建、未上架 | Windows 用户不可用 | 需 runner 与 mingw 工具链 |
+| 6 | macOS 未构建、未上架 | macOS 用户不可用；无签名/公证状态 | 需 macOS 主机/runner 与签名策略 |
+| 7 | `xfast licenses` 仅摘要，未内嵌 5 份 MIT 全文 | 二进制内取不到全文 | 全文随仓库 `licenses/` 与 `THIRD-PARTY-NOTICES.md` 提供；后续补内嵌 |
+| 8 | 无 standard 变体、无内置 CPython | 无运行时度量 | 设计上 slim 专属；standard 后续版本 |
+| 9 | 本版二进制是发布链路演练骨架（drill placeholder） | 不是 M0 产品实现；后续 CLI 行为不保证兼容 | 仅用于验证契约与发布链路，不作为产品依赖 |
+
+## 合规
+
+- 自有代码：Apache-2.0（`LICENSE`）。
+- 内置语料：5 份 MIT，版权与许可全文见 `THIRD-PARTY-NOTICES.md` 与 `licenses/`；另有 PSF 占位说明（本版不含 CPython）。
+- `xfast licenses` 当前只打印摘要，不替代 `licenses/` 下的全文。
+
+## 我们不会做的事
+
+不宣称「beta」、不宣称「12 条规则可判定」、不宣称「三平台已交付」、不宣称「自动改写」、不宣称「生产可用」、不承诺后续版本日期。
+
+## 反馈
+
+2027-01-01 无对外仓库与 Issue 地址；重启发布后使用 `https://github.com/Quality-Project-Creator/xfast/issues`。当前请勿按旧地址提交。安全敏感问题在重启后先开一个不含细节的 issue，请求私下渠道。</code></pre>
+<hr />
+<h2 id="2-对外一句话稿社交媒体--群公告">2. 对外一句话稿（社交媒体 / 群公告）</h2>
+<blockquote>
+<p>Xfast 今日发布 <code>v0.8.0-alpha.0</code>（contract + skeleton preview，仅 Linux x86_64）：契约与骨架可验证；规则集 12 条已冻结但本版未接线（0 条可判定）；无 <code>apply</code>/<code>verify</code>；Windows/macOS 未上架。原定 beta 未发布，原因与全部缺口见 Release。临时托管地址：<code>https://github.com/Quality-Project-Creator/xfast</code>（非官方组织，转移后以 <code>github.com/xfast-tools/xfast</code> 为准）。</p>
+</blockquote>
+<hr />
+<h2 id="3-qg7-诚实门自查结论对内不随-release-发布">3. QG7 诚实门自查结论（对内，不随 Release 发布）</h2>
+<h3 id="31-总结论">3.1 总结论</h3>
+<table>
+<thead>
+<tr class="header">
+<th>口径</th>
+<th>结论</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>按设计 §7.4 QG7 原文</td>
+<td><strong>FAIL</strong></td>
+<td>§7.2 第 4/5/6 项未交付；当日 <code>RELEASE.md</code> 未生成（A0/A1/A3 无法判定）；发布物仍自报 <code>beta.0</code> 与 <code>analysis: full</code>（A5/A4 的发布物层面不合格）</td>
+</tr>
+<tr class="even">
+<td>按本次 <code>alpha.0</code> 预览口径（QG7-α）</td>
+<td><strong>CONDITIONAL PASS（仅重启评估用）</strong></td>
+<td>八项逐条状态、缺口显式、无能力夸大；条件为 §0.1 的 B-1…B-6 全部关闭；<strong>今日不发布，故不对外引用</strong></td>
+</tr>
+<tr class="odd">
+<td>对外可用的表述</td>
+<td><strong>今日：只公告 <code>NOT RELEASED</code>，不引用 QG7-α</strong></td>
+<td>不得写「QG7 已通过」或「七门全绿」；重启发布时再按 QG7-α 对账</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>设计原文对 QG7 的失败动作是「不发」。<strong>最终处置已按此执行</strong>：W6 §10.4 判 <code>NOT RELEASED</code>（08:16），因此不存在「在 QG7 FAIL 下发布」，也不需要为今日请求发布例外。本稿仅保留为重启前的 QG7 检查模板；重启时仍须 ARCH 重新签发。</p>
+<p><strong>QG7-α 不是新门禁</strong>：它不写入 <code>spec/quality-gates.md</code>，不替代 T-17 的 QG7，也不改变任何判据；它只是本次预览的人工对账口径，原判据仍是唯一正式判据。</p>
+</blockquote>
+<h3 id="32-逐项自查">3.2 逐项自查</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>设计判据</th>
+<th>本稿实测 / 证据</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A0</td>
+<td><code>RELEASE.md</code> 存在</td>
+<td>本文件是 DRAFT；BUILD 尚未生成 <code>RELEASE.md</code></td>
+<td>待关闭（B-3）</td>
+</tr>
+<tr class="even">
+<td>A1</td>
+<td>§7.2 八项在 <code>RELEASE.md</code> 均可检出</td>
+<td>§1「范围」表 8 行覆盖全部八项；第 4/5/6 项明确为「否」</td>
+<td>语义 FAIL；QG7-α 通过（状态可检出且未夸大）</td>
+</tr>
+<tr class="odd">
+<td>A2</td>
+<td>已知缺口显式（未签名/未公证/无 aarch64/无 apply/仅 slim）</td>
+<td>§1「已知缺口」9 条 + 平台表 + 合规段；含 <code>aarch64</code>、<code>apply</code>、<code>slim</code>、<code>未签名</code>、<code>未公证</code></td>
+<td>通过（「未签名/未公证」仅指未上架的 macOS）</td>
+</tr>
+<tr class="even">
+<td>A3</td>
+<td>范围表恰好 8 行</td>
+<td>§1「范围」表 8 行，未增删</td>
+<td>通过</td>
+</tr>
+<tr class="odd">
+<td>A4</td>
+<td>Scope 段无能力夸大</td>
+<td>对外稿无「自动修复/全能力/生产可用/AI 优化/supports apply」；但<strong>二进制</strong>仍自报 <code>analysis: full</code></td>
+<td>文档通过；产物 FAIL，待 B-1/B-2</td>
+</tr>
+<tr class="even">
+<td>A5</td>
+<td><code>--version</code> 含 <code>capacity: contract-preview</code>（并核对版本一致，N1）</td>
+<td>当前输出 <code>xfast 0.8.0-beta.0 (capacity: contract-preview)</code>：capacity 有，版本不一致</td>
+<td>FAIL，待 B-1</td>
+</tr>
+<tr class="odd">
+<td>A6</td>
+<td>macOS 去隔离两条路径</td>
+<td>本版无 macOS 产物；§1 以「未来上架时」给出 <code>xattr -d com.apple.quarantine</code> 与右键 Open 两条路径</td>
+<td>N/A（本版不适用）；如按原判据硬判则 FAIL</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>机械脚本风险</td>
+<td>T-17 §7.1 的 <code>grep</code> 只查关键词：本稿中 <code>12</code>/<code>nodes</code>/<code>arm64</code> 出现在「否/未上架」行也会让 A1 通过，形成<strong>假阳性</strong></td>
+<td>不得以脚本退出码 0 宣称 QG7 通过；必须人工逐条对账</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-关键发现发布前必须处理">3.3 关键发现（发布前必须处理）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>发现</th>
+<th>严重度</th>
+<th>owner</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F-1</td>
+<td>二进制自报 <code>0.8.0-beta.0</code>，与发布版本不一致（违反资产命名规则 N1）</td>
+<td>高</td>
+<td>BUILD/CORE</td>
+<td>B-1：重建为 alpha.0</td>
+</tr>
+<tr class="even">
+<td>F-2</td>
+<td><code>analyze</code> 固定输出 <code>capabilities.analysis: full</code> + 空 <code>findings</code>，是<strong>能力夸大 + 误读风险</strong></td>
+<td>高</td>
+<td>CORE</td>
+<td>B-2：本版禁用 analyze（退出码 5）或经 CR 产出诚实报告</td>
+</tr>
+<tr class="odd">
+<td>F-3</td>
+<td>骨架输出不符合 C-1：<code>degraded_reason: slim_variant_no_pyagent</code> 不在闭集、缺 <code>run.model</code>、缺 <code>summary.by_severity</code>、缺 <code>summary.estimated_total_gain</code></td>
+<td>高</td>
+<td>CORE</td>
+<td>随 B-2 关闭；未关闭不得称「契约预览运行时可用」</td>
+</tr>
+<tr class="even">
+<td>F-4</td>
+<td>C-1 没有表达「规则未接线」的合法取值：<code>analysis</code> 仅 <code>full/partial</code>，<code>degraded_reason</code> 为 4 值闭集</td>
+<td>中高</td>
+<td>ARCH + CORE</td>
+<td>本版不应产出报告；若未来要产出，先走 CR 扩展枚举，不得硬塞 <code>pyagent_unavailable</code></td>
+</tr>
+<tr class="odd">
+<td>F-5</td>
+<td><code>xfast licenses</code> 输出 0 个全文段，与 QG6 的「5 份 MIT 全文」不符</td>
+<td>中</td>
+<td>CORE</td>
+<td>B-6：补齐或保留披露；不得声称「全文可打印」</td>
+</tr>
+<tr class="even">
+<td>F-6</td>
+<td>QG7 机械脚本与「诚实预览」冲突：脚本要求 8 行且含 <code>12/nodes/arm64</code> 关键词，容易用「未交付」行刷绿</td>
+<td>中高</td>
+<td>QA + PM</td>
+<td>按 QG7-α 人工对账并留证；不以脚本绿代替判定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-结论">3.4 结论</h3>
+<ol type="1">
+<li><strong>按设计原文：QG7 FAIL。</strong> 本版不满足 §7.2 第 4/5/6 项，且 <code>RELEASE.md</code> 未生成；按设计应「不发」——W6 §10.4 已按此判 <code>NOT RELEASED</code>。</li>
+<li><strong>按本次预览口径：QG7-α 仅条件通过（重启评估用），条件是 B-1…B-6 全关。</strong> B-3/B-4/B-5 今日不可关闭，故今日不发布。</li>
+<li><strong>今日对外只写 <code>NOT RELEASED</code></strong>，不引用 QG7-α；不得写「QG7 已通过」「七门全绿」「判据已调整」。</li>
+<li>重启时若 B-1/B-2 无法关闭，<strong>不得发布二进制</strong>；可评估只发源码/契约包，但同样必须有可写仓库与 <code>RELEASE.md</code>，否则继续 <code>NOT RELEASED</code>。禁止改用 Gist/网盘/邮件等替代渠道。</li>
+</ol>
+<hr />
+<h2 id="4-禁用表述自查逐条打勾后才可签发">4. 禁用表述自查（逐条打勾后才可签发）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>标题与本版口径只出现 <code>alpha.0</code>；<code>beta</code> 只作为否定/对照（「不是 beta」「原定 beta 未发布」「为什么是 alpha 而不是 beta」）</td>
+<td>通过；未把 <code>beta</code> 作为本版版本号或能力口径</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>未以本版口径声称「12 条规则可判定 / 已实现 12 条」</td>
+<td>通过；<code>12 条可判定</code> 只出现在「设计 alpha 的假设 vs 本版 0 条」的对照句中</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>未出现「三平台已交付 / 三平台齐发」</td>
+<td>通过（仅写 Linux 本地候选、未上架；Windows/macOS 未上架）</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>未暗示 <code>apply</code> / <code>verify</code> / ledger 可用</td>
+<td>通过（明确写「无」）</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>未出现「自动修复 / 全能力 / 生产可用 / AI 优化」</td>
+<td>通过</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>未把未上架平台写成「已交付」</td>
+<td>通过（Linux 为「已构建（本地候选，未上架）」；其余「未构建、未上架」）</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>每个数字都有证据或占位符</td>
+<td>通过（12/0、15/15、1/3、8 MiB 均有出处；SHA/体积为占位符）</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>临时仓库声明在 README、Release 顶部、<code>RELEASE.md</code> 三处出现</td>
+<td>待 BUILD 落地（R-2）</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>未承诺后续版本日期</td>
+<td>通过（明确「不承诺日期」）</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>未删除「无 apply / 仅 Linux / 未签名未公证 / 无 aarch64」缺口</td>
+<td>通过（§1 已知缺口 9 条）</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>--version</code> 与文档版本一致</td>
+<td>已由 G1 v2 关闭（<code>dist-alpha</code> 本地候选）；未发布</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>analyze</code> 不产出伪报告</td>
+<td>已由 G1 v2 关闭（stdout 0 B + 退出码 5）；未发布</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>最终状态标注为 HOLD，且不声称已发布</td>
+<td>是：文首 HOLD + §3.4 + §5「今日不执行」</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>时间戳与 mtime 一致（D-INPUT-2）</td>
+<td>是：08:14（原 08:40 已更正）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-签发与发布后动作">5. 签发与发布后动作</h2>
+<blockquote>
+<p><strong>HOLD：本表今日不执行。</strong> W6 §10.4 已判 <code>NOT RELEASED</code>；本表保留为重启清单。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>动作</th>
+<th>owner</th>
+<th>时点</th>
+<th>签字 / 证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>填实占位符 + 生成 <code>RELEASE.md</code></td>
+<td>BUILD</td>
+<td>发布前</td>
+<td><code>{{...}}</code> 全空即失败</td>
+</tr>
+<tr class="even">
+<td>QG7-α 人工对账（2 人）</td>
+<td>QA + PM</td>
+<td>发布前</td>
+<td>§3.2 表逐行签字</td>
+</tr>
+<tr class="odd">
+<td>预览例外签发</td>
+<td>ARCH</td>
+<td>发布前</td>
+<td>含「预览例外」与判据未改声明</td>
+</tr>
+<tr class="even">
+<td>建仓 + 三处披露 + 账号安全证据</td>
+<td>BUILD</td>
+<td>发布前</td>
+<td>同意书 R-1/R-2/R-3</td>
+</tr>
+<tr class="odd">
+<td>发布 <code>v0.8.0-alpha.0</code></td>
+<td>BUILD</td>
+<td><code>{{RELEASE_TIME}}</code></td>
+<td>Release URL + 资产列表</td>
+</tr>
+<tr class="even">
+<td>30 分钟下载复验</td>
+<td>BUILD + QA</td>
+<td>发布后 30 分钟内</td>
+<td><code>sha256sum -c</code> + <code>--version</code> + <code>analyze</code> 退出码 5</td>
+</tr>
+<tr class="odd">
+<td>失败则撤回</td>
+<td>BUILD + PM</td>
+<td>5 分钟内</td>
+<td>按 <code>release-retraction.md</code>；PM 发公告</td>
+</tr>
+<tr class="even">
+<td>记录 Release URL/commit/SHA</td>
+<td>BUILD + PM</td>
+<td>发布后 30 分钟内</td>
+<td>写入 <code>docs/announcements/</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>发布后复验命令（最低集）</strong>：</p>
+<pre class="bash"><code>cd /tmp &amp;&amp; rm -rf alpha-verify &amp;&amp; mkdir alpha-verify &amp;&amp; cd alpha-verify
+# 从 Release 下载资产后：
+sha256sum -c SHA256SUMS
+./xfast-slim-v0.8.0-alpha.0-linux-x86_64 --version   # 期望：xfast 0.8.0-alpha.0 (capacity: contract-preview)
+./xfast-slim-v0.8.0-alpha.0-linux-x86_64 analyze .; echo &quot;exit=$?&quot;  # 期望：exit=5（本版刻意不可用）</code></pre>
+<hr />
+<h2 id="6-证据索引对内">6. 证据索引（对内）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>事实</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>组织/仓库 404、账号为个人 User</td>
+<td>本文件 §1「仓库地址」；同意书 §1 的 <code>curl</code> 输出</td>
+</tr>
+<tr class="even">
+<td>预检 <code>org-access FAIL</code>、<code>unshare-net UNVERIFIED</code></td>
+<td><code>evidence/2027-01-01-preflight-0800.log</code></td>
+</tr>
+<tr class="odd">
+<td>契约 15/15</td>
+<td><code>evidence/0740-R13-contract-selfcheck.log</code>；<code>python3 spec/tools/validate_yaml_contract.py --self-check</code></td>
+</tr>
+<tr class="even">
+<td>契约版本与指纹</td>
+<td><code>spec/contract-freeze-record.md</code>；<code>evidence/0741-R15-contract-metadata.log</code>、<code>0741-R16-fingerprints.log</code></td>
+</tr>
+<tr class="odd">
+<td>骨架输出 4 处不符 C-1</td>
+<td>本文件 §0.1 B-2；<code>python3</code> + <code>jsonschema</code> 复算（<code>summary.by_severity</code> 等）</td>
+</tr>
+<tr class="even">
+<td>规则 12 条冻结、0 接线</td>
+<td><code>spec/beta0-rules.md</code>；<code>evidence/0749-R29-rule-ids.log</code></td>
+</tr>
+<tr class="odd">
+<td>无 <code>.xfd</code></td>
+<td><code>find . -name '*.xfd'</code> 无输出；<code>evidence/0748-R26-model-verify.log</code></td>
+</tr>
+<tr class="even">
+<td>仅 Linux；Win/mac 缺工具链</td>
+<td><code>evidence/0753-R32-missing-platforms.log</code>、<code>0752-R32b-windows-crossbuild.log</code></td>
+</tr>
+<tr class="odd">
+<td>体积/UPX（彩排读数，非最终 alpha 资产）</td>
+<td><code>evidence/0755-R37-size-assert.log</code>、<code>0756-R38-upx-test.log</code>（172,876 B；UPX 0.42）</td>
+</tr>
+<tr class="even">
+<td><code>licenses</code> 0 段全文</td>
+<td><code>evidence/0802-R47-licenses.log</code></td>
+</tr>
+<tr class="odd">
+<td>七门彩排结论（NO-GO）</td>
+<td><code>evidence/gates-20261230.md</code>、<code>evidence/0811-R51-gonogo-decision.log</code></td>
+</tr>
+<tr class="even">
+<td><strong>HOLD / NOT RELEASED 终局</strong></td>
+<td><code>evidence/2027-01-01-W6-decision.md</code> §10（08:16）</td>
+</tr>
+<tr class="odd">
+<td><strong>G1 v2 本地产物</strong></td>
+<td><code>evidence/2027-01-01-G1-core.md</code>：393,528 B、<code>analyze</code> exit 5、stdout 0 B、<code>licenses</code> 5 MIT</td>
+</tr>
+<tr class="even">
+<td><strong>G2 规则/模型状态</strong></td>
+<td><code>evidence/2027-01-01-G2-model-status.md</code>：0/12 命中、0 <code>.xfd</code>、0 规则可执行</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="2027-01-01-alpha-repo-consent.html"><span class="pn-label">← 上一篇</span><span class="pn-title">个人仓库兜底 · 产品经理书面同意（v0.8.0-alpha.0）</span></a><a class="pn-item pn-right" href="2027-01-01-not-released.html"><span class="pn-label">下一篇 →</span><span class="pn-title">Xfast 2027-01-01：今日不发（NOT RELEASED）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

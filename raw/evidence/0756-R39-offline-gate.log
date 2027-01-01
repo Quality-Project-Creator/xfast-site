@@ -1,0 +1,21 @@
+### T-19 彩排 | R-39 离线门（unshare -rn：A0 自检 + 无网络运行）
+### start: 2026-12-30T07:34:34+08:00  (GMT+8: 2026-12-30 07:34:34)
+### cmd  : bash -c 
+set -e
+unshare -rn sh -c "
+  if timeout 3 bash -c \"exec 3<>/dev/tcp/1.1.1.1/443\" 2>/dev/null; then echo QG4-A0: FAIL 网络可达; exit 1; else echo QG4-A0: PASS netns 内网络不可达; fi
+  ./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 analyze tests/fixtures/react-mini >/dev/null && echo QG4-A1: PASS (react-mini)
+  ./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 analyze tests/fixtures/react-mini --format json >/dev/null && echo QG4-A1b: json 出口 PASS
+  ./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 licenses >/dev/null && echo QG4-A2: licenses PASS
+  ./out/xfast-slim-v0.8.0-beta.0-linux-x86_64 --version >/dev/null && echo QG4-A2b: --version PASS
+"
+echo "--- 6 例覆盖情况 ---"
+ls -d tests/fixtures/react-* | wc -l
+
+### ---- output ----
+QG4-A0: PASS netns 内网络不可达
+sh: 3: Syntax error: "(" unexpected
+### ---- end ----
+### exit: 2
+### end  : 2026-12-30T07:34:34+08:00  (GMT+8: 2026-12-30 07:34:34)
+### VERDICT-HINT: non-zero

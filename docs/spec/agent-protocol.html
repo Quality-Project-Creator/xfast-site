@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xfast Agent 协议 v1（NDJSON over stdio） · Xfast</title>
+<meta name="description" content="1. 一行一个 JSON 对象（NDJSON）；stdout 只允许协议帧，诊断日志只走 stderr（设计 §4.4 协议纯净性）。 2. 字段以 T-11 冻结卡 C-4 为准：请求 v/id/cmd/target/budgetms/collect，成功 v/id/ok=true/data…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">agent-protocol.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>Xfast Agent 协议 v1（NDJSON over stdio）</h1>
+    <p class="doc-desc">1. 一行一个 JSON 对象（NDJSON）；stdout 只允许协议帧，诊断日志只走 stderr（设计 §4.4 协议纯净性）。 2. 字段以 T-11 冻结卡 C-4 为准：请求 v/id/cmd/target/budgetms/collect，成功 v/id/ok=true/data…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/agent-protocol.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/agent-protocol.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/agent-protocol.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/agent-protocol.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">14.3 KB <span class="muted">(14624 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">838e2f5cfdb1c6089ac55a9142db03ede5c28bf67745f61b9c84235877bd5e37</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-10（NDJSON 协议 v1）</td>
+</tr>
+<tr class="even">
+<td>版本</td>
+<td><strong>frozen 1.0.0</strong>（原字面 <code>agent-protocol-v1.0（冻结候选）</code>，CR-009 统一为机器可读形式）</td>
+</tr>
+<tr class="odd">
+<td>状态</td>
+<td><strong>架构师已签（2026-12-27）</strong>；Rust 核心联署待签（12-28 20:00）</td>
+</tr>
+<tr class="even">
+<td>元数据</td>
+<td><code>x-xfast-contract: contract_id=C-4 / name=agent-protocol / version=1.0.0 / status=frozen / frozen_at=2026-12-27</code></td>
+</tr>
+<tr class="odd">
+<td>owner</td>
+<td>架构师（协议语义/降级策略） + Rust 核心（实现约束/错误处理）</td>
+</tr>
+<tr class="even">
+<td>截止</td>
+<td>2026-12-28 20:00</td>
+</tr>
+<tr class="odd">
+<td>依据</td>
+<td>设计 §3.4（外部进程适配器）、§4.2（pyagent 子进程 + 字段）、§4.5（capabilities 降级）、T-11 冻结卡 C-4</td>
+</tr>
+<tr class="even">
+<td>适用</td>
+<td><code>xfast-pyagent</code>（Nuitka standalone）与未来 <code>xfast-adapter-*</code> 外部进程；beta.0 只发 slim（不启动 pyagent），协议先冻结</td>
+</tr>
+</tbody>
+</table>
+<h2 id="0-设计约束先写结论">0. 设计约束（先写结论）</h2>
+<ol type="1">
+<li><strong>一行一个 JSON 对象</strong>（NDJSON）；stdout 只允许协议帧，诊断日志只走 stderr（设计 §4.4 协议纯净性）。</li>
+<li><strong>字段以 T-11 冻结卡 C-4 为准</strong>：请求 <code>v/id/cmd/target/budget_ms/collect</code>，成功 <code>v/id/ok=true/data</code>，失败 <code>v/id/ok=false/err{code,message}</code>。本文件只做<strong>增量可选字段</strong>（<code>synthetic</code>、<code>data.partial</code>），并登记为 v1.1 MINOR，不改既有语义。</li>
+<li><strong>失败即降级，不崩溃</strong>：预算超限、硬超时、崩溃、被杀软删除都不得让 <code>analyze</code> 失败；主机继续静态分析，并在 YAML <code>capabilities</code> 上显式降级。</li>
+<li><strong>不做双向流式</strong>：一次请求对应一次响应，按请求顺序返回；不做服务器推送、不做分片。</li>
+</ol>
+<h2 id="1-传输与分帧">1. 传输与分帧</h2>
+<table>
+<thead>
+<tr class="header">
+<th>规则</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>介质</td>
+<td>子进程 stdin / stdout（<code>Stdio::piped()</code>）</td>
+</tr>
+<tr class="even">
+<td>编码</td>
+<td>UTF-8，<strong>无 BOM</strong></td>
+</tr>
+<tr class="odd">
+<td>帧</td>
+<td>单个 JSON 对象 + <code>\n</code>（LF）；禁止 CRLF、禁止多行美化 JSON</td>
+</tr>
+<tr class="even">
+<td>单帧上限</td>
+<td><strong>1 MiB</strong>（含换行）；超限 → <code>protocol</code> 错误，主机杀进程并降级</td>
+</tr>
+<tr class="odd">
+<td>并发</td>
+<td>主机可连续写多个请求；代理<strong>必须按接收顺序</strong>逐条响应（单线程）</td>
+</tr>
+<tr class="even">
+<td>结束</td>
+<td>stdin EOF = 会话结束；代理应在 200 ms 内退出，退出码 0</td>
+</tr>
+<tr class="odd">
+<td>stderr</td>
+<td>自由文本，仅诊断；默认丢弃，<code>--verbose</code> 时转发到主机 stderr</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-会话生命周期">2. 会话生命周期</h2>
+<pre><code>host                                   agent
+ │  spawn(agent, stdin/stdout piped)     │
+ │ ── {&quot;v&quot;:1,&quot;id&quot;:&quot;h1&quot;,&quot;cmd&quot;:&quot;hello&quot;} ─► │   ① 握手（默认 3000 ms 超时）
+ │ ◄─ {&quot;v&quot;:1,&quot;id&quot;:&quot;h1&quot;,&quot;ok&quot;:true,...} ── │
+ │ ── profile（budget_ms） ────────────► │   ② 业务请求（可多次）
+ │ ◄─ 响应 / err ─────────────────────── │
+ │ ── {&quot;v&quot;:1,&quot;id&quot;:&quot;v1&quot;,&quot;cmd&quot;:&quot;version&quot;} ►│   ③ 可选：版本/能力复核
+ │ 关闭 stdin                            │   ④ 代理退出</code></pre>
+<p>硬性规则：</p>
+<ul>
+<li><strong>握手必做</strong>：会话第一个请求必须是 <code>hello</code>，超时 <strong>3000 ms</strong>。超时 → <code>degraded_reason=pyagent_unavailable</code>，<strong>重试不超过 1 次</strong>（C-4）。</li>
+<li><strong>能力门</strong>：<code>hello.data.cmds</code> 不含 <code>profile</code> → 本会话禁止发 <code>profile</code>，主机置 <code>measurement: unavailable</code>。</li>
+<li><strong>id 唯一</strong>：<code>id</code> 由主机生成，会话内唯一，匹配 <code>^[A-Za-z0-9._-]{1,32}$</code>；响应必须原样回带。重复 id / 未知 id → <code>protocol</code> 错误。</li>
+<li><strong>顺序响应</strong>：代理不得并发回包；响应 <code>id</code> 与队首不匹配 → <code>protocol</code> 错误并杀进程。</li>
+<li><strong>退出</strong>：主机优先关闭 stdin；代理 200 ms 内未退出则 SIGTERM，再 200 ms 后 SIGKILL。</li>
+</ul>
+<h2 id="3-请求host--agent">3. 请求（host → agent）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>约束</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>v</code></td>
+<td>int</td>
+<td>✅</td>
+<td>必须 <code>1</code></td>
+<td>不支持 → <code>protocol</code></td>
+</tr>
+<tr class="even">
+<td><code>id</code></td>
+<td>string</td>
+<td>✅</td>
+<td><code>^[A-Za-z0-9._-]{1,32}$</code>，会话内唯一</td>
+<td>请求关联 id</td>
+</tr>
+<tr class="odd">
+<td><code>cmd</code></td>
+<td>enum</td>
+<td>✅</td>
+<td><strong><code>hello</code> | <code>profile</code> | <code>version</code></strong></td>
+<td>命令集以 C-4 为准</td>
+</tr>
+<tr class="even">
+<td><code>target</code></td>
+<td>string</td>
+<td>profile 必填</td>
+<td>相对路径；禁止绝对路径/盘符/<code>..</code>；≤1024 字符</td>
+<td>被测入口（相对扫描根）</td>
+</tr>
+<tr class="odd">
+<td><code>budget_ms</code></td>
+<td>int</td>
+<td>可选</td>
+<td><code>100..60000</code>，缺省 <code>5000</code></td>
+<td>预算；到期由主机杀进程（§5）</td>
+</tr>
+<tr class="even">
+<td><code>collect</code></td>
+<td>array</td>
+<td>可选</td>
+<td>元素 ∈ <code>cProfile</code> | <code>tracemalloc</code>；≤2 项；缺省 <code>["cProfile"]</code></td>
+<td>采集器</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-命令语义">3.1 命令语义</h3>
+<table>
+<thead>
+<tr class="header">
+<th>cmd</th>
+<th>语义</th>
+<th>必带字段</th>
+<th>允许响应</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>hello</code></td>
+<td>握手/能力探测；不执行用户代码</td>
+<td>无</td>
+<td><code>ok:true</code> + <code>data</code></td>
+</tr>
+<tr class="even">
+<td><code>profile</code></td>
+<td>在预算内运行目标并采集</td>
+<td><code>target</code></td>
+<td><code>ok:true</code>（可 <code>data.partial=true</code>）或 <code>err</code></td>
+</tr>
+<tr class="odd">
+<td><code>version</code></td>
+<td>版本/协议复核</td>
+<td>无</td>
+<td><code>ok:true</code> + <code>data</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-请求拒绝">3.2 请求拒绝</h3>
+<table>
+<thead>
+<tr class="header">
+<th>情形</th>
+<th>错误码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>非 JSON / 多 JSON / 非对象 / 帧超限</td>
+<td><code>protocol</code></td>
+</tr>
+<tr class="even">
+<td><code>v != 1</code></td>
+<td><code>protocol</code></td>
+</tr>
+<tr class="odd">
+<td>未知 <code>cmd</code></td>
+<td><code>unsupported_target</code></td>
+</tr>
+<tr class="even">
+<td><code>target</code> 绝对路径 / 含 <code>..</code> / 超出扫描根 / 语言不支持</td>
+<td><code>unsupported_target</code></td>
+</tr>
+<tr class="odd">
+<td><code>budget_ms</code> / <code>collect</code> 越界</td>
+<td><code>protocol</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-响应agent--host">4. 响应（agent → host）</h2>
+<h3 id="41-成功">4.1 成功</h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>v</code></td>
+<td>int</td>
+<td>✅</td>
+<td><code>1</code></td>
+</tr>
+<tr class="even">
+<td><code>id</code></td>
+<td>string</td>
+<td>✅</td>
+<td>与请求一致</td>
+</tr>
+<tr class="odd">
+<td><code>ok</code></td>
+<td>bool</td>
+<td>✅</td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>data</code></td>
+<td>object</td>
+<td>✅</td>
+<td>按 <code>cmd</code> 定义，见 §4.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>profile.data</code>（C-4 冻结）</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>类型</th>
+<th>约束</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>wall_ms</code></td>
+<td>int</td>
+<td>≥0</td>
+<td>目标执行墙钟毫秒</td>
+</tr>
+<tr class="even">
+<td><code>top</code></td>
+<td>array</td>
+<td><strong>≤20 项</strong>，按 <code>cum_ms</code> 降序</td>
+<td>热点列表</td>
+</tr>
+<tr class="odd">
+<td><code>top[].func</code></td>
+<td>string</td>
+<td>≤128 字符，单行</td>
+<td>函数标识</td>
+</tr>
+<tr class="even">
+<td><code>top[].cum_ms</code></td>
+<td>number</td>
+<td>≥0</td>
+<td>累计耗时</td>
+</tr>
+<tr class="odd">
+<td><code>top[].ncalls</code></td>
+<td>int</td>
+<td>≥1</td>
+<td>调用次数</td>
+</tr>
+<tr class="even">
+<td><code>peak_mem_kb</code></td>
+<td>int | null</td>
+<td>≥0</td>
+<td>未采集/不可用为 <code>null</code></td>
+</tr>
+<tr class="odd">
+<td><code>partial</code></td>
+<td>bool</td>
+<td>可选，缺省 <code>false</code>（<strong>v1.1 增量</strong>）</td>
+<td><code>true</code> 表示结果不完整但可用</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>hello.data</code> / <code>version.data</code>（v1.1 增量，C-4 未冻结其形状）</strong></p>
+<pre class="json"><code>{&quot;agent_version&quot;:&quot;0.1.0&quot;,&quot;python&quot;:&quot;3.11.9&quot;,&quot;cmds&quot;:[&quot;hello&quot;,&quot;profile&quot;,&quot;version&quot;]}</code></pre>
+<p><code>version.data</code> 额外含 <code>protocol: "1"</code>。</p>
+<blockquote>
+<p><strong>禁止伪造</strong>：未采集的指标必须是 <code>null</code> 或缺失，<strong>不允许填 0</strong>。0 是有效测量值，会污染下游预算判定。</p>
+</blockquote>
+<h3 id="42-失败">4.2 失败</h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>v</code></td>
+<td>int</td>
+<td>✅</td>
+<td><code>1</code></td>
+</tr>
+<tr class="even">
+<td><code>id</code></td>
+<td>string</td>
+<td>✅</td>
+<td>与请求一致（主机合成记录可为被杀请求的 id）</td>
+</tr>
+<tr class="odd">
+<td><code>ok</code></td>
+<td>bool</td>
+<td>✅</td>
+<td><code>false</code></td>
+</tr>
+<tr class="even">
+<td><code>err</code></td>
+<td>object</td>
+<td>✅</td>
+<td><code>{code, message}</code></td>
+</tr>
+<tr class="odd">
+<td><code>err.code</code></td>
+<td>enum</td>
+<td>✅</td>
+<td><code>timeout</code> | <code>oom</code> | <code>unsupported_target</code> | <code>protocol</code> | <code>internal</code></td>
+</tr>
+<tr class="even">
+<td><code>err.message</code></td>
+<td>string</td>
+<td>✅</td>
+<td>英文、单行、≤200 字符、不含绝对路径</td>
+</tr>
+<tr class="odd">
+<td><code>synthetic</code></td>
+<td>bool</td>
+<td>可选（<strong>v1.1 增量，仅主机</strong>）</td>
+<td>主机侧合成记录标记；代理不得发送</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-四类消息budget--timeout--error--degraded">5. 四类消息（budget / timeout / error / degraded）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>类别</th>
+<th>触发方</th>
+<th>线上形态</th>
+<th>判定与动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>budget</strong></td>
+<td>主机</td>
+<td><code>ok:false</code> + <code>err.code=timeout</code>（<code>synthetic:true</code>）</td>
+<td>请求 <code>budget_ms</code> 到期：主机<strong>必须杀进程</strong>（Windows 结束进程树），并在 <strong>≤100 ms</strong> 内产出 <code>err.code=timeout</code>；不得无限等待</td>
+</tr>
+<tr class="even">
+<td><strong>timeout</strong></td>
+<td>主机</td>
+<td>同上，或握手超时</td>
+<td>首次 <code>hello</code> 超时默认 <strong>3000 ms</strong> → <code>degraded_reason=pyagent_unavailable</code>，重试 ≤1 次；<code>profile</code> 硬超时 = <code>budget_ms</code>（C-4），不再叠加宽限</td>
+</tr>
+<tr class="odd">
+<td><strong>error</strong></td>
+<td>代理/主机</td>
+<td><code>ok:false</code> + <code>err</code></td>
+<td>按 §5.1 分级：协议类终止会话；业务类仅本次降级；<code>err.message</code> 单行、≤200、英文、无绝对路径</td>
+</tr>
+<tr class="even">
+<td><strong>degraded</strong></td>
+<td>主机（能力）</td>
+<td>YAML <code>capabilities</code></td>
+<td>代理崩溃/被杀软删除/架构不符/解包失败 → <code>analyze</code> 继续静态模式；<code>measurement=degraded</code>（或 <code>unavailable</code>）+ 冻结的 <code>degraded_reason</code>；退出码不得为 5（除非用户显式 <code>--no-degrade</code>）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>degraded 与 error 的区别</strong>：能给出部分可用数据时用成功响应 + <code>data.partial=true</code>，<strong>不得</strong>用错误码丢掉可用结果；完全不可用时才由主机写降级能力。</li>
+<li><strong>YAML <code>degraded_reason</code> 是闭集</strong>（C-1 冻结）：<code>pyagent_unavailable</code> / <code>no_runtime_metrics_imported</code> / <code>pyagent_timeout</code> / <code>arch_mismatch</code>。协议码 → YAML 原因映射见 §5.2。</li>
+</ul>
+<h3 id="51-错误码表">5.1 错误码表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>code</th>
+<th>触发</th>
+<th>会话</th>
+<th>主机动作</th>
+<th>YAML <code>degraded_reason</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>timeout</code></td>
+<td>预算到期 / 握手超时</td>
+<td><strong>终止</strong>（进程被杀）</td>
+<td>杀进程；本次测量缺失</td>
+<td><code>pyagent_timeout</code>（握手超时用 <code>pyagent_unavailable</code>）</td>
+</tr>
+<tr class="even">
+<td><code>oom</code></td>
+<td>内存/CPU 超上限</td>
+<td><strong>终止</strong></td>
+<td>杀进程；本次测量缺失</td>
+<td><code>pyagent_unavailable</code></td>
+</tr>
+<tr class="odd">
+<td><code>unsupported_target</code></td>
+<td>未知 cmd / 语言或目标不支持</td>
+<td>继续</td>
+<td>丢弃该请求</td>
+<td><code>pyagent_unavailable</code></td>
+</tr>
+<tr class="even">
+<td><code>protocol</code></td>
+<td>非法帧 / 版本不符 / id 不匹配</td>
+<td><strong>终止</strong></td>
+<td>杀进程；降级</td>
+<td><code>pyagent_unavailable</code></td>
+</tr>
+<tr class="odd">
+<td><code>internal</code></td>
+<td>代理内部异常</td>
+<td>继续（代理存活）</td>
+<td>丢弃该请求</td>
+<td><code>pyagent_unavailable</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><code>arch_mismatch</code> 由主机在启动前判定（二进制架构与平台不符），不经过协议。</p>
+</blockquote>
+<h2 id="6-资源上限c-4-冻结">6. 资源上限（C-4 冻结）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>Linux / macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>地址空间</td>
+<td><code>RLIMIT_AS = 2 GiB</code></td>
+<td>Job Object 内存上限 2 GiB</td>
+</tr>
+<tr class="even">
+<td>CPU 时间</td>
+<td><code>RLIMIT_CPU = ceil(budget_ms/1000)+1</code> 秒</td>
+<td>Job Object <code>PerJobUserTimeLimit</code> 同值</td>
+</tr>
+<tr class="odd">
+<td>预算到期</td>
+<td>SIGKILL（≤100 ms 内产出 <code>timeout</code> 记录）</td>
+<td><code>TerminateProcess</code>（进程树）</td>
+</tr>
+<tr class="even">
+<td>子进程</td>
+<td>代理不得再 fork</td>
+<td>不得创建子进程</td>
+</tr>
+<tr class="odd">
+<td>文件写入</td>
+<td>只允许临时目录；不得写被测仓库</td>
+<td>同左</td>
+</tr>
+</tbody>
+</table>
+<p>代理侧必须：捕获异常转 <code>internal</code>（不把 traceback 打 stdout）；不读凭据环境变量；不联网；不跨会话缓存。</p>
+<h2 id="7-样例">7. 样例</h2>
+<p>NDJSON（可直接逐行解析）位于 <code>spec/examples/agent-protocol/</code>；T-11 核对用的 JSON 样例位于 <code>spec/examples/agent/</code>（2 组请求/响应）。</p>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>覆盖</th>
+<th>帧数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>01-ok.ndjson</code></td>
+<td>2 组：<code>hello</code> → 成功；<code>profile</code> → 成功</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><code>02-budget-timeout.ndjson</code></td>
+<td>budget 到期 → 主机合成 <code>timeout</code></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><code>03-degraded.ndjson</code></td>
+<td><code>profile</code> → 成功但 <code>partial=true</code>、<code>peak_mem_kb=null</code></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><code>04-error.ndjson</code></td>
+<td><code>profile</code> → <code>unsupported_target</code></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<pre class="json"><code>{&quot;v&quot;:1,&quot;id&quot;:&quot;h1&quot;,&quot;cmd&quot;:&quot;hello&quot;}
+{&quot;v&quot;:1,&quot;id&quot;:&quot;h1&quot;,&quot;ok&quot;:true,&quot;data&quot;:{&quot;agent_version&quot;:&quot;0.1.0&quot;,&quot;python&quot;:&quot;3.11.9&quot;,&quot;cmds&quot;:[&quot;hello&quot;,&quot;profile&quot;,&quot;version&quot;]}}
+{&quot;v&quot;:1,&quot;id&quot;:&quot;p1&quot;,&quot;cmd&quot;:&quot;profile&quot;,&quot;target&quot;:&quot;app.py&quot;,&quot;budget_ms&quot;:5000,&quot;collect&quot;:[&quot;cProfile&quot;,&quot;tracemalloc&quot;]}
+{&quot;v&quot;:1,&quot;id&quot;:&quot;p1&quot;,&quot;ok&quot;:true,&quot;data&quot;:{&quot;wall_ms&quot;:1830,&quot;top&quot;:[{&quot;func&quot;:&quot;parse_rows&quot;,&quot;cum_ms&quot;:1120,&quot;ncalls&quot;:1}],&quot;peak_mem_kb&quot;:41230}}</code></pre>
+<pre class="json"><code>{&quot;v&quot;:1,&quot;id&quot;:&quot;p2&quot;,&quot;cmd&quot;:&quot;profile&quot;,&quot;target&quot;:&quot;worker.py&quot;,&quot;budget_ms&quot;:2000,&quot;collect&quot;:[&quot;cProfile&quot;]}
+{&quot;v&quot;:1,&quot;id&quot;:&quot;p2&quot;,&quot;ok&quot;:false,&quot;synthetic&quot;:true,&quot;err&quot;:{&quot;code&quot;:&quot;timeout&quot;,&quot;message&quot;:&quot;agent killed at budget 2000 ms after 2003 ms&quot;}}</code></pre>
+<pre class="json"><code>{&quot;v&quot;:1,&quot;id&quot;:&quot;p3&quot;,&quot;cmd&quot;:&quot;profile&quot;,&quot;target&quot;:&quot;api/server.py&quot;,&quot;budget_ms&quot;:5000,&quot;collect&quot;:[&quot;cProfile&quot;,&quot;tracemalloc&quot;]}
+{&quot;v&quot;:1,&quot;id&quot;:&quot;p3&quot;,&quot;ok&quot;:true,&quot;data&quot;:{&quot;wall_ms&quot;:840,&quot;top&quot;:[],&quot;peak_mem_kb&quot;:null,&quot;partial&quot;:true}}</code></pre>
+<pre class="json"><code>{&quot;v&quot;:1,&quot;id&quot;:&quot;p4&quot;,&quot;cmd&quot;:&quot;profile&quot;,&quot;target&quot;:&quot;generated.jsx&quot;,&quot;budget_ms&quot;:5000,&quot;collect&quot;:[&quot;cProfile&quot;]}
+{&quot;v&quot;:1,&quot;id&quot;:&quot;p4&quot;,&quot;ok&quot;:false,&quot;err&quot;:{&quot;code&quot;:&quot;unsupported_target&quot;,&quot;message&quot;:&quot;target language is not supported&quot;}}</code></pre>
+<h2 id="8-与-c-4--设计-42-的字段对照">8. 与 C-4 / 设计 §4.2 的字段对照</h2>
+<table>
+<thead>
+<tr class="header">
+<th>C-4 冻结项</th>
+<th>本协议</th>
+<th>一致性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>v/id/cmd/target/budget_ms/collect</code></td>
+<td>同</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>cmd ∈ {hello, profile, version}</code></td>
+<td>同</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>成功 <code>v/id/ok=true/data</code></td>
+<td>同</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>profile.data = {wall_ms, top≤20, peak_mem_kb}</code></td>
+<td>同（<code>top</code> 按 <code>cum_ms</code> 降序）</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>失败 <code>v/id/ok=false/err{code,message}</code></td>
+<td>同</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>code ∈ {timeout, oom, unsupported_target, protocol, internal}</code></td>
+<td>同</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>budget 到期主机 SIGKILL 且 ≤100 ms 产出 <code>timeout</code></td>
+<td>§5</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>握手超时 3000 ms、重试 ≤1</td>
+<td>§2</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>降级由主机写 YAML <code>capabilities</code></td>
+<td>§5 / §5.2</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>增量字段登记（v1.1，属 MINOR，需架构师联署）</strong>：<code>synthetic</code>（主机）、<code>data.partial</code>（代理）、<code>hello/version.data</code> 形状。均为可选，旧消费者忽略即可；不改变 C-4 既有字段语义。</p>
+<h2 id="9-兼容与版本">9. 兼容与版本</h2>
+<ul>
+<li><code>v</code> 只在破坏性变更时递增；新增可选字段保持 <code>v:1</code>。</li>
+<li>主机遇 <code>v&gt;1</code> 响应 → <code>protocol</code> 终止会话（不尝试兼容解析）。</li>
+<li>代理不支持某 <code>collect</code> 项：不得报错，返回成功 + <code>data.partial=true</code> + 对应指标 <code>null</code>。</li>
+<li>不做身份认证（本机子进程，继承父进程权限）；不监听端口、不做 IPC socket。</li>
+<li>未识别字段必须忽略；未知 <code>cmd</code> 必须回 <code>unsupported_target</code>（不得静默成功）。</li>
+</ul>
+<h2 id="10-qa-可断言的契约供-t-16t-17">10. QA 可断言的契约（供 T-16/T-17）</h2>
+<ol type="1">
+<li><code>01-ok.ndjson</code> 逐行可 <code>JSON.parse</code>；请求/响应 <code>id</code> 一一对应且顺序一致；<code>top</code> 长度 ≤20。</li>
+<li><code>02-budget-timeout.ndjson</code>：<code>ok=false</code>、<code>synthetic=true</code>、<code>err.code=timeout</code>；记录在预算到期后 ≤100 ms 落地（用主机日志时间戳断言）。</li>
+<li><code>03-degraded.ndjson</code>：<code>ok=true</code>、<code>data.partial=true</code>、<code>peak_mem_kb=null</code>（<strong>不得</strong>用 0 冒充）；主机据此写 <code>measurement=degraded</code>、<code>degraded_reason=no_runtime_metrics_imported</code>。</li>
+<li><code>04-error.ndjson</code>：<code>err.code=unsupported_target</code>；会话可继续（后续请求仍能成功）。</li>
+<li>非法 NDJSON（多行/空行/非对象/超 1 MiB）→ 主机不 panic，<code>protocol</code> 终止会话并降级，<code>analyze</code> 退出码仍为 0/1。</li>
+<li>slim 变体（无 pyagent）→ <code>measurement: unavailable</code>、<code>degraded_reason: pyagent_unavailable</code>，退出码 0。</li>
+<li><code>hello</code> 3000 ms 无响应 → <code>pyagent_unavailable</code>，重试 ≤1 次（用假代理断言尝试次数）。</li>
+</ol>
+<h2 id="11-联署与变更">11. 联署与变更</h2>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>范围</th>
+<th>状态</th>
+<th>日期</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>架构师</td>
+<td>§0 约束、§5 四类消息、§6 资源上限、§9 版本策略</td>
+<td><strong>待签</strong>（12-28 20:00 前回执）</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Rust 核心</td>
+<td>§1–§4 帧/信封/数据、§7 样例、§10 可断言项</td>
+<td><strong>已签</strong>（v1.0）</td>
+<td>2026-12-27</td>
+</tr>
+</tbody>
+</table>
+<p>变更规则（设计 §7.0.5 / T-11 §5）：字段增删需<strong>架构师 + Rust 核心联署</strong>，并在本文件 <code>changelog</code> 记录；冻结后只允许新增可选字段（MINOR），不得改既有字段语义或错误码含义。</p>
+<h3 id="changelog">changelog</h3>
+<ul>
+<li>2026-12-27：v1.0 首版，与 T-11 C-4 对齐：命令集 <code>hello/profile/version</code>、错误键 <code>err</code>、5 个错误码、<code>top ≤20</code>、预算到期主机 SIGKILL + <code>timeout</code> 记录、握手 3000 ms 重试 ≤1。</li>
+<li>2026-12-27：登记 v1.1 增量可选字段 <code>synthetic</code>、<code>data.partial</code>、<code>hello/version.data</code> 形状（待架构师联署）。</li>
+</ul>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="agent-protocol-cosign.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-10 / C-4 联署记录（Rust 核心）</span></a><a class="pn-item pn-right" href="beta0-rules.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-06 beta.0 React 12 条规则选定（含 AST 判定结论）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公告模板 B：降级发布（v0.8.0-alpha.0 · contract + skeleton preview） · Xfast</title>
+<meta name="description" content="Xfast 是一个离线、单文件、可判定的性能工程工具箱：把性能专家文档编译成可执行规则， 用决策森林在 2C4G 机器上做「扫描 → 定位 → 建议」，不联网、不调用 LLM。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#docs">项目文档 / Docs</a><span>/</span>
+    <span class="mono">release-alpha-degraded.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">docs</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>公告模板 B：降级发布（v0.8.0-alpha.0 · contract + skeleton preview）</h1>
+    <p class="doc-desc">Xfast 是一个离线、单文件、可判定的性能工程工具箱：把性能专家文档编译成可执行规则， 用决策森林在 2C4G 机器上做「扫描 → 定位 → 建议」，不联网、不调用 LLM。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/docs/announcements/release-alpha-degraded.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/docs/announcements/release-alpha-degraded.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="docs/announcements/release-alpha-degraded.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">docs/announcements/release-alpha-degraded.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.9 KB <span class="muted">(7101 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">927ac2458a7de90166061b9bb6d2a4cbc1372b9a797077611e956897b02cd91c</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>模板 ID</td>
+<td><code>ANN-ALPHA</code> v1.0</td>
+</tr>
+<tr class="even">
+<td>使用时机</td>
+<td>21:00 前任一硬门（QG1–QG7）失败且 30 分钟内无法修复；由 ARCH 于 20:30 G6 或之后唯一签发降级</td>
+</tr>
+<tr class="odd">
+<td>版本号</td>
+<td><code>0.8.0-alpha.0</code>（同日、同仓库 <code>github.com/xfast-tools/xfast</code>，不另开仓库）</td>
+</tr>
+<tr class="even">
+<td>稿件定位</td>
+<td><strong>降口径，不降诚实</strong>：能力可以少说，不允许把没有的写上</td>
+</tr>
+<tr class="odd">
+<td>撰稿</td>
+<td>产品经理；签发 架构师；执行 构建发布</td>
+</tr>
+<tr class="even">
+<td>依据</td>
+<td>§7.4「唯一降级路径」、§7.1 判定表、§7.2 后置项、QG5/QG7</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-用本模板前必须填写的事实缺一项不许发">1. 用本模板前必须填写的事实（缺一项不许发）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>必填事实</th>
+<th>填</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>失败的硬门与判据原文</td>
+<td><code>&lt;QGx + 判据&gt;</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>失败证据（命令输出 / CI 链接 / 复现步骤）</td>
+<td><code>&lt;链接或一段输出&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>已尝试的修复与耗时（说明为何 30 分钟内修不动）</td>
+<td><code>&lt;…&gt;</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>实际规则条数（默认 12；若 QG2 触发降条数则填实际值 N）</td>
+<td><code>&lt;12 或 N&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>实际发布平台（矩阵发布时列出不上架平台与原因）</td>
+<td><code>&lt;win/linux/mac；不上架：…&gt;</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>降级签发人与时间</td>
+<td><code>ARCH-签名 / HH:MM</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-对外措辞--github-release-正文可直接粘贴">2. 对外措辞 · GitHub Release 正文（可直接粘贴）</h2>
+<pre class="markdown"><code># Xfast v0.8.0-alpha.0 — contract + skeleton preview
+
+&gt; 本版为**降级发布**。原定 `v0.8.0-beta.0` 因一道质量门未通过（见下方「为什么是 alpha」），
+&gt; 按既定规则改为同日、同仓库发布 `alpha.0`。**我们没有放宽判据，只是把口径降到了实际做到的位置。**
+
+Xfast 是一个离线、单文件、可判定的性能工程工具箱：把性能专家文档编译成可执行规则，
+用决策森林在 2C4G 机器上做「扫描 → 定位 → 建议」，不联网、不调用 LLM。
+
+## 本版真实能力（只写已验证的）
+
+- **规则集 12 条** React / Next.js 规则（`async-*` 6、`bundle-*` 4、`rerender-*` 2）——
+  *（若实际为 N 条：改写为「规则集 N 条（原定 12 条，因 QG2 未达标降为 N 条），分布：…」）*
+- **无 apply**：不提供 `apply` / `verify` / ledger；只输出只读 YAML 报告与 patch **建议**。
+- 只有 React / Next.js 一个栈；无 web / react-native / swiftui / python。
+- 只有 slim 变体（≤ 8 MB，不含 Python 度量代理）。
+- 三平台状态：Windows `&lt;已交付/未上架&gt;`、Linux `&lt;已交付/未上架&gt;`、macOS arm64 `&lt;已交付/未上架&gt;`（仅 ad-hoc 签名）。
+- 离线、无遥测、无联网。
+
+## 为什么是 alpha 而不是 beta
+
+| 项 | 内容 |
+|---|---|
+| 未通过的门 | `&lt;QGx：判据原文&gt;` |
+| 实测情况 | `&lt;一句话 + 证据链接&gt;` |
+| 为什么 30 分钟内修不动 | `&lt;…&gt;` |
+| 影响 | `&lt;哪些能力不可用；哪些照常可用&gt;` |
+
+按设计规则，任一门失败且 30 分钟内无法修复时，**唯一允许的动作**是改发 `alpha.0`——
+不允许为了赶上 21:00 而放宽判据或改写范围表。
+
+## 已知缺口
+
+| # | 缺口 | 影响 | 应对 |
+|---|---|---|---|
+| 1 | `&lt;QGx 未通过项&gt;` | `&lt;…&gt;` | 修复进 `&lt;beta.1 / 下一版&gt;`，跟踪 issue：`&lt;链接&gt;` |
+| 2 | macOS 仅 ad-hoc 签名、未公证 | 首次运行被 Gatekeeper 拦截 | 去隔离 + 自校验 `SHA256SUMS` |
+| 3 | 无 Linux aarch64、无 macOS x86_64 产物 | 这两类机器不可用 | 后续评估 |
+| 4 | UPX 可能触发杀软误报 | 安装被拦 | 使用未压缩 zip 备用包 |
+
+## 安装与校验
+
+```bash
+sha256sum -c SHA256SUMS        # macOS: shasum -a 256 -c SHA256SUMS
+./xfast analyze .
+./xfast --version              # 输出含 capacity: contract-preview</code></pre>
+<h3 id="macos-首次运行">macOS 首次运行</h3>
+<pre class="bash"><code>xattr -d com.apple.quarantine ./xfast   # 或在 Finder 中右键 → Open
+codesign -dv ./xfast 2&gt;&amp;1 | head -3     # 仅确认 ad-hoc 签名存在</code></pre>
+<h2 id="合规">合规</h2>
+<p>自有代码 Apache-2.0；内置 5 份 MIT 语料全文随包分发（<code>xfast licenses --format text</code>）； slim 变体不含 CPython，PSF 段为占位说明。</p>
+<h2 id="我们不会做的事">我们不会做的事</h2>
+<p>不宣称「完整 beta」、不宣称「全语言」、不宣称「自动改写」、不承诺 macOS 已签名。 本版的目的是让契约与管线<strong>可被验证</strong>，能力补齐在后续版本。</p>
+<pre><code>
+### 2.1 技术说明（对内核对用，逐项填实，不允许空）
+
+| 项 | 内容（填实） |
+|---|---|
+| 未通过门 | `&lt;QGx&gt;`：判据原文「…」 |
+| 实测输出 | `&lt;命令 + 输出片段&gt;`（附 CI 链接） |
+| 影响面 | `&lt;哪些能力不可用 / 哪些照常可用&gt;` |
+| 语料基线 | performance-experts 1.0.3，锁定 commit（`spec/corpus-manifest.yaml`） |
+| 规则集 | `&lt;12 或 N&gt;` 条（`spec/beta0-rules.md` 版本号：…） |
+| 契约 | `spec/yaml-v1.schema.json` / `rule-ir.schema.json` / `xfd-header.md` / `agent-protocol.md` |
+| 输出与退出码 | YAML v1 键序固定；退出码 0/1/2/3/4 |
+| 离线 / 体积 / 确定性 | `unshare -n` 跑通；slim ≤ 8 MB；两次运行逐字节相同（逐项注明是否已验） |
+| 复现 | 三平台冒烟日志 `&lt;链接&gt;`；未上架平台的失败日志 `&lt;链接&gt;` |
+
+---
+
+## 3. 对外措辞 · 一句话版
+
+&gt; Xfast 本日以 `v0.8.0-alpha.0` 发布（降级）：契约可运行、React 12 条规则可判定、三平台 slim 骨架；
+&gt; **不含 apply/verify**。原定 beta 因 `&lt;QGx&gt;` 未通过而按规则降级，判据未放宽，细节与缺口见 Release 说明。
+
+---
+
+## 4. 必须逐字出现的两句（QG7 诚实门要求）
+
+&gt; **「规则集 12 条、无 apply/verify」**
+&gt; **「仅 ad-hoc 签名、未公证（macOS）」**
+
+若规则数因 QG2 降为 N 条，第一句改写为「规则集 N 条（原定 12 条，QG2 未达标）、无 apply/verify」，**其余不变**。
+
+---
+
+## 5. owner 与签字
+
+| 动作 | owner | 时间 | 签字 |
+|---|---|---|---|
+| 判定降级（事实四项填齐） | ARCH（唯一签发） | 20:30–20:45 | |
+| 稿件定稿（含 §4 两句） | PM | 20:45 | |
+| 范围一致性核对（QG7） | QA + PM | 20:50 | |
+| Release 发布（alpha.0，同日同仓库） | BUILD | 21:00 | |
+| 30 分钟下载复验 | BUILD + QA | 21:00–21:30 | |
+| 失败门修复单建立（含 owner / 截止） | ARCH + PM | 21:30 前 | |
+
+---
+
+## 6. 发布后动作
+
+1. 复验同正常发布（下载、校验、`analyze` 冒烟、mac `codesign --verify`）。
+2. 把「未通过的门 + 证据 + 修复 owner + 截止」写进交接单 5.3 阻塞项与 `spec/dress-rehearsal-findings.md` 后续跟踪。
+3. 若修复在 21:30 前完成 → **不重新发 beta**（当日窗口已过），按 Q8 走独立 release note，下一版再对齐。
+4. 若复验也失败 → 用 `release-retraction.md` 撤回，当日以「不发」收场并公告。
+
+---
+
+## 7. 禁用表述自查
+
+- [ ] 未出现「beta」作为本版口径（标题必须为 alpha.0）
+- [ ] 未暗示失败的门「下次一定」以外的承诺
+- [ ] 未删除 §4 的两句必须表述
+- [ ] 未把未上架平台写成「已交付」
+- [ ] 未出现「判据已调整」类表述（判据不可调）
+</code></pre>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="2027-01-01-not-released.html"><span class="pn-label">← 上一篇</span><span class="pn-title">Xfast 2027-01-01：今日不发（NOT RELEASED）</span></a><a class="pn-item pn-right" href="release-normal.html"><span class="pn-label">下一篇 →</span><span class="pn-title">公告模板 A：正常发布（v0.8.0-beta.0 · slim）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

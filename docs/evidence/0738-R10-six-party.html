@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0738-R10-six-party.log · Xfast</title>
+<meta name="description" content="### T-19 彩排 | R-10 六方签名表 SCOPE-beta.0-v1">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#evidence">证据 / Evidence</a><span>/</span>
+    <span class="mono">0738-R10-six-party.log</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">evidence</span><span class="meta-pill">日志</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>0738-R10-six-party.log</h1>
+    <p class="doc-desc">### T-19 彩排 | R-10 六方签名表 SCOPE-beta.0-v1</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/evidence/0738-R10-six-party.log">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/evidence/0738-R10-six-party.log" download>下载文件</a>
+      <button class="btn" type="button" data-copy="evidence/0738-R10-six-party.log">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">evidence/0738-R10-six-party.log</dd></div>
+      <div><dt>大小</dt><dd class="mono">1.2 KB <span class="muted">(1197 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-30</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">23c94663e7fd25056fea911ca8c7fe72c7b64451a694b0d2d42e6eddfc7b2900</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code>### T-19 彩排 | R-10 六方签名表 SCOPE-beta.0-v1
+### start: 2026-12-30T07:33:29+08:00  (GMT+8: 2026-12-30 07:33:29)
+### cmd  : bash -c 
+grep -c &quot;本文件追签&quot; docs/T-02-six-party-signoff.md
+grep -E &quot;^\| [1-6] \|&quot; docs/T-02-six-party-signoff.md | awk -F&quot;|&quot; &quot;{print \$3, \$5, \$(NF-2)}&quot;
+
+### ---- output ----
+13
+ 产品经理（PM）   §2、§7.2 范围表、§7.4、Q9–Q12   2026-12-27 15:30 
+ 架构师（ARCH）   §3/§4/§7 门禁、ADR、go/no-go 权   2026-12-27 18:45 
+ Rust 核心（CORE）   §3.1–3.3、§4.5、§4.6、第 2/3 项   2026-12-27 15:22 
+ 模型（MODEL）   §5、第 4/5 项、12 条规则条数冻结   2026-12-27 
+ 构建发布（BUILD）   §4.1–4.3、§6、§7.3、第 1/6/7/8 项   2026-12-27 21:05 
+ 测试（QA）   §2.3、§6.2、QG1–QG7   2026-12-27 
+ ARCH   否（补依据，不改判据）   12-29 20:00 
+ ARCH   否   12-29 18:00 
+ ARCH   否   12-29 10:00 
+ ARCH   否（PATCH 级更正）   ✅ 12-27 
+ ARCH   否（以 T-06 为命名源）   12-29 18:00 
+ ARCH   否（只前移，不改门禁时刻）   12-30 19:00 
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:29+08:00  (GMT+8: 2026-12-30 07:33:29)
+### VERDICT-HINT: PASS
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="0737-R09-actions-permission.html"><span class="pn-label">← 上一篇</span><span class="pn-title">0737-R09-actions-permission.log</span></a><a class="pn-item pn-right" href="0738-R11-worktree.html"><span class="pn-label">下一篇 →</span><span class="pn-title">0738-R11-worktree.log</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

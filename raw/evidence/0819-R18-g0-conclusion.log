@@ -1,0 +1,13 @@
+### T-19 彩排 | R-18 W1 在 issue #1 贴 G0 结论（无 issue 通道 → 记录于 evidence）
+### start: 2026-12-30T07:36:09+08:00  (GMT+8: 2026-12-30 07:36:09)
+### cmd  : bash -c 
+echo "G0 结论: FAIL（R-13 15/15 PASS；R-17 dep-check exit=2 视为失败；指纹 5/5 一致）"
+echo "issue #1: 不可用（无凭据/无仓库）→ BLOCKED；结论仅落 evidence，未形成团队可见回执"
+
+### ---- output ----
+G0 结论: FAIL（R-13 15/15 PASS；R-17 dep-check exit=2 视为失败；指纹 5/5 一致）
+issue #1: 不可用（无凭据/无仓库）→ BLOCKED；结论仅落 evidence，未形成团队可见回执
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:36:09+08:00  (GMT+8: 2026-12-30 07:36:09)
+### VERDICT-HINT: PASS

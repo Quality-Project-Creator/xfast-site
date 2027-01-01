@@ -1,0 +1,49 @@
+### T-19 彩排 | R-19 冒烟 analyze（占位产物，路径由 target/release 降级为 /tmp/t19/out/xfast）
+### start: 2026-12-30T07:33:58+08:00  (GMT+8: 2026-12-30 07:33:58)
+### cmd  : bash -c 
+set -x
+ls -l ./target/release/xfast 2>&1 || echo 'runbook 路径 ./target/release/xfast 不存在（无产品 crate）'
+/tmp/t19/out/xfast --version
+/tmp/t19/out/xfast analyze tests/fixtures/react-mini --format yaml > /tmp/t19/g1.yaml; echo exit=$?
+cat /tmp/t19/g1.yaml
+
+### ---- output ----
++ ls -l ./target/release/xfast
+ls: cannot access './target/release/xfast': 没有那个文件或目录
++ echo 'runbook 路径 ./target/release/xfast 不存在（无产品 crate）'
+runbook 路径 ./target/release/xfast 不存在（无产品 crate）
++ /tmp/t19/out/xfast --version
+xfast 0.8.0-beta.0 (capacity: contract-preview)
++ /tmp/t19/out/xfast analyze tests/fixtures/react-mini --format yaml
++ echo exit=0
+exit=0
++ cat /tmp/t19/g1.yaml
+schema_version: 1
+tool:
+  name: xfast
+  version: 0.8.0-beta.0
+  corpus: performance-experts@1.0.3
+run:
+  id: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  mode: analyze
+  target: tests/fixtures/react-mini
+  stacks: []
+  offline: true
+capabilities:
+  analysis: full
+  measurement: unavailable
+  degraded_reason: slim_variant_no_pyagent
+findings: []
+budgets: []
+metrics: {}
+verdict:
+  keep: []
+  revert: []
+  ledger: .xfast/ledger.yaml
+summary:
+  findings: 0
+suppressed: []
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:58+08:00  (GMT+8: 2026-12-30 07:33:58)
+### VERDICT-HINT: PASS

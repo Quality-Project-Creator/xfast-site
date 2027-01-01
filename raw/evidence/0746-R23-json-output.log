@@ -1,0 +1,63 @@
+### T-19 彩排 | R-23 JSON 输出与 YAML 等价
+### start: 2026-12-30T07:33:59+08:00  (GMT+8: 2026-12-30 07:33:59)
+### cmd  : bash -c 
+set -x
+/tmp/t19/out/xfast analyze tests/fixtures/react-mini --format json | head -40 > /tmp/t19/g1.json.raw
+cat /tmp/t19/g1.json.raw
+python3 -c "import json,sys; json.load(open(\"/tmp/t19/g1.json.raw\")); print(\"JSON: OK\")" 2>&1
+echo "json-parse-exit=$?"
+
+### ---- output ----
++ /tmp/t19/out/xfast analyze tests/fixtures/react-mini --format json
++ head -40
++ cat /tmp/t19/g1.json.raw
+schema_version: 1
+tool:
+  name: xfast
+  version: 0.8.0-beta.0
+  corpus: performance-experts@1.0.3
+run:
+  id: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  mode: analyze
+  target: tests/fixtures/react-mini
+  stacks: []
+  offline: true
+capabilities:
+  analysis: full
+  measurement: unavailable
+  degraded_reason: slim_variant_no_pyagent
+findings: []
+budgets: []
+metrics: {}
+verdict:
+  keep: []
+  revert: []
+  ledger: .xfast/ledger.yaml
+summary:
+  findings: 0
+suppressed: []
++ python3 -c 'import json,sys; json.load(open("/tmp/t19/g1.json.raw")); print("JSON: OK")'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys; json.load(open("/tmp/t19/g1.json.raw")); print("JSON: OK")
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
++ echo json-parse-exit=1
+json-parse-exit=1
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:59+08:00  (GMT+8: 2026-12-30 07:33:59)
+### VERDICT-HINT: PASS

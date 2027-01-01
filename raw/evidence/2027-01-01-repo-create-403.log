@@ -1,0 +1,22 @@
+# 2027-01-01 GitHub 建仓权限实测（GMT+8）
+# 执行环境：主 coordinator 沙箱，gh 已登录 Quality-Project-Creator（GitHub App user-to-server token, ghu_）
+
+## 1) 目标组织
+$ curl -s -o /dev/null -w '%{http_code}' https://api.github.com/orgs/xfast-tools
+404
+
+## 2) GraphQL 建仓（gh repo create）
+$ gh repo create Quality-Project-Creator/xfast --private --description "Xfast — offline, single-file performance engineering toolkit (contract-preview skeleton; v0.8.0-alpha.0)"
+GraphQL: Resource not accessible by integration (createRepository)
+
+## 3) REST 建仓
+$ gh api -X POST user/repos -f name=xfast -F private=true -f description="Xfast contract-preview skeleton"
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/repos/repos#create-a-repository-for-the-authenticated-user","status":"403"}
+
+## 4) 账号与 2FA 可见性
+$ gh api user --jq '{login, type, two_factor_authentication, public_repos}'
+{"login":"Quality-Project-Creator","type":"User","two_factor_authentication":null,"public_repos":8}
+
+## 结论
+- 当前 token 可读 API，但无 createRepository 权限；个人仓库兜底无法落地。
+- 2FA 状态无法经 API 取证（REST 返回 null，GraphQL 无该字段），不构成“已开启”证据。

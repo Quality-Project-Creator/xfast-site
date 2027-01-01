@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-13 依赖方向检查表（3 条硬规则的机检方法） · Xfast</title>
+<meta name="description" content="三条规则的共同性质：判据都是&quot;依赖边集合与禁止集合的交集为空&quot;，输入是 cargo metadata 的确定性 JSON 与源码文本，不含任何&quot;请评审确认&quot;环节。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">dep-rules.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-13 依赖方向检查表（3 条硬规则的机检方法）</h1>
+    <p class="doc-desc">三条规则的共同性质：判据都是&quot;依赖边集合与禁止集合的交集为空&quot;，输入是 cargo metadata 的确定性 JSON 与源码文本，不含任何&quot;请评审确认&quot;环节。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/dep-rules.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/dep-rules.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/dep-rules.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/dep-rules.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">16.4 KB <span class="muted">(16798 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">5bce6edbc0d8304f30c46cfafb62542e7a0b0e301a560c7d1458771061fbe7b7</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-13 依赖方向检查表（任务板 D3）</td>
+</tr>
+<tr class="even">
+<td>负责人</td>
+<td>架构师 + Rust 核心（联署）</td>
+</tr>
+<tr class="odd">
+<td>截止</td>
+<td>2026-12-28 22:00（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>交付时刻</td>
+<td>2026-12-27 15:35（预制，早于截止）</td>
+</tr>
+<tr class="odd">
+<td>状态</td>
+<td><strong>规格完成；联署待 Rust 核心（12-28 22:00），接线在 M0 08:00 后首个小时</strong></td>
+</tr>
+<tr class="even">
+<td>验收对照</td>
+<td>每条规则有"如何检查 / 违反时如何失败"；<strong>不依赖人工 review</strong> —— 见 §2 与 §3</td>
+</tr>
+<tr class="odd">
+<td>基线</td>
+<td>设计文档 §3.1 三条硬规则（第 199–203 行）、§3.2 crate 表</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-规则定义与基线逐字对齐">1. 规则定义（与基线逐字对齐）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>基线原文（§3.1）</th>
+<th>机检判据（本表定义）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>DR-1</strong></td>
+<td>"<code>xfast-model</code> 不依赖任何 IO crate —— 保证可单元测试、可在 32 位/受限环境编译、无隐藏分配。"</td>
+<td>(a) <code>xfast-model</code> 的 <strong>normal + build</strong> 依赖中，workspace 外 crate 数 = <strong>0</strong>，workspace 内仅允许 <code>xfast-facts</code>；(b) <code>xfast-model/src/**</code>（除 <code>src/tests/</code>）不得出现文件/网络/进程/环境/时钟/随机 API</td>
+</tr>
+<tr class="even">
+<td><strong>DR-2</strong></td>
+<td>"Adapter 不依赖 <code>xfast-core</code> —— 只实现 trait，由 core 注入上下文，杜绝适配器之间互相调用。"</td>
+<td>对每个 <code>xfast-adapter-*</code>：依赖集合 ∩ {<code>xfast-core</code>} = ∅，且 ∩ {其它 <code>xfast-adapter-*</code>} = ∅；workspace 内只允许 <code>xfast-facts</code> 与 <code>xfast-api</code>（CR-002）</td>
+</tr>
+<tr class="odd">
+<td><strong>DR-3</strong></td>
+<td>"<code>xfast-output</code> 不依赖 <code>xfast-model</code> —— 渲染层只认 <code>Finding</code>/<code>Report</code> 结构体，保证 YAML 契约不被模型内部结构污染。"</td>
+<td><code>xfast-output</code> 依赖集合 ∩ {<code>xfast-model</code>, <code>xfast-corpus</code>, <code>xfast-core</code>, <code>xfast-facts</code>, <code>xfast-adapter-*</code>} = ∅；workspace 内只允许 <code>xfast-api</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>三条规则的共同性质</strong>：判据都是"依赖边集合与禁止集合的交集为空"，输入是 <code>cargo metadata</code> 的确定性 JSON 与源码文本，<strong>不含任何"请评审确认"环节</strong>。</p>
+<hr />
+<h2 id="2-如何检查可直接复制两条实现路径">2. 如何检查（可直接复制，两条实现路径）</h2>
+<h3 id="21-路径-acargo-metadata--jq无新代码m0-当天即可用">2.1 路径 A：<code>cargo metadata</code> + <code>jq</code>（无新代码，M0 当天即可用）</h3>
+<pre class="bash"><code>cd &lt;repo&gt;
+cargo metadata --no-deps --format-version 1 --locked &gt; /tmp/meta.json
+
+# DR-1(a)：xfast-model 不得有外部依赖（normal + build）
+jq -e &#39;[.packages[] | select(.name==&quot;xfast-model&quot;) | .dependencies[]
+        | select((.kind // &quot;normal&quot;) != &quot;dev&quot;)
+        | select(.name | startswith(&quot;xfast-&quot;) | not)] | length == 0&#39; /tmp/meta.json
+
+# DR-1(a)：xfast-model 的 workspace 内依赖只能是 xfast-facts
+jq -e &#39;[.packages[] | select(.name==&quot;xfast-model&quot;) | .dependencies[]
+        | select((.kind // &quot;normal&quot;) != &quot;dev&quot;)
+        | select(.name != &quot;xfast-facts&quot;)] | length == 0&#39; /tmp/meta.json
+
+# DR-2：adapter 不得依赖 core，也不得互相依赖
+jq -e &#39;[.packages[] | select(.name | startswith(&quot;xfast-adapter-&quot;)) as $p
+        | $p.dependencies[]
+        | select(.kind != &quot;dev&quot;)
+        | select(.name == &quot;xfast-core&quot;
+                 or ((.name | startswith(&quot;xfast-adapter-&quot;)) and .name != $p.name))]
+       | length == 0&#39; /tmp/meta.json
+
+# DR-3：output 不得依赖 model/corpus/core/facts/adapter
+jq -e &#39;[.packages[] | select(.name==&quot;xfast-output&quot;) | .dependencies[]
+        | select(.kind != &quot;dev&quot;)
+        | select(.name == &quot;xfast-model&quot; or .name == &quot;xfast-corpus&quot;
+                 or .name == &quot;xfast-core&quot;  or .name == &quot;xfast-facts&quot;
+                 or (.name | startswith(&quot;xfast-adapter-&quot;)))]
+       | length == 0&#39; /tmp/meta.json</code></pre>
+<blockquote>
+<p><code>--no-deps</code> 只展开 workspace 成员的<strong>声明依赖</strong>（含 <code>path</code> 指向的成员），足以判定上述三条规则；跨 crate 的传递外部依赖由 P0 的 <code>cargo-deny</code>/<code>cargo tree</code> 兜底（见 §2.3）。</p>
+</blockquote>
+<h3 id="22-路径-bcargo-xtask-dep-check权威实现进-p0">2.2 路径 B：<code>cargo xtask dep-check</code>（权威实现，进 P0）</h3>
+<pre class="rust"><code>// xfast-xtask/src/dep_check.rs —— 规格级实现（M0 08:00 后由 W1 落库，签名不得变更）
+use std::process::Command;
+
+#[derive(Debug)]
+struct Violation { rule: &amp;&#39;static str, from: String, to: String, kind: String }
+
+fn metadata() -&gt; serde_json::Value {
+    let out = Command::new(&quot;cargo&quot;)
+        .args([&quot;metadata&quot;, &quot;--no-deps&quot;, &quot;--format-version&quot;, &quot;1&quot;, &quot;--locked&quot;])
+        .output().expect(&quot;cargo metadata 失败&quot;);
+    assert!(out.status.success(), &quot;cargo metadata 非零退出：契约检查不成立即视为失败&quot;);
+    serde_json::from_slice(&amp;out.stdout).expect(&quot;metadata JSON 解析失败&quot;)
+}
+
+fn main() -&gt; std::process::ExitCode {
+    let meta = metadata();
+    let pkgs = meta[&quot;packages&quot;].as_array().expect(&quot;packages 缺失&quot;);
+    let mut v = Vec::new();
+
+    for p in pkgs {
+        let name = p[&quot;name&quot;].as_str().unwrap();
+        for d in p[&quot;dependencies&quot;].as_array().unwrap() {
+            let dep = d[&quot;name&quot;].as_str().unwrap();
+            let kind = d[&quot;kind&quot;].as_str().unwrap_or(&quot;normal&quot;);
+            if kind == &quot;dev&quot; { continue; }              // dev-dependencies 规则见 §4
+            let internal = dep.starts_with(&quot;xfast-&quot;);
+
+            if name == &quot;xfast-model&quot; {
+                if !internal || dep != &quot;xfast-facts&quot; {
+                    v.push(Violation{rule:&quot;DR-1&quot;, from:name.into(), to:dep.into(), kind:kind.into()});
+                }
+            }
+            if name.starts_with(&quot;xfast-adapter-&quot;) {
+                let sibling = dep.starts_with(&quot;xfast-adapter-&quot;) &amp;&amp; dep != name;
+                let banned = dep == &quot;xfast-core&quot; || sibling
+                    || (internal &amp;&amp; dep != &quot;xfast-facts&quot; &amp;&amp; dep != &quot;xfast-api&quot;);
+                if banned { v.push(Violation{rule:&quot;DR-2&quot;, from:name.into(), to:dep.into(), kind:kind.into()}); }
+            }
+            if name == &quot;xfast-output&quot; {
+                let banned = matches!(dep, &quot;xfast-model&quot;|&quot;xfast-corpus&quot;|&quot;xfast-core&quot;|&quot;xfast-facts&quot;)
+                    || dep.starts_with(&quot;xfast-adapter-&quot;);
+                if banned { v.push(Violation{rule:&quot;DR-3&quot;, from:name.into(), to:dep.into(), kind:kind.into()}); }
+            }
+        }
+    }
+
+    // DR-1(b)：源码级 API 禁令（xfast-model/src 除 src/tests/ 外）
+    let rg = Command::new(&quot;rg&quot;)
+        .args([&quot;-n&quot;, &quot;--glob&quot;, &quot;!src/tests/**&quot;, &quot;--glob&quot;, &quot;!**/tests/**&quot;,
+               &quot;-e&quot;, r&quot;std::(fs|io|net|process|env|thread)|SystemTime|File::|TcpStream|UdpSocket|Command::new&quot;,
+               &quot;xfast-model/src&quot;])
+        .output().expect(&quot;rg 不可用：依赖检查不得静默跳过&quot;);
+    if rg.status.code() == Some(0) {
+        for line in String::from_utf8_lossy(&amp;rg.stdout).lines() {
+            eprintln!(&quot;DR-1 VIOLATION(source): {line}&quot;);
+        }
+        v.push(Violation{rule:&quot;DR-1&quot;, from:&quot;xfast-model/src&quot;.into(), to:&quot;io-api&quot;.into(), kind:&quot;source&quot;.into()});
+    } else if rg.status.code() != Some(1) {
+        eprintln!(&quot;dep-check: rg 执行异常（退出码 {:?}），视为检查失败&quot;, rg.status.code());
+        return std::process::ExitCode::from(2);
+    }
+
+    if v.is_empty() { println!(&quot;dep-check: 0 violations&quot;); return std::process::ExitCode::SUCCESS; }
+    for x in &amp;v {
+        let (ref_, fix) = match x.rule {
+            &quot;DR-1&quot; =&gt; (&quot;design §3.1-1（xfast-model 不得依赖 IO crate）&quot;, &quot;把 IO 下沉到 xfast-core；确实需要则提 CR（架构师 + Rust 核心）&quot;),
+            &quot;DR-2&quot; =&gt; (&quot;design §3.1-2（Adapter 不依赖 xfast-core，禁止互相调用）&quot;, &quot;通过 xfast-api 的 trait 注入上下文；删除该依赖&quot;),
+            _      =&gt; (&quot;design §3.1-3（xfast-output 不依赖 xfast-model）&quot;, &quot;只经由 xfast-api 的 Finding/Report DTO 取值&quot;),
+        };
+        eprintln!(&quot;{} VIOLATION: edge {} -&gt; {} ({})\n  rule: {}\n  fix: {}&quot;, x.rule, x.from, x.to, x.kind, ref_, fix);
+    }
+    eprintln!(&quot;dep-check: {} violation(s) —— P0 阻塞，PR 不可合&quot;, v.len());
+    std::process::ExitCode::from(1)
+}</code></pre>
+<p><strong>退出码冻结</strong>：<code>0</code> = 无违规；<code>1</code> = 有违规；<code>2</code> = 检查本身无法执行（<code>cargo metadata</code> 失败、<code>rg</code> 缺失等）。<strong><code>2</code> 必须视为失败</strong>，禁止"工具坏了就算过"。</p>
+<h3 id="23-兜底层传递依赖防间接引入-io">2.3 兜底层（传递依赖，防"间接引入 IO"）</h3>
+<pre class="bash"><code>cargo tree -e normal -p xfast-model --offline \
+  | grep -E &#39; (tokio|mio|reqwest|hyper|walkdir|ignore|memmap2|tempfile|notify|libc|windows-sys|nix) &#39; \
+  &amp;&amp; { echo &quot;DR-1 VIOLATION(transitive): xfast-model 传递依赖出现 IO/OS crate&quot;; exit 1; } || echo &quot;DR-1 transitive: ok&quot;</code></pre>
+<blockquote>
+<p>仅在 P0 有 Cargo 缓存（<code>~/.cargo</code>）时可用；无缓存环境（首日冷启动）以路径 A/B 为准，<code>cargo tree</code> 在 12:00 后补跑一次。</p>
+</blockquote>
+<hr />
+<h2 id="3-违反时如何失败">3. 违反时如何失败</h2>
+<table>
+<thead>
+<tr class="header">
+<th>触发</th>
+<th>失败点</th>
+<th>用户可见结果</th>
+<th>阻断强度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DR-1/2/3 直接边违规</td>
+<td>P0 静态阶段 <code>cargo xtask dep-check</code> 退出 1</td>
+<td>PR check "P0 static" 红；stderr 打印 <code>DR-x VIOLATION: edge A -&gt; B</code> + 基线条款 + 修法</td>
+<td><strong>不可合</strong>（<code>main</code> 保护要求 P0–P4 绿 + 1 reviewer）</td>
+</tr>
+<tr class="even">
+<td>DR-1(b) 源码出现 <code>std::fs</code> 等</td>
+<td>同上</td>
+<td><code>DR-1 VIOLATION(source): xfast-model/src/lib.rs:42:...</code></td>
+<td>不可合</td>
+</tr>
+<tr class="odd">
+<td>检查工具无法执行</td>
+<td>退出 2</td>
+<td><code>dep-check: rg 不可用：依赖检查不得静默跳过</code></td>
+<td>不可合（失败即红，不留"跳过"绿）</td>
+</tr>
+<tr class="even">
+<td>传递依赖出现 IO crate</td>
+<td>§2.3 兜底步骤</td>
+<td><code>DR-1 VIOLATION(transitive)</code></td>
+<td>不可合</td>
+</tr>
+<tr class="odd">
+<td>修改允许名单</td>
+<td>见 §4.3</td>
+<td>CODEOWNERS 强制架构师 + 核心 review</td>
+<td>不可合（未联署）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>失败信息的强制三种成分</strong>：规则 ID、违规边（from → to）、基线条款 + 修法。禁止只输出"检查失败"。</p>
+<p><strong>不允许的逃逸方式</strong>（评审时直接驳回）：把违规依赖挪进 <code>dev-dependencies</code> 绕 DR-1；用 <code>[patch]</code>/<code>[replace]</code> 改变来源；把 adapter 逻辑塞进 <code>xfast-core</code> 反向实现"调用"；在 CI 上对该 step 加 <code>continue-on-error</code>。</p>
+<hr />
+<h2 id="4-边界规定避免规则不可执行">4. 边界规定（避免规则不可执行）</h2>
+<h3 id="41-dev-dependencies-的判定">4.1 <code>dev-dependencies</code> 的判定</h3>
+<table>
+<thead>
+<tr class="header">
+<th>crate</th>
+<th>dev-deps 策略</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>xfast-model</code></td>
+<td><strong>同样禁止外部 IO crate</strong>；单元测试必须是纯内存（内联 <code>#[cfg(test)]</code> 或 <code>src/tests/</code>）</td>
+<td>基线要求"保证可单元测试"；若测试依赖文件系统，就等于模型不可在受限环境验证。需要真实文件输入的测试放 <code>xfast-core/tests/</code>（集成层）</td>
+</tr>
+<tr class="even">
+<td><code>xfast-adapter-*</code></td>
+<td>允许（parser 测试需要 fixture 读取），但必须 ⊆ 已登记允许名单</td>
+<td>解析器测试必须能吃真实源码文件</td>
+</tr>
+<tr class="odd">
+<td><code>xfast-output</code></td>
+<td>允许 <code>insta</code> 类断言库</td>
+<td>golden 比对需要</td>
+</tr>
+<tr class="even">
+<td><code>xfast-core</code></td>
+<td>不限（编排层本就允许 IO）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-允许名单闭合集新增需-cr">4.2 允许名单（闭合集，新增需 CR）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>crate</th>
+<th>允许的外部依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>xfast-model</code></td>
+<td>无</td>
+</tr>
+<tr class="even">
+<td><code>xfast-facts</code></td>
+<td>无（若确需 <code>bitflags</code>/<code>smallvec</code> 须登记）</td>
+</tr>
+<tr class="odd">
+<td><code>xfast-api</code>（CR-002）</td>
+<td><code>serde</code>（derive 可选）</td>
+</tr>
+<tr class="even">
+<td><code>xfast-corpus</code></td>
+<td><code>serde</code>, <code>serde_json</code>, 规则编译相关（登记制）</td>
+</tr>
+<tr class="odd">
+<td><code>xfast-adapter-react</code></td>
+<td><code>swc_ecma_parser</code> 或 <code>oxc_parser</code>（<strong>M0 08:00 由 W3 二选一并登记</strong>）、<code>serde</code></td>
+</tr>
+<tr class="even">
+<td><code>xfast-output</code></td>
+<td><code>serde</code>, YAML 序列化库（登记制；不得用会改变键序的实现）</td>
+</tr>
+<tr class="odd">
+<td><code>xfast-patch</code> / <code>xfast-verify</code></td>
+<td>登记制（<code>similar</code>, <code>tempfile</code> 等）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>允许名单落地为 <code>spec/dep-rules.allowlist.toml</code>（M0 落库），由 CODEOWNERS 保护；<strong>修改该文件视同契约变更</strong>（架构师 + Rust 核心联署）。</p>
+</blockquote>
+<h3 id="43-反向依赖的正确形态为什么不能让-adapter-依赖-core">4.3 反向依赖的正确形态（为什么不能"让 adapter 依赖 core"）</h3>
+<p>core → adapter 是<strong>允许且必需</strong>的（core 静态注册并驱动 adapter）。adapter → core 才是禁止的。两者只能单向存在，判定上等价于"<code>xfast-core</code> 的入边来自 adapter = 违规"。</p>
+<hr />
+<h2 id="5-与其他基线条款的冲突裁定cr-002">5. 与其他基线条款的冲突裁定（CR-002）</h2>
+<h3 id="51-发现的缺口">5.1 发现的缺口</h3>
+<p>§3.3 的 <code>Adapter</code> trait 需要 <code>RepoIndex</code>、<code>SourceFile</code>、<code>FactSink</code>、<code>PatchCtx</code>、<code>PatchSpec</code>、<code>Fs</code>、<code>VerifyPlan</code>、<code>MetricSample</code> 八种类型；§3.1 硬规则 3 又要求 <code>xfast-output</code> 只认 <code>Finding</code>/<code>Report</code>。<strong>基线未指定这两个"接口箱"的宿主 crate</strong>，导致：</p>
+<ul>
+<li>trait 若定义在 <code>xfast-core</code> → adapter 必须 <code>use xfast_core::Adapter</code> → <strong>直接违反 DR-2</strong>（硬规则 2 失效）；</li>
+<li><code>Finding</code>/<code>Report</code> 若定义在 <code>xfast-core</code> → <code>xfast-output</code> 必须依赖 core → 与硬规则 3 的意图（渲染层不接触模型内部结构）冲突，并形成 core ↔︎ output 的循环风险。</li>
+</ul>
+<h3 id="52-候选与取舍">5.2 候选与取舍</h3>
+<table>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>优点</th>
+<th>缺点</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A：新增 <code>xfast-api</code>（仅类型：trait + DTO，无逻辑、无 IO）</td>
+<td>两条硬规则同时成立；adapter 与 output 各自只依赖接口箱；循环依赖结构上不可能</td>
+<td>crate 表 +1 行（§3.2 需修订）</td>
+<td>✅ 采用（CR-002）</td>
+</tr>
+<tr class="even">
+<td>B：把 trait 与 DTO 塞进 <code>xfast-facts</code></td>
+<td>不新增 crate</td>
+<td>facts 将依赖 patch/verify 的 DTO 类型，形成"事实层←补丁层"的新反向耦合；facts 被所有 crate 依赖，任何 DTO 改动触发全量重编译</td>
+<td>❌</td>
+</tr>
+<tr class="odd">
+<td>C：允许 adapter 依赖 <code>xfast-core</code></td>
+<td>零改动</td>
+<td>直接违反冻结基线硬规则 2；适配器可互相调用，跨栈污染（§1.3 冲突四的 Router 隔离失效）</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-联署前的过渡口径不阻塞-m0-0800">5.3 联署前的过渡口径（不阻塞 M0 08:00）</h3>
+<ol type="1">
+<li>允许名单按 §4.2 执行，<code>xfast-api</code> 先视为<strong>已存在但未落库</strong>：W1 在 08:00–08:30 建 crate 骨架（仅 <code>Cargo.toml</code> + <code>lib.rs</code> 空 DTO），08:30 后 DR-2/DR-3 检查按最终口径启用。</li>
+<li>过渡期（08:00–08:30）检查不得跳过：以 §4.2 的名单跑一次"预期失败"确认检查本身工作（见 §6 变异测试 M-4）。</li>
+<li><strong>禁止</strong>以方案 C 作为过渡（那会让 DR-2 从第一天失效）。</li>
+</ol>
+<hr />
+<h2 id="6-检查有效性自证变异测试防止永远绿">6. 检查有效性自证（变异测试，防止"永远绿"）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>注入的违规</th>
+<th>期望输出（片段）</th>
+<th>期望退出码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M-1</td>
+<td><code>xfast-model/Cargo.toml</code> 加 <code>tokio = "1"</code></td>
+<td><code>DR-1 VIOLATION: edge xfast-model -&gt; tokio (normal)</code></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>M-2</td>
+<td><code>xfast-adapter-react/Cargo.toml</code> 加 <code>xfast-core = { path = "../xfast-core" }</code></td>
+<td><code>DR-2 VIOLATION: edge xfast-adapter-react -&gt; xfast-core (normal)</code></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>M-3</td>
+<td><code>xfast-output/Cargo.toml</code> 加 <code>xfast-model = { path = "../xfast-model" }</code></td>
+<td><code>DR-3 VIOLATION: edge xfast-output -&gt; xfast-model (normal)</code></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>M-4</td>
+<td>合法依赖图（对照组）</td>
+<td><code>dep-check: 0 violations</code></td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>M-5</td>
+<td><code>xfast-model/src/lib.rs</code> 加 <code>std::fs::read("x")</code></td>
+<td><code>DR-1 VIOLATION(source): xfast-model/src/lib.rs:1:...</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>执行方式：在临时副本（<code>/tmp/depcheck-mut/</code>）逐条注入，跑 <code>cargo xtask dep-check</code>，<strong>5 条全部符合期望</strong>才算检查接线完成。M-1…M-5 同时作为 T-14 P0 阶段的负例集（构建发布执行，测试复核）。</p>
+<hr />
+<h2 id="7-接线与责任">7. 接线与责任</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CI 位置</td>
+<td>P0 静态阶段新增一个 step：<code>cargo xtask dep-check</code>（在 <code>clippy</code> 之后、<code>cargo-deny</code> 之前）</td>
+</tr>
+<tr class="even">
+<td>门禁关系</td>
+<td><strong>不新增 QG 门</strong>；不改变 QG1–QG7 判据。P0 本就是"必须绿"的既有门禁，本检查只是把 §3.1 的三条规则变成 P0 的一部分</td>
+</tr>
+<tr class="odd">
+<td>触发</td>
+<td>每 push（P0 既有触发）</td>
+</tr>
+<tr class="even">
+<td>本地预跑</td>
+<td><code>cargo xtask dep-check</code>（&lt; 1 s，无需编译）</td>
+</tr>
+<tr class="odd">
+<td>责任</td>
+<td>Rust 核心：实现与允许名单维护；架构师：规则解释与 CR 裁定；构建发布：P0 接线；测试：M-1…M-5 纳入 P0 负例</td>
+</tr>
+<tr class="even">
+<td>联署</td>
+<td>Rust 核心（12-28 22:00 前确认 §2 判据可实现、§4.2 名单可落地、CR-002 方案 A）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-交付自检">8. 交付自检</h2>
+<table>
+<thead>
+<tr class="header">
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>每条规则有"如何检查"</td>
+<td>✅ §2.1 命令 + §2.2 实现 + §2.3 兜底</td>
+</tr>
+<tr class="even">
+<td>每条规则有"违反时如何失败"</td>
+<td>✅ §3（退出码、阻断强度、失败信息成分）</td>
+</tr>
+<tr class="odd">
+<td>不依赖人工 review</td>
+<td>✅ 判据为集合交集 + 文本扫描；工具异常按失败处理</td>
+</tr>
+<tr class="even">
+<td>检查本身有效</td>
+<td>✅ §6 五条变异测试（含对照组）</td>
+</tr>
+<tr class="odd">
+<td>与基线一致</td>
+<td>✅ 三条规则逐字对应 §3.1；CR-002 只补"接口箱宿主"，不改规则</td>
+</tr>
+<tr class="even">
+<td>是否放宽任何门禁</td>
+<td>❌ 未放宽；未新增 QG</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-联署记录cr-002--t-13">9. 联署记录（CR-002 / T-13）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>结论</th>
+<th>条件</th>
+<th>联署人</th>
+<th>时间（GMT+8）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CR-002 <code>xfast-api</code> 接口箱（方案 A）</td>
+<td><strong>有条件同意（已联署）</strong></td>
+<td>① 仅类型与 trait，无逻辑/IO/全局状态；② 不依赖 <code>xfast-core</code>/<code>xfast-model</code>/<code>xfast-output</code>/adapter；③ 依赖白名单 <code>serde</code>/<code>thiserror</code>（可选），沿用 DR-1 禁入清单；④ 三条硬规则编号/判据/退出码不变，仅扩充允许的内部依赖集合；⑤ <code>spec/dep-rules.allowlist.toml</code> 受 CODEOWNERS 保护，修改视同契约变更</td>
+<td>Rust 核心</td>
+<td>2026-12-27 15:22</td>
+</tr>
+<tr class="even">
+<td>T-13 依赖方向检查表 v1.0</td>
+<td><strong>同意</strong></td>
+<td>§2 判据可实现、§4.2 允许名单可落地、§6 变异测试可证伪；无附加条件</td>
+<td>Rust 核心</td>
+<td>2026-12-27 15:22</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>联署含义：CR-002 条件已写入本文件；任何放宽（删检查项/扩豁免/平台过滤）仍需架构师 + Rust 核心 CR。架构师在 T-26 K-1 复核关闭。</p>
+</blockquote>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="coverage.html"><span class="pn-label">← 上一篇</span><span class="pn-title">coverage.csv</span></a><a class="pn-item pn-right" href="dress-rehearsal-findings.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-23 彩排复盘（12-30 19:00）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

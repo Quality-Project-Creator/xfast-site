@@ -1,0 +1,40 @@
+### T-19 彩排 | R-37 逐平台 size_assert（含 QG5-A3 压缩比断言）
+### start: 2026-12-30T07:34:33+08:00  (GMT+8: 2026-12-30 07:34:33)
+### cmd  : bash -c 
+V=0.8.0-beta.0
+for p in linux-x86_64 windows-x86_64.exe macos-arm64; do
+  f="out/xfast-slim-v$V-$p"
+  if [ -f "$f" ]; then
+    python3 tools/release/size_assert.py --file "$f" --limit-mib 8 --label "xfast-slim-v$V-$p"; echo "exit=$?"
+  else
+    echo "QG5 size gate: missing $f（不可测）"
+  fi
+done
+echo "--- A3 压缩比（linux，raw 对照） ---"
+python3 tools/release/size_assert.py --file out/xfast-slim-v$V-linux-x86_64 --raw out/xfast-slim-v$V-linux-x86_64.raw --limit-mib 8 --label linux
+echo "--- 擦线区间判定 (8,000,000, 8,388,608] ---"
+s=$(stat -c %s out/xfast-slim-v$V-linux-x86_64); echo "linux bytes=$s"; if [ "$s" -gt 8000000 ]; then echo "size_band: decafail_margin"; else echo "size_band: ok（距擦线区间下界 $((8000000-s)) B）"; fi
+
+### ---- output ----
+artifact : xfast-slim-v0.8.0-beta.0-linux-x86_64
+bytes    : 172876
+size     : 0.16 MiB (0.17 MB)
+limit    : 8 MiB (8388608 bytes)
+QG5 size gate: PASS
+exit=0
+QG5 size gate: missing out/xfast-slim-v0.8.0-beta.0-windows-x86_64.exe（不可测）
+QG5 size gate: missing out/xfast-slim-v0.8.0-beta.0-macos-arm64（不可测）
+--- A3 压缩比（linux，raw 对照） ---
+artifact : linux
+bytes    : 172876
+size     : 0.16 MiB (0.17 MB)
+limit    : 8 MiB (8388608 bytes)
+upx ratio: 0.42 (raw 410712 B, 判据 ≤ 0.80)
+QG5 size gate: PASS
+--- 擦线区间判定 (8,000,000, 8,388,608] ---
+linux bytes=172876
+size_band: ok（距擦线区间下界 7827124 B）
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:34+08:00  (GMT+8: 2026-12-30 07:34:34)
+### VERDICT-HINT: PASS

@@ -1,0 +1,1348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xfast.dev/contracts/generation-record/v1.0",
+  "title": "Xfast Generation Record (H-9)",
+  "description": "DRAFT 1.0.0（CR-010）。树/向量的生成记录。三组最小集 A5 + B8 + C10，外加 bindings（绑定）与 chain（日志指纹）。按 record.env_tier 条件强制字段：e1 最小可判定 / e2 可重跑 / e3 可重建。字段为 null 的语义见 spec/generation-record.md §3，本 schema 只表达“是否允许为 null”。",
+  "x-xfast-contract": {
+    "contract_id": "C-7",
+    "name": "generation-record",
+    "version": "1.0.0-draft",
+    "status": "draft",
+    "frozen_at": null,
+    "design_ref": "spec/generation-record.md",
+    "owner": "架构师",
+    "changelog": [
+      "1.0.0-draft 2026-12-29 初稿：A5+B8+C10；required/conditional/optional 三分；null 语义显式；env_tier 三档条件强制；bindings 规范性绑定；chain 只增哈希链",
+      "1.0.0-draft.1 2026-12-29 盲测整改：G1 coverage.basis(spec_id/ref/verdict)+candidate/frozen 禁 not_evaluated；G2 generator_program.origin/repo_path/from_commit（按 origin 条件强制）；E2 durations.fetch_s/build_s_includes_fetch",
+      "1.0.0-draft.2 2026-12-29 评审整改：E3⊃E2；E3 强制 fetch.window、distdir|repository_cache、isolation=container+ref；E2 强制 system_tools；generator_program.archive_uri；quality.eval_corpus；计数 A5+B8+C14",
+      "1.0.0-draft.3 2026-12-29 复测整改：新增 `status=frozen → basis.verdict=pass`（原 frozen+fail 合法属空洞）；V9 拆分为 V9a（自洽，留 C-7）/ V9b（真实向量重算，移至 QG10/QG11）；canonical JSON 明确 self_sha256 置空字符串（非删键）",
+      "1.0.0-draft.4 2026-12-29 final 复测整改：source_bundle.bytes 下限 1024 + placeholder 必填（frozen=false）；quality.prereqs{answerability_12q,qg10_parity,v9b_recompute} 必填，frozen 三者均须 pass；计数 A5+B8+C15"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record",
+    "provenance",
+    "artifacts",
+    "quality",
+    "bindings",
+    "chain"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "seq",
+        "status",
+        "env_tier",
+        "generated_at",
+        "supersedes"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "description": "UUIDv7。必须同时出现在 tree.json 顶层 record_id 中（见 bindings）。"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "同一条链内的序号，从 1 递增。"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "candidate",
+            "frozen"
+          ],
+          "description": "Q-09 三段式：draft=探索期；candidate=候选冻结；frozen=冻结（CI 只认 frozen）。"
+        },
+        "env_tier": {
+          "enum": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "description": "本记录声称的环境完备度：e1 最小可判定 / e2 可重跑 / e3 可重建。"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "被本记录取代的上一条 record_id；首条为 null。"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "environment",
+        "execution"
+      ],
+      "properties": {
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "commit",
+            "worktree_clean",
+            "tracked_files",
+            "source_bundle"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string",
+              "format": "uri"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "worktree_clean": {
+              "const": true,
+              "description": "必须为 true：有本地改动即非原始源码。"
+            },
+            "tracked_files": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "source_bundle": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "uri",
+                    "sha256",
+                    "bytes",
+                    "placeholder"
+                  ],
+                  "properties": {
+                    "uri": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 1024,
+                      "description": "归档件字节数。下限 1024：过小即不可能是真实源码快照（G3 整改）"
+                    },
+                    "placeholder": {
+                      "type": "boolean",
+                      "description": "true=占位/演示件，不代表真实源码快照；frozen 必须为 false（G3/G4 整改）"
+                    }
+                  }
+                }
+              ],
+              "description": "源码归档件（commit 快照）。e3 必填；e1/e2 可为 null（=未归档，明确表示“不可从零重建”）。"
+            }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "platform",
+            "host",
+            "rust",
+            "bazel",
+            "lean",
+            "system_tools",
+            "paths",
+            "isolation"
+          ],
+          "properties": {
+            "platform": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "os",
+                "arch",
+                "avx2_required",
+                "libc"
+              ],
+              "properties": {
+                "os": {
+                  "const": "linux"
+                },
+                "arch": {
+                  "const": "x86_64"
+                },
+                "avx2_required": {
+                  "const": true
+                },
+                "libc": {
+                  "const": "musl-static"
+                }
+              }
+            },
+            "host": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "cpu_cores",
+                    "ram_gib",
+                    "disk_gib",
+                    "disk_free_gib"
+                  ],
+                  "properties": {
+                    "cpu_cores": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "ram_gib": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "disk_gib": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "disk_free_gib": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              ],
+              "description": "e2/e3 必填；e1 可为 null。"
+            },
+            "rust": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "toolchain",
+                "targets",
+                "edition",
+                "overflow_checks"
+              ],
+              "properties": {
+                "toolchain": {
+                  "type": "string",
+                  "pattern": "^nightly-\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "targets": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  },
+                  "contains": {
+                    "const": "x86_64-unknown-linux-musl"
+                  }
+                },
+                "edition": {
+                  "const": "2024"
+                },
+                "overflow_checks": {
+                  "const": true
+                }
+              }
+            },
+            "bazel": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "binary",
+                "version",
+                "module_lock_sha256",
+                "deps",
+                "fetch"
+              ],
+              "properties": {
+                "binary": {
+                  "const": "bazelisk-as-bazel"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "module_lock_sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "deps": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "rules_cc",
+                        "rules_rust",
+                        "bazel_skylib",
+                        "platforms",
+                        "rules_shell"
+                      ],
+                      "properties": {
+                        "rules_cc": {
+                          "type": "string"
+                        },
+                        "rules_rust": {
+                          "type": "string"
+                        },
+                        "bazel_skylib": {
+                          "type": "string"
+                        },
+                        "platforms": {
+                          "type": "string"
+                        },
+                        "rules_shell": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "fetch": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "network",
+                    "distdir",
+                    "repository_cache",
+                    "window"
+                  ],
+                  "properties": {
+                    "network": {
+                      "type": "boolean"
+                    },
+                    "distdir": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "repository_cache": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "window": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "start",
+                            "end"
+                          ],
+                          "properties": {
+                            "start": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "end": {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "description": "fetch.network=true 时必须给出 window（联网窗口）。构建动作本身禁网（.bazelrc），但 fetch 需要网。"
+                }
+              }
+            },
+            "lean": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "toolchain",
+                "elan"
+              ],
+              "properties": {
+                "toolchain": {
+                  "type": "string",
+                  "pattern": "^lean4:v\\d+\\.\\d+\\.\\d+$"
+                },
+                "elan": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "system_tools": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "gcc",
+                    "bash",
+                    "coreutils"
+                  ],
+                  "properties": {
+                    "gcc": {
+                      "type": "string"
+                    },
+                    "bash": {
+                      "type": "string",
+                      "pattern": "^[4-9]\\.\\d+"
+                    },
+                    "coreutils": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ],
+              "description": "e3 必填；e1/e2 可为 null。"
+            },
+            "paths": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x86_model_sibling",
+                "layout_ok"
+              ],
+              "properties": {
+                "x86_model_sibling": {
+                  "const": "../x86-model"
+                },
+                "layout_ok": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "isolation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "ref"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "container",
+                    "vm",
+                    "bare_metal"
+                  ]
+                },
+                "ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "container→镜像 digest（sha256:…）；vm→镜像 ID；bare_metal→null（并为 e3 的降级信号）"
+                }
+              }
+            }
+          }
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "build_cmd",
+            "generate_cmd",
+            "proofs",
+            "cache",
+            "durations",
+            "operator",
+            "reviewer",
+            "reviewed_at"
+          ],
+          "properties": {
+            "build_cmd": {
+              "type": "string",
+              "minLength": 1
+            },
+            "generate_cmd": {
+              "type": "string",
+              "minLength": 1
+            },
+            "proofs": {
+              "enum": [
+                "proved",
+                "skipped"
+              ],
+              "description": "skipped 表示用了 --unproved：生成器本身未验证，任何文档不得称其“已验证”。"
+            },
+            "cache": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "dir",
+                "note"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "isolated-empty",
+                    "disabled"
+                  ]
+                },
+                "dir": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "description": "只接受空隔离缓存或禁用缓存；复用旧的缓存产物不予验收（报告 §6）。"
+            },
+            "durations": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "build_s",
+                "generate_s",
+                "fetch_s",
+                "build_s_includes_fetch",
+                "peak_rss_mib"
+              ],
+              "properties": {
+                "build_s": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "generate_s": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "peak_rss_mib": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "fetch_s": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "fetch/下载耗时；未单独计时则 null"
+                },
+                "build_s_includes_fetch": {
+                  "type": "boolean",
+                  "description": "build_s 是否已含 fetch（E2 整改：联网窗口与 build 时长的口径）"
+                }
+              }
+            },
+            "operator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reviewer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reviewed_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tree",
+        "vectors",
+        "generator_program",
+        "binaries"
+      ],
+      "properties": {
+        "tree": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "tree_id",
+            "record_id"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "tree_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "record_id": {
+              "type": "string",
+              "description": "必须等于 record.record_id：这是绑定机制的第一道锚。"
+            }
+          }
+        },
+        "vectors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "count"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "探索期(draft)允许 <200；candidate/frozen 必须 ≥200（由 allOf 条件强制）。"
+            }
+          }
+        },
+        "generator_program": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "archive_uri",
+            "origin",
+            "repo_path",
+            "from_commit"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "归档区路径（非产品树）。"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "origin": {
+              "enum": [
+                "repo",
+                "authored"
+              ],
+              "description": "repo=取自 rattle 仓库某 commit；authored=我们自写、不在上游仓库"
+            },
+            "repo_path": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "在 rattle 仓库内的路径；origin=authored 时为 null"
+            },
+            "from_commit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{40}$",
+              "description": "该文件所在 commit；origin=authored 时为 null"
+            },
+            "archive_uri": {
+              "type": "string",
+              "minLength": 1,
+              "description": "制品库坐标：xfast/artifacts/rattle/<commit>/<record_id>/treegen.rt（Q-10 坐标）"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "origin": {
+                    "const": "repo"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "repo_path",
+                  "from_commit"
+                ],
+                "properties": {
+                  "repo_path": {
+                    "type": "string"
+                  },
+                  "from_commit": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "origin": {
+                    "const": "authored"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "repo_path",
+                  "from_commit"
+                ],
+                "properties": {
+                  "repo_path": {
+                    "type": "null"
+                  },
+                  "from_commit": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "binaries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rattle",
+            "antt"
+          ],
+          "properties": {
+            "rattle": {
+              "$ref": "#/$defs/binary"
+            },
+            "antt": {
+              "$ref": "#/$defs/binary"
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage",
+        "reproduction",
+        "parity",
+        "correctness_claim",
+        "eval_corpus",
+        "prereqs"
+      ],
+      "properties": {
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "leaves_total",
+            "per_leaf_min",
+            "ops_total",
+            "per_op_min",
+            "edge",
+            "missing",
+            "nan",
+            "type_mismatch",
+            "basis"
+          ],
+          "properties": {
+            "leaves_total": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）"
+            },
+            "per_leaf_min": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）"
+            },
+            "ops_total": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）"
+            },
+            "per_op_min": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）"
+            },
+            "edge": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）"
+            },
+            "missing": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）"
+            },
+            "nan": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）"
+            },
+            "type_mismatch": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "计数（阈值在 H-2，由 basis.verdict + 校验器 V9 判定；schema 只管形状）"
+            },
+            "basis": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "spec_id",
+                "ref",
+                "verdict"
+              ],
+              "description": "阈值依据与结论（G1 整改）。计数只说“多少”，basis 说“按哪份阈值、够不够”。",
+              "properties": {
+                "spec_id": {
+                  "const": "H-2"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "阈值出处，如 spec/rattle-rust-handover.md §3 H-2"
+                },
+                "verdict": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "not_evaluated"
+                  ],
+                  "description": "pass/fail=已按 H-2 判定；not_evaluated=未判定（仅 draft 允许）"
+                }
+              }
+            }
+          }
+        },
+        "reproduction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attempts",
+            "identical",
+            "verify_cmd"
+          ],
+          "properties": {
+            "attempts": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "identical": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "true=两次输出逐字节相同；null=未做二次重跑（e1 允许，e2/e3 必须有值）。"
+            },
+            "verify_cmd": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "parity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "expected",
+            "observed"
+          ],
+          "properties": {
+            "expected": {
+              "const": "pass"
+            },
+            "observed": {
+              "enum": [
+                "pass",
+                "fail",
+                "not_run"
+              ]
+            }
+          },
+          "description": "本记录只登记“应当 parity 通过”；实际是否通过由 QG10 判定，不在此自证。"
+        },
+        "correctness_claim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "claimed",
+            "basis"
+          ],
+          "properties": {
+            "claimed": {
+              "const": false
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1,
+              "description": "必须写明：本记录不主张树的决策质量正确，质量由 QG9/§2.3 的 recall/precision 判定。"
+            }
+          }
+        },
+        "eval_corpus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "corpus_id",
+            "sha256",
+            "cases"
+          ],
+          "description": "质量评估语料（区别于 H-2 黄金向量）：recall/precision 在哪份语料上算的。",
+          "properties": {
+            "corpus_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "cases": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "prereqs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "answerability_12q",
+            "qg10_parity",
+            "v9b_recompute"
+          ],
+          "description": "frozen 的三项前置（原先在 schema 里零字段，属空洞）。candidate 起可记录，draft 可全 not_run。",
+          "properties": {
+            "answerability_12q": {
+              "enum": [
+                "pass",
+                "not_run"
+              ],
+              "description": "12 问盲测（md §10）是否 12/12"
+            },
+            "qg10_parity": {
+              "enum": [
+                "pass",
+                "not_run"
+              ],
+              "description": "QG10 一致性门是否通过"
+            },
+            "v9b_recompute": {
+              "enum": [
+                "pass",
+                "not_run"
+              ],
+              "description": "QG11 真实向量重算是否通过"
+            }
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "manifest_sha256",
+        "tree_sha256",
+        "vectors_sha256",
+        "record_id"
+      ],
+      "properties": {
+        "method": {
+          "const": "canonical-json-v1"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "sha256(\"v1\\n{record_id}\\n{tree_sha256}\\n{vectors_sha256}\\n{rattle_sha}\\n{antt_sha}\\n{program_sha}\")，具体算法见 md §4。"
+        },
+        "tree_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "vectors_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record_id": {
+          "type": "string"
+        }
+      }
+    },
+    "chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prev_sha256",
+        "self_sha256"
+      ],
+      "properties": {
+        "prev_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "self_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "对“除 chain.self_sha256 之外的整份记录”做规范化 JSON 后的 sha256。链只增不改。"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "properties": {
+              "env_tier": {
+                "const": "e2"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "environment": {
+                "properties": {
+                  "host": {
+                    "type": "object"
+                  },
+                  "system_tools": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "quality": {
+            "properties": {
+              "reproduction": {
+                "properties": {
+                  "identical": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "properties": {
+              "env_tier": {
+                "const": "e3"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "source": {
+                "properties": {
+                  "source_bundle": {
+                    "type": "object"
+                  }
+                }
+              },
+              "environment": {
+                "properties": {
+                  "host": {
+                    "type": "object"
+                  },
+                  "system_tools": {
+                    "type": "object"
+                  },
+                  "bazel": {
+                    "properties": {
+                      "module_lock_sha256": {
+                        "type": "string"
+                      },
+                      "deps": {
+                        "type": "object"
+                      },
+                      "fetch": {
+                        "properties": {
+                          "window": {
+                            "type": "object"
+                          }
+                        },
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "distdir"
+                            ],
+                            "properties": {
+                              "distdir": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "repository_cache"
+                            ],
+                            "properties": {
+                              "repository_cache": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "isolation": {
+                    "properties": {
+                      "kind": {
+                        "const": "container"
+                      },
+                      "ref": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "quality": {
+            "properties": {
+              "reproduction": {
+                "properties": {
+                  "identical": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "candidate",
+                  "frozen"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "properties": {
+              "vectors": {
+                "properties": {
+                  "count": {
+                    "minimum": 200
+                  }
+                }
+              }
+            }
+          },
+          "quality": {
+            "properties": {
+              "coverage": {
+                "properties": {
+                  "basis": {
+                    "properties": {
+                      "verdict": {
+                        "enum": [
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "properties": {
+              "status": {
+                "const": "frozen"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quality": {
+            "properties": {
+              "coverage": {
+                "properties": {
+                  "basis": {
+                    "properties": {
+                      "verdict": {
+                        "const": "pass"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "properties": {
+              "status": {
+                "const": "frozen"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "source": {
+                "properties": {
+                  "source_bundle": {
+                    "properties": {
+                      "placeholder": {
+                        "const": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "quality": {
+            "properties": {
+              "prereqs": {
+                "properties": {
+                  "answerability_12q": {
+                    "const": "pass"
+                  },
+                  "qg10_parity": {
+                    "const": "pass"
+                  },
+                  "v9b_recompute": {
+                    "const": "pass"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

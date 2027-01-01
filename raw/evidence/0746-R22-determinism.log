@@ -1,0 +1,16 @@
+### T-19 彩排 | R-22 两次运行哈希一致
+### start: 2026-12-30T07:33:59+08:00  (GMT+8: 2026-12-30 07:33:59)
+### cmd  : bash -c 
+/tmp/t19/out/xfast analyze tests/fixtures/react-mini --format yaml > /tmp/t19/g1.a.yaml
+/tmp/t19/out/xfast analyze tests/fixtures/react-mini --format yaml > /tmp/t19/g1.b.yaml
+sha256sum /tmp/t19/g1.a.yaml /tmp/t19/g1.b.yaml
+diff -q /tmp/t19/g1.a.yaml /tmp/t19/g1.b.yaml && echo "determinism: 逐字节相同"
+
+### ---- output ----
+aa1b85efc7ff50e8b0351e77436b8c5ec36f21c3435ec6c9d9dd62ae5c4e1855  /tmp/t19/g1.a.yaml
+aa1b85efc7ff50e8b0351e77436b8c5ec36f21c3435ec6c9d9dd62ae5c4e1855  /tmp/t19/g1.b.yaml
+determinism: 逐字节相同
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:59+08:00  (GMT+8: 2026-12-30 07:33:59)
+### VERDICT-HINT: PASS

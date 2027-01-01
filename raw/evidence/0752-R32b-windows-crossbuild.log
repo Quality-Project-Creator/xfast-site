@@ -1,0 +1,28 @@
+### T-19 彩排 | R-32 三平台产物：Windows 交叉构建尝试（无 runner 的降级路径）
+### start: 2026-12-30T07:34:10+08:00  (GMT+8: 2026-12-30 07:34:10)
+### cmd  : bash -c 
+set -x
+bash tools/release/build_drill.sh windows /tmp/t19/out 2>&1; echo "exit=$?"
+ls -l /tmp/t19/out 2>&1
+command -v x86_64-w64-mingw32-gcc || echo "mingw 链接器: NOT FOUND"
+
+### ---- output ----
++ bash tools/release/build_drill.sh windows /tmp/t19/out
+[1m[92m   Compiling[0m xfast-drill v0.8.0-beta.0 (/home/user/xfast/tools/drill)
+[1m[91merror[0m[1m: linker `x86_64-w64-mingw32-gcc` not found[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: No such file or directory (os error 2)
+
+[1m[91merror[0m: could not compile `xfast-drill` (bin "xfast") due to 1 previous error
++ echo exit=101
+exit=101
++ ls -l /tmp/t19/out
+total 404
+-rwxr-xr-x 1 user user 410712 12月 30 07:33 xfast
++ command -v x86_64-w64-mingw32-gcc
++ echo 'mingw 链接器: NOT FOUND'
+mingw 链接器: NOT FOUND
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:17+08:00  (GMT+8: 2026-12-30 07:34:17)
+### VERDICT-HINT: PASS

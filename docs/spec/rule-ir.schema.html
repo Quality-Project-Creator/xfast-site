@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rule-ir.schema.json · Xfast</title>
+<meta name="description" content="{">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">rule-ir.schema.json</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">JSON</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>rule-ir.schema.json</h1>
+    <p class="doc-desc">{</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/rule-ir.schema.json">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/rule-ir.schema.json" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/rule-ir.schema.json">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/rule-ir.schema.json</dd></div>
+      <div><dt>大小</dt><dd class="mono">11.1 KB <span class="muted">(11323 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">47d8c1d8773a3561887bf25e99194d916c7c7190e2dbdac3fcb6460eecd5a245</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;https://xfast.tools/schemas/rule-ir/1.0.1&quot;,
+  &quot;title&quot;: &quot;Xfast Rule IR v1.0.1&quot;,
+  &quot;description&quot;: &quot;规则中间表示（rule-src/*.rule.yaml）。覆盖 T-04 四通道 a/b/c/d 样例；conflicts 可表达设计 §1.3 的五组冲突。1.0.1 为 CR-008 纯增量（policy 枚举新增 prefer_removal_over_extraction）并补 x-xfast-contract 元数据（X-3）。&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-xfast-contract&quot;: {
+    &quot;contract_id&quot;: &quot;C-2&quot;,
+    &quot;name&quot;: &quot;rule-ir&quot;,
+    &quot;version&quot;: &quot;1.0.1&quot;,
+    &quot;status&quot;: &quot;frozen&quot;,
+    &quot;frozen_at&quot;: &quot;2026-12-27&quot;,
+    &quot;design_ref&quot;: &quot;Xfast-v0.8.0-beta-design.md §5.5 / §1.3 / 附录 B&quot;,
+    &quot;owner&quot;: &quot;T-08（模型）&quot;,
+    &quot;changelog&quot;: [
+      &quot;2026-12-27 | X-3 | 1.0.1 | 补 x-xfast-contract 元数据块（contract_id/name/version/status/frozen_at/design_ref） | 架构师&quot;,
+      &quot;2026-12-27 | CR-008 | 1.0.1 | policy 枚举新增 prefer_removal_over_extraction，memoization 组 const 同步；只增不改 | 架构师&quot;
+    ]
+  },
+  &quot;additionalProperties&quot;: false,
+  &quot;required&quot;: [&quot;id&quot;, &quot;version&quot;, &quot;kind&quot;, &quot;channel&quot;, &quot;source&quot;, &quot;applies_to&quot;, &quot;impact&quot;, &quot;impact_weight&quot;, &quot;automation&quot;, &quot;predicates&quot;, &quot;payload&quot;, &quot;provenance&quot;],
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,4}$&quot;,
+      &quot;description&quot;: &quot;全局唯一规则 ID，点分小写，2–5 段；与 .xfd 叶节点负载、YAML findings[].rule 一致。&quot;
+    },
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^\\d+\\.\\d+\\.\\d+$&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;enum&quot;: [&quot;rule&quot;, &quot;advisory&quot;, &quot;route&quot;],
+      &quot;description&quot;: &quot;rule=可判定的违规规则；advisory=只能给建议；route=通道 d 的路由节点。&quot;
+    },
+    &quot;channel&quot;: {
+      &quot;enum&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;],
+      &quot;description&quot;: &quot;抽取通道：a 结构化规则 / b 清单规则 / c 散文规则 / d 方法论症状树。&quot;
+    },
+    &quot;source&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [&quot;skill&quot;, &quot;file&quot;, &quot;line_start&quot;, &quot;line_end&quot;],
+      &quot;properties&quot;: {
+        &quot;skill&quot;: {
+          &quot;enum&quot;: [
+            &quot;performance-optimization&quot;,
+            &quot;performance&quot;,
+            &quot;core-web-vitals&quot;,
+            &quot;vercel-react-best-practices&quot;,
+            &quot;vercel-react-native-skills&quot;,
+            &quot;swiftui-pro&quot;,
+            &quot;python-performance-optimization&quot;
+          ]
+        },
+        &quot;file&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^skills/[a-z0-9-]+/(SKILL\\.md|references/[a-z0-9-]+\\.md|rules/[a-z0-9-]+\\.md)$&quot;
+        },
+        &quot;upstream_commit&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9a-f]{7,40}$&quot;
+        },
+        &quot;line_start&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;line_end&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 }
+      },
+      &quot;allOf&quot;: [
+        {
+          &quot;if&quot;: { &quot;required&quot;: [&quot;line_start&quot;, &quot;line_end&quot;] },
+          &quot;then&quot;: { &quot;properties&quot;: { &quot;line_end&quot;: { &quot;minimum&quot;: 1 } } }
+        }
+      ]
+    },
+    &quot;applies_to&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [&quot;stack&quot;],
+      &quot;properties&quot;: {
+        &quot;stack&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;uniqueItems&quot;: true,
+          &quot;items&quot;: {
+            &quot;enum&quot;: [&quot;react&quot;, &quot;next&quot;, &quot;react-native&quot;, &quot;expo&quot;, &quot;swiftui&quot;, &quot;swift&quot;, &quot;python&quot;, &quot;web&quot;, &quot;node&quot;, &quot;backend&quot;, &quot;database&quot;]
+          }
+        },
+        &quot;min_version&quot;: {
+          &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;],
+          &quot;pattern&quot;: &quot;^\\d+(\\.\\d+){0,2}$&quot;
+        },
+        &quot;excludes&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;uniqueItems&quot;: true,
+          &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; }
+        }
+      }
+    },
+    &quot;impact&quot;: {
+      &quot;enum&quot;: [&quot;CRITICAL&quot;, &quot;HIGH&quot;, &quot;MEDIUM-HIGH&quot;, &quot;MEDIUM&quot;, &quot;LOW-MEDIUM&quot;, &quot;LOW&quot;]
+    },
+    &quot;impact_weight&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;maximum&quot;: 1
+    },
+    &quot;automation&quot;: {
+      &quot;enum&quot;: [&quot;auto&quot;, &quot;advisory&quot;, &quot;import_only&quot;],
+      &quot;description&quot;: &quot;auto=可自动判定（改写另受 G1–G4 约束）；advisory=可判定但不自动改写；import_only=仅在导入测量/配置事实后可判定。&quot;
+    },
+    &quot;predicates&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;minItems&quot;: 1,
+      &quot;items&quot;: { &quot;$ref&quot;: &quot;#/$defs/predicate&quot; },
+      &quot;description&quot;: &quot;全部为真才触发（AND）。&quot;
+    },
+    &quot;guards&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: { &quot;$ref&quot;: &quot;#/$defs/predicate&quot; },
+      &quot;default&quot;: [],
+      &quot;description&quot;: &quot;任一为真则不触发（NOT OR）。&quot;
+    },
+    &quot;payload&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [&quot;title&quot;, &quot;message&quot;, &quot;message_key&quot;],
+      &quot;properties&quot;: {
+        &quot;title&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1, &quot;maxLength&quot;: 120 },
+        &quot;message&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 1,
+          &quot;maxLength&quot;: 200,
+          &quot;description&quot;: &quot;面向终端的英文文案，≤200 字符（设计 §4.5 第 6 条）。&quot;
+        },
+        &quot;message_key&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$&quot;
+        },
+        &quot;patch_template&quot;: { &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;] },
+        &quot;patch_safe&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+        &quot;route&quot;: { &quot;$ref&quot;: &quot;#/$defs/route&quot; }
+      }
+    },
+    &quot;verify&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [&quot;metric&quot;, &quot;direction&quot;],
+      &quot;properties&quot;: {
+        &quot;metric&quot;: { &quot;$ref&quot;: &quot;#/$defs/factName&quot; },
+        &quot;direction&quot;: { &quot;enum&quot;: [&quot;decrease&quot;, &quot;increase&quot;, &quot;stable&quot;] },
+        &quot;min_delta&quot;: { &quot;type&quot;: &quot;number&quot; }
+      }
+    },
+    &quot;conflicts&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: { &quot;$ref&quot;: &quot;#/$defs/conflict&quot; },
+      &quot;default&quot;: []
+    },
+    &quot;precedence&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;maximum&quot;: 100,
+      &quot;description&quot;: &quot;Policy 层排序先验；impact 高者不得低于 impact 低者（单调约束）。&quot;
+    },
+    &quot;provenance&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [&quot;extractor&quot;, &quot;manual_confirmed&quot;, &quot;confidence&quot;],
+      &quot;properties&quot;: {
+        &quot;extractor&quot;: {
+          &quot;enum&quot;: [
+            &quot;rule-ir-extractor/a&quot;,
+            &quot;rule-ir-extractor/b&quot;,
+            &quot;rule-ir-extractor/c&quot;,
+            &quot;rule-ir-extractor/d&quot;,
+            &quot;manual&quot;
+          ]
+        },
+        &quot;manual_confirmed&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+        &quot;confirmed_by&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1 },
+        &quot;confidence&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0, &quot;maximum&quot;: 1 },
+        &quot;notes&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 400 }
+      },
+      &quot;allOf&quot;: [
+        {
+          &quot;if&quot;: { &quot;properties&quot;: { &quot;manual_confirmed&quot;: { &quot;const&quot;: true } }, &quot;required&quot;: [&quot;manual_confirmed&quot;] },
+          &quot;then&quot;: { &quot;required&quot;: [&quot;confirmed_by&quot;] }
+        }
+      ]
+    }
+  },
+  &quot;allOf&quot;: [
+    {
+      &quot;if&quot;: { &quot;properties&quot;: { &quot;kind&quot;: { &quot;const&quot;: &quot;rule&quot; } }, &quot;required&quot;: [&quot;kind&quot;] },
+      &quot;then&quot;: {
+        &quot;required&quot;: [&quot;verify&quot;],
+        &quot;properties&quot;: {
+          &quot;automation&quot;: { &quot;enum&quot;: [&quot;auto&quot;, &quot;advisory&quot;] },
+          &quot;payload&quot;: { &quot;required&quot;: [&quot;patch_template&quot;, &quot;patch_safe&quot;] }
+        }
+      }
+    },
+    {
+      &quot;if&quot;: { &quot;properties&quot;: { &quot;kind&quot;: { &quot;const&quot;: &quot;route&quot; } }, &quot;required&quot;: [&quot;kind&quot;] },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;channel&quot;: { &quot;const&quot;: &quot;d&quot; },
+          &quot;automation&quot;: { &quot;const&quot;: &quot;auto&quot; },
+          &quot;payload&quot;: { &quot;required&quot;: [&quot;route&quot;] }
+        }
+      }
+    },
+    {
+      &quot;if&quot;: { &quot;properties&quot;: { &quot;kind&quot;: { &quot;const&quot;: &quot;advisory&quot; } }, &quot;required&quot;: [&quot;kind&quot;] },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;automation&quot;: { &quot;enum&quot;: [&quot;advisory&quot;, &quot;import_only&quot;] }
+        }
+      }
+    }
+  ],
+  &quot;$defs&quot;: {
+    &quot;factName&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$&quot;,
+      &quot;description&quot;: &quot;事实键命名空间：repo.*/web.*/react.*/rn.*/swift.*/py.*/js.*/jsx.*/perf.*/db.*/hist.*&quot;
+    },
+    &quot;predicate&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [&quot;fact&quot;, &quot;op&quot;],
+      &quot;properties&quot;: {
+        &quot;fact&quot;: { &quot;$ref&quot;: &quot;#/$defs/factName&quot; },
+        &quot;op&quot;: { &quot;enum&quot;: [&quot;exists&quot;, &quot;eq&quot;, &quot;ne&quot;, &quot;gt&quot;, &quot;gte&quot;, &quot;lt&quot;, &quot;lte&quot;, &quot;in&quot;] },
+        &quot;value&quot;: {
+          &quot;description&quot;: &quot;op=exists 时可省略；数值事实用 number，枚举事实用 string。&quot;
+        },
+        &quot;unit&quot;: { &quot;type&quot;: &quot;string&quot; }
+      },
+      &quot;allOf&quot;: [
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: { &quot;op&quot;: { &quot;enum&quot;: [&quot;eq&quot;, &quot;ne&quot;, &quot;gt&quot;, &quot;gte&quot;, &quot;lt&quot;, &quot;lte&quot;, &quot;in&quot;] } },
+            &quot;required&quot;: [&quot;op&quot;]
+          },
+          &quot;then&quot;: { &quot;required&quot;: [&quot;value&quot;] }
+        }
+      ]
+    },
+    &quot;conflict&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [&quot;group&quot;, &quot;rule&quot;, &quot;policy&quot;, &quot;resolution&quot;],
+      &quot;properties&quot;: {
+        &quot;group&quot;: {
+          &quot;enum&quot;: [&quot;js_budget&quot;, &quot;memoization&quot;, &quot;lcp_loading&quot;, &quot;list_virtualization&quot;, &quot;measurement_priority&quot;],
+          &quot;description&quot;: &quot;对应设计 §1.3 的五组冲突。&quot;
+        },
+        &quot;rule&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,4}$&quot;,
+          &quot;description&quot;: &quot;冲突对端的规则 ID（可以是合成预算规则，如 web.budget.initial_js）。&quot;
+        },
+        &quot;policy&quot;: {
+          &quot;enum&quot;: [&quot;prefer_stricter&quot;, &quot;prefer_higher_impact&quot;, &quot;prefer_removal_over_extraction&quot;, &quot;prefer_fact_branch&quot;, &quot;platform_isolation&quot;, &quot;degrade_measurement&quot;]
+        },
+        &quot;resolution&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1, &quot;maxLength&quot;: 200 },
+        &quot;evidence&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; },
+          &quot;description&quot;: &quot;语料出处，例如 skill#file#line。&quot;
+        }
+      },
+      &quot;allOf&quot;: [
+        {
+          &quot;if&quot;: { &quot;properties&quot;: { &quot;group&quot;: { &quot;const&quot;: &quot;js_budget&quot; } }, &quot;required&quot;: [&quot;group&quot;] },
+          &quot;then&quot;: { &quot;properties&quot;: { &quot;policy&quot;: { &quot;const&quot;: &quot;prefer_stricter&quot; } } }
+        },
+        {
+          &quot;if&quot;: { &quot;properties&quot;: { &quot;group&quot;: { &quot;const&quot;: &quot;memoization&quot; } }, &quot;required&quot;: [&quot;group&quot;] },
+          &quot;then&quot;: { &quot;properties&quot;: { &quot;policy&quot;: { &quot;const&quot;: &quot;prefer_removal_over_extraction&quot; } } }
+        },
+        {
+          &quot;if&quot;: { &quot;properties&quot;: { &quot;group&quot;: { &quot;const&quot;: &quot;lcp_loading&quot; } }, &quot;required&quot;: [&quot;group&quot;] },
+          &quot;then&quot;: { &quot;properties&quot;: { &quot;policy&quot;: { &quot;const&quot;: &quot;prefer_fact_branch&quot; } } }
+        },
+        {
+          &quot;if&quot;: { &quot;properties&quot;: { &quot;group&quot;: { &quot;const&quot;: &quot;list_virtualization&quot; } }, &quot;required&quot;: [&quot;group&quot;] },
+          &quot;then&quot;: { &quot;properties&quot;: { &quot;policy&quot;: { &quot;const&quot;: &quot;platform_isolation&quot; } } }
+        },
+        {
+          &quot;if&quot;: { &quot;properties&quot;: { &quot;group&quot;: { &quot;const&quot;: &quot;measurement_priority&quot; } }, &quot;required&quot;: [&quot;group&quot;] },
+          &quot;then&quot;: { &quot;properties&quot;: { &quot;policy&quot;: { &quot;const&quot;: &quot;degrade_measurement&quot; } } }
+        }
+      ]
+    },
+    &quot;route&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;additionalProperties&quot;: false,
+      &quot;required&quot;: [&quot;symptom&quot;, &quot;branches&quot;],
+      &quot;properties&quot;: {
+        &quot;symptom&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[a-z][a-z0-9_]*$&quot; },
+        &quot;branches&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;additionalProperties&quot;: false,
+            &quot;required&quot;: [&quot;fact&quot;, &quot;measure&quot;],
+            &quot;properties&quot;: {
+              &quot;fact&quot;: { &quot;$ref&quot;: &quot;#/$defs/factName&quot; },
+              &quot;measure&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1 },
+              &quot;next&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="rule-ir-validation.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-08 Rule IR 契约 — 样例校验记录</span></a><a class="pn-item pn-right" href="size_assert.html"><span class="pn-label">下一篇 →</span><span class="pn-title">size_assert.py</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

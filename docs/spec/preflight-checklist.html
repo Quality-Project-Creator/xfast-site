@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发布预检 checklist（T-24） · Xfast</title>
+<meta name="description" content="统计：PASS 11 项 / UNVERIFIED 6 项 / FAIL 0 项。按 T-24 的“无待确认”要求，当前不能关闭。">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">preflight-checklist.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>发布预检 checklist（T-24）</h1>
+    <p class="doc-desc">统计：PASS 11 项 / UNVERIFIED 6 项 / FAIL 0 项。按 T-24 的“无待确认”要求，当前不能关闭。</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/preflight-checklist.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/preflight-checklist.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/preflight-checklist.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/preflight-checklist.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">5.5 KB <span class="muted">(5677 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">4d3d7878ade6b9ecf96e75d048cf11260b55166b848d0524ef55ff11354ff3d1</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-24 预检项核验（构建发布）</td>
+</tr>
+<tr class="even">
+<td>截止</td>
+<td>2026-12-31 12:00（GMT+8）；对应发布日 07:30 预检门</td>
+</tr>
+<tr class="odd">
+<td>验收要求</td>
+<td>runner 配额 / UPX pin 版本 / 组织权限 / 镜像可达<strong>每项有截图或命令输出；无“待确认”</strong></td>
+</tr>
+<tr class="even">
+<td>本次执行</td>
+<td>2026-12-27 15:19（提前预检）</td>
+</tr>
+<tr class="odd">
+<td><strong>结论</strong></td>
+<td><strong>未全绿（BLOCKED）</strong>：UPX pin、镜像、工具链、断言脚本 4 类 PASS；<strong>组织权限与 runner 配额 2 项 UNVERIFIED（无 GitHub 凭据）</strong>，另 P4 命名空间能力与矩阵 runner 相关项亦待 runner</td>
+</tr>
+<tr class="even">
+<td>升级</td>
+<td>立即上报架构师 / W6：缺 <code>GH_TOKEN</code> 即无法在 12-31 前关闭 T-24，按看板“12-31 12:00 未全绿须在 T-26 前升级”执行</td>
+</tr>
+<tr class="odd">
+<td>复跑</td>
+<td><code>bash tools/preflight/preflight.sh</code>（退出码 0 全 PASS / 1 有 FAIL / 3 有 UNVERIFIED）</td>
+</tr>
+<tr class="even">
+<td>证据</td>
+<td><code>evidence/T24-preflight.log</code>、<code>evidence/ci-negatives.log</code>、<code>evidence/T21-windows-crossbuild.log</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-核验表实测2026-12-27-1519">1. 核验表（实测，2026-12-27 15:19）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>预检项</th>
+<th>命令</th>
+<th>期望</th>
+<th>实测</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P-01</td>
+<td>GitHub 登录</td>
+<td><code>gh auth status</code></td>
+<td>已登录，scopes 含 <code>repo/workflow</code></td>
+<td><code>You are not logged into any GitHub hosts</code></td>
+<td><strong>UNVERIFIED</strong></td>
+</tr>
+<tr class="even">
+<td>P-02</td>
+<td>组织访问</td>
+<td><code>gh api /orgs/xfast-tools --jq .login</code></td>
+<td><code>xfast-tools</code></td>
+<td>未执行（无凭据）</td>
+<td><strong>UNVERIFIED</strong></td>
+</tr>
+<tr class="odd">
+<td>P-03</td>
+<td>建仓权限</td>
+<td><code>gh repo create --help</code> 后实建私有仓库</td>
+<td>成功</td>
+<td>未执行（无凭据）</td>
+<td><strong>UNVERIFIED</strong></td>
+</tr>
+<tr class="even">
+<td>P-04</td>
+<td>runner 配额（Linux/Windows/macOS）</td>
+<td><code>gh api /repos/xfast-tools/xfast/actions/runners</code></td>
+<td>三平台可用</td>
+<td>未执行（无凭据）</td>
+<td><strong>UNVERIFIED</strong></td>
+</tr>
+<tr class="odd">
+<td>P-05</td>
+<td>UPX pin 可下载</td>
+<td><code>curl …/v5.0.2/upx-5.0.2-amd64_linux.tar.xz</code> + <code>sha256sum -c</code></td>
+<td>HTTP 200 + 校验和匹配</td>
+<td>200；sha256 <code>ddc26540…6e61e</code> 匹配</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>P-06</td>
+<td>UPX pin（Windows 资产）</td>
+<td><code>curl …/upx-5.0.2-win64.zip</code></td>
+<td>200 + 可解压</td>
+<td>200；sha256 <code>1cff6d6e…fac9</code></td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="odd">
+<td>P-07</td>
+<td>本机 UPX 版本 = pin</td>
+<td><code>upx --version</code></td>
+<td><code>upx 5.0.2</code></td>
+<td><code>upx 5.0.2</code>（另有 4.2.4，已按 pin 选优）</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>P-08</td>
+<td>镜像可达 github.com</td>
+<td><code>curl -o /dev/null -w %{http_code}</code></td>
+<td>2xx/3xx</td>
+<td>200</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="odd">
+<td>P-09</td>
+<td>镜像可达 static.rust-lang.org</td>
+<td>同上</td>
+<td>2xx</td>
+<td>200</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>P-10</td>
+<td>镜像可达 ghcr.io</td>
+<td>同上</td>
+<td>2xx/401</td>
+<td>401（可达）</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="odd">
+<td>P-11</td>
+<td>镜像可达 api.github.com</td>
+<td>同上</td>
+<td>2xx</td>
+<td>200</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>P-12</td>
+<td>工具链 git/python3/sha256sum</td>
+<td><code>command -v</code></td>
+<td>存在</td>
+<td>均存在</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="odd">
+<td>P-13</td>
+<td>Rust 工具链</td>
+<td><code>rustc --version</code></td>
+<td>可用</td>
+<td><code>rustc 1.96.0</code>（CI 用 <code>dtolnay/rust-toolchain@stable</code>）</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>P-14</td>
+<td>离线门能力（<code>unshare -n</code>）</td>
+<td><code>unshare -n true</code></td>
+<td>退出 0</td>
+<td><code>Operation not permitted</code>（容器无 CAP_SYS_ADMIN）</td>
+<td><strong>UNVERIFIED</strong>（须 ubuntu-22.04 runner）</td>
+</tr>
+<tr class="odd">
+<td>P-15</td>
+<td>断言脚本非空转</td>
+<td>正例 1 KB 通过 + 9 MB 必红</td>
+<td>两条都成立</td>
+<td>成立</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>P-16</td>
+<td>六负例可跑</td>
+<td><code>tools/ci/run_negatives.sh</code></td>
+<td>6/6 OK</td>
+<td>5 OK + P4 ENV-BLOCKED</td>
+<td><strong>部分</strong>（P4 待 runner）</td>
+</tr>
+<tr class="odd">
+<td>P-17</td>
+<td>资产门可判红</td>
+<td><code>check_assets.sh</code>（缺三平台）</td>
+<td>非 0 退出</td>
+<td><code>G5 asset gate: FAIL</code></td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>P-18</td>
+<td>发布/撤稿脚本可执行</td>
+<td><code>publish_drill.sh --dry-run</code></td>
+<td>打印完整命令</td>
+<td>通过；真跑返回 <code>BLOCKED: gh 未登录</code></td>
+<td><strong>PASS（脚本）/ BLOCKED（实战）</strong></td>
+</tr>
+</tbody>
+</table>
+<p>统计：<strong>PASS 11 项 / UNVERIFIED 6 项 / FAIL 0 项</strong>。按 T-24 的“无待确认”要求，<strong>当前不能关闭</strong>。</p>
+<h2 id="2-阻塞项与升级立即">2. 阻塞项与升级（立即）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>阻塞项</th>
+<th>需要谁</th>
+<th>具体需要什么</th>
+<th>若 12-31 12:00 仍未解决</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P-01/P-02/P-03 组织与建仓权限</td>
+<td>用户 / 架构师</td>
+<td>一个具备 <code>repo</code> + <code>workflow</code> + <code>admin:org</code>（或组织 owner 授予 repo admin）的 <code>GH_TOKEN</code></td>
+<td>按 §7.0.4 改用个人仓库起步（<strong>需 PM 书面同意</strong>），发布地址与 §6.4 承诺不一致，RELEASE 需标注</td>
+</tr>
+<tr class="even">
+<td>P-04 runner 配额</td>
+<td>架构师 / 用户（组织账单）</td>
+<td>确认 ubuntu-22.04 / windows-2022 / macos-14 可用额度</td>
+<td>降级为“双平台 + mac 本地构建”：mac 产物由 mac 本地产出并手工上传（QG3 仍要 <code>codesign --verify</code>）</td>
+</tr>
+<tr class="odd">
+<td>P-14 <code>unshare -n</code></td>
+<td>CI runner</td>
+<td>ubuntu-22.04 runner 默认允许 <code>sudo unshare -n</code></td>
+<td>若 runner 也不允许，QG4 离线门无法判定 ⇒ 按 §7.4 只能发 <code>alpha.0</code>（离线是核心承诺，不允许“跳过”）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不允许的处理方式</strong>（明确写下以防当天被“通融”）：</p>
+<ul>
+<li>❌ 用 <code>--allow-env-blocked</code> 让负例总闸变绿；</li>
+<li>❌ 用“本机能 <code>curl</code> 外网所以离线没问题”替代 <code>unshare -n</code>；</li>
+<li>❌ 跳过 mac <code>codesign --verify</code> 直接上架。</li>
+</ul>
+<h2 id="3-12-31-1200-关闭条件逐条打勾才可签">3. 12-31 12:00 关闭条件（逐条打勾才可签）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code>bash tools/preflight/preflight.sh</code> 输出 <code>PREFLIGHT: PASS</code>（退出码 0）</label></li>
+<li><label><input type="checkbox" />三平台 runner 各跑过一次空 workflow（<code>drill-pr.yml</code>），有 run URL 截图</label></li>
+<li><label><input type="checkbox" /><code>gh api repos/xfast-tools/xfast</code> 返回 200，仓库为 private</label></li>
+<li><label><input type="checkbox" />分支保护已应用且 <code>verify_branch_protection.sh</code> 全 PASS（依赖 T-20）</label></li>
+<li><label><input type="checkbox" />UPX pin 在三平台 runner 上均安装成功（日志含 <code>upx 5.0.2</code>）</label></li>
+<li><label><input type="checkbox" /><code>run_negatives.sh</code> 在当前 runner 上 6/6 OK（P4 不再是 ENV-BLOCKED）</label></li>
+</ul>
+<h2 id="4-日常发布日复跑">4. 日常/发布日复跑</h2>
+<pre class="bash"><code># 日常（1 分钟）
+bash tools/preflight/preflight.sh
+
+# 发布日 07:30（同一条命令，输出贴进 T-19 runbook 的 07:30 一节）
+bash tools/preflight/preflight.sh | tee &quot;evidence/preflight-$(date +%H%M).log&quot;</code></pre>
+<p>退出码语义固定，便于脚本化：<code>0</code> 全绿可发布 / <code>1</code> 有硬失败（立即评估降级）/ <code>3</code> 有 UNVERIFIED（先补齐证据，不得当作通过）。</p>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="parallel-inference.html"><span class="pn-label">← 上一篇</span><span class="pn-title">设备侧并行推理架构与预算 v1.0.0-draft</span></a><a class="pn-item pn-right" href="project-contract.html"><span class="pn-label">下一篇 →</span><span class="pn-title">C-5 项目契约（project-contract）v1.0.0-draft</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

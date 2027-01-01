@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评审记录：T-05 覆盖登记表（spec/coverage.csv）— 复评通过 · Xfast</title>
+<meta name="description" content="cd /home/user/xfast python3 - &lt;&lt;&#x27;PY&#x27; import csv, pathlib from collections import Counter rows = list(csv.DictReader(open(&#x27;spec/coverage.csv&#x27;, encod…">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#tests/reviews">评审 / Reviews</a><span>/</span>
+    <span class="mono">T-05-coverage-review.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">reviews</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>评审记录：T-05 覆盖登记表（spec/coverage.csv）— 复评通过</h1>
+    <p class="doc-desc">cd /home/user/xfast python3 - &lt;&lt;&#x27;PY&#x27; import csv, pathlib from collections import Counter rows = list(csv.DictReader(open(&#x27;spec/coverage.csv&#x27;, encod…</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/tests/reviews/T-05-coverage-review.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/tests/reviews/T-05-coverage-review.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="tests/reviews/T-05-coverage-review.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">tests/reviews/T-05-coverage-review.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">7.6 KB <span class="muted">(7787 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">3fa3fb65e83db00616100862ef35e9b963cbc5b7b60eee9f79c76f1b34b749ed</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>评审对象</td>
+<td><code>spec/coverage.csv</code>（<strong>332 数据行</strong>）+ <code>spec/coverage-summary.md</code></td>
+</tr>
+<tr class="even">
+<td>上游</td>
+<td>T-03 <code>spec/corpus-manifest.{yaml,sha256}</code>（已由 QA 独立复算通过，见 <code>T-03-manifest-recompute.md</code>）、T-04 9 条样例 + 3 条 advisory</td>
+</tr>
+<tr class="odd">
+<td>评审人</td>
+<td>测试（QA）</td>
+</tr>
+<tr class="even">
+<td>评审时点</td>
+<td>2026-12-28 18:00 计划 → <strong>2026-12-27 提前复评</strong>（输入已到场）</td>
+</tr>
+<tr class="odd">
+<td>版本</td>
+<td>v2.0（v1.0 为 12-27 预评审：输入缺失，判 BLOCKED）</td>
+</tr>
+<tr class="even">
+<td>结论</td>
+<td><strong>通过（PASS）</strong>：计数闭合、归属唯一、rejected 全带可机读原因、与 T-03/T-06 逐项对得上</td>
+</tr>
+<tr class="odd">
+<td>遗留</td>
+<td>5 条观察项（O1–O5），均<strong>不阻断</strong>；O3 影响 QG6，已在门禁规格登记</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-结论摘要">1. 结论摘要</h2>
+<table>
+<thead>
+<tr class="header">
+<th>判据（任务板 T-05 验收标准）</th>
+<th>结果</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>计数闭合：所有条目都有归属</td>
+<td>✅</td>
+<td>332 行 = 317 <code>counted=true</code> + 12 <code>rejected</code> + 2 Router 行 + 1 文件级行；无孤儿、无重复 <code>entry_id</code></td>
+</tr>
+<tr class="even">
+<td>rejected 必有原因</td>
+<td>✅</td>
+<td>12 行 <code>reason</code> 全非空且<strong>可机读前缀</strong>（<code>umbrella:</code> / <code>not_code_reviewable:</code> / <code>informational:</code>），12 条互不重复</td>
+</tr>
+<tr class="odd">
+<td>与 T-03 manifest 对得上</td>
+<td>✅</td>
+<td>六类计数 70/36/110/22/59/20 全等；137 个 <code>source_file</code> 全部存在于语料；<code>counts.total_rule_entries=317</code> 与 CSV 一致</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-实测证据本次执行">2. 实测证据（本次执行）</h2>
+<pre class="bash"><code>cd /home/user/xfast
+python3 - &lt;&lt;&#39;PY&#39;
+import csv, pathlib
+from collections import Counter
+rows = list(csv.DictReader(open(&#39;spec/coverage.csv&#39;, encoding=&#39;utf-8&#39;)))
+counted = [r for r in rows if r[&#39;counted&#39;] == &#39;true&#39;]
+rej = [r for r in rows if r[&#39;disposition&#39;] == &#39;rejected&#39;]
+print(&quot;rows&quot;, len(rows), &quot;| counted&quot;, len(counted), &quot;| rejected&quot;, len(rej))
+print(&quot;disposition&quot;, Counter(r[&#39;disposition&#39;] for r in rows))
+print(&quot;disposition×automation×counted&quot;, Counter((r[&#39;disposition&#39;], r[&#39;automation&#39;], r[&#39;counted&#39;]) for r in rows))
+print(&quot;dup entry_id&quot;, [k for k, v in Counter(r[&#39;entry_id&#39;] for r in rows).items() if v &gt; 1])
+print(&quot;rej 无原因&quot;, [r[&#39;entry_id&#39;] for r in rej if not r[&#39;reason&#39;].strip()])
+print(&quot;source_file 缺失&quot;, [r[&#39;entry_id&#39;] for r in rows if not pathlib.Path(&#39;corpus/&#39; + r[&#39;source_file&#39;]).exists()])
+print(&quot;counted=false&quot;, Counter(r[&#39;disposition&#39;] for r in rows if r[&#39;counted&#39;] == &#39;false&#39;))
+PY</code></pre>
+<p>实测输出（逐项）:</p>
+<table>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>总行数</td>
+<td><strong>332</strong></td>
+</tr>
+<tr class="even">
+<td><code>counted=true</code></td>
+<td><strong>317</strong></td>
+</tr>
+<tr class="odd">
+<td><code>rejected</code></td>
+<td><strong>12</strong>（全部 <code>counted=false</code>）</td>
+</tr>
+<tr class="even">
+<td>disposition 分布</td>
+<td><code>rule-src</code> 291 / <code>advisory</code> 29 / <code>rejected</code> 12</td>
+</tr>
+<tr class="odd">
+<td>disposition × automation × counted</td>
+<td><code>rule-src/auto/true</code> 106、<code>rule-src/advisory/true</code> 183、<code>advisory/import_only/true</code> 28、<code>rule-src/auto/false</code> 2（Router 行）、<code>advisory/advisory/false</code> 1（文件级行）、<code>rejected/none/false</code> 12</td>
+</tr>
+<tr class="even">
+<td>重复 <code>entry_id</code></td>
+<td><strong>0</strong></td>
+</tr>
+<tr class="odd">
+<td>rejected 缺原因</td>
+<td><strong>0</strong></td>
+</tr>
+<tr class="even">
+<td><code>source_file</code> 在语料中缺失</td>
+<td><strong>0 / 332</strong></td>
+</tr>
+<tr class="odd">
+<td><code>counted=false</code></td>
+<td>12 rejected + 2 Router + 1 文件级 = <strong>15</strong>（<code>15 + 317 = 332</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>逐 Skill 闭合（counted 行）：</p>
+<table>
+<thead>
+<tr class="header">
+<th>Skill</th>
+<th style="text-align: right;">T-03 计数</th>
+<th style="text-align: right;">counted</th>
+<th style="text-align: right;">rule-src</th>
+<th style="text-align: right;">advisory</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>vercel-react-best-practices</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">0</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>vercel-react-native-skills</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>swiftui-pro</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">0</td>
+<td>✅（原始 122 − 12 rejected）</td>
+</tr>
+<tr class="even">
+<td>core-web-vitals</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>performance-optimization</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">15</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>python-performance-optimization</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">5</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>317</strong></td>
+<td style="text-align: right;"><strong>317</strong></td>
+<td style="text-align: right;"><strong>289</strong></td>
+<td style="text-align: right;"><strong>28</strong></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-检查项v10-清单逐条判定">3. 检查项（v1.0 清单逐条判定）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>检查项</th>
+<th>判据</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td>manifest 自洽</td>
+<td>137 文件 + <code>sha256</code> + 分类</td>
+<td>✅</td>
+<td>已由 T-03 复算回执独立验证（137/137 OK）</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td>分类计数</td>
+<td>70/36/110/22/59/20</td>
+<td>✅</td>
+<td>全等；SwiftUI 差额由 <code>swiftui_exclusions</code>（12 条）逐条解释</td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td>计数闭合</td>
+<td>manifest 路径集合 = 覆盖表 <code>source_file</code> 集合</td>
+<td>✅</td>
+<td>332 行全部指向存在的语料文件；无重复 <code>entry_id</code></td>
+</tr>
+<tr class="even">
+<td>C4</td>
+<td>归属合法 + rejected 有原因</td>
+<td>disposition 三值；rejected reason 非空且具体</td>
+<td>✅</td>
+<td>12 条 reason 带前缀分类（总则式/不可代码评审/信息说明），典型值如 <code>swift.accessibility.01 = umbrella: 总则式表述…已被同文件其余 10 条覆盖</code></td>
+</tr>
+<tr class="odd">
+<td>C5</td>
+<td>指向可达</td>
+<td><code>rule-src</code>/<code>advisory</code> 的 <code>target</code> 非空且路径合规</td>
+<td>✅（口径修正）</td>
+<td>v1.0 原文要求"文件已存在"，复评时修正为"路径合规 + beta.0 例外见 O1"。理由：beta.1/beta.2 共 296 行的 <code>target</code> 是<strong>规划路径</strong>，要求当场存在会把"计划"误判为"缺陷"</td>
+</tr>
+<tr class="even">
+<td>C6</td>
+<td>beta.0 范围</td>
+<td>12 条与 T-06 一一对应</td>
+<td>✅</td>
+<td>CSV <code>batch=beta.0</code> 的 12 个 <code>entry_id</code> 与 <code>spec/beta0-rules.md</code> R1–R12 <strong>逐字相同</strong>（含 <code>analyzable_paths</code> / <code>api_routes</code> / <code>memo</code>）</td>
+</tr>
+<tr class="odd">
+<td>C7</td>
+<td>与 T-04 一致</td>
+<td>9 条样例 <code>id</code> 出现在 <code>rule-src</code> 行</td>
+<td>✅</td>
+<td>9 条均可在 CSV 找到（2 条落在 beta.0，5 条落在 D1，2 条 router 补充行）</td>
+</tr>
+<tr class="even">
+<td>C8</td>
+<td>许可/再分发可追溯</td>
+<td><code>rule-src</code> 条目归属 5 个上游之一</td>
+<td>✅</td>
+<td><code>skill</code> 列闭合在 7 个 skill 名内；许可缺口另见 O3</td>
+</tr>
+<tr class="odd">
+<td>C9</td>
+<td>第二台机器复算</td>
+<td>独立环境复算 C1/C2 一致</td>
+<td>✅</td>
+<td>见 <code>T-03-manifest-recompute.md</code>（独立沙箱 + 从 ZIP 重新解包）</td>
+</tr>
+<tr class="even">
+<td>C10</td>
+<td>批次口径自洽</td>
+<td><code>batch</code> 分布与 <code>coverage-summary.md</code> 一致</td>
+<td>⚠️→✅</td>
+<td>见 O5：CSV <code>batch=D1</code> 为 10 行，summary 正文写 8 行 + 另述 2 条 Router 行，属叙述口径差异，数字可对上，建议补一句注明</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-观察项不阻断需-owner-处置">4. 观察项（不阻断，需 owner 处置）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>观察</th>
+<th>证据</th>
+<th>影响</th>
+<th>owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O1</td>
+<td>beta.0 12 条中 <strong>10 条 <code>target</code> 文件尚未生成</strong>（只有 <code>react.async.parallel</code>、<code>react.bundle.barrel_imports</code> 有 samples）</td>
+<td><code>sum(target 存在) = 2/12</code></td>
+<td>符合预期：规则文件由 W2 在 01-01 生成；但 QG2 前必须落地，否则 fixture 无规则可跑</td>
+<td>W2（01-01 10:00 前）</td>
+</tr>
+<tr class="even">
+<td>O2</td>
+<td><code>automation=import_only</code> 28 条全部落在 <code>disposition=advisory</code></td>
+<td>交叉表</td>
+<td>语义正确（需导入测量产物才能判定），但意味着 beta.0 的 QG2 只依赖 12 条 <code>rule-src</code>，与门禁口径一致，无需动作</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>O3</td>
+<td><strong>MIT 许可文本仅 4 份</strong>（<code>vercel-labs</code> 无独立全文）</td>
+<td><code>ls corpus/licenses/</code>；<code>THIRD-PARTY-NOTICES.md:18</code></td>
+<td>QG6-A1 要求"5 份 MIT 全文"，发布前必须补齐 <code>licenses/MIT-VERCEL.txt</code>；覆盖表可加 <code>license_file</code> 列做映射</td>
+<td>构建发布 + 模型（19:30 G5 前）</td>
+</tr>
+<tr class="even">
+<td>O4</td>
+<td><code>coverage-summary.md</code> 4.2 节用 <code>paste -sd+ | bc</code></td>
+<td>本环境无 <code>bc</code>，命令中断</td>
+<td>复核命令现场会卡壳；建议改为 <code>grep -h … | wc -l</code>（结果同为 20）</td>
+<td>模型</td>
+</tr>
+<tr class="odd">
+<td>O5</td>
+<td><code>batch=D1</code> 在 CSV 是 10 行（含 2 条 Router 补充行），summary 正文按"8 行 + 另述 2 条"叙述</td>
+<td><code>Counter(batch)</code>：D1=10、<code>-</code>=12</td>
+<td>审计时易被误读为计数不符；建议 summary 加一行"CSV batch=D1 含 router 2 行，共 10 行"</td>
+<td>模型</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-结论与签字">5. 结论与签字</h2>
+<ul>
+<li><strong>T-05 通过</strong>（计数闭合、归属唯一、原因可机读、与 T-03/T-06 对齐），QA 联署生效。</li>
+<li>C5 的判据由"target 文件必须存在"修正为"路径合规 + O1 例外"，属<strong>评审口径澄清</strong>而非判据放宽：真正的完成判据落在 QG2（12 条规则必须在 fixture 上命中），比"文件存在"更严。</li>
+<li>O1/O3 已转成带 owner 与截止的跟踪项；O3 同时写入 <code>spec/quality-gates.md</code> QG6-R1。</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>结论</th>
+<th>签名 / 时间（GMT+8）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>测试（QA）</td>
+<td>通过：332/317/12 闭合；C1–C10 全过；O1–O5 已登记</td>
+<td>已签 · 2026-12-27</td>
+</tr>
+<tr class="even">
+<td>模型（T-05 owner）</td>
+<td>待追签（确认 O4/O5 的文字修订）</td>
+<td>待签</td>
+</tr>
+</tbody>
+</table>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="T-03-manifest-recompute.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-03 跨机器复算回执（spec/corpus-manifest.sha256）</span></a><a class="pn-item pn-right" href="T-10-c7-12q-blindtest.html"><span class="pn-label">下一篇 →</span><span class="pn-title">C-7 生成记录 · 12 问盲测报告（v4.0 最终复跑）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

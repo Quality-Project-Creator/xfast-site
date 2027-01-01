@@ -1,0 +1,2 @@
+{"v":1,"id":"p4","cmd":"profile","target":"generated.jsx","budget_ms":5000,"collect":["cProfile"]}
+{"v":1,"id":"p4","ok":false,"err":{"code":"unsupported_target","message":"target language is not supported"}}

@@ -1,0 +1,420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xfast:yaml:v1",
+  "title": "Xfast YAML v1 analyze report",
+  "description": "Frozen producer contract for `xfast analyze` output. Key order is part of the contract and is declared in x-xfast-key-order annotations; JSON Schema alone cannot enforce ordering, so QG1 also runs the reference contract validator. Readers MUST ignore unknown keys (forward compatibility); this schema is closed for the producer, so adding a producer key requires a schema change.",
+  "type": "object",
+  "x-xfast-contract": {
+    "name": "yaml-v1",
+    "version": "1.0.0",
+    "status": "frozen",
+    "frozen_at": "2026-12-27",
+    "design_ref": "Xfast-v0.8.0-beta-design.md §4.5",
+    "top_level_key_order": [
+      "schema_version",
+      "tool",
+      "run",
+      "environment",
+      "capabilities",
+      "findings",
+      "budgets",
+      "metrics",
+      "verdict",
+      "summary",
+      "suppressed"
+    ],
+    "sort_rules": [
+      {
+        "path": "findings",
+        "keys": ["location.file", "location.line", "rule"]
+      },
+      {
+        "path": "suppressed",
+        "keys": ["location.file", "location.line", "rule"]
+      }
+    ],
+    "copy_language": "en",
+    "max_message_length": 200
+  },
+  "x-xfast-key-order": [
+    "schema_version",
+    "tool",
+    "run",
+    "environment",
+    "capabilities",
+    "findings",
+    "budgets",
+    "metrics",
+    "verdict",
+    "summary",
+    "suppressed"
+  ],
+  "required": [
+    "schema_version",
+    "tool",
+    "run",
+    "capabilities",
+    "findings",
+    "budgets",
+    "metrics",
+    "verdict",
+    "summary",
+    "suppressed"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "description": "Bumped only on breaking changes. Additive fields keep version 1.",
+      "const": 1
+    },
+    "tool": {
+      "type": "object",
+      "x-xfast-key-order": ["name", "version", "corpus"],
+      "required": ["name", "version", "corpus"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "const": "xfast" },
+        "version": {
+          "description": "Semver of the binary, e.g. 0.8.0-beta.0.",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+        },
+        "corpus": {
+          "description": "Locked corpus id and version.",
+          "type": "string",
+          "pattern": "^[a-z0-9-]+@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "x-xfast-key-order": ["id", "mode", "target", "stacks", "offline", "model"],
+      "required": ["id", "mode", "target", "stacks", "offline", "model"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Derived from the input hash; never a timestamp or hostname.",
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "mode": {
+          "enum": ["analyze", "plan", "apply", "verify"]
+        },
+        "target": {
+          "description": "Relative scan root. Absolute paths are not emitted by default.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^(?![A-Za-z]:)(?!/).+$"
+        },
+        "stacks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["react", "next", "web", "react-native", "expo", "swiftui", "python"]
+          }
+        },
+        "offline": { "type": "boolean" },
+        "model": {
+          "type": "object",
+          "x-xfast-key-order": ["id", "nodes", "checksum"],
+          "required": ["id", "nodes", "checksum"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$"
+            },
+            "nodes": { "type": "integer", "minimum": 1 },
+            "checksum": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "description": "Emitted only with --include-env. Free-form host description per the T-11 freeze card; no key order is part of the contract.",
+      "type": "object",
+      "maxProperties": 32,
+      "additionalProperties": {
+        "type": ["string", "number", "boolean"]
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "x-xfast-key-order": ["analysis", "measurement", "degraded_reason"],
+      "required": ["analysis", "measurement"],
+      "additionalProperties": false,
+      "properties": {
+        "analysis": { "enum": ["full", "partial"] },
+        "measurement": { "enum": ["full", "degraded", "unavailable"] },
+        "degraded_reason": {
+          "description": "Closed set registered in T-11 C-1. No new semantic categories without CR.",
+          "enum": [
+            "pyagent_unavailable",
+            "no_runtime_metrics_imported",
+            "pyagent_timeout",
+            "arch_mismatch"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "analysis": { "const": "partial" } },
+            "required": ["analysis"]
+          },
+          "then": { "required": ["degraded_reason"] }
+        },
+        {
+          "if": {
+            "properties": { "measurement": { "enum": ["degraded", "unavailable"] } },
+            "required": ["measurement"]
+          },
+          "then": { "required": ["degraded_reason"] }
+        },
+        {
+          "if": {
+            "properties": {
+              "analysis": { "const": "full" },
+              "measurement": { "const": "full" }
+            },
+            "required": ["analysis", "measurement"]
+          },
+          "then": { "not": { "required": ["degraded_reason"] } }
+        }
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "budgets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/budget" }
+    },
+    "metrics": {
+      "description": "Imported or measured numeric metrics. Empty object when nothing was imported.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" },
+      "additionalProperties": { "type": "number" }
+    },
+    "verdict": {
+      "type": "object",
+      "x-xfast-key-order": ["keep", "revert", "ledger"],
+      "required": ["keep", "revert", "ledger"],
+      "additionalProperties": false,
+      "properties": {
+        "keep": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^P-[0-9]{3,6}$" }
+        },
+        "revert": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^P-[0-9]{3,6}$" }
+        },
+        "ledger": {
+          "type": "string",
+          "pattern": "^(?![A-Za-z]:)(?!/).+\\.yaml$"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "x-xfast-key-order": ["findings", "by_severity", "estimated_total_gain"],
+      "required": ["findings", "by_severity", "estimated_total_gain"],
+      "additionalProperties": false,
+      "properties": {
+        "findings": { "type": "integer", "minimum": 0 },
+        "by_severity": {
+          "description": "Zero-valued severities are omitted (T-11 C-1 freeze), e.g. {critical: 1, high: 1}.",
+          "type": "object",
+          "x-xfast-key-order": ["critical", "high", "medium", "low"],
+          "additionalProperties": false,
+          "properties": {
+            "critical": { "type": "integer", "minimum": 1 },
+            "high": { "type": "integer", "minimum": 1 },
+            "medium": { "type": "integer", "minimum": 1 },
+            "low": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "estimated_total_gain": { "enum": ["none", "low", "medium", "high"] }
+      }
+    },
+    "suppressed": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/suppressed" }
+    }
+  },
+  "$defs": {
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?![A-Za-z]:)(?!/).+$"
+    },
+    "ruleId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,4}$"
+    },
+    "asciiCopy": {
+      "description": "English-only copy: printable ASCII, no CJK.",
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[ -~]*$"
+    },
+    "location": {
+      "type": "object",
+      "x-xfast-key-order": ["file", "line", "column"],
+      "required": ["file", "line", "column"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "$ref": "#/$defs/relativePath" },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "x-xfast-key-order": [
+        "id",
+        "rule",
+        "severity",
+        "impact_source",
+        "confidence",
+        "location",
+        "evidence",
+        "decision_path",
+        "recommendation",
+        "patch",
+        "advisory"
+      ],
+      "required": [
+        "id",
+        "rule",
+        "severity",
+        "impact_source",
+        "confidence",
+        "location",
+        "evidence",
+        "decision_path",
+        "recommendation",
+        "patch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^F-[0-9]{3,6}$" },
+        "rule": { "$ref": "#/$defs/ruleId" },
+        "severity": { "enum": ["critical", "high", "medium", "low"] },
+        "impact_source": {
+          "description": "Corpus provenance: skill#rule-file#IMPACT.",
+          "type": "string",
+          "pattern": "^[a-z0-9-]+#[a-z0-9-]+#[A-Z][A-Z-]*$"
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "location": { "$ref": "#/$defs/location" },
+        "evidence": {
+          "type": "object",
+          "x-xfast-key-order": ["fact", "detail"],
+          "required": ["fact", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "fact": {
+              "description": "Must be a frozen fact key from spec/facts-v0.md.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,4}$"
+            },
+            "detail": { "$ref": "#/$defs/asciiCopy" }
+          }
+        },
+        "decision_path": {
+          "description": "Node ids visited in the decision forest, root first.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "recommendation": { "$ref": "#/$defs/asciiCopy" },
+        "patch": {
+          "description": "Patch suggestion only. beta.0 never applies patches; null means no template applies.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "x-xfast-key-order": ["id", "kind", "template", "safe"],
+              "required": ["id", "kind", "template", "safe"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^P-[0-9]{3,6}$" },
+                "kind": { "enum": ["rewrite"] },
+                "template": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){1,4}$"
+                },
+                "safe": { "type": "boolean" }
+              }
+            }
+          ]
+        },
+        "advisory": {
+          "description": "Additive v1 field: true when the finding is advisory-only (no patch automation). Default false when absent.",
+          "type": "boolean"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "x-xfast-key-order": ["metric", "limit", "declared_by", "observed", "status"],
+      "required": ["metric", "limit", "declared_by", "observed", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "limit": { "type": "number", "minimum": 0 },
+        "declared_by": {
+          "description": "All conflicting sources, never merged away.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$" }
+        },
+        "observed": {
+          "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }]
+        },
+        "status": { "enum": ["within", "exceed", "unknown"] }
+      }
+    },
+    "suppressed": {
+      "type": "object",
+      "x-xfast-key-order": ["rule", "location", "reason", "overruled_by"],
+      "required": ["rule", "location", "reason", "overruled_by"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": { "$ref": "#/$defs/ruleId" },
+        "location": {
+          "type": "object",
+          "x-xfast-key-order": ["file", "line", "column"],
+          "required": ["file", "line"],
+          "additionalProperties": false,
+          "properties": {
+            "file": { "$ref": "#/$defs/relativePath" },
+            "line": { "type": "integer", "minimum": 1 },
+            "column": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "reason": {
+          "description": "snake_case conflict code, e.g. conflict_memo_overuse.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{2,63}$"
+        },
+        "overruled_by": { "$ref": "#/$defs/ruleId" }
+      }
+    }
+  }
+}

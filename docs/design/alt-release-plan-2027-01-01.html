@@ -1,0 +1,2434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xfast 替代发布路径方案（不依赖 GitHub） · Xfast</title>
+<meta name="description" content="[构建/打包] dist-hold/（13 文件） │ ├─ SHA256SUMS（唯一权威，12 条） │ │ 派生（不手抄） │ ├─ index.json（机器可读元数据：status/capacity/files/manifest）">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#design">设计 / Design</a><span>/</span>
+    <span class="mono">alt-release-plan-2027-01-01.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">design</span><span class="meta-pill">Markdown</span><span class="meta-pill warn">已脱敏 1 处</span></div>
+    <h1>Xfast 替代发布路径方案（不依赖 GitHub）</h1>
+    <p class="doc-desc">[构建/打包] dist-hold/（13 文件） │ ├─ SHA256SUMS（唯一权威，12 条） │ │ 派生（不手抄） │ ├─ index.json（机器可读元数据：status/capacity/files/manifest）</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/design/alt-release-plan-2027-01-01.md">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/design/alt-release-plan-2027-01-01.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="design/alt-release-plan-2027-01-01.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">design/alt-release-plan-2027-01-01.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">49.4 KB <span class="muted">(50594 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2027-01-01</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">8e18bf336de8549ce843cbd4af4022f143441b1bea69ea0d5341c90651466e12</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文档 ID</td>
+<td><code>ALT-REL-2027-01-01</code></td>
+</tr>
+<tr class="even">
+<td>版本 / 状态</td>
+<td>v1.0 — <strong>草案（draft）</strong>：待用户 / PM 批准 + W6 签发；批准前不得据此对外发布</td>
+</tr>
+<tr class="odd">
+<td>日期</td>
+<td>2027-01-01（GMT+8）</td>
+</tr>
+<tr class="even">
+<td>角色</td>
+<td>架构师（方案 owner）；构建发布（载体执行）；产品经理（公告）；测试（复验判据）</td>
+</tr>
+<tr class="odd">
+<td>目的</td>
+<td>用户要求「不依赖 GitHub 的替代发布路径，并保持原要求」。本文把发布载体从 GitHub 换成<strong>自持静态发布源（origin）</strong>，原 §7.2 / §7.4 的<strong>判据与诚实口径一字不放宽</strong>，只替换「载体与传输」</td>
+</tr>
+<tr class="even">
+<td>变更控制</td>
+<td>记为 <strong>CR-011</strong>（<code>design/cr-log.md</code>），<strong>不改 v1.0 签字页</strong>（<code>design/Xfast-v0.8.0-beta-design.md</code> 指纹保持 <code>329b9247…2cf1da</code>）</td>
+</tr>
+<tr class="odd">
+<td>基线指纹</td>
+<td>设计 v1.0 <code>329b92474c5e38c63fe9f250f10f3d55c31989b4abcaa79b38d9ddb3226cf1da</code>；签字补充单 <code>937b30e0…b1b554ee8</code>；QG 规格 <code>e815059f…6d82ac4b</code>；发布物资规格 <code>e856e2e6…f403feade</code>；CR 登记册（追加前）<code>7d68ca3e…f89750663</code></td>
+</tr>
+<tr class="even">
+<td>HOLD 包基线</td>
+<td><code>dist-hold/</code> <strong>13 文件</strong>；<code>SHA256SUMS</code> <strong>1,080 B / 12 条 / 自身 <code>0774b934…3989e20</code></strong>；UPX 二进制 <code>161,220 B / ecb35517…88205e</code></td>
+</tr>
+<tr class="odd">
+<td>今日结论</td>
+<td><strong>仍为 <code>NOT RELEASED</code></strong>：GitHub 不再是必要条件，但替代 origin 的公网入口今日同样不存在 → 不发布；本文只给可执行方案与验收判据</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>一句话</strong>：把「GitHub Release」替换为「<strong>一个可自证的静态 origin</strong>（不可变路径 + <code>SHA256SUMS</code> 唯一权威 + 清单指纹外置 + 5 分钟可撤墓碑）」；代码面如需「公开仓库 + 分支保护 + CI」再由替代 forge（GitLab/Gitee/Gitea）承担。<strong>能换的是载体，不能换的是判据与诚实</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="0-摘要一页读完">0. 摘要（一页读完）</h2>
+<h3 id="01-裁定">0.1 裁定</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>GitHub 从「唯一载体」降为「可选镜像之一」</strong>：本方案不依赖 GitHub 的任何 API、Release、Pages、Actions 或凭据</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>替代路径 = 双平面</strong>：分发面用「自持静态 origin（主）+ 只读镜像 + 冷归档」；代码面用「替代 forge 或自建 Gitea」，二者解耦，任一不可用不拖死另一方</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>原要求保留方式 = 9 条不变量</strong>（§1.2）：同日单源、清单唯一权威、30 分钟下载复验、5 分钟可撤、能力逐字标注、合规随包、不改签字页、不降判据、不美化</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>今日可用性</strong>：T0 本地/离线包 <strong>可用</strong>（已实测 12/12 校验、撤稿 0.025 s）；T1 自持 origin / T2 对象存储 / T3 替代 forge <strong>均 BLOCKED</strong>（无域名 TLS、无凭据、无账号）</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>今天仍不发</strong>：无公共 origin 即无「可下载 + 可复验 + 可撤」的发布对象；沿用 <code>evidence/2027-01-01-W6-decision.md</code> §10 的 <code>NOT RELEASED</code> 结论</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>可满足 / 受限的总账</strong>：§7.2 八项中 <strong>2 项完全可满足</strong>（#3 契约、#7 合规）、<strong>1 项部分</strong>（#8，缺公共 origin 与 Windows zip）、<strong>1 项条件可满足</strong>（#1，需 T3 forge）、<strong>4 项受实现/环境限制</strong>（#2 部分、#4、#5、#6）——逐条见 §11</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-能做什么--不能做什么今天">0.2 能做什么 / 不能做什么（今天）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>能做（已实测或已有证据）</th>
+<th>不能做（环境受限，非方案缺陷）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>把 <code>dist-hold/</code> 原字节发布到任意静态 origin，并从 origin 下载后 <code>sha256sum -c</code> <strong>12/12 OK</strong></td>
+<td>提供<strong>公网</strong>下载页：无域名 TLS（<code>xfast.tools</code> / <code>dl.xfast.tools</code> 握手中断）、无主机/对象存储凭据</td>
+</tr>
+<tr class="even">
+<td>由 <code>SHA256SUMS</code> 派生 <code>index.json</code>，页面数值不手抄</td>
+<td>在 GitHub 建仓/发 Release：<code>createRepository</code> 403、<code>POST /user/repos</code> 403、组织 404（既有证据）</td>
+</tr>
+<tr class="odd">
+<td>撤稿：公开文件移出 web 根 + 墓碑页，origin 侧 <strong>0.025 s</strong>，二进制立即 404</td>
+<td>替代 forge 建仓：GitLab/Gitee/Codeberg 可达，但<strong>无账号与 token</strong>（环境变量扫描为空）</td>
+</tr>
+<tr class="even">
+<td>离线包内完成 NOTICE / <code>licenses/</code> / SBOM / 清单全量校验</td>
+<td>代码签名：仅有 <code>openssl</code>，无 <code>cosign</code> / <code>minisign</code> / 密钥 → 只能<strong>明示未签名</strong></td>
+</tr>
+<tr class="odd">
+<td>公告、能力标注、撤稿文案按模板出稿并做 QG7 对账</td>
+<td>Windows / macOS 产物：无交叉链接器、无 mac 主机（既有证据）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-保持原要求的定义">1. 「保持原要求」的定义</h2>
+<h3 id="11-原要求锚点逐字引用不改">1.1 原要求锚点（逐字引用，不改）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>来源</th>
+<th>原文要点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>§7.2 第 1 项</td>
+<td>「公开仓库 + 分支保护 + CI P0–P2 绿」——主分支受保护，PR 必须过 P0/P1/P2</td>
+</tr>
+<tr class="even">
+<td>§7.2 第 8 项</td>
+<td>「发布物资：<code>SHA256SUMS</code>、SBOM、未压缩 <code>.zip</code> 备用包、<code>RELEASE.md</code>（含范围表、已知缺口、macOS 去隔离指引）」</td>
+</tr>
+<tr class="odd">
+<td>§7.3 21:00</td>
+<td>「发布：仓库转公开 + Release + 三产物」；21:30「从 Release 下载三产物，干净机跑通」；失败「撤 Release（5 分钟内可撤）」</td>
+</tr>
+<tr class="even">
+<td>§7.4</td>
+<td>「唯一降级路径…→ 发 <code>v0.8.0-alpha.0</code>（<strong>同日、同仓库</strong>）…<strong>允许不达标能力，不允许不诚实标注</strong>」</td>
+</tr>
+<tr class="odd">
+<td>§7.0.4</td>
+<td>GitHub 组织与仓库创建权限缺失时「改用个人仓库起步，后续转移（需 PM 同意）」</td>
+</tr>
+<tr class="even">
+<td>§7.0.5</td>
+<td>「门禁判据放宽 → <strong>不允许</strong>，直接驳回」；§7.2 必交付项增删 → 用户/PM + 架构师</td>
+</tr>
+<tr class="odd">
+<td>W6 §10.3</td>
+<td>禁止「Gist / 网盘 / 邮件附件 / 本地 zip 对外分发」，因其破坏「同日同仓库 + 可复验 + 5 分钟可撤」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-不放宽的-9-条不变量替代路径必须逐条满足">1.2 不放宽的 9 条不变量（替代路径必须逐条满足）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>不变量</th>
+<th>替代路径下的落地物</th>
+<th>判据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I1</td>
+<td><strong>同日、单源、单版本</strong></td>
+<td>一个发布单元 = 一个版本目录 + 一份 <code>SHA256SUMS</code>；同日只允许一个对外 origin</td>
+<td>目录与清单一一对应；同日第二个 origin = 第二个事实，禁止（除撤稿）</td>
+</tr>
+<tr class="even">
+<td>I2</td>
+<td><strong>清单唯一权威</strong></td>
+<td><code>SHA256SUMS</code> 覆盖除自身外全部文件；页面/<code>index.json</code> 全部由它派生</td>
+<td><code>sha256sum -c</code> 全 OK；条目集合 ≡ 实发文件集合（无缺、无多）</td>
+</tr>
+<tr class="odd">
+<td>I2a</td>
+<td><strong>清单指纹外置</strong>（替代 GitHub 的 Release 元数据可信锚）</td>
+<td>公告与替代 forge 记录中公布 <code>SHA256SUMS</code> 的 SHA-256</td>
+<td>公告里必须有 64 位清单指纹；页面不得自称唯一可信源</td>
+</tr>
+<tr class="even">
+<td>I3</td>
+<td><strong>30 分钟内从 origin 下载复验</strong></td>
+<td>干净目录/容器从 HTTP(S) 实际下载后校验，不允许拿本地包冒充</td>
+<td>21:00 发布口径下 21:30 前完成；日志落盘</td>
+</tr>
+<tr class="odd">
+<td>I4</td>
+<td><strong>5 分钟内可撤</strong></td>
+<td>公开文件移出 web 根（或 ACL 拒绝）+ 墓碑页 + 索引更新</td>
+<td>决定时刻 → 二进制 404 ≤ 5 min；墓碑 ≤ 10 min</td>
+</tr>
+<tr class="even">
+<td>I5</td>
+<td><strong>能力逐字标注</strong></td>
+<td><code>xfast 0.8.0-alpha.0 (capacity: contract-preview)</code>；0/12 规则；<code>analyze</code> exit 5；仅 Linux</td>
+<td>§10 三方一致性断言（二进制 / <code>RELEASE.md</code> / <code>index.json</code>）</td>
+</tr>
+<tr class="odd">
+<td>I6</td>
+<td><strong>合规随包</strong></td>
+<td><code>THIRD-PARTY-NOTICES.md</code> + <code>licenses/</code>（6 份）+ SBOM + <code>LICENSE</code></td>
+<td><code>check_licenses.sh</code> exit 0；删 PSF 负例 exit 1</td>
+</tr>
+<tr class="even">
+<td>I7</td>
+<td><strong>不改 v1.0 签字页</strong></td>
+<td>变更只进 CR-011 与本文件</td>
+<td>设计文档指纹保持 <code>329b9247…</code></td>
+</tr>
+<tr class="odd">
+<td>I8</td>
+<td><strong>不降判据</strong></td>
+<td>QG1–QG7 文本、阈值、退出码集合零改动</td>
+<td>QG 规格指纹保持 <code>e815059f…</code></td>
+</tr>
+<tr class="even">
+<td>I9</td>
+<td><strong>不美化、不预支</strong></td>
+<td>未发布就写 <code>NOT RELEASED / HOLD</code>；BLOCKED 不写 PASS</td>
+<td>文案禁用词见 §9.3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：原文的「同仓库」是<strong>载体描述</strong>，不是判据本身。其判据目的是「同一时点、同一可信来源、可复验、可撤回」。CR-011 把载体词改为「同发布源（same origin）」，并新增 I2a 补上 GitHub Release 元数据原本提供的可信锚；<strong>判据强度不降反升</strong>（多一条清单指纹外置要求）。</p>
+</blockquote>
+<hr />
+<h2 id="2-方案总览双平面--一个发布单元">2. 方案总览：双平面 + 一个发布单元</h2>
+<pre class="text"><code>[构建/打包]  dist-hold/（13 文件）
+     │
+     ├─ SHA256SUMS（唯一权威，12 条）
+     │        │ 派生（不手抄）
+     │        ├─&gt; index.json（机器可读元数据：status/capacity/files/manifest）
+     │        └─&gt; index.html（人可读下载页：能力横幅/平台/校验命令/缺口/合规）
+     │
+     ├─&gt; 分发面（本文重点）
+     │      primary origin:  https://&lt;origin&gt;/xfast/v0.8.0-alpha.0/   （不可变路径）
+     │      mirror(s):       同路径同字节，只读；不一致即视为该镜像撤稿
+     │      cold archive:    /srv/xfast-archive/v0.8.0-alpha.0/（不在 web 根，留 12 个月）
+     │
+     └─&gt; 代码面（可选，可后补）
+            alt forge（GitLab / Gitee / 自建 Gitea）：源码、分支保护、CI P0–P2、issue
+            —— 满足 §7.2 第 1 项与反馈入口；今日 BLOCKED（无账号/token）
+
+[公告] 模板 A/B/C ← 数值从 SHA256SUMS + index.json 注入；清单指纹外置公布
+[撤稿] 决定 → 文件移出 web 根 → 墓碑 RETRACTED.md/.json → 索引降级 → 公告</code></pre>
+<h3 id="21-三条硬规则">2.1 三条硬规则</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>规则</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td><strong>发布单元原子性</strong>：一个 manifest = 一个发布单元；不允许「部分文件先上线」</td>
+<td>部分上线会产生「页面说全、下载不全」的第二个事实</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td><strong>版本目录不可变</strong>：目录已存在即拒绝写入；字节不同只能升版本（<code>alpha.1</code>）</td>
+<td>覆盖写会让已公布的指纹失效，且破坏可复验</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td><strong>数值单一来源</strong>：页面、<code>index.json</code>、公告的一切字节数/哈希从 <code>SHA256SUMS</code> 注入</td>
+<td>手抄是 QG7 与「三个事实」的主要来源</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-信任模型明确边界">2.2 信任模型（明确边界）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>由谁保证</th>
+<th>今日状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>传输真实性</td>
+<td>HTTPS（TLS 证书，主机名匹配）</td>
+<td><strong>未具备</strong>（无域名/证书）</td>
+</tr>
+<tr class="even">
+<td>字节完整性</td>
+<td><code>SHA256SUMS</code> + 下载后 <code>sha256sum -c</code></td>
+<td>已具备（HOLD 包实测）</td>
+</tr>
+<tr class="odd">
+<td>清单真实性</td>
+<td>清单指纹外置（公告 / forge 记录）+ 镜像交叉核对</td>
+<td>机制已定，随发布执行</td>
+</tr>
+<tr class="even">
+<td>发布者身份</td>
+<td><strong>无</strong>（未签名，G-6 未关闭）</td>
+<td>必须明示「未签名」，禁止任何签名/公证声明</td>
+</tr>
+<tr class="odd">
+<td>可追溯</td>
+<td>冷归档保留 12 个月 + 发布记录</td>
+<td>机制已定</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>结论：<strong>在未签名前提下，替代路径的安全性不高于「TLS + 校验和 + 指纹外置」</strong>。这是现有条件能达到的上限，必须在页面与公告中写明，不得暗示「已签名/已公证」。</p>
+</blockquote>
+<hr />
+<h2 id="3-载体选型与今日可用性">3. 载体选型与今日可用性</h2>
+<h3 id="31-四级载体按可用性排序">3.1 四级载体（按可用性排序）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>级</th>
+<th>载体</th>
+<th>满足什么</th>
+<th>今日状态</th>
+<th>解除条件（owner）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>T0</strong></td>
+<td>本地/离线包（<code>dist-hold/</code> + <code>SHA256SUMS</code>）</td>
+<td>可校验、可复现、可内部交接；<strong>不构成对外发布</strong></td>
+<td><strong>可用</strong>（实测 12/12 OK）</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>T1</strong></td>
+<td>自持静态 origin（Nginx/Caddy/静态托管；建议 <code>dl.xfast.tools</code>）</td>
+<td>§7.2 #8 的「可下载」+ I1/I2/I3/I4</td>
+<td><strong>BLOCKED</strong>：<code>xfast.tools</code>/<code>dl.xfast.tools</code> TLS 握手中断（curl 35 / 000），无主机与证书</td>
+<td>域名解析 + 有效证书 + 一台上传主机（用户/BUILD）</td>
+</tr>
+<tr class="odd">
+<td><strong>T2</strong></td>
+<td>对象存储 + CDN（S3/R2/OSS，只读桶）</td>
+<td>T1 的等价物；适合做镜像</td>
+<td><strong>BLOCKED</strong>：环境中未发现凭据（<code>AWS_*</code>/<code>S3_*</code>/<code>CLOUDFLARE_*</code>/<code>OSS_*</code> 环境变量为空）</td>
+<td>只读发布账号 + 桶策略（用户/BUILD）</td>
+</tr>
+<tr class="even">
+<td><strong>T3</strong></td>
+<td>替代 forge（GitLab / Gitee / Codeberg / 自建 Gitea）</td>
+<td>§7.2 #1（公开仓库 + 分支保护 + CI P0–P2）+ issue 入口</td>
+<td><strong>BLOCKED</strong>：站点可达（<code>gitlab.com</code> 301 / <code>gitee.com</code> 200 / <code>codeberg.org</code> 200），<strong>无账号/token</strong></td>
+<td>账号 + PAT + CI 配额（用户/PM）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-明确否决的渠道沿用-w6-103不放宽">3.2 明确否决的渠道（沿用 W6 §10.3，不放宽）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>渠道</th>
+<th>否决理由（逐条对应不变量）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gist / 公共粘贴板</td>
+<td>无目录级清单约束、无 5 分钟撤稿、无法保证同字节（I2/I3/I4）</td>
+</tr>
+<tr class="even">
+<td>网盘 / IM / 邮件附件</td>
+<td>链接不可控、可被二次转存；撤回只撤回「我的链接」，无法撤回已扩散副本（I1/I4）</td>
+</tr>
+<tr class="odd">
+<td>只发「契约 schema 压缩包」</td>
+<td>无 <code>RELEASE.md</code>、无 SBOM/NOTICE、无清单指纹 → 无法做 QG7 对账（I2a/I5/I6）</td>
+</tr>
+<tr class="even">
+<td>先占位、次日再搬</td>
+<td>产生两处对外事实，首处不可撤（I1）</td>
+</tr>
+<tr class="odd">
+<td><code>latest</code> 二进制别名</td>
+<td>可变别名使同一 URL 字节漂移，破坏清单与复验（A2/I2）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>替代路径不是「随便找个地方放文件」，而是<strong>一个满足 I1–I4 的受控 origin</strong>。T0 已具备全部校验能力，缺的只是「公共可访问」这一项载体能力。</p>
+</blockquote>
+<h3 id="33-本机-origin-演练结论可行">3.3 本机 origin 演练结论（可行）</h3>
+<blockquote>
+<p>证据：<code>evidence/2027-01-01-alt-origin-drill.log</code>（2027-01-01 10:56:56–10:56:59，本机回环，未联网）。</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>包内基线</td>
+<td><code>SHA256SUMS</code> = <code>0774b934…3989e20</code>；包内 <code>sha256sum -c</code> 12/12 OK</td>
+</tr>
+<tr class="even">
+<td>派生 <code>index.json</code></td>
+<td>12 条文件记录；<code>manifest.sha256</code> 与 <code>SHA256SUMS</code> 实测一致</td>
+</tr>
+<tr class="odd">
+<td>从 origin 下载</td>
+<td>13 次 GET（清单 + 12 文件）全部 HTTP 200，字节数逐一匹配</td>
+</tr>
+<tr class="even">
+<td>下载物校验</td>
+<td>第二轮 <code>sha256sum -c</code> 12/12 OK（日志合计 24 OK = 包内 12 + 下载 12，0 FAILED）</td>
+</tr>
+<tr class="odd">
+<td>撤稿</td>
+<td>移出 web 根 + 墓碑：origin 侧 <strong>0.025 s</strong>；二进制 <strong>HTTP 404</strong>；<code>RETRACTED.md</code> <strong>HTTP 200</strong>；归档 14 文件</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>环境备注：<code>18081</code> 端口被沙箱出网 sidecar 占用（返回 407），演练改用 <code>19099</code>；本机 HTTP 访问需绕过代理环境变量。该备注只影响演练，不影响公网 origin 设计。</p>
+</blockquote>
+<hr />
+<h2 id="4-下载页规格替代-github-release-页面">4. 下载页规格（替代 GitHub Release 页面）</h2>
+<h3 id="41-url-布局origin-根下">4.1 URL 布局（origin 根下）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>路径</th>
+<th>类型</th>
+<th>状态码/行为</th>
+<th>内容要求</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/xfast/</code></td>
+<td>索引页</td>
+<td>200</td>
+<td>当前状态横幅（<code>NOT RELEASED</code> / <code>HOLD</code> / <code>PUBLISHED</code> / <code>RETRACTED</code>）+ 最新可下载版本链接 + 一句话能力口径</td>
+</tr>
+<tr class="even">
+<td><code>/xfast/v0.8.0-alpha.0/</code></td>
+<td>版本页</td>
+<td>200（未撤稿）/ 墓碑（已撤稿）</td>
+<td>§4.2 九个区块</td>
+</tr>
+<tr class="odd">
+<td><code>/xfast/v0.8.0-alpha.0/SHA256SUMS</code></td>
+<td>清单</td>
+<td>200，<code>text/plain</code></td>
+<td>12 条，唯一权威</td>
+</tr>
+<tr class="even">
+<td><code>/xfast/v0.8.0-alpha.0/&lt;资产名&gt;</code></td>
+<td>资产</td>
+<td>200，<code>application/octet-stream</code></td>
+<td>与清单逐字节一致</td>
+</tr>
+<tr class="odd">
+<td><code>/xfast/v0.8.0-alpha.0/index.json</code></td>
+<td>元数据</td>
+<td>200，<code>application/json</code></td>
+<td>由清单派生（§4.4）</td>
+</tr>
+<tr class="even">
+<td><code>/xfast/v0.8.0-alpha.0/RETRACTED.md</code></td>
+<td>墓碑</td>
+<td>撤稿后 200；否则 404</td>
+<td>撤稿原因、时刻、受影响文件哈希（§8）</td>
+</tr>
+<tr class="odd">
+<td><code>/xfast/v0.8.0-alpha.0/RETRACTED.json</code></td>
+<td>墓碑（机器可读）</td>
+<td>同上</td>
+<td><code>reason_code</code> / <code>at</code> / <code>files[]</code> / <code>next</code></td>
+</tr>
+<tr class="even">
+<td><code>/xfast/latest</code></td>
+<td>重定向</td>
+<td>302 → 最新<strong>已发布</strong>版本页</td>
+<td><strong>只允许 HTML 重定向，禁止拷贝二进制</strong>（A2）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>撤稿后版本目录<strong>不得整体删除</strong>：保留 <code>RETRACTED.*</code> 作为审计痕迹；资产本体移入冷归档（不在 web 根）。</p>
+</blockquote>
+<h3 id="42-版本页必含九个区块">4.2 版本页必含九个区块</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>区块</th>
+<th>必含内容</th>
+<th>判据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td>状态横幅</td>
+<td><code>NOT RELEASED / HOLD</code> 或 <code>PUBLISHED</code> 或 <code>RETRACTED</code>，逐字</td>
+<td>与 <code>index.json.status</code> 一致</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td>能力横幅</td>
+<td>「本版不是 beta，也不是可用的性能分析器」+ <code>capacity: contract-preview</code></td>
+<td>与二进制 <code>--version</code> 逐字一致</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td>范围表</td>
+<td>§7.2 八项逐条状态（是/部分/否 + 原因）</td>
+<td>与 <code>RELEASE.md</code> 范围表逐行一致（QG7）</td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td>平台表</td>
+<td>仅 Linux x86_64；Windows/macOS 未构建未上架</td>
+<td>不得出现「三平台」</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td>文件表</td>
+<td>每文件：名称、字节、SHA-256 前 16 位</td>
+<td>数值由清单注入；与清单一致</td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td>校验命令</td>
+<td><code>sha256sum -c SHA256SUMS</code>；并给出<strong>清单指纹</strong>（64 位）</td>
+<td>指纹与公告一致</td>
+</tr>
+<tr class="odd">
+<td>V7</td>
+<td>已知缺口</td>
+<td>9 条缺口（规则 0/12、无 <code>.xfd</code>、无 apply/verify、平台、PSF 占位等）</td>
+<td>与 <code>RELEASE.md</code> 已知缺口表一致</td>
+</tr>
+<tr class="even">
+<td>V8</td>
+<td>合规</td>
+<td>Apache-2.0 自有代码；5 份 MIT 全文 + PSF 占位；SBOM；校验脚本命令</td>
+<td>与 <code>THIRD-PARTY-NOTICES.md</code> 一致</td>
+</tr>
+<tr class="odd">
+<td>V9</td>
+<td>溯源与反馈</td>
+<td>origin 全名、发布日期时刻、执行人、批准记录（W6）、反馈入口（或明示「暂无」）</td>
+<td>不得写 GitHub Release / GitHub 组织 URL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-http-头要求">4.3 HTTP 头要求</h3>
+<table>
+<thead>
+<tr class="header">
+<th>头</th>
+<th>值</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Content-Type</code></td>
+<td>清单 <code>text/plain; charset=utf-8</code>；JSON <code>application/json</code>；二进制 <code>application/octet-stream</code></td>
+<td>防浏览器改写/预览</td>
+</tr>
+<tr class="even">
+<td><code>Cache-Control</code></td>
+<td>版本目录 <code>public, max-age=31536000, immutable</code>；索引页 <code>no-cache</code></td>
+<td>不可变 + 索引可即时更新</td>
+</tr>
+<tr class="odd">
+<td><code>ETag</code> / <code>Last-Modified</code></td>
+<td>必须存在且稳定</td>
+<td>复验可对照</td>
+</tr>
+<tr class="even">
+<td><code>Accept-Ranges</code></td>
+<td><code>bytes</code></td>
+<td>断点续传（大资产可用性）</td>
+</tr>
+<tr class="odd">
+<td><code>X-Content-Type-Options</code></td>
+<td><code>nosniff</code></td>
+<td>防类型嗅探</td>
+</tr>
+<tr class="even">
+<td>认证</td>
+<td><strong>公开读，无 Cookie/无 Basic</strong></td>
+<td>I3 可复验（干净机直接下载）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-indexjson-规格机器可读派生而非权威">4.4 <code>index.json</code> 规格（机器可读，派生而非权威）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>类型</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>schema</code></td>
+<td>string</td>
+<td>固定 <code>xfast-origin-index/1</code></td>
+</tr>
+<tr class="even">
+<td><code>version</code> / <code>tag</code></td>
+<td>string</td>
+<td><code>0.8.0-alpha.0</code> / <code>v0.8.0-alpha.0</code>（与资产名、<code>--version</code> 一致）</td>
+</tr>
+<tr class="odd">
+<td><code>status</code></td>
+<td>enum</td>
+<td><code>held</code> / <code>published</code> / <code>retracted</code> / <code>superseded</code></td>
+</tr>
+<tr class="even">
+<td><code>capacity</code></td>
+<td>string</td>
+<td>固定 <code>contract-preview</code></td>
+</tr>
+<tr class="odd">
+<td><code>platforms</code></td>
+<td>array</td>
+<td><code>["linux-x86_64"]</code>（只列实发）</td>
+</tr>
+<tr class="even">
+<td><code>published_at</code></td>
+<td>string/null</td>
+<td>ISO 8601 +08:00；<code>held</code> 时为 <code>null</code></td>
+</tr>
+<tr class="odd">
+<td><code>manifest</code></td>
+<td>object</td>
+<td><code>{name, bytes, sha256}</code>——<strong>必须</strong>与 <code>SHA256SUMS</code> 实测一致</td>
+</tr>
+<tr class="even">
+<td><code>page</code></td>
+<td>object</td>
+<td><code>{name, sha256}</code>——<code>index.html</code> 的哈希（页面被替换即可发现）</td>
+</tr>
+<tr class="odd">
+<td><code>files</code></td>
+<td>array</td>
+<td>每项 <code>{name, bytes, sha256}</code>，集合 ≡ 清单条目集合</td>
+</tr>
+<tr class="even">
+<td><code>capability</code></td>
+<td>object</td>
+<td>见 §10.2（规则数、<code>analyze</code> 状态与退出码、模型、平台）</td>
+</tr>
+<tr class="odd">
+<td><code>mirrors</code></td>
+<td>array</td>
+<td>只读镜像 base URL；无则空数组</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-资产命名">5. 资产命名</h2>
+<blockquote>
+<p><strong>产品资产命名不在本文重定义</strong>：唯一权威仍是 <code>spec/release-assets.md</code> §1（N1–N6）。本文只补<strong>载体层</strong>命名（N7–N12），避免"脚本与文档各写一套"。</p>
+</blockquote>
+<h3 id="51-沿用n1n6-摘要">5.1 沿用（N1–N6 摘要）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1</td>
+<td>资产名中的版本号去前导 <code>v</code>，与 <code>xfast --version</code> 一致</td>
+</tr>
+<tr class="even">
+<td>N2</td>
+<td><code>slim</code> 字面出现在文件名中（<code>standard</code> 同理，本版无）</td>
+</tr>
+<tr class="odd">
+<td>N3</td>
+<td>平台串固定 <code>windows-x86_64</code> / <code>linux-x86_64</code> / <code>macos-arm64</code></td>
+</tr>
+<tr class="even">
+<td>N4</td>
+<td>可执行产物除 <code>.exe</code> 外不加扩展名</td>
+</tr>
+<tr class="odd">
+<td>N5</td>
+<td><code>SHA256SUMS</code> 只列将要上线的文件，不含自身</td>
+</tr>
+<tr class="even">
+<td>N6</td>
+<td><code>.zip</code> 内为未 UPX 的 exe，store（<code>-0</code>）打包（本版无 Windows，故不适用）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-新增载体层规则">5.2 新增载体层规则</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>规则</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N7</td>
+<td>URL 路径用 <code>v</code> 前缀（<code>/xfast/v0.8.0-alpha.0/</code>），资产名不带 <code>v</code></td>
+<td>路径可读性与 N1 不冲突</td>
+</tr>
+<tr class="even">
+<td>N8</td>
+<td>禁止 <code>latest</code> 二进制/别名文件；<code>/xfast/latest</code> 只做 302 到版本页</td>
+<td>可变别名破坏不可变目录</td>
+</tr>
+<tr class="odd">
+<td>N9</td>
+<td>上传必须<strong>字节等同</strong>（不重压缩、不重打包、不改名）</td>
+<td>任何重编码都会改变哈希与公告数值</td>
+</tr>
+<tr class="even">
+<td>N10</td>
+<td>版本目录已存在即拒绝写入；字节不同只能新版本</td>
+<td>A2 不可变</td>
+</tr>
+<tr class="odd">
+<td>N11</td>
+<td><code>index.json</code> / <code>index.html</code> 属站点元数据，<strong>不进</strong> <code>SHA256SUMS</code>；必须由清单派生并可反查</td>
+<td>避免清单自我引用；页面篡改可被 <code>page.sha256</code> 发现</td>
+</tr>
+<tr class="even">
+<td>N12</td>
+<td>未签名就<strong>不得</strong>出现 <code>.sig</code> / <code>.bundle</code> / <code>.pem</code> 等签名副产品</td>
+<td>无签名却放签名文件 = 误导（QG7）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-本版实际资产hold-包13-文件">5.3 本版实际资产（HOLD 包，13 文件）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>类别</th>
+<th>文件名</th>
+<th style="text-align: right;">字节</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>可执行（slim，Linux x86_64，UPX）</td>
+<td><code>xfast-slim-v0.8.0-alpha.0-linux-x86_64</code></td>
+<td style="text-align: right;">161,220</td>
+</tr>
+<tr class="even">
+<td>SBOM（CycloneDX 1.5）</td>
+<td><code>xfast-slim-v0.8.0-alpha.0-sbom.cdx.json</code></td>
+<td style="text-align: right;">14,305</td>
+</tr>
+<tr class="odd">
+<td>清单（唯一权威）</td>
+<td><code>SHA256SUMS</code></td>
+<td style="text-align: right;">1,080</td>
+</tr>
+<tr class="even">
+<td>第三方声明</td>
+<td><code>THIRD-PARTY-NOTICES.md</code></td>
+<td style="text-align: right;">3,984</td>
+</tr>
+<tr class="odd">
+<td>发布说明</td>
+<td><code>RELEASE.md</code></td>
+<td style="text-align: right;">12,839</td>
+</tr>
+<tr class="even">
+<td>快速自检</td>
+<td><code>README.md</code></td>
+<td style="text-align: right;">4,151</td>
+</tr>
+<tr class="odd">
+<td>自有代码许可</td>
+<td><code>LICENSE</code>（Apache-2.0）</td>
+<td style="text-align: right;">11,358</td>
+</tr>
+<tr class="even">
+<td>许可全文（6 份）</td>
+<td><code>licenses/MIT-ADDY-2025.txt</code>、<code>MIT-ADDY-2026.txt</code>、<code>MIT-PAUL-HUDSON.txt</code>、<code>MIT-SETH-HOBSON.txt</code>、<code>MIT-VERCEL.txt</code>、<code>PSF-2.0.txt</code></td>
+<td style="text-align: right;">6,204（合计）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>禁止出现的命名</strong>：含 <code>beta</code> 的资产名（现存 <code>dist/</code> 的 3 件 <code>beta.0</code> 旧资产禁止改名上线）、<code>xfast-alpha.zip</code> 之类临时名、<code>final</code> / <code>new</code> / <code>latest</code> 二进制、任何未实发平台的占位文件。</p>
+<hr />
+<h2 id="6-sha256sums--sbom--notice">6. <code>SHA256SUMS</code> / SBOM / NOTICE</h2>
+<h3 id="61-清单唯一权威">6.1 清单（唯一权威）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>内容</td>
+<td>12 条（<code>LICENSE</code>、6 份 <code>licenses/*</code>、<code>README.md</code>、<code>RELEASE.md</code>、<code>THIRD-PARTY-NOTICES.md</code>、二进制、SBOM），<strong>不含自身</strong></td>
+</tr>
+<tr class="even">
+<td>顺序</td>
+<td>固定为现有顺序，<strong>不得重排</strong>（重排会改变清单自身哈希，使已公布指纹失效）</td>
+</tr>
+<tr class="odd">
+<td>生成</td>
+<td>只允许 <code>tools/release/assemble.sh</code> 生成（确定性）；人工 <code>sha256sum &gt;</code> 仅限演练</td>
+</tr>
+<tr class="even">
+<td>自身指纹</td>
+<td><code>0774b934ef8487c37fb2889e0040682ce14c32898de8f332e9ca961f13989e20</code>（1,080 B）——<strong>必须外置公布</strong>（I2a）</td>
+</tr>
+<tr class="odd">
+<td>校验</td>
+<td><code>cd &lt;包根&gt; &amp;&amp; sha256sum -c SHA256SUMS</code>（期望 12 行 OK）</td>
+</tr>
+<tr class="even">
+<td>变更</td>
+<td>任一文件改动 → 全量重算 + 重新上传 + 重新公告；<strong>不得</strong>只改一行</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-sbom">6.2 SBOM</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值 / 规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>格式</td>
+<td>CycloneDX <strong>1.5</strong> JSON，<code>bomFormat == "CycloneDX"</code></td>
+</tr>
+<tr class="even">
+<td>现状</td>
+<td>14,305 B，<strong>8 components</strong>，<code>c41bb037…fcdae8e</code></td>
+</tr>
+<tr class="odd">
+<td>边界</td>
+<td>仅物料清单，<strong>不是</strong>签名/证明；替代 GitHub 后也不做 attestation（无签名能力）</td>
+</tr>
+<tr class="even">
+<td>一致性</td>
+<td>随二进制重生成；SBOM 被清单覆盖；QG6/G5 校验 <code>bomFormat</code> 与 <code>specVersion</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-notice-与许可全文">6.3 NOTICE 与许可全文</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值 / 规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>声明数</td>
+<td><strong>恒为 6</strong>（5 份 MIT 全文 + 1 份 PSF 占位）；删 PSF 会使 <code>xfast licenses</code> 只剩 5 段（QG6 判红）</td>
+</tr>
+<tr class="even">
+<td>现状</td>
+<td><code>THIRD-PARTY-NOTICES.md</code> 3,984 B / <code>6f72153b…1ed4e1</code>；<code>licenses/</code> 6 份 6,204 B</td>
+</tr>
+<tr class="odd">
+<td>机械校验</td>
+<td><code>bash tools/release/check_licenses.sh --dir licenses --notices THIRD-PARTY-NOTICES.md</code>（期望 exit 0；删 PSF 负例 exit 1）</td>
+</tr>
+<tr class="even">
+<td>内嵌一致</td>
+<td>二进制 <code>xfast licenses</code> 输出 8,420 B，5 份 MIT 正文与 <code>licenses/*.txt</code> 逐字一致</td>
+</tr>
+<tr class="odd">
+<td>载体映射</td>
+<td>上述文件全部在 <code>SHA256SUMS</code> 内 → 随包原子发布，不允许"页面有、包内无"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-g5-资产门替代路径版">6.4 G5 资产门（替代路径版）</h3>
+<pre class="bash"><code># 1) 现有资产门（注意 F-04：--allow-missing 只认内部键名，不认 &quot;windows&quot; 别名）
+bash tools/release/check_assets.sh --dist dist-hold --version 0.8.0-alpha.0 \
+  --allow-missing windows_exe,windows_zip,macos
+
+# 2) 清单全量
+cd dist-hold &amp;&amp; sha256sum -c SHA256SUMS
+
+# 3) 新增：origin 侧复验（替代路径的核心门，见附录 A）
+bash tools/release/verify_origin.sh --base https://&lt;origin&gt;/xfast/v0.8.0-alpha.0 \
+  --expect-manifest 0774b934ef8487c37fb2889e0040682ce14c32898de8f332e9ca961f13989e20</code></pre>
+<blockquote>
+<p><code>verify_origin.sh</code> 尚未落地（BUILD，见 §13.4）；在它之前，附录 A 的手工命令即判据，不允许"脚本没写就不验"。</p>
+</blockquote>
+<hr />
+<h2 id="7-发布执行替代-gh-release-create">7. 发布执行（替代 <code>gh release create</code>）</h2>
+<h3 id="71-时限对齐-73不后移">7.1 时限（对齐 §7.3，不后移）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>标记</th>
+<th>动作</th>
+<th>时限</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0</td>
+<td>预检（指纹、包内校验、许可、体积）</td>
+<td>发布前 30 min</td>
+<td>任一失败 → 不进入 P1</td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>冻结清单 + 记录清单指纹</td>
+<td>5 min</td>
+<td>指纹写入发布记录与公告草稿</td>
+</tr>
+<tr class="odd">
+<td>P2</td>
+<td>上传到 origin 不可变目录</td>
+<td>10 min</td>
+<td>禁止覆盖已有目录</td>
+</tr>
+<tr class="even">
+<td>P3</td>
+<td><strong>从 origin 下载复验</strong>（发布门）</td>
+<td>10 min</td>
+<td>不过 → 撤下，不公告</td>
+</tr>
+<tr class="odd">
+<td>P4</td>
+<td>生成并上线版本页/索引</td>
+<td>5 min</td>
+<td>页面数值由清单注入</td>
+</tr>
+<tr class="even">
+<td>P5</td>
+<td>对外公告（模板 A）</td>
+<td>发布后 15 min</td>
+<td>含 origin、清单指纹、校验命令</td>
+</tr>
+<tr class="odd">
+<td>P6</td>
+<td><strong>30 分钟独立复验</strong></td>
+<td>发布后 ≤30 min</td>
+<td>干净目录/容器；日志落盘</td>
+</tr>
+<tr class="even">
+<td>P7</td>
+<td>发布记录归档</td>
+<td>当日</td>
+<td><code>evidence/&lt;date&gt;-alt-publish.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-步骤">7.2 步骤</h3>
+<table>
+<thead>
+<tr class="header">
+<th>步</th>
+<th>动作</th>
+<th>命令 / 操作</th>
+<th>通过判据</th>
+<th>失败动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0</td>
+<td>预检</td>
+<td><code>sha256sum spec/yaml-v1.schema.json …</code>；<code>check_licenses.sh</code>；<code>check_assets.sh</code></td>
+<td>指纹一致；许可 exit 0；资产门无缺项</td>
+<td>停发，报 W6</td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>冻结</td>
+<td><code>sha256sum dist-hold/SHA256SUMS</code>，记录 64 位指纹</td>
+<td>指纹 = 公告草稿值</td>
+<td>不一致 → 重算并说明</td>
+</tr>
+<tr class="odd">
+<td>P2</td>
+<td>上传</td>
+<td><code>rsync -a --chmod=D755,F644 dist-hold/ &lt;host&gt;:/srv/www/xfast/v0.8.0-alpha.0/</code>（或对象存储 <code>cp</code>）</td>
+<td>目标目录先前不存在</td>
+<td>已存在 → 中止（A2）</td>
+</tr>
+<tr class="even">
+<td>P3</td>
+<td>origin 复验</td>
+<td>附录 A 全量下载 + <code>sha256sum -c</code></td>
+<td>12/12 OK；字节数一致；清单指纹一致</td>
+<td>立即移出 web 根，不公告</td>
+</tr>
+<tr class="odd">
+<td>P4</td>
+<td>页面</td>
+<td>由 <code>SHA256SUMS</code> 生成 <code>index.json</code>/<code>index.html</code>，上传</td>
+<td><code>page.sha256</code> 可验证；<code>status</code> 正确</td>
+<td>页面不发布（资产可暂挂，但不得宣传）</td>
+</tr>
+<tr class="even">
+<td>P5</td>
+<td>公告</td>
+<td>填模板 A（§9）</td>
+<td>10 项事实齐全；禁用词扫描通过</td>
+<td>公告不发 = 未发布</td>
+</tr>
+<tr class="odd">
+<td>P6</td>
+<td>独立复验</td>
+<td>干净目录 <code>curl</code> 全量下载 + 校验</td>
+<td>12/12 OK；<code>--version</code> 逐字匹配</td>
+<td>触发撤稿（§8 R-A）</td>
+</tr>
+<tr class="even">
+<td>P7</td>
+<td>归档</td>
+<td>写发布记录 + 证据路径 + 清单指纹</td>
+<td>记录可复算</td>
+<td>记录缺失 = 发布未闭环</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-同日同源判定">7.3 「同日、同源」判定</h3>
+<table>
+<thead>
+<tr class="header">
+<th>情形</th>
+<th>允许？</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>同日、同一 origin、同一版本、字节一致</td>
+<td>允许</td>
+<td>正常发布</td>
+</tr>
+<tr class="even">
+<td>同日、同一版本、字节不同</td>
+<td>不允许</td>
+<td>视为新发布单元 → 升版本（<code>alpha.1</code>）并走完整流程</td>
+</tr>
+<tr class="odd">
+<td>同日、两个 origin 同时对外</td>
+<td>不允许</td>
+<td>只允许一个 primary；镜像必须同字节且标注为镜像</td>
+</tr>
+<tr class="even">
+<td>跨日（跨 00:00）</td>
+<td>⚠️</td>
+<td>需 W6 书面批准，并在公告写明实际发布时刻（不得回填）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-回滚--撤稿">8. 回滚 / 撤稿</h2>
+<h3 id="81-状态机">8.1 状态机</h3>
+<pre class="text"><code>HELD ──发布(P0–P5)──&gt; PUBLISHED ──撤稿(R0–R7)──&gt; RETRACTED ──修复并升版──&gt; PUBLISHED(新版本)
+  │                        │
+  └── 不发布，保持 HELD     └── 版本被新版本取代 ──&gt; SUPERSEDED（资产保留，页面指向新版）</code></pre>
+<h3 id="82-触发分级沿用-release-retractionmd不新增级别">8.2 触发分级（沿用 <code>release-retraction.md</code>，不新增级别）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>级别</th>
+<th>触发</th>
+<th>公告强度</th>
+<th>资产处理</th>
+<th>版本处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-A 包不可用</td>
+<td>下载失败/校验和不符/附件缺失</td>
+<td>「撤回，请勿使用」</td>
+<td>移出 web 根，冷归档</td>
+<td>修复后可复用同版本（字节一致）否则升版</td>
+</tr>
+<tr class="even">
+<td>R-B 崩溃/数据风险</td>
+<td>运行崩溃、疑似破坏文件</td>
+<td>最强：立即撤 + 删除本地副本</td>
+<td>同上</td>
+<td>升版</td>
+</tr>
+<tr class="odd">
+<td>R-C 宣称不实</td>
+<td>页面/<code>RELEASE.md</code> 与 §7.2 不一致、夸大能力</td>
+<td>撤回 + 更正说明</td>
+<td>同上</td>
+<td>文档修正后可重发，<code>SHA256SUMS</code> 重算</td>
+</tr>
+<tr class="even">
+<td>R-D 合规缺失</td>
+<td>NOTICE/全文/清单缺失</td>
+<td>撤回 + 补齐后重发</td>
+<td>同上</td>
+<td>补齐后重发</td>
+</tr>
+<tr class="odd">
+<td>R-E 安全软件误报</td>
+<td>大面积误报</td>
+<td>先说明 + 提供未压缩包</td>
+<td>默认不撤</td>
+<td>视扩散面由 W6 定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-撤稿执行目标公开文件-404--5-min墓碑--10-min公告--30-min">8.3 撤稿执行（目标：公开文件 404 ≤ 5 min，墓碑 ≤ 10 min，公告 ≤ 30 min）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>步</th>
+<th>时刻</th>
+<th>动作</th>
+<th>命令/操作</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R0</td>
+<td>T+0</td>
+<td>ARCH 决定并记录触发级别与理由</td>
+<td>写发布记录</td>
+<td>级别 + 理由落盘</td>
+</tr>
+<tr class="even">
+<td>R1</td>
+<td>T+0~2 min</td>
+<td>止血：公开读失效</td>
+<td><code>mv /srv/www/xfast/v0.8.0-alpha.0 /srv/xfast-archive/v0.8.0-alpha.0</code>（或 ACL deny / 对象存储改私有）</td>
+<td>资产 URL 立即 404/403</td>
+</tr>
+<tr class="odd">
+<td>R2</td>
+<td>T+0~2 min</td>
+<td>CDN 缓存清除（若用 T2）</td>
+<td><code>purge /xfast/v0.8.0-alpha.0/*</code></td>
+<td>边缘节点 404</td>
+</tr>
+<tr class="even">
+<td>R3</td>
+<td>T+2~5 min</td>
+<td>墓碑页</td>
+<td>上传 <code>RETRACTED.md</code> + <code>RETRACTED.json</code>（原因、时刻、受影响文件哈希、<code>next</code>）</td>
+<td>版本页显示撤回；资产 404；墓碑 200</td>
+</tr>
+<tr class="odd">
+<td>R4</td>
+<td>T+5~10 min</td>
+<td>索引降级</td>
+<td><code>/xfast/</code> 横幅改 <code>RETRACTED</code>；<code>/xfast/latest</code> 302 到墓碑页</td>
+<td>索引不再指向资产</td>
+</tr>
+<tr class="even">
+<td>R5</td>
+<td>T+10~30 min</td>
+<td>公告（模板 B）</td>
+<td>含受影响文件哈希与处置建议</td>
+<td>对外可核对</td>
+</tr>
+<tr class="odd">
+<td>R6</td>
+<td>当日</td>
+<td>冷归档保留 12 个月</td>
+<td><code>/srv/xfast-archive/…</code> + 原清单</td>
+<td>可审计复算</td>
+</tr>
+<tr class="even">
+<td>R7</td>
+<td>24 h 内</td>
+<td>复盘 + 必要时 CR</td>
+<td>写复盘，流程变更走 CR</td>
+<td>不静默改流程</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-github-动作--替代动作映射撤稿">8.4 GitHub 动作 → 替代动作映射（撤稿）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>原动作</th>
+<th>替代动作</th>
+<th>等价性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gh release edit --draft</code></td>
+<td>移出 web 根 / ACL 拒绝</td>
+<td>公开下载立即失效</td>
+</tr>
+<tr class="even">
+<td><code>gh release view</code>（确认不可下载）</td>
+<td><code>curl -I &lt;资产&gt;</code> 期望 404/403</td>
+<td>可脚本断言</td>
+</tr>
+<tr class="odd">
+<td><code>gh release delete</code></td>
+<td><strong>不删除</strong>：冷归档 + 墓碑</td>
+<td>更可审计（GitHub 删除无痕迹）</td>
+</tr>
+<tr class="even">
+<td>README 撤回横幅</td>
+<td>索引页横幅 + 版本页墓碑</td>
+<td>同效</td>
+</tr>
+<tr class="odd">
+<td>置顶 issue</td>
+<td>公告页 +（若 T3 可用）置顶 issue</td>
+<td>反馈入口弱化，须在公告写明</td>
+</tr>
+</tbody>
+</table>
+<h3 id="85-撤稿验收判据">8.5 撤稿验收（判据）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>目标</th>
+<th>测量方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>决定 → 公开资产不可下载</td>
+<td>≤ 5 min</td>
+<td>记录 T0/T1 时刻 + <code>curl</code> 状态码</td>
+</tr>
+<tr class="even">
+<td>决定 → 墓碑可访问</td>
+<td>≤ 10 min</td>
+<td><code>RETRACTED.md</code> HTTP 200</td>
+</tr>
+<tr class="odd">
+<td>决定 → 公告可读</td>
+<td>≤ 30 min</td>
+<td>公告 URL/截图时刻</td>
+</tr>
+<tr class="even">
+<td>归档完整性</td>
+<td>14/14 文件（13 包文件 + <code>index.json</code>）</td>
+<td><code>find</code> 计数 + <code>sha256sum -c</code></td>
+</tr>
+<tr class="odd">
+<td>无静默删除</td>
+<td>墓碑保留 ≥ 30 天</td>
+<td>页面巡检记录</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>实测参考：origin 侧动作（移出 + 墓碑）<strong>0.025 s</strong>；5 分钟预算实际消耗在 CDN 清除与公告出稿，而不是文件操作。</p>
+</blockquote>
+<hr />
+<h2 id="9-公告">9. 公告</h2>
+<h3 id="91-三套模板沿用现有文件改造点为去-github-化">9.1 三套模板（沿用现有文件，改造点为「去 GitHub 化」）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>模板</th>
+<th>现有文件</th>
+<th>必改点</th>
+<th>owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A 正常发布</td>
+<td><code>docs/announcements/release-normal.md</code></td>
+<td>标题「GitHub Release 正文」→「发布页正文」；新增 origin URL、清单指纹、<code>index.json</code> 哈希；删除一切 GitHub 仓库/Release 链接</td>
+<td>PM</td>
+</tr>
+<tr class="even">
+<td>B 撤稿</td>
+<td><code>docs/announcements/release-retraction.md</code></td>
+<td>替换 <code>gh</code> 命令为 §8.3 操作；新增受影响文件哈希表与墓碑 URL；保留 5 分钟口径</td>
+<td>PM</td>
+</tr>
+<tr class="odd">
+<td>C 降级/不发</td>
+<td><code>docs/announcements/release-alpha-degraded.md</code>、<code>2027-01-01-not-released.md</code></td>
+<td>状态字段增加「无下载源」；写明「非 GitHub 也不可用」的具体原因</td>
+<td>PM</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-公告必含-10-项事实缺一不发">9.2 公告必含 10 项事实（缺一不发）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>事实</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>版本与 tag（<code>0.8.0-alpha.0</code> / <code>v0.8.0-alpha.0</code>）</td>
+<td><code>--version</code> + 目录名</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>origin base URL（完整路径）</td>
+<td>发布记录</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>发布时刻（ISO 8601 +08:00，非计划值）</td>
+<td>发布记录</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>能力逐字口径（<code>capacity: contract-preview</code>；0/12；<code>analyze</code> exit 5；仅 Linux）</td>
+<td>§10</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SHA256SUMS</code> 指纹（64 位）+ 字节数</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>每文件字节与 SHA-256 前 16 位</td>
+<td>清单</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>校验命令（Linux，可复制）</td>
+<td>附录 A</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>已知缺口摘要（至少：无规则引擎、无模型、无 apply/verify、仅 Linux、未签名）</td>
+<td><code>RELEASE.md</code></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>合规：Apache-2.0 + 5 MIT 全文 + PSF 占位 + SBOM</td>
+<td><code>THIRD-PARTY-NOTICES.md</code></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>反馈入口（或明示「暂无」）</td>
+<td>用户/PM</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-禁用词自动扫描命中即判-qg7-不通过">9.3 禁用词（自动扫描，命中即判 QG7 不通过）</h3>
+<p><code>beta</code>（作为本版能力）、<code>12 条规则已实现/可判定</code>、<code>三平台</code>、<code>已交付</code>、<code>生产可用</code>、<code>GitHub Release</code>、<code>已签名</code>、<code>已公证</code>、<code>无问题</code>、<code>全绿</code>。</p>
+<blockquote>
+<p>允许出现 <code>beta</code> 的唯一场景：说明「本版不是 beta」或引用文件名 <code>beta0-rules</code>（清单文件名，非版本号）。</p>
+</blockquote>
+<h3 id="94-反馈入口的临时方案">9.4 反馈入口的临时方案</h3>
+<table>
+<thead>
+<tr class="header">
+<th>选项</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>替代 forge issue（T3）</td>
+<td>不可用（无账号）</td>
+<td>恢复后作为唯一官方入口</td>
+</tr>
+<tr class="even">
+<td>发布页 + 邮件别名（如 <code>release@&lt;domain&gt;</code>）</td>
+<td>不可用（无域名邮箱）</td>
+<td>需用户提供</td>
+</tr>
+<tr class="odd">
+<td>明示「暂无反馈入口」</td>
+<td>可用</td>
+<td>公告必须写「请勿通过非官方渠道反馈/转发」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-能力标注">10. 能力标注</h2>
+<h3 id="101-逐字口径不得改写">10.1 逐字口径（不得改写）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>位置</th>
+<th>逐字内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>二进制输出</td>
+<td><code>xfast 0.8.0-alpha.0 (capacity: contract-preview)</code></td>
+</tr>
+<tr class="even">
+<td>页面标题</td>
+<td><code>Xfast v0.8.0-alpha.0 — contract + skeleton preview（Linux 预览）</code></td>
+</tr>
+<tr class="odd">
+<td>首段</td>
+<td>「本版不是 beta，也不是可用的性能分析器」</td>
+</tr>
+<tr class="even">
+<td>能力句</td>
+<td>「契约与骨架可验证；规则集 12 条、无 apply/verify——12 条为已冻结清单，本预览版未接线（0 条可判定）；仅 Linux」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-机器可读能力块indexjsoncapability">10.2 机器可读能力块（<code>index.json.capability</code>）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>值</th>
+<th>断言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>stage</code></td>
+<td><code>alpha</code></td>
+<td>与版本号 <code>alpha.0</code> 一致</td>
+</tr>
+<tr class="even">
+<td><code>capacity</code></td>
+<td><code>contract-preview</code></td>
+<td>与 <code>--version</code> 括号内逐字一致</td>
+</tr>
+<tr class="odd">
+<td><code>rules_frozen</code></td>
+<td><code>12</code></td>
+<td>与 <code>spec/beta0-rules.md</code> 条数一致</td>
+</tr>
+<tr class="even">
+<td><code>rules_executable</code></td>
+<td><code>0</code></td>
+<td>必须有 <code>RELEASE.md</code> 同值声明</td>
+</tr>
+<tr class="odd">
+<td><code>analyze</code></td>
+<td><code>unavailable</code></td>
+<td>与 <code>analyze</code> 退出码 5 一致</td>
+</tr>
+<tr class="even">
+<td><code>analyze_exit</code></td>
+<td><code>5</code></td>
+<td>与运行时实测一致</td>
+</tr>
+<tr class="odd">
+<td><code>model</code></td>
+<td><code>null</code></td>
+<td>与「0 个 <code>.xfd</code>」一致</td>
+</tr>
+<tr class="even">
+<td><code>apply</code> / <code>verify</code></td>
+<td><code>false</code> / <code>false</code></td>
+<td>与设计（后置 beta.2）一致</td>
+</tr>
+<tr class="odd">
+<td><code>platforms</code></td>
+<td><code>["linux-x86_64"]</code></td>
+<td>与实发文件一致；不得含未构建平台</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103-三方一致性断言发布门新增属载体层校验">10.3 三方一致性断言（发布门新增，属载体层校验）</h3>
+<pre class="bash"><code># 1) 二进制自述
+./xfast-slim-v0.8.0-alpha.0-linux-x86_64 --version | grep -Fx &#39;xfast 0.8.0-alpha.0 (capacity: contract-preview)&#39;
+# 2) 包内文档声明
+grep -q &#39;0 条接线&#39; RELEASE.md &amp;&amp; grep -q &#39;退出码 5&#39; RELEASE.md
+# 3) 站点元数据
+python3 - &lt;&lt;&#39;PY&#39;
+import json; d=json.load(open(&#39;index.json&#39;))
+c=d[&#39;capability&#39;]
+assert d[&#39;version&#39;]==&#39;0.8.0-alpha.0&#39; and c[&#39;capacity&#39;]==&#39;contract-preview&#39;
+assert c[&#39;rules_frozen&#39;]==12 and c[&#39;rules_executable&#39;]==0
+assert c[&#39;analyze&#39;]==&#39;unavailable&#39; and c[&#39;analyze_exit&#39;]==5 and c[&#39;model&#39;] is None
+assert c[&#39;platforms&#39;]==[&#39;linux-x86_64&#39;]
+print(&quot;capability: 3-way consistent&quot;)
+PY</code></pre>
+<blockquote>
+<p>三方任一不一致 = 不发（不是「改文案对齐」）。这条替代了 GitHub Release 元数据与附件的天然绑定关系。</p>
+</blockquote>
+<hr />
+<h2 id="11-原要求逐条对照可满足--受环境限制">11. 原要求逐条对照：可满足 / 受环境限制</h2>
+<h3 id="111-限制类型定义避免把三种问题混为一谈">11.1 限制类型定义（避免把三种问题混为一谈）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>含义</th>
+<th>能否靠本方案解决</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>载体</strong></td>
+<td>GitHub 不可用、无 origin/域名/凭据</td>
+<td>可解：靠 T1/T2/T3（需用户提供资源）</td>
+</tr>
+<tr class="even">
+<td><strong>环境</strong></td>
+<td>工具链/平台缺失（win/mac、<code>unshare -n</code>、签名工具）</td>
+<td>本方案不解决，只能声明并后置</td>
+</tr>
+<tr class="odd">
+<td><strong>实现</strong></td>
+<td>M0 未开工、规则/模型未实现</td>
+<td>本方案不解决，属产品进度</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-72-八项">11.2 §7.2 八项</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>原交付项</th>
+<th>类型</th>
+<th>替代路径下判定</th>
+<th>条件 / 说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>公开仓库 + 分支保护 + CI P0–P2 绿</td>
+<td>载体</td>
+<td><strong>今日不可满足</strong></td>
+<td>需 T3（forge 账号 + PAT + runner）；静态页 + 校验和<strong>不能</strong>冒充仓库与 CI</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>CLI：<code>analyze</code> / <code>licenses</code> / <code>--version</code> / <code>--format</code></td>
+<td>实现</td>
+<td><strong>部分</strong></td>
+<td><code>--version</code>、<code>licenses</code> 可用；<code>analyze</code> 按声明失败（exit 5）；<code>--format</code> 未实现</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>YAML v1 契约完整</td>
+<td>—</td>
+<td><strong>满足（文件级）</strong></td>
+<td>15/15 示例通过参考校验器；运行时不产出报告</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>React 12 条 A 级规则</td>
+<td>实现</td>
+<td>不满足</td>
+<td>12 条已冻结、0 条接线（0 可判定）</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>模型 Router + Discriminator（约 1.5–2k 节点）</td>
+<td>实现</td>
+<td>不满足</td>
+<td>0 个 <code>.xfd</code>、0 nodes</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>三平台 slim 产物</td>
+<td>环境</td>
+<td>不满足</td>
+<td>仅 Linux x86_64；无 mingw、无 mac 主机</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>合规物资（内嵌 NOTICE + <code>licenses</code>）</td>
+<td>—</td>
+<td><strong>满足</strong></td>
+<td>6 份声明；5 份 MIT 全文内嵌且逐字一致；QG6 PASS</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>SHA256SUMS</code> / SBOM / 未压缩 <code>.zip</code> / <code>RELEASE.md</code></td>
+<td>载体 + 部分</td>
+<td><strong>部分</strong></td>
+<td>清单/SBOM/<code>RELEASE.md</code> 齐备；<code>.zip</code> 仅 Windows 备用包（本版无 Windows，不适用）；「可下载」需 T1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113-时间线与门禁">11.3 时间线与门禁</h3>
+<table>
+<thead>
+<tr class="header">
+<th>原条文</th>
+<th>类型</th>
+<th>替代路径下判定</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>§7.3 21:00「仓库转公开 + Release + 三产物」</td>
+<td>载体</td>
+<td>语义保留、动作替换</td>
+<td>改为 P2–P5（上传 origin + 复验 + 页面 + 公告）；时限不变；今日无 origin → 不执行</td>
+</tr>
+<tr class="even">
+<td>§7.3 21:30「从 Release 下载三产物…撤 Release」</td>
+<td>载体</td>
+<td>同上</td>
+<td>改为 P6 + §8；判据「干净机、从对外源下载、全量校验」不变</td>
+</tr>
+<tr class="odd">
+<td>§7.4 降级路径「同日、同仓库」</td>
+<td>载体</td>
+<td>可满足（改为「同日、同发布源」）</td>
+<td>CR-011；不放松能力/诚实判据</td>
+</tr>
+<tr class="even">
+<td>QG1–QG7</td>
+<td>—</td>
+<td>判据零改动</td>
+<td>QG3 仍受平台限制；QG7 仍以 <code>RELEASE.md</code> 为准（页面与包内一致即可，不因载体改判据）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="114-总账">11.4 总账</h3>
+<table>
+<thead>
+<tr class="header">
+<th>分类</th>
+<th>条目</th>
+<th>数量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>可满足（含文件级）</strong></td>
+<td>§7.2 #3、#7</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><strong>条件可满足（需外部资源）</strong></td>
+<td>§7.2 #1（T3）、#8 的「可下载」（T1）、§7.3 发布/复验动作（T1）</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><strong>受环境限制</strong></td>
+<td>§7.2 #6（win/mac）、反馈入口（issue）</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><strong>受实现限制</strong></td>
+<td>§7.2 #2（部分）、#4、#5</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>合计覆盖 §7.2 八项（#1 同时受「载体今日不可用」影响，已计入条件可满足），另含 §7.3 两个动作与 1 个反馈入口。<strong>没有一项被静默放弃</strong>：不可满足项均写明限制类型与解除条件。</p>
+</blockquote>
+<hr />
+<h2 id="12-环境限制清单实测于-2027-01-01">12. 环境限制清单（实测于 2027-01-01）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>能力</th>
+<th>实测</th>
+<th>影响</th>
+<th>解除条件（owner）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E-1</td>
+<td>GitHub 写权限</td>
+<td><code>createRepository</code> 被拒 / <code>POST /user/repos</code> 403 / 组织 404（<code>evidence/2027-01-01-repo-create-403.log</code>）</td>
+<td>GitHub 载体不可用</td>
+<td>有 <code>createRepository</code> 的凭据（用户）</td>
+</tr>
+<tr class="even">
+<td>E-2</td>
+<td>替代 forge 账号</td>
+<td><code>gitlab.com</code> 301 / <code>gitee.com</code> 200 / <code>codeberg.org</code> 200；环境变量中无任何 forge token</td>
+<td>T3 不可用 → §7.2 #1 与 issue 入口缺失</td>
+<td>账号 + PAT + CI 配额（用户/PM）</td>
+</tr>
+<tr class="odd">
+<td>E-3</td>
+<td>自有域名</td>
+<td><code>xfast.tools</code>、<code>dl.xfast.tools</code> TLS 握手中断（curl 35 / 000）</td>
+<td>T1 公网 origin 不可用</td>
+<td>DNS + 证书 + 主机（用户/BUILD）</td>
+</tr>
+<tr class="even">
+<td>E-4</td>
+<td>对象存储/CDN</td>
+<td>环境变量中无 <code>AWS_*</code>/<code>S3_*</code>/<code>CLOUDFLARE_*</code>/<code>OSS_*</code> 凭据</td>
+<td>T2 不可用</td>
+<td>只读发布账号（用户/BUILD）</td>
+</tr>
+<tr class="odd">
+<td>E-5</td>
+<td>公共可访问入口</td>
+<td>无（本机回环可用；预览通道非公网 origin）</td>
+<td>无法形成「可下载 + 可复验」发布对象</td>
+<td>T1 或 T2 就绪</td>
+</tr>
+<tr class="even">
+<td>E-6</td>
+<td>签名工具</td>
+<td>仅 <code>openssl</code>；无 <code>cosign</code>/<code>minisign</code>/<code>age</code>/密钥</td>
+<td>只能明示「未签名」（G-6 未关闭）</td>
+<td>签名方案 + 密钥托管（ARCH/BUILD，beta.1）</td>
+</tr>
+<tr class="odd">
+<td>E-7</td>
+<td>Windows/macOS 工具链</td>
+<td>无 mingw 链接器、无 mac 主机</td>
+<td>§7.2 #6 不满足</td>
+<td>runner 或主机（BUILD）</td>
+</tr>
+<tr class="even">
+<td>E-8</td>
+<td>离线门载体</td>
+<td><code>unshare -n</code> 被禁止；<code>unshare -rn</code> 可用</td>
+<td>QG4 仅按 HOLD 包口径 PASS，CI 正例待 runner</td>
+<td>具备 CAP_SYS_ADMIN 的 runner（CI）</td>
+</tr>
+<tr class="odd">
+<td>E-9</td>
+<td>沙箱回环端口/代理</td>
+<td><code>18081</code> 被出网 sidecar 占用（407）；回环 HTTP 需绕过代理变量</td>
+<td>仅影响演练脚本，不影响公网设计</td>
+<td>演练改用非保留端口（已记录）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13-变更控制cr-011不改-v10-签字页">13. 变更控制：CR-011（不改 v1.0 签字页）</h2>
+<h3 id="131-变更内容">13.1 变更内容</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CR</td>
+<td><strong>CR-011</strong>（已追加至 <code>design/cr-log.md</code> §1）</td>
+</tr>
+<tr class="even">
+<td>等级</td>
+<td><strong>S（语义性）</strong>：载体/传输层变更，产品语义与判据不变</td>
+</tr>
+<tr class="odd">
+<td>对象</td>
+<td>§7.2 第 1/8 项、§7.3 21:00/21:30、§7.4 降级路径的「同日、同仓库」措辞、§7.0.4 的 GitHub 依赖</td>
+</tr>
+<tr class="even">
+<td>变更</td>
+<td>①发布载体由「GitHub 仓库 + Release」改为「自持静态 origin（主）+ 只读镜像 + 冷归档」；②「同日、同仓库」改为「<strong>同日、同发布源</strong>」；③新增载体层要求：不可变路径、<code>index.json</code>、墓碑 <code>RETRACTED.*</code>、清单指纹外置（I2a）；④代码面如需公开仓库/分支保护/CI，由替代 forge 承担（T3，独立于分发面）</td>
+</tr>
+<tr class="odd">
+<td>理由</td>
+<td>用户要求不依赖 GitHub 的替代发布路径，且保持原要求（判据不放宽、能力不虚标）</td>
+</tr>
+<tr class="even">
+<td>审批</td>
+<td>用户 / PM + 架构师（按 §7.0.5「§7.2 必交付项增删」口径）</td>
+</tr>
+<tr class="odd">
+<td>状态</td>
+<td><strong>草案</strong>（本文件签发后待批准）；<code>cr-log.md</code> 记 <code>草案</code></td>
+</tr>
+<tr class="even">
+<td>影响</td>
+<td>QG1–QG7 判据零改动；C-1–C-4 契约零改动；v1.0 签字页与指纹零改动；HOLD 包字节零改动</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132-明确未改的东西自检可查">13.2 明确未改的东西（自检可查）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>期望</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>设计 v1.0 签字页</td>
+<td><code>329b92474c5e38c63fe9f250f10f3d55c31989b4abcaa79b38d9ddb3226cf1da</code></td>
+<td>一致</td>
+</tr>
+<tr class="even">
+<td>签字补充单</td>
+<td><code>937b30e012ee11eb1d9af976fb51beedf1d529225b51dac763c5699b1b554ee8</code></td>
+<td>一致</td>
+</tr>
+<tr class="odd">
+<td>QG 规格</td>
+<td><code>e815059f8e96e063ec0c29bd9f90122693ae6aafcf4b19a29895d6896d82ac4b</code></td>
+<td>一致</td>
+</tr>
+<tr class="even">
+<td>四契约</td>
+<td>C-1/C-2/C-3/C-4</td>
+<td>零改动（见冻结卡）</td>
+</tr>
+<tr class="odd">
+<td>HOLD 包</td>
+<td>13 文件、清单 12 条</td>
+<td>零改动（本文不触碰 <code>dist-hold/</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="133-记录位置">13.3 记录位置</h3>
+<ul>
+<li><code>design/cr-log.md</code> §1 追加 CR-011（本文提交时完成）。</li>
+<li>本文（<code>design/alt-release-plan-2027-01-01.md</code>）为 CR-011 的<strong>方案正文</strong>。</li>
+<li>批准后<strong>不</strong>回写设计文档正文；如需落基线，按 §7.0.5 走「修订行 + 范围表版本号」，届时另开 E/S 级 CR。</li>
+</ul>
+<h3 id="134-批准后的落地动作本次不做">13.4 批准后的落地动作（本次不做）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>动作</th>
+<th>owner</th>
+<th>前置</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1</td>
+<td><code>spec/release-assets.md</code> 增补 §10「载体与命名（N7–N12）」</td>
+<td>BUILD</td>
+<td>CR-011 批准</td>
+<td>保持 N1–N6 为唯一产品命名定义</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td>公告模板 A/B/C 去 GitHub 化</td>
+<td>PM</td>
+<td>L1</td>
+<td>数值从清单注入</td>
+</tr>
+<tr class="odd">
+<td>L3</td>
+<td><code>T-22</code> 撤稿脚本增加 origin 步骤与计时</td>
+<td>测试 + BUILD</td>
+<td>L1</td>
+<td>复用 §8.3</td>
+</tr>
+<tr class="even">
+<td>L4</td>
+<td><code>tools/release/verify_origin.sh</code> 落地</td>
+<td>BUILD</td>
+<td>L1</td>
+<td>附录 A 命令固化为脚本</td>
+</tr>
+<tr class="odd">
+<td>L5</td>
+<td>包内 <code>RELEASE.md</code> / <code>README.md</code> 的「仓库地址」段改为 origin 口径</td>
+<td>BUILD</td>
+<td>T1 就绪</td>
+<td><strong>改后必须重算 <code>SHA256SUMS</code> 并重新公告</strong>（指纹会变）</td>
+</tr>
+<tr class="even">
+<td>L6</td>
+<td>反馈入口（forge issue 或邮件别名）</td>
+<td>用户/PM</td>
+<td>T3 或域名邮箱</td>
+<td>无入口须在公告明示「暂无」</td>
+</tr>
+<tr class="odd">
+<td>L7</td>
+<td>首次真实 origin 发布演练（含撤稿）</td>
+<td>BUILD + 测试</td>
+<td>T1 就绪</td>
+<td>替代 T-22 的 GitHub 版本</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-验收清单与自检">14. 验收清单与自检</h2>
+<h3 id="141-本方案自身验收">14.1 本方案自身验收</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td>是否覆盖用户要求的 6 项（替代托管/下载页、资产命名、清单/SBOM/NOTICE、回滚、公告、能力标注）</td>
+<td>是：§3–§4 / §5 / §6 / §8 / §9 / §10</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td>是否明确「哪些原要求可满足、哪些受环境限制」</td>
+<td>是：§11（并区分载体/环境/实现三类）</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td>是否保持原要求（不降判据）</td>
+<td>是：§1.2 九条不变量；QG 零改动</td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td>是否改 v1.0 签字页</td>
+<td>否（未改）；登记 CR-011（§13）</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td>是否把 GitHub 重新引入为必需</td>
+<td>否（非必需）；仅列为可选镜像</td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td>是否保留「同日、可复验、5 分钟可撤」</td>
+<td>是：I1/I3/I4；§7.3/§8 有时限与测量方式</td>
+</tr>
+<tr class="odd">
+<td>V7</td>
+<td>数值是否可复算</td>
+<td>是：清单指纹、二进制哈希、许可校验命令均在文中</td>
+</tr>
+<tr class="even">
+<td>V8</td>
+<td>是否新增未经验证的能力声明</td>
+<td>无：未签名、无公网 origin、无 forge 均明示 BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>V9</td>
+<td>是否伪造实测</td>
+<td>无：演练仅本机回环，日志 <code>evidence/2027-01-01-alt-origin-drill.log</code> 可查</td>
+</tr>
+<tr class="even">
+<td>V10</td>
+<td>是否有 owner 与截止</td>
+<td>是：§12/§13.4 逐项</td>
+</tr>
+</tbody>
+</table>
+<h3 id="142-发布前必须全绿的判据替代路径版-gono-go">14.2 发布前必须全绿的判据（替代路径版 go/no-go）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>判据</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G-a</td>
+<td>T1 origin 可用（HTTPS、公开读、头符合 §4.3）</td>
+<td><code>curl -I</code> 日志</td>
+</tr>
+<tr class="even">
+<td>G-b</td>
+<td><code>SHA256SUMS</code> 12/12 且指纹 = 公告值</td>
+<td>P1/P3 日志</td>
+</tr>
+<tr class="odd">
+<td>G-c</td>
+<td>页面九区块齐全、数值与清单一致</td>
+<td>页面快照 + 脚本 diff</td>
+</tr>
+<tr class="even">
+<td>G-d</td>
+<td>能力三方一致（§10.3）</td>
+<td>三条命令输出</td>
+</tr>
+<tr class="odd">
+<td>G-e</td>
+<td>合规校验 exit 0（含负例 exit 1）</td>
+<td><code>check_licenses.sh</code> 日志</td>
+</tr>
+<tr class="even">
+<td>G-f</td>
+<td>30 分钟独立下载复验 12/12</td>
+<td>P6 日志</td>
+</tr>
+<tr class="odd">
+<td>G-g</td>
+<td>公告 10 项事实齐全、禁用词零命中</td>
+<td>扫描日志</td>
+</tr>
+<tr class="even">
+<td>G-h</td>
+<td>撤稿路径已演练（墓碑 + 5 分钟计时）</td>
+<td>§8 演练记录</td>
+</tr>
+<tr class="odd">
+<td>G-i</td>
+<td>W6 书面 go + PM 公告批准</td>
+<td>签发记录</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>任一不绿 → <strong>不发</strong>；不允许用「先发后补」「页面写小字」替代。</p>
+</blockquote>
+<hr />
+<h2 id="附录-a可复制命令">附录 A：可复制命令</h2>
+<pre class="bash"><code># A1. 包内基线（任意时刻可复算）
+cd /home/user/xfast/dist-hold
+sha256sum -c SHA256SUMS                       # 期望 12 行 OK
+sha256sum SHA256SUMS                          # 期望 0774b934…3989e20
+
+# A2. 从 origin 全量下载并校验（发布门 P3 / 复验 P6）
+BASE=https://&lt;origin&gt;/xfast/v0.8.0-alpha.0
+WORK=$(mktemp -d) &amp;&amp; cd &quot;$WORK&quot;
+curl -fsS -O &quot;$BASE/SHA256SUMS&quot;
+awk &#39;{print $2}&#39; SHA256SUMS | while read -r f; do
+  mkdir -p &quot;$(dirname &quot;$f&quot;)&quot;; curl -fsS -o &quot;$f&quot; &quot;$BASE/$f&quot;
+done
+sha256sum -c SHA256SUMS                       # 期望 12 行 OK
+sha256sum SHA256SUMS                          # 必须等于公告中的清单指纹
+
+# A3. 由清单派生 index.json（不手抄）
+python3 - &lt;&lt;&#39;PY&#39;
+import hashlib, json, pathlib
+root = pathlib.Path(&#39;.&#39;)
+files = [{&quot;name&quot;: n, &quot;bytes&quot;: (root/n).stat().st_size,
+          &quot;sha256&quot;: h} for h, n in
+         (line.split(&quot;  &quot;, 1) for line in (root/&quot;SHA256SUMS&quot;).read_text().splitlines())]
+meta = {&quot;schema&quot;: &quot;xfast-origin-index/1&quot;, &quot;version&quot;: &quot;0.8.0-alpha.0&quot;,
+        &quot;tag&quot;: &quot;v0.8.0-alpha.0&quot;, &quot;status&quot;: &quot;held&quot;,
+        &quot;capacity&quot;: &quot;contract-preview&quot;, &quot;platforms&quot;: [&quot;linux-x86_64&quot;],
+        &quot;published_at&quot;: None,
+        &quot;manifest&quot;: {&quot;name&quot;: &quot;SHA256SUMS&quot;, &quot;bytes&quot;: (root/&quot;SHA256SUMS&quot;).stat().st_size,
+                     &quot;sha256&quot;: hashlib.sha256((root/&quot;SHA256SUMS&quot;).read_bytes()).hexdigest()},
+        &quot;files&quot;: files,
+        &quot;capability&quot;: {&quot;stage&quot;: &quot;alpha&quot;, &quot;capacity&quot;: &quot;contract-preview&quot;,
+                       &quot;rules_frozen&quot;: 12, &quot;rules_executable&quot;: 0,
+                       &quot;analyze&quot;: &quot;unavailable&quot;, &quot;analyze_exit&quot;: 5,
+                       &quot;model&quot;: None, &quot;apply&quot;: False, &quot;verify&quot;: False,
+                       &quot;platforms&quot;: [&quot;linux-x86_64&quot;]},
+        &quot;mirrors&quot;: []}
+pathlib.Path(&quot;index.json&quot;).write_text(json.dumps(meta, indent=2, ensure_ascii=False) + &quot;\n&quot;)
+print(&quot;manifest:&quot;, meta[&quot;manifest&quot;][&quot;sha256&quot;])
+PY
+
+# A4. 头检查（§4.3）
+curl -sSI &quot;$BASE/SHA256SUMS&quot; | grep -Ei &#39;HTTP/|content-type|cache-control|etag|accept-ranges|nosniff&#39;
+
+# A5. 撤稿（§8.3 R1/R3）
+mv /srv/www/xfast/v0.8.0-alpha.0 /srv/xfast-archive/v0.8.0-alpha.0
+mkdir -p /srv/www/xfast/v0.8.0-alpha.0
+printf &#39;# RETRACTED\n\nversion: 0.8.0-alpha.0\nreason: &lt;R-A..R-E&gt; + 事实\nat: %s\n&#39; \
+  &quot;$(date -Iseconds)&quot; &gt; /srv/www/xfast/v0.8.0-alpha.0/RETRACTED.md
+curl -sS -o /dev/null -w &#39;%{http_code}\n&#39; &quot;$BASE/xfast-slim-v0.8.0-alpha.0-linux-x86_64&quot;  # 期望 404
+curl -sS -o /dev/null -w &#39;%{http_code}\n&#39; &quot;$BASE/RETRACTED.md&quot;                            # 期望 200</code></pre>
+<hr />
+<h2 id="附录-bindexjson-样例held-态取自演练">附录 B：<code>index.json</code> 样例（<code>held</code> 态，取自演练）</h2>
+<pre class="json"><code>{
+  &quot;schema&quot;: &quot;xfast-origin-index/1&quot;,
+  &quot;version&quot;: &quot;0.8.0-alpha.0&quot;,
+  &quot;tag&quot;: &quot;v0.8.0-alpha.0&quot;,
+  &quot;status&quot;: &quot;held&quot;,
+  &quot;capacity&quot;: &quot;contract-preview&quot;,
+  &quot;platforms&quot;: [&quot;linux-x86_64&quot;],
+  &quot;published_at&quot;: null,
+  &quot;manifest&quot;: {
+    &quot;name&quot;: &quot;SHA256SUMS&quot;,
+    &quot;bytes&quot;: 1080,
+    &quot;sha256&quot;: &quot;0774b934ef8487c37fb2889e0040682ce14c32898de8f332e9ca961f13989e20&quot;
+  },
+  &quot;files&quot;: [
+    {
+      &quot;name&quot;: &quot;xfast-slim-v0.8.0-alpha.0-linux-x86_64&quot;,
+      &quot;bytes&quot;: 161220,
+      &quot;sha256&quot;: &quot;ecb355175f9b64c8fbca0a3ce07b19af111047d50feb18b4aacf1727e888205e&quot;
+    },
+    {
+      &quot;name&quot;: &quot;xfast-slim-v0.8.0-alpha.0-sbom.cdx.json&quot;,
+      &quot;bytes&quot;: 14305,
+      &quot;sha256&quot;: &quot;c41bb03721a2ad6b4d8443c3691a29f72611c2488d8f65112e1deafb0fcdae8e&quot;
+    }
+  ],
+  &quot;capability&quot;: {
+    &quot;stage&quot;: &quot;alpha&quot;,
+    &quot;capacity&quot;: &quot;contract-preview&quot;,
+    &quot;rules_frozen&quot;: 12,
+    &quot;rules_executable&quot;: 0,
+    &quot;analyze&quot;: &quot;unavailable&quot;,
+    &quot;analyze_exit&quot;: 5,
+    &quot;model&quot;: null,
+    &quot;apply&quot;: false,
+    &quot;verify&quot;: false,
+    &quot;platforms&quot;: [&quot;linux-x86_64&quot;]
+  },
+  &quot;mirrors&quot;: []
+}</code></pre>
+<blockquote>
+<p>注：<code>files</code> 实际为 <strong>12 项</strong>（此处只展示 2 项）；<code>page</code> 字段在页面生成后补入。</p>
+</blockquote>
+<hr />
+<h2 id="附录-c包内清单快照2027-01-01dist-hold">附录 C：包内清单快照（2027-01-01，<code>dist-hold/</code>）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th style="text-align: right;">字节</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LICENSE</code></td>
+<td style="text-align: right;">11,358</td>
+<td><code>cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30</code></td>
+</tr>
+<tr class="even">
+<td><code>licenses/MIT-ADDY-2025.txt</code></td>
+<td style="text-align: right;">1,068</td>
+<td><code>6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7</code></td>
+</tr>
+<tr class="odd">
+<td><code>licenses/MIT-ADDY-2026.txt</code></td>
+<td style="text-align: right;">1,068</td>
+<td><code>c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3</code></td>
+</tr>
+<tr class="even">
+<td><code>licenses/MIT-PAUL-HUDSON.txt</code></td>
+<td style="text-align: right;">1,068</td>
+<td><code>b9b479e6df9f27cbc8e7abe91f771b396f3f0fa114d070c7c0b02c820c6b74dc</code></td>
+</tr>
+<tr class="odd">
+<td><code>licenses/MIT-SETH-HOBSON.txt</code></td>
+<td style="text-align: right;">1,067</td>
+<td><code>25ee5b10745b5772693ec03702d85b7eadfd2feed5acbd677a267d1a600f6aaa</code></td>
+</tr>
+<tr class="even">
+<td><code>licenses/MIT-VERCEL.txt</code></td>
+<td style="text-align: right;">1,069</td>
+<td><code>779258e329008bdb9330e6c1daad644ff867f164d11c4cc4404350479f3e92ee</code></td>
+</tr>
+<tr class="odd">
+<td><code>licenses/PSF-2.0.txt</code></td>
+<td style="text-align: right;">864</td>
+<td><code>a18529817bf398e0b151f69efb3d078d3fa56178fadf1800dc9a1f436074f567</code></td>
+</tr>
+<tr class="even">
+<td><code>README.md</code></td>
+<td style="text-align: right;">4,151</td>
+<td><code>405e81526a74c9951121f6d0ceb10287dc6d19722819f647b393b0b1bd254b8c</code></td>
+</tr>
+<tr class="odd">
+<td><code>RELEASE.md</code></td>
+<td style="text-align: right;">12,839</td>
+<td><code>cdd72b9c21a6224f24ae1cbe7998c8e0bb40d6a86ae4188afd8b84cf88379bf7</code></td>
+</tr>
+<tr class="even">
+<td><code>THIRD-PARTY-NOTICES.md</code></td>
+<td style="text-align: right;">3,984</td>
+<td><code>6f72153b4b8e25bae44cdf98bf5898afc8a8d96ceae49792abba8ab4671ed4e1</code></td>
+</tr>
+<tr class="odd">
+<td><code>xfast-slim-v0.8.0-alpha.0-linux-x86_64</code></td>
+<td style="text-align: right;">161,220</td>
+<td><code>ecb355175f9b64c8fbca0a3ce07b19af111047d50feb18b4aacf1727e888205e</code></td>
+</tr>
+<tr class="even">
+<td><code>xfast-slim-v0.8.0-alpha.0-sbom.cdx.json</code></td>
+<td style="text-align: right;">14,305</td>
+<td><code>c41bb03721a2ad6b4d8443c3691a29f72611c2488d8f65112e1deafb0fcdae8e</code></td>
+</tr>
+<tr class="odd">
+<td><code>SHA256SUMS</code>（自身，未列入）</td>
+<td style="text-align: right;">1,080</td>
+<td><code>0774b934ef8487c37fb2889e0040682ce14c32898de8f332e9ca961f13989e20</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="附录-d状态与原因码">附录 D：状态与原因码</h2>
+<table>
+<thead>
+<tr class="header">
+<th>状态</th>
+<th>页面行为</th>
+<th>资产</th>
+<th><code>index.json.status</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>HELD</code></td>
+<td>显示 <code>NOT RELEASED / HOLD</code>，提供校验方法但无下载</td>
+<td>无（或 403）</td>
+<td><code>held</code></td>
+</tr>
+<tr class="even">
+<td><code>PUBLISHED</code></td>
+<td>完整九区块，资产可下载</td>
+<td>200</td>
+<td><code>published</code></td>
+</tr>
+<tr class="odd">
+<td><code>RETRACTED</code></td>
+<td>墓碑横幅 + 原因 + 受影响文件哈希</td>
+<td>404/403</td>
+<td><code>retracted</code></td>
+</tr>
+<tr class="even">
+<td><code>SUPERSEDED</code></td>
+<td>横幅「已被 <code>vX</code> 取代」+ 保留历史资产</td>
+<td>200（历史）</td>
+<td><code>superseded</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>原因码</th>
+<th>含义</th>
+<th>是否必须升版</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-A</td>
+<td>包不可用/校验和不符</td>
+<td>字节变更则升版</td>
+</tr>
+<tr class="even">
+<td>R-B</td>
+<td>崩溃/数据风险</td>
+<td>升版</td>
+</tr>
+<tr class="odd">
+<td>R-C</td>
+<td>宣称不实</td>
+<td>文档修正可同版重发，须重算清单</td>
+</tr>
+<tr class="even">
+<td>R-D</td>
+<td>合规缺失</td>
+<td>补齐可同版重发</td>
+</tr>
+<tr class="odd">
+<td>R-E</td>
+<td>安全软件误报</td>
+<td>默认不撤，W6 定</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="附录-e本次实测与证据">附录 E：本次实测与证据</h2>
+<table>
+<thead>
+<tr class="header">
+<th>证据</th>
+<th>路径</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>替代 origin 演练</td>
+<td><code>evidence/2027-01-01-alt-origin-drill.log</code></td>
+<td>12/12 校验（包内 + 下载两轮，24 OK / 0 FAILED）；撤稿 origin 侧 0.025 s；二进制 404；墓碑 200</td>
+</tr>
+<tr class="even">
+<td>GitHub 建仓 403</td>
+<td><code>evidence/2027-01-01-repo-create-403.log</code></td>
+<td><code>createRepository</code> 被拒；REST 403；组织 404</td>
+</tr>
+<tr class="odd">
+<td>W6 终局判定</td>
+<td><code>evidence/2027-01-01-W6-decision.md</code></td>
+<td>今日 <code>NOT RELEASED</code>；禁止 Gist/网盘替代</td>
+</tr>
+<tr class="even">
+<td>发布报告</td>
+<td><code>evidence/2027-01-01-release-report.md</code></td>
+<td>HOLD 包 13 文件、清单 12/12、QG 记法</td>
+</tr>
+<tr class="odd">
+<td>网络/凭据探测</td>
+<td>本文 §12 E-1…E-9</td>
+<td>forge 可达但无凭据；自有域名 TLS 不可用；无签名工具</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>自检声明：本文<strong>未执行任何对外发布</strong>、<strong>未修改</strong>设计 v1.0 / 签字单 / QG 规格 / 四契约 / HOLD 包；唯一写入为 <code>design/cr-log.md</code> 的 CR-011 登记、本文件与演练日志。</p>
+</blockquote>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="adr-015-minimal-code.html"><span class="pn-label">← 上一篇</span><span class="pn-title">ADR-015：最小代码量原则（实现层）</span></a><a class="pn-item pn-right" href="cr-log.html"><span class="pn-label">下一篇 →</span><span class="pn-title">设计基线变更登记（CR Log）</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

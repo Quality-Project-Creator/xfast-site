@@ -1,0 +1,31 @@
+### T-19 彩排 | R-08 分支保护（§5：gh api 静态校验 JSON + 脚本降级）
+### start: 2026-12-30T07:33:28+08:00  (GMT+8: 2026-12-30 07:33:28)
+### cmd  : bash -c 
+set -x
+gh api "repos/xfast-tools/xfast-rehearsal/branches/main/protection" --jq ".required_status_checks.contexts" 2>&1; echo "gh exit=$?"
+echo "--- 静态校验 .github/branch-protection.json（PUT payload） ---"
+jq -e ".required_status_checks.contexts == [\"P0 static\",\"P1 unit\",\"P2 contract\"] and .enforce_admins == true and .allow_force_pushes == false and .allow_deletions == false" .github/branch-protection.json && echo "payload: contexts/enforce_admins/force_push/deletions 均符合 T-20 判据"
+echo "--- setup_protection.sh（无凭据期望 exit 3 BLOCKED） ---"
+bash tools/ci/setup_protection.sh xfast-tools/xfast-rehearsal main; echo "setup_protection exit=$?"
+
+### ---- output ----
++ gh api repos/xfast-tools/xfast-rehearsal/branches/main/protection --jq .required_status_checks.contexts
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
++ echo 'gh exit=4'
+gh exit=4
++ echo '--- 静态校验 .github/branch-protection.json（PUT payload） ---'
+--- 静态校验 .github/branch-protection.json（PUT payload） ---
++ jq -e '.required_status_checks.contexts == ["P0 static","P1 unit","P2 contract"] and .enforce_admins == true and .allow_force_pushes == false and .allow_deletions == false' .github/branch-protection.json
+true
++ echo 'payload: contexts/enforce_admins/force_push/deletions 均符合 T-20 判据'
+payload: contexts/enforce_admins/force_push/deletions 均符合 T-20 判据
++ echo '--- setup_protection.sh（无凭据期望 exit 3 BLOCKED） ---'
+--- setup_protection.sh（无凭据期望 exit 3 BLOCKED） ---
++ bash tools/ci/setup_protection.sh xfast-tools/xfast-rehearsal main
+T-20 BLOCKED: gh 未登录（需要 org admin 凭据）
++ echo 'setup_protection exit=3'
+setup_protection exit=3
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:33:29+08:00  (GMT+8: 2026-12-30 07:33:29)
+### VERDICT-HINT: PASS

@@ -1,0 +1,20 @@
+### T-19 彩排 | R-53/R-54/R-55（G6 后重跑）资产数/公开/下载
+### start: 2026-12-30T07:35:49+08:00  (GMT+8: 2026-12-30 07:35:49)
+### cmd  : bash -c 
+gh release view v0.8.0-beta.0 --json assets --jq ".assets|length" 2>&1; echo "R53 exit=$?"
+gh release edit v0.8.0-beta.0 --draft=false 2>&1; echo "R54a exit=$?"
+gh repo edit --visibility public 2>&1; echo "R54b exit=$?"
+code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 https://api.github.com/repos/xfast-tools/xfast-rehearsal/releases/tags/v0.8.0-beta.0 2>/dev/null); echo "R55 releases API HTTP=$code（404=资产不可下载）"
+
+### ---- output ----
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+R53 exit=4
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+R54a exit=4
+gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.
+R54b exit=4
+R55 releases API HTTP=404（404=资产不可下载）
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:35:50+08:00  (GMT+8: 2026-12-30 07:35:50)
+### VERDICT-HINT: PASS

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-20 建仓与分支保护演练记录 · Xfast</title>
+<meta name="description" content="拆成可判定项：">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../../index.html">首页</a>
+<a class="nav-link active" href="../../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../../index.html">文档索引</a><span>/</span>
+    <a href="../../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">T-20-repo-protection-drill.md</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Markdown</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>T-20 建仓与分支保护演练记录</h1>
+    <p class="doc-desc">拆成可判定项：</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../../raw/spec/drills/T-20-repo-protection-drill.md">查看原文 (raw)</a>
+      <a class="btn" href="../../../raw/spec/drills/T-20-repo-protection-drill.md" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/drills/T-20-repo-protection-drill.md">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/drills/T-20-repo-protection-drill.md</dd></div>
+      <div><dt>大小</dt><dd class="mono">6.6 KB <span class="muted">(6799 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">916acbb5aaac932cf24ce656abc45605c970d69a993303c700cefc6df533e724</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><div class="prose"><table>
+<thead>
+<tr class="header">
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务</td>
+<td>T-20 建仓与分支保护演练（构建发布）</td>
+</tr>
+<tr class="even">
+<td>计划时点</td>
+<td>2026-12-30 10:00（GMT+8）</td>
+</tr>
+<tr class="odd">
+<td>本次执行</td>
+<td><strong>2026-12-27 15:19（提前预演，环境与权限探测）</strong></td>
+</tr>
+<tr class="even">
+<td>状态</td>
+<td><strong>BLOCKED（外部依赖缺失）</strong> — 可离线准备的部分已完成并验证；需 GitHub 凭据的步骤未执行</td>
+</tr>
+<tr class="odd">
+<td>阻塞点</td>
+<td>① 无 GitHub 凭据（<code>gh auth status</code> = not logged in）；② 组织 <code>xfast-tools</code> 无法访问 ⇒ 建仓权限与 runner 配额均不可验证</td>
+</tr>
+<tr class="even">
+<td>升级对象</td>
+<td>架构师 / W6（Q12 的 go/no-go 签发人）→ 需提供 <code>GH_TOKEN</code>（org admin 或至少 repo admin + workflow 权限）</td>
+</tr>
+<tr class="odd">
+<td>依据</td>
+<td>设计 §6.3、§7.2 必交付第 1 项、§7.0.4 外部依赖表、Q10（允许开工前建私有仓库与 CI 空跑）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-验收标准任务板原文">1. 验收标准（任务板原文）</h2>
+<blockquote>
+<p>主分支受保护；PR 必须过 P0–P2（用一个占位 workflow 制造一次红）。</p>
+</blockquote>
+<p>拆成可判定项：</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>判定项</th>
+<th>判定方式</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>仓库存在且为私有（开工前）</td>
+<td><code>gh api repos/xfast-tools/xfast --jq .private</code> → <code>true</code></td>
+<td>BLOCKED（无凭据）</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td><code>main</code> 受保护：要求 3 个 check</td>
+<td><code>verify_branch_protection.sh</code> 全部 PASS</td>
+<td>配置已就绪，<strong>未应用</strong></td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>管理员也受限</td>
+<td><code>enforce_admins.enabled = true</code></td>
+<td>配置已就绪</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>无强推、无删分支、必须线性历史</td>
+<td>三个字段 = false/true</td>
+<td>配置已就绪</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td>失败的 PR 合不进去（制造一次红）</td>
+<td>故意注入 clippy 警告 → PR → merge 按钮禁用 + 提示 required check 失败</td>
+<td>BLOCKED</td>
+</tr>
+<tr class="even">
+<td>A6</td>
+<td>修好后能转绿并合入</td>
+<td>移除注入 → 同 PR 全绿 → 可合并</td>
+<td>BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>A7</td>
+<td>截图留证</td>
+<td>分支保护页 + 红 PR 页 + 绿 PR 页三张</td>
+<td>BLOCKED</td>
+</tr>
+</tbody>
+</table>
+<p>结论：<strong>A1/A5/A6/A7 需凭据，当前无法完成；A2–A4 的配置文件与校验脚本已完成并可离线复算。T-20 不能签“完成”。</strong></p>
+<h2 id="2-已完成的离线准备可复算">2. 已完成的离线准备（可复算）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>产出</th>
+<th>路径</th>
+<th>验证证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>分支保护配置（classic protection API 载荷）</td>
+<td><span class="unpublished-ref" title="引用的仓库文件不在公开镜像中">.github/branch-protection.json</span></td>
+<td><code>jq .</code> 解析通过；<code>evidence/T20-config-check.log</code></td>
+</tr>
+<tr class="even">
+<td>应用脚本</td>
+<td><span class="unpublished-ref" title="引用的仓库文件不在公开镜像中">tools/release/apply_branch_protection.sh</span></td>
+<td><code>bash -n</code> 通过</td>
+</tr>
+<tr class="odd">
+<td>校验脚本（7 项断言）</td>
+<td><span class="unpublished-ref" title="引用的仓库文件不在公开镜像中">tools/release/verify_branch_protection.sh</span></td>
+<td><code>bash -n</code> 通过</td>
+</tr>
+<tr class="even">
+<td>彩排流水线（P0/P1/P2 三个 check，跑占位 crate）</td>
+<td><span class="unpublished-ref" title="引用的仓库文件不在公开镜像中">.github/workflows/drill-pr.yml</span></td>
+<td>YAML 解析通过；job 名 = <code>P0 static</code> / <code>P1 unit</code> / <code>P2 contract</code></td>
+</tr>
+<tr class="odd">
+<td>红/绿机制已被证明（本地等价）</td>
+<td>P0 负例注入未使用变量 → clippy 退出非 0</td>
+<td><code>evidence/ci-negatives.log</code></td>
+</tr>
+<tr class="even">
+<td>凭据探测</td>
+<td><code>gh auth status</code></td>
+<td><code>evidence/T24-preflight.log</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>关键设计选择：彩排流水线<strong>必须</strong>产出于与分支保护要求完全同名的 check。若改名，保护规则会永久等待一个不会出现的 check（GitHub 不会报错，PR 只是永远合不进去）。这是 A2 的唯一硬耦合点。</p>
+</blockquote>
+<h2 id="3-演练步骤拿到凭据后照此执行预计-25-分钟">3. 演练步骤（拿到凭据后照此执行，预计 25 分钟）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>步</th>
+<th>执行人</th>
+<th>命令</th>
+<th>期望输出</th>
+<th>失败分支</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>构建发布</td>
+<td><code>gh auth status</code></td>
+<td><code>Logged in to github.com as …</code>；scopes 含 <code>repo</code>, <code>workflow</code>, <code>admin:org</code></td>
+<td>无凭据 → 立即上报 W6，不得用个人仓库替代（需 PM 同意，§7.0.4）</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>构建发布</td>
+<td><code>gh api /orgs/xfast-tools --jq .login</code></td>
+<td><code>xfast-tools</code></td>
+<td>403 → 组织未授权 → 上报；确认是否需改用个人仓库（PM 书面同意）</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>构建发布</td>
+<td><code>gh repo create xfast-tools/xfast --private --description "Xfast …" --disable-wiki</code></td>
+<td>输出仓库 URL</td>
+<td>已存在 → <code>gh repo view</code> 确认即为目标仓库，勿重建</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>构建发布</td>
+<td>推初始提交（<code>design/</code>、<code>spec/</code>、<code>tools/</code>、<code>.github/</code>）</td>
+<td><code>git push</code> 成功，<code>main</code> 有 1 commit</td>
+<td>保护已存在导致直推失败 → 走 PR（见 S7）</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>构建发布</td>
+<td><code>bash tools/release/apply_branch_protection.sh xfast-tools/xfast main</code></td>
+<td>末尾 <code>T-20: 分支保护 PASS</code></td>
+<td>校验 FAIL → 逐项对照 §1 A2–A4，不得手工点选替代（会漏项）</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>构建发布</td>
+<td>截图：Settings → Branches 页</td>
+<td>可见 3 个 required checks + 1 reviewer + admin 受限</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>构建发布</td>
+<td>建分支 <code>drill/red-pr</code>，在 <code>tools/drill/src/main.rs</code> 的 <code>main</code> 内加 <code>let unused_var = 42;</code>，开 PR</td>
+<td><code>P0 static</code> 变红；merge 按钮 disabled 且提示 “Required status check P0 static is failing”</td>
+<td>若可合并 ⇒ 保护未生效，回 S5 排查 contexts 名</td>
+</tr>
+<tr class="even">
+<td>S8</td>
+<td>构建发布</td>
+<td>截图红 PR 页 + 记录 PR 号</td>
+<td><code>evidence/T20-red-pr.png</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>S9</td>
+<td>构建发布</td>
+<td>删除注入行，push 同分支</td>
+<td>三个 check 转绿</td>
+<td>仍红 → 看 <code>N negative cases</code> 是否把彩排自身判红（P4 在 runner 上应为 OK）</td>
+</tr>
+<tr class="even">
+<td>S10</td>
+<td>构建发布</td>
+<td>请 1 名 reviewer approve → merge</td>
+<td>合并成功</td>
+<td>无法 approve（只有 1 人）→ 先补第 2 个 collaborator（≥5 人待命，Q12）</td>
+</tr>
+<tr class="odd">
+<td>S11</td>
+<td>构建发布</td>
+<td>截图绿 PR 页 + 记录总用时</td>
+<td><code>evidence/T20-green-pr.png</code>，用时 ≤ 25 min</td>
+<td>超时 → 记入 T-23 复盘</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-记录表执行时逐行填写">4. 记录表（执行时逐行填写）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>步</th>
+<th>时间</th>
+<th>执行人</th>
+<th>结果</th>
+<th>备注/输出摘要</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td></td>
+<td></td>
+<td></td>
+<td>未登录</td>
+<td><code>evidence/T24-preflight.log</code></td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>S8</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>S9</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>S10</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>S11</td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-若凭据持续缺失降级预案需书面批准">5. 若凭据持续缺失（降级预案，需书面批准）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>后果</th>
+<th>批准人</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>用个人仓库起步，后续 transfer 到 <code>xfast-tools</code></td>
+<td>发布地址与 §6.4 承诺不符（<code>github.com/xfast-tools/xfast</code>），RELEASE 需临时改链接；G5/G6 需额外一步核对</td>
+<td>PM + 架构师</td>
+</tr>
+<tr class="even">
+<td>不开分支保护，仅靠“约定只走 PR”</td>
+<td><strong>直接违反 §7.2 必交付第 1 项</strong> ⇒ 按 §7.4 只能发 <code>alpha.0</code> 并在标题写明原因</td>
+<td>架构师（唯一签发人）</td>
+</tr>
+<tr class="odd">
+<td>推迟 T-20 至 12-30 10:00 当天</td>
+<td>压缩 D5 彩排窗口；T-22 撤稿演练依赖 T-20，会连锁延期</td>
+<td>架构师</td>
+</tr>
+</tbody>
+</table>
+<p><strong>建议</strong>：按上表第 1 行处理（个人仓库起步）是唯一不牺牲门禁的路径，但需 PM 书面同意并同步 T-27 公告口径；不建议跳过分支保护。</p>
+<h2 id="6-复跑指令凭据就绪后一条命令">6. 复跑指令（凭据就绪后一条命令）</h2>
+<pre class="bash"><code>GH_TOKEN=&lt;org-admin-token&gt; bash tools/release/apply_branch_protection.sh xfast-tools/xfast main</code></pre>
+</div></article>
+    <aside class="doc-toc"><div class="toc-title">本页目录</div><nav id="toc" aria-label="本页目录"></nav></aside>
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="../dress-rehearsal.html"><span class="pn-label">← 上一篇</span><span class="pn-title">T-19 彩排 runbook —— 12-30 全链路（v1.0 定稿）</span></a><a class="pn-item pn-right" href="T-21-package-drill.html"><span class="pn-label">下一篇 →</span><span class="pn-title">T-21 出包链路演练记录</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../../docs/index.html">文档索引</a>
+      <a href="../../../downloads/index.html">下载与校验</a>
+      <a href="../../../releases/index.html">状态 / Release</a>
+      <a href="../../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../../docs/index.html#design">design / 设计</a>
+      <a href="../../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../../assets/site.config.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

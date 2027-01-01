@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>size_assert.py · Xfast</title>
+<meta name="description" content="#!/usr/bin/env python3">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-doc">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html" aria-label="Xfast 首页">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">xfast</span><span class="brand-sub">/ public</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../../index.html">首页</a>
+<a class="nav-link active" href="../../docs/index.html">文档索引</a>
+<a class="nav-link" href="../../downloads/index.html">下载</a>
+<a class="nav-link" href="../../releases/index.html">状态 / Release</a>
+<a class="nav-link" href="../../transparency/index.html">脱敏报告</a>
+    </nav>
+  </div>
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="mono">v0.8.0-alpha.0</span>
+      <span class="sep">/</span>
+      <span class="status-strong">PRE-RELEASE</span>
+      <span class="statusbar-note">GitHub Releases 预发布 v0.8.0-alpha.0；beta.0 未发布</span>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap doc-wrap">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="../index.html">文档索引</a><span>/</span>
+    <a href="../index.html#spec">规格 / Spec</a><span>/</span>
+    <span class="mono">size_assert.py</span>
+  </nav>
+  <header class="doc-head">
+    <div class="doc-kicker"><span class="cat-badge">spec</span><span class="meta-pill">Python</span><span class="meta-pill">无需脱敏</span></div>
+    <h1>size_assert.py</h1>
+    <p class="doc-desc">#!/usr/bin/env python3</p>
+    <div class="doc-actions">
+      <a class="btn btn-primary" href="../../raw/spec/size_assert.py">查看原文 (raw)</a>
+      <a class="btn" href="../../raw/spec/size_assert.py" download>下载文件</a>
+      <button class="btn" type="button" data-copy="spec/size_assert.py">复制路径</button>
+    </div>
+    <dl class="meta-grid">
+      <div><dt>公开路径</dt><dd class="mono">spec/size_assert.py</dd></div>
+      <div><dt>大小</dt><dd class="mono">3.4 KB <span class="muted">(3509 B)</span></dd></div>
+      <div><dt>更新日期</dt><dd class="mono">2026-12-27</dd></div>
+      <div class="meta-wide"><dt>SHA-256（公开副本）</dt><dd class="mono hash">7906fbd9f151421c9a1d4ddc2582b1e9222cc7f6e658ab2f3c4a6c32bbd364fc</dd></div>
+    </dl>
+  </header>
+  <div class="doc-layout">
+    <article class="doc-content"><pre class="raw-view"><code>#!/usr/bin/env python3
+&quot;&quot;&quot;体积断言（QG5）。用法见 spec/budget-assertions.md。
+
+阈值口径：**与 T-17 `spec/quality-gates.md` §5 一致，1 MB = 1 MiB = 1 048 576 字节**，
+beta.0 slim 限 8 MiB = 8,388,608 B。输出同时给十进制 MB 便于人工对照。
+`--limit-mb` 为兼容旧调用保留，语义等同于 `--limit-mib`（都按 MiB 计），二者互斥。
+
+可选 `--raw &lt;未压缩产物&gt;`：断言 UPX 后 ≤ 原始 80%（T-17 QG5-A3，防“忘了 UPX 也算过”）。
+
+退出码：0 通过 / 1 超限或比例不达标 / 2 用法错误
+&quot;&quot;&quot;
+import argparse
+import os
+import sys
+
+MIB = 1024 * 1024
+
+
+def main() -&gt; int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;--file&quot;, required=True)
+    ap.add_argument(&quot;--limit-mib&quot;, type=float, default=None)
+    ap.add_argument(&quot;--limit-mb&quot;, type=float, default=None, help=&quot;兼容别名，按 MiB 解释&quot;)
+    ap.add_argument(&quot;--raw&quot;, default=None, help=&quot;UPX 前的原始产物（用于 QG5-A3 压缩比断言）&quot;)
+    ap.add_argument(&quot;--label&quot;, default=None)
+    ap.add_argument(&quot;--json&quot;, action=&quot;store_true&quot;)
+    a = ap.parse_args()
+
+    limit_mib = a.limit_mib if a.limit_mib is not None else a.limit_mb
+    if limit_mib is None:
+        print(&quot;QG5 size gate: must pass --limit-mib (or legacy --limit-mb)&quot;, file=sys.stderr)
+        return 2
+    if not os.path.isfile(a.file):
+        print(f&quot;QG5 size gate: artifact not found: {a.file}&quot;, file=sys.stderr)
+        return 2
+
+    size = os.path.getsize(a.file)
+    limit = int(limit_mib * MIB)
+    label = a.label or os.path.basename(a.file)
+    ok = size &lt;= limit
+
+    raw_size = None
+    ratio_ok = True
+    if a.raw:
+        if not os.path.isfile(a.raw):
+            print(f&quot;QG5 size gate: raw artifact not found: {a.raw}&quot;, file=sys.stderr)
+            return 2
+        raw_size = os.path.getsize(a.raw)
+        ratio_ok = size &lt;= int(raw_size * 0.80)
+
+    # size_band：观测带（相对限值），仅信息用途，不参与判定（CR-007 收尾项）
+    if size &gt; limit:
+        band = &quot;over&quot;
+    elif size &gt; limit * 0.90:
+        band = &quot;critical&quot;       # 90%–100%：超限风险最高，18:00 需记录趋势
+    elif size &gt; limit * 0.75:
+        band = &quot;watch&quot;          # 75%–90%：留出 UPX 版本/模型增长的余量
+    else:
+        band = &quot;ok&quot;             # ≤75%：有充足余量
+
+    if a.json:
+        print(
+            f&#x27;{{&quot;artifact&quot;:&quot;{label}&quot;,&quot;bytes&quot;:{size},&quot;mib&quot;:{size / MIB:.2f},&quot;mb&quot;:{size / 1_000_000:.2f},&#x27;
+            f&#x27;&quot;limit_mib&quot;:{a.limit_mib if a.limit_mb is None else a.limit_mb},&#x27;
+            f&#x27;&quot;size_band&quot;:&quot;{band}&quot;,&#x27;
+            f&#x27;&quot;status&quot;:&quot;{&quot;pass&quot; if ok and ratio_ok else &quot;fail&quot;}&quot;}}&#x27;
+        )
+    else:
+        print(f&quot;artifact : {label}&quot;)
+        print(f&quot;bytes    : {size}&quot;)
+        print(f&quot;size     : {size / MIB:.2f} MiB ({size / 1_000_000:.2f} MB)&quot;)
+        print(f&quot;limit    : {limit_mib:g} MiB ({limit} bytes)&quot;)
+        if raw_size:
+            print(f&quot;upx ratio: {size / raw_size:.2f} (raw {raw_size} B, 判据 ≤ 0.80)&quot;)
+
+    if not ok:
+        print(
+            f&quot;QG5 size gate: {label} {size / MIB:.2f} MiB ({size / 1_000_000:.2f} MB) &gt; {limit_mib:g} MiB limit&quot;,
+            file=sys.stderr,
+        )
+        return 1
+    if not ratio_ok:
+        print(
+            f&quot;QG5 size gate: {label} upx ratio {size / raw_size:.2f} &gt; 0.80 (UPX 未生效或无效压缩)&quot;,
+            file=sys.stderr,
+        )
+        return 1
+    print(&quot;QG5 size gate: PASS&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</code></pre></article>
+    
+  </div>
+  <nav class="prev-next" aria-label="相邻文档"><a class="pn-item" href="rule-ir.schema.html"><span class="pn-label">← 上一篇</span><span class="pn-title">rule-ir.schema.json</span></a><a class="pn-item pn-right" href="tools/check_fixture_coverage.html"><span class="pn-label">下一篇 →</span><span class="pn-title">check_fixture_coverage.py</span></a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-line"><svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.2"/><path d="M7 8.5l4.2 3.5L7 15.5M12.8 15.5H17" stroke="#f28c52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">xfast</span></div>
+      <p>本地优先的前端性能诊断器（React / Next.js 优先）。读你的仓库，给出可核对的建议，不改你的代码。</p>
+      <p class="muted">当前阶段：契约 + 骨架预览（alpha.0），已作为 GitHub Releases 预发布公开；beta.0 未发布。</p>
+      <p class="footer-repos">源码：<a data-xf-link="repo:main">主项目仓库</a> · <a data-xf-link="repo:site">站点仓库</a></p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">站点</div>
+      <a href="../../docs/index.html">文档索引</a>
+      <a href="../../downloads/index.html">下载与校验</a>
+      <a href="../../releases/index.html">状态 / Release</a>
+      <a href="../../transparency/index.html">脱敏与公开范围</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">公开范围</div>
+      <a href="../../docs/index.html#design">design / 设计</a>
+      <a href="../../docs/index.html#spec">spec / 规格</a>
+      <a href="../../docs/index.html#docs">docs / 文档</a>
+      <a href="../../docs/index.html#evidence">evidence / 证据</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>原创界面 · 纯静态 HTML/CSS/JS · 无外部依赖 · 可离线启动</span>
+    <span>构建于 2027-01-01 20:33 +0800 · 所有文档已脱敏</span>
+  </div>
+</footer>
+<script src="../../assets/site.config.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

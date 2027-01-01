@@ -1,0 +1,22 @@
+### T-19 彩排 | R-43b assemble.sh --allow-partial（仅为继续 R-45/R-46 的部分组装，不改变 G5 红判定）
+### start: 2026-12-30T07:34:49+08:00  (GMT+8: 2026-12-30 07:34:49)
+### cmd  : bash -c bash tools/release/assemble.sh --dist dist --version 0.8.0-beta.0 --linux out/xfast-slim-v0.8.0-beta.0-linux-x86_64 --notices THIRD-PARTY-NOTICES.md --licenses corpus/licenses --sbom auto --allow-partial 2>&1; echo "exit=$?"; ls -l dist/
+### ---- output ----
+asset: xfast-slim-v0.8.0-beta.0-linux-x86_64 (172876 bytes)
+skip (not provided): xfast-slim-v0.8.0-beta.0-windows-x86_64.exe
+skip (not provided): xfast-slim-v0.8.0-beta.0-macos-arm64
+asset: xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+asset: THIRD-PARTY-NOTICES.md
+asset: licenses/ (6 files)
+asset: SHA256SUMS (3 entries)
+exit=0
+total 188
+drwxr-xr-x 2 user user   4096 12月 30 07:34 licenses
+-rw-r--r-- 1 user user    298 12月 30 07:34 SHA256SUMS
+-rw-r--r-- 1 user user   3618 12月 30 07:34 THIRD-PARTY-NOTICES.md
+-rwxr-xr-x 1 user user 172876 12月 30 07:34 xfast-slim-v0.8.0-beta.0-linux-x86_64
+-rw-r--r-- 1 user user    609 12月 30 07:34 xfast-slim-v0.8.0-beta.0-sbom.cdx.json
+### ---- end ----
+### exit: 0
+### end  : 2026-12-30T07:34:49+08:00  (GMT+8: 2026-12-30 07:34:49)
+### VERDICT-HINT: PASS

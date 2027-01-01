@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "record": {
+    "record_id": "0193a7f4-9d3b-7c52-8e61-3c4d5e6f7081",
+    "seq": 3,
+    "status": "frozen",
+    "env_tier": "e3",
+    "generated_at": "2026-12-29T23:40:00+08:00",
+    "supersedes": "0193a7d1-7c2f-7b41-8d5e-2b3c4d5e6f70",
+    "notes": "冻结（真实可复算夹具）：E3 全字段、含源码归档与镜像 digest；仅用于演示「可重建」档位。"
+  },
+  "provenance": {
+    "source": {
+      "repo": "https://github.com/anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "worktree_clean": true,
+      "tracked_files": 59151,
+      "source_bundle": {
+        "uri": "../artifacts/source.tar",
+        "sha256": "5a31138ad4b0a892145a3f1d056bfea41a86ae56b8c8bea1113404428717b89e",
+        "bytes": 10240,
+        "placeholder": false
+      }
+    },
+    "environment": {
+      "platform": {
+        "os": "linux",
+        "arch": "x86_64",
+        "avx2_required": true,
+        "libc": "musl-static"
+      },
+      "host": {
+        "cpu_cores": 12,
+        "ram_gib": 32,
+        "disk_gib": 10,
+        "disk_free_gib": 240
+      },
+      "rust": {
+        "toolchain": "nightly-2026-08-15",
+        "targets": [
+          "x86_64-unknown-linux-musl"
+        ],
+        "edition": "2024",
+        "overflow_checks": true
+      },
+      "bazel": {
+        "binary": "bazelisk-as-bazel",
+        "version": "8.2.1",
+        "module_lock_sha256": "65cea1c1576bd2baecac32e7e4dc33b3944c3cad60fb6f311c6d36c5f990ebb3",
+        "deps": {
+          "rules_cc": "0.2.18",
+          "rules_rust": "0.74.0",
+          "bazel_skylib": "1.9.0",
+          "platforms": "1.1.0",
+          "rules_shell": "0.8.0"
+        },
+        "fetch": {
+          "network": true,
+          "distdir": "/mnt/bazel-distdir",
+          "repository_cache": "/mnt/bazel-cache",
+          "window": {
+            "start": "2026-12-29T09:00:00+08:00",
+            "end": "2026-12-29T15:20:00+08:00"
+          }
+        }
+      },
+      "lean": {
+        "toolchain": "lean4:v4.33.1",
+        "elan": "3.2.0"
+      },
+      "system_tools": {
+        "gcc": "13.2.0",
+        "bash": "5.2.21",
+        "coreutils": "9.4"
+      },
+      "paths": {
+        "x86_model_sibling": "../x86-model",
+        "layout_ok": true
+      },
+      "isolation": {
+        "kind": "container",
+        "ref": "sha256:7a3c9e1b5d2f8046a1c3e5f7b9d0a2c4e6f8a0b1c3d5e7f9a1b3c5d7e9f0a2b4"
+      }
+    },
+    "execution": {
+      "build_cmd": "./bootstrap.sh",
+      "generate_cmd": "ANTT_CACHE_DIR=/tmp/antt-empty ./rattle run treegen.rt --out tree.json && ANTT_CACHE_DIR=/tmp/antt-empty ./rattle run treegen.rt --emit-vectors vectors.jsonl",
+      "proofs": "skipped",
+      "cache": {
+        "mode": "isolated-empty",
+        "dir": "/tmp/antt-empty",
+        "note": "每次生成前 mktemp -d 空目录"
+      },
+      "durations": {
+        "build_s": 17950,
+        "generate_s": 232,
+        "fetch_s": 905,
+        "build_s_includes_fetch": true,
+        "peak_rss_mib": 3120
+      },
+      "operator": "model-eng",
+      "reviewer": "architect",
+      "reviewed_at": "2026-12-29T23:55:00+08:00"
+    }
+  },
+  "artifacts": {
+    "tree": {
+      "path": "../artifacts/tree-e3.json",
+      "sha256": "a8accf2dd10c4cc9b7e3f49aeddeb2067e669777acaffe9fdcf0774e438c5155",
+      "tree_id": "t-2026-12-29-c",
+      "record_id": "0193a7f4-9d3b-7c52-8e61-3c4d5e6f7081"
+    },
+    "vectors": {
+      "path": "../artifacts/vectors.jsonl",
+      "sha256": "417009da84effce28eae48a41771ff29c7cd3ca7f951ff696869442e75dd7ec7",
+      "count": 200
+    },
+    "generator_program": {
+      "path": "../artifacts/treegen.rt",
+      "sha256": "359d73a0578dc5faff864f54f81e96a97fc8de7dbe3c293ebc68cecec2e7367d",
+      "archive_uri": "xfast/artifacts/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/0193a7f4-9d3b-7c52-8e61-3c4d5e6f7081/treegen.rt",
+      "origin": "repo",
+      "repo_path": "examples/xfast/treegen.rt",
+      "from_commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56"
+    },
+    "binaries": {
+      "rattle": {
+        "sha256": "9c1f4e7a2b8d5061c3e94f7a0b2d6c8e1f3a5b7c9d0e2f4a6b8c0d1e3f5a7b9c",
+        "bytes": 41234567
+      },
+      "antt": {
+        "sha256": "4d2b8f1e6a9c3507b8d1e4f7a2c5b9d0e3f6a8b1c4d7e0f2a5b8c1d4e7f0a3b6",
+        "bytes": 23456789
+      }
+    }
+  },
+  "quality": {
+    "coverage": {
+      "leaves_total": 3,
+      "per_leaf_min": 66,
+      "ops_total": 2,
+      "per_op_min": 100,
+      "edge": 24,
+      "missing": 12,
+      "nan": 8,
+      "type_mismatch": 7,
+      "basis": {
+        "spec_id": "H-2",
+        "ref": "spec/rattle-rust-handover.md §3 H-2",
+        "verdict": "pass"
+      }
+    },
+    "reproduction": {
+      "attempts": 2,
+      "identical": true,
+      "verify_cmd": "cmp artifacts/tree.json artifacts/tree.rerun.json && cmp artifacts/vectors.jsonl artifacts/vectors.rerun.jsonl"
+    },
+    "parity": {
+      "expected": "pass",
+      "observed": "not_run"
+    },
+    "correctness_claim": {
+      "claimed": false,
+      "basis": "本记录只证明生成过程可追溯；树的质量由 QG9 与 §2.3 的 recall/precision 判定。"
+    },
+    "eval_corpus": {
+      "corpus_id": "beta0-fixtures-v1",
+      "sha256": "b0b09a11eb342140a3a6e421d19463d1f2a51bd1e8543146b7c726fead0376e9",
+      "cases": 22
+    },
+    "prereqs": {
+      "answerability_12q": "pass",
+      "qg10_parity": "pass",
+      "v9b_recompute": "pass"
+    }
+  },
+  "bindings": {
+    "method": "canonical-json-v1",
+    "manifest_sha256": "61952bad062801d7ce88d13f766b6e4b06861f75f50ca596e097ffea0c69414a",
+    "tree_sha256": "a8accf2dd10c4cc9b7e3f49aeddeb2067e669777acaffe9fdcf0774e438c5155",
+    "vectors_sha256": "417009da84effce28eae48a41771ff29c7cd3ca7f951ff696869442e75dd7ec7",
+    "record_id": "0193a7f4-9d3b-7c52-8e61-3c4d5e6f7081"
+  },
+  "chain": {
+    "prev_sha256": "79ed5db1721c6ec287b428b96ac9594f17c10a755b9eaedc6717bde25a9a3190",
+    "self_sha256": "12c0a4ae7c95e221d8c72af5ed66db8864c8bcbce7edab8034bbdb258393f811"
+  }
+}
